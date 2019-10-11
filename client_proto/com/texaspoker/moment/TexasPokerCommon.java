@@ -6140,6 +6140,261 @@ public final class TexasPokerCommon {
     // @@protoc_insertion_point(enum_scope:texaspoker.POKER_PATTERN_TYPE)
   }
 
+  /**
+   * Protobuf enum {@code texaspoker.GAME_ROOM_FILTER_TYPE}
+   *
+   * <pre>
+   *玩法类型
+   * </pre>
+   */
+  public enum GAME_ROOM_FILTER_TYPE
+      implements com.google.protobuf.ProtocolMessageEnum {
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_TEXAS = 1;</code>
+     *
+     * <pre>
+     *德州
+     * </pre>
+     */
+    GAME_ROOM_FILTER_TYPE_TEXAS(0, 1),
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_COW_BOY = 2;</code>
+     *
+     * <pre>
+     *牛仔
+     * </pre>
+     */
+    GAME_ROOM_FILTER_TYPE_COW_BOY(1, 2),
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_SHORT_CARD = 3;</code>
+     *
+     * <pre>
+     *短牌
+     * </pre>
+     */
+    GAME_ROOM_FILTER_TYPE_SHORT_CARD(2, 3),
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_OMAHA = 4;</code>
+     *
+     * <pre>
+     *奥马哈
+     * </pre>
+     */
+    GAME_ROOM_FILTER_TYPE_OMAHA(3, 4),
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_BULL = 5;</code>
+     *
+     * <pre>
+     *牛牛
+     * </pre>
+     */
+    GAME_ROOM_FILTER_TYPE_BULL(4, 5),
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_CRB = 6;</code>
+     *
+     * <pre>
+     *加勒比
+     * </pre>
+     */
+    GAME_ROOM_FILTER_TYPE_CRB(5, 6),
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_SNG = 7;</code>
+     *
+     * <pre>
+     *SNG
+     * </pre>
+     */
+    GAME_ROOM_FILTER_TYPE_SNG(6, 7),
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_AOF = 8;</code>
+     *
+     * <pre>
+     *AOF
+     * </pre>
+     */
+    GAME_ROOM_FILTER_TYPE_AOF(7, 8),
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_PLO5 = 9;</code>
+     *
+     * <pre>
+     *奥马哈五张
+     * </pre>
+     */
+    GAME_ROOM_FILTER_TYPE_PLO5(8, 9),
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_MUST_BET = 10;</code>
+     *
+     * <pre>
+     *必下
+     * </pre>
+     */
+    GAME_ROOM_FILTER_TYPE_MUST_BET(9, 10),
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_VOICE = 11;</code>
+     *
+     * <pre>
+     *声纹
+     * </pre>
+     */
+    GAME_ROOM_FILTER_TYPE_VOICE(10, 11),
+    ;
+
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_TEXAS = 1;</code>
+     *
+     * <pre>
+     *德州
+     * </pre>
+     */
+    public static final int GAME_ROOM_FILTER_TYPE_TEXAS_VALUE = 1;
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_COW_BOY = 2;</code>
+     *
+     * <pre>
+     *牛仔
+     * </pre>
+     */
+    public static final int GAME_ROOM_FILTER_TYPE_COW_BOY_VALUE = 2;
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_SHORT_CARD = 3;</code>
+     *
+     * <pre>
+     *短牌
+     * </pre>
+     */
+    public static final int GAME_ROOM_FILTER_TYPE_SHORT_CARD_VALUE = 3;
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_OMAHA = 4;</code>
+     *
+     * <pre>
+     *奥马哈
+     * </pre>
+     */
+    public static final int GAME_ROOM_FILTER_TYPE_OMAHA_VALUE = 4;
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_BULL = 5;</code>
+     *
+     * <pre>
+     *牛牛
+     * </pre>
+     */
+    public static final int GAME_ROOM_FILTER_TYPE_BULL_VALUE = 5;
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_CRB = 6;</code>
+     *
+     * <pre>
+     *加勒比
+     * </pre>
+     */
+    public static final int GAME_ROOM_FILTER_TYPE_CRB_VALUE = 6;
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_SNG = 7;</code>
+     *
+     * <pre>
+     *SNG
+     * </pre>
+     */
+    public static final int GAME_ROOM_FILTER_TYPE_SNG_VALUE = 7;
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_AOF = 8;</code>
+     *
+     * <pre>
+     *AOF
+     * </pre>
+     */
+    public static final int GAME_ROOM_FILTER_TYPE_AOF_VALUE = 8;
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_PLO5 = 9;</code>
+     *
+     * <pre>
+     *奥马哈五张
+     * </pre>
+     */
+    public static final int GAME_ROOM_FILTER_TYPE_PLO5_VALUE = 9;
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_MUST_BET = 10;</code>
+     *
+     * <pre>
+     *必下
+     * </pre>
+     */
+    public static final int GAME_ROOM_FILTER_TYPE_MUST_BET_VALUE = 10;
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_VOICE = 11;</code>
+     *
+     * <pre>
+     *声纹
+     * </pre>
+     */
+    public static final int GAME_ROOM_FILTER_TYPE_VOICE_VALUE = 11;
+
+
+    public final int getNumber() { return value; }
+
+    public static GAME_ROOM_FILTER_TYPE valueOf(int value) {
+      switch (value) {
+        case 1: return GAME_ROOM_FILTER_TYPE_TEXAS;
+        case 2: return GAME_ROOM_FILTER_TYPE_COW_BOY;
+        case 3: return GAME_ROOM_FILTER_TYPE_SHORT_CARD;
+        case 4: return GAME_ROOM_FILTER_TYPE_OMAHA;
+        case 5: return GAME_ROOM_FILTER_TYPE_BULL;
+        case 6: return GAME_ROOM_FILTER_TYPE_CRB;
+        case 7: return GAME_ROOM_FILTER_TYPE_SNG;
+        case 8: return GAME_ROOM_FILTER_TYPE_AOF;
+        case 9: return GAME_ROOM_FILTER_TYPE_PLO5;
+        case 10: return GAME_ROOM_FILTER_TYPE_MUST_BET;
+        case 11: return GAME_ROOM_FILTER_TYPE_VOICE;
+        default: return null;
+      }
+    }
+
+    public static com.google.protobuf.Internal.EnumLiteMap<GAME_ROOM_FILTER_TYPE>
+        internalGetValueMap() {
+      return internalValueMap;
+    }
+    private static com.google.protobuf.Internal.EnumLiteMap<GAME_ROOM_FILTER_TYPE>
+        internalValueMap =
+          new com.google.protobuf.Internal.EnumLiteMap<GAME_ROOM_FILTER_TYPE>() {
+            public GAME_ROOM_FILTER_TYPE findValueByNumber(int number) {
+              return GAME_ROOM_FILTER_TYPE.valueOf(number);
+            }
+          };
+
+    public final com.google.protobuf.Descriptors.EnumValueDescriptor
+        getValueDescriptor() {
+      return getDescriptor().getValues().get(index);
+    }
+    public final com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptorForType() {
+      return getDescriptor();
+    }
+    public static final com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCommon.getDescriptor().getEnumTypes().get(20);
+    }
+
+    private static final GAME_ROOM_FILTER_TYPE[] VALUES = values();
+
+    public static GAME_ROOM_FILTER_TYPE valueOf(
+        com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+      if (desc.getType() != getDescriptor()) {
+        throw new java.lang.IllegalArgumentException(
+          "EnumValueDescriptor is not for this type.");
+      }
+      return VALUES[desc.getIndex()];
+    }
+
+    private final int index;
+    private final int value;
+
+    private GAME_ROOM_FILTER_TYPE(int index, int value) {
+      this.index = index;
+      this.value = value;
+    }
+
+    // @@protoc_insertion_point(enum_scope:texaspoker.GAME_ROOM_FILTER_TYPE)
+  }
+
   public interface BannerInfoOrBuilder extends
       // @@protoc_insertion_point(interface_extends:texaspoker.BannerInfo)
       com.google.protobuf.MessageOrBuilder {
@@ -92965,6 +93220,2826 @@ public final class TexasPokerCommon {
     // @@protoc_insertion_point(class_scope:texaspoker.BullGameRoomSetting)
   }
 
+  public interface GameRoomFilterSettingOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GameRoomFilterSetting)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+     *
+     * <pre>
+     *非推荐牌局
+     * </pre>
+     */
+    java.util.List<com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom> 
+        getVNoRecommendGameRoomList();
+    /**
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+     *
+     * <pre>
+     *非推荐牌局
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom getVNoRecommendGameRoom(int index);
+    /**
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+     *
+     * <pre>
+     *非推荐牌局
+     * </pre>
+     */
+    int getVNoRecommendGameRoomCount();
+    /**
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+     *
+     * <pre>
+     *非推荐牌局
+     * </pre>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoomOrBuilder> 
+        getVNoRecommendGameRoomOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+     *
+     * <pre>
+     *非推荐牌局
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoomOrBuilder getVNoRecommendGameRoomOrBuilder(
+        int index);
+
+    /**
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+     *
+     * <pre>
+     *推荐牌局
+     * </pre>
+     */
+    java.util.List<com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom> 
+        getVtRecommendGameRoomList();
+    /**
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+     *
+     * <pre>
+     *推荐牌局
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom getVtRecommendGameRoom(int index);
+    /**
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+     *
+     * <pre>
+     *推荐牌局
+     * </pre>
+     */
+    int getVtRecommendGameRoomCount();
+    /**
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+     *
+     * <pre>
+     *推荐牌局
+     * </pre>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.RecommendGameRoomOrBuilder> 
+        getVtRecommendGameRoomOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+     *
+     * <pre>
+     *推荐牌局
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.RecommendGameRoomOrBuilder getVtRecommendGameRoomOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code texaspoker.GameRoomFilterSetting}
+   *
+   * <pre>
+   * 首页推荐/非推荐牌局
+   * </pre>
+   */
+  public static final class GameRoomFilterSetting extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.GameRoomFilterSetting)
+      GameRoomFilterSettingOrBuilder {
+    // Use GameRoomFilterSetting.newBuilder() to construct.
+    private GameRoomFilterSetting(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private GameRoomFilterSetting(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final GameRoomFilterSetting defaultInstance;
+    public static GameRoomFilterSetting getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public GameRoomFilterSetting getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private GameRoomFilterSetting(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+                vNoRecommendGameRoom_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              vNoRecommendGameRoom_.add(input.readMessage(com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.PARSER, extensionRegistry));
+              break;
+            }
+            case 18: {
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+                vtRecommendGameRoom_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              vtRecommendGameRoom_.add(input.readMessage(com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.PARSER, extensionRegistry));
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+          vNoRecommendGameRoom_ = java.util.Collections.unmodifiableList(vNoRecommendGameRoom_);
+        }
+        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+          vtRecommendGameRoom_ = java.util.Collections.unmodifiableList(vtRecommendGameRoom_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_GameRoomFilterSetting_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_GameRoomFilterSetting_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting.class, com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<GameRoomFilterSetting> PARSER =
+        new com.google.protobuf.AbstractParser<GameRoomFilterSetting>() {
+      public GameRoomFilterSetting parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new GameRoomFilterSetting(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GameRoomFilterSetting> getParserForType() {
+      return PARSER;
+    }
+
+    public static final int VNORECOMMENDGAMEROOM_FIELD_NUMBER = 1;
+    private java.util.List<com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom> vNoRecommendGameRoom_;
+    /**
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+     *
+     * <pre>
+     *非推荐牌局
+     * </pre>
+     */
+    public java.util.List<com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom> getVNoRecommendGameRoomList() {
+      return vNoRecommendGameRoom_;
+    }
+    /**
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+     *
+     * <pre>
+     *非推荐牌局
+     * </pre>
+     */
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoomOrBuilder> 
+        getVNoRecommendGameRoomOrBuilderList() {
+      return vNoRecommendGameRoom_;
+    }
+    /**
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+     *
+     * <pre>
+     *非推荐牌局
+     * </pre>
+     */
+    public int getVNoRecommendGameRoomCount() {
+      return vNoRecommendGameRoom_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+     *
+     * <pre>
+     *非推荐牌局
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom getVNoRecommendGameRoom(int index) {
+      return vNoRecommendGameRoom_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+     *
+     * <pre>
+     *非推荐牌局
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoomOrBuilder getVNoRecommendGameRoomOrBuilder(
+        int index) {
+      return vNoRecommendGameRoom_.get(index);
+    }
+
+    public static final int VTRECOMMENDGAMEROOM_FIELD_NUMBER = 2;
+    private java.util.List<com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom> vtRecommendGameRoom_;
+    /**
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+     *
+     * <pre>
+     *推荐牌局
+     * </pre>
+     */
+    public java.util.List<com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom> getVtRecommendGameRoomList() {
+      return vtRecommendGameRoom_;
+    }
+    /**
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+     *
+     * <pre>
+     *推荐牌局
+     * </pre>
+     */
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.RecommendGameRoomOrBuilder> 
+        getVtRecommendGameRoomOrBuilderList() {
+      return vtRecommendGameRoom_;
+    }
+    /**
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+     *
+     * <pre>
+     *推荐牌局
+     * </pre>
+     */
+    public int getVtRecommendGameRoomCount() {
+      return vtRecommendGameRoom_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+     *
+     * <pre>
+     *推荐牌局
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom getVtRecommendGameRoom(int index) {
+      return vtRecommendGameRoom_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+     *
+     * <pre>
+     *推荐牌局
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.RecommendGameRoomOrBuilder getVtRecommendGameRoomOrBuilder(
+        int index) {
+      return vtRecommendGameRoom_.get(index);
+    }
+
+    private void initFields() {
+      vNoRecommendGameRoom_ = java.util.Collections.emptyList();
+      vtRecommendGameRoom_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      for (int i = 0; i < vNoRecommendGameRoom_.size(); i++) {
+        output.writeMessage(1, vNoRecommendGameRoom_.get(i));
+      }
+      for (int i = 0; i < vtRecommendGameRoom_.size(); i++) {
+        output.writeMessage(2, vtRecommendGameRoom_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      for (int i = 0; i < vNoRecommendGameRoom_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, vNoRecommendGameRoom_.get(i));
+      }
+      for (int i = 0; i < vtRecommendGameRoom_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, vtRecommendGameRoom_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.GameRoomFilterSetting}
+     *
+     * <pre>
+     * 首页推荐/非推荐牌局
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.GameRoomFilterSetting)
+        com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSettingOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_GameRoomFilterSetting_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_GameRoomFilterSetting_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting.class, com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getVNoRecommendGameRoomFieldBuilder();
+          getVtRecommendGameRoomFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          vNoRecommendGameRoom_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+        } else {
+          vNoRecommendGameRoomBuilder_.clear();
+        }
+        if (vtRecommendGameRoomBuilder_ == null) {
+          vtRecommendGameRoom_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+        } else {
+          vtRecommendGameRoomBuilder_.clear();
+        }
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_GameRoomFilterSetting_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting build() {
+        com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting buildPartial() {
+        com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting result = new com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting(this);
+        int from_bitField0_ = bitField0_;
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) == 0x00000001)) {
+            vNoRecommendGameRoom_ = java.util.Collections.unmodifiableList(vNoRecommendGameRoom_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.vNoRecommendGameRoom_ = vNoRecommendGameRoom_;
+        } else {
+          result.vNoRecommendGameRoom_ = vNoRecommendGameRoomBuilder_.build();
+        }
+        if (vtRecommendGameRoomBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) == 0x00000002)) {
+            vtRecommendGameRoom_ = java.util.Collections.unmodifiableList(vtRecommendGameRoom_);
+            bitField0_ = (bitField0_ & ~0x00000002);
+          }
+          result.vtRecommendGameRoom_ = vtRecommendGameRoom_;
+        } else {
+          result.vtRecommendGameRoom_ = vtRecommendGameRoomBuilder_.build();
+        }
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting other) {
+        if (other == com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting.getDefaultInstance()) return this;
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          if (!other.vNoRecommendGameRoom_.isEmpty()) {
+            if (vNoRecommendGameRoom_.isEmpty()) {
+              vNoRecommendGameRoom_ = other.vNoRecommendGameRoom_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureVNoRecommendGameRoomIsMutable();
+              vNoRecommendGameRoom_.addAll(other.vNoRecommendGameRoom_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vNoRecommendGameRoom_.isEmpty()) {
+            if (vNoRecommendGameRoomBuilder_.isEmpty()) {
+              vNoRecommendGameRoomBuilder_.dispose();
+              vNoRecommendGameRoomBuilder_ = null;
+              vNoRecommendGameRoom_ = other.vNoRecommendGameRoom_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              vNoRecommendGameRoomBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVNoRecommendGameRoomFieldBuilder() : null;
+            } else {
+              vNoRecommendGameRoomBuilder_.addAllMessages(other.vNoRecommendGameRoom_);
+            }
+          }
+        }
+        if (vtRecommendGameRoomBuilder_ == null) {
+          if (!other.vtRecommendGameRoom_.isEmpty()) {
+            if (vtRecommendGameRoom_.isEmpty()) {
+              vtRecommendGameRoom_ = other.vtRecommendGameRoom_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+            } else {
+              ensureVtRecommendGameRoomIsMutable();
+              vtRecommendGameRoom_.addAll(other.vtRecommendGameRoom_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vtRecommendGameRoom_.isEmpty()) {
+            if (vtRecommendGameRoomBuilder_.isEmpty()) {
+              vtRecommendGameRoomBuilder_.dispose();
+              vtRecommendGameRoomBuilder_ = null;
+              vtRecommendGameRoom_ = other.vtRecommendGameRoom_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+              vtRecommendGameRoomBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVtRecommendGameRoomFieldBuilder() : null;
+            } else {
+              vtRecommendGameRoomBuilder_.addAllMessages(other.vtRecommendGameRoom_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCommon.GameRoomFilterSetting) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom> vNoRecommendGameRoom_ =
+        java.util.Collections.emptyList();
+      private void ensureVNoRecommendGameRoomIsMutable() {
+        if (!((bitField0_ & 0x00000001) == 0x00000001)) {
+          vNoRecommendGameRoom_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom>(vNoRecommendGameRoom_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.Builder, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoomOrBuilder> vNoRecommendGameRoomBuilder_;
+
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom> getVNoRecommendGameRoomList() {
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(vNoRecommendGameRoom_);
+        } else {
+          return vNoRecommendGameRoomBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public int getVNoRecommendGameRoomCount() {
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          return vNoRecommendGameRoom_.size();
+        } else {
+          return vNoRecommendGameRoomBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom getVNoRecommendGameRoom(int index) {
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          return vNoRecommendGameRoom_.get(index);
+        } else {
+          return vNoRecommendGameRoomBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public Builder setVNoRecommendGameRoom(
+          int index, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom value) {
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVNoRecommendGameRoomIsMutable();
+          vNoRecommendGameRoom_.set(index, value);
+          onChanged();
+        } else {
+          vNoRecommendGameRoomBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public Builder setVNoRecommendGameRoom(
+          int index, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.Builder builderForValue) {
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          ensureVNoRecommendGameRoomIsMutable();
+          vNoRecommendGameRoom_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          vNoRecommendGameRoomBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public Builder addVNoRecommendGameRoom(com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom value) {
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVNoRecommendGameRoomIsMutable();
+          vNoRecommendGameRoom_.add(value);
+          onChanged();
+        } else {
+          vNoRecommendGameRoomBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public Builder addVNoRecommendGameRoom(
+          int index, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom value) {
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVNoRecommendGameRoomIsMutable();
+          vNoRecommendGameRoom_.add(index, value);
+          onChanged();
+        } else {
+          vNoRecommendGameRoomBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public Builder addVNoRecommendGameRoom(
+          com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.Builder builderForValue) {
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          ensureVNoRecommendGameRoomIsMutable();
+          vNoRecommendGameRoom_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vNoRecommendGameRoomBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public Builder addVNoRecommendGameRoom(
+          int index, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.Builder builderForValue) {
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          ensureVNoRecommendGameRoomIsMutable();
+          vNoRecommendGameRoom_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vNoRecommendGameRoomBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public Builder addAllVNoRecommendGameRoom(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom> values) {
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          ensureVNoRecommendGameRoomIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vNoRecommendGameRoom_);
+          onChanged();
+        } else {
+          vNoRecommendGameRoomBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public Builder clearVNoRecommendGameRoom() {
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          vNoRecommendGameRoom_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          vNoRecommendGameRoomBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public Builder removeVNoRecommendGameRoom(int index) {
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          ensureVNoRecommendGameRoomIsMutable();
+          vNoRecommendGameRoom_.remove(index);
+          onChanged();
+        } else {
+          vNoRecommendGameRoomBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.Builder getVNoRecommendGameRoomBuilder(
+          int index) {
+        return getVNoRecommendGameRoomFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoomOrBuilder getVNoRecommendGameRoomOrBuilder(
+          int index) {
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          return vNoRecommendGameRoom_.get(index);  } else {
+          return vNoRecommendGameRoomBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoomOrBuilder> 
+           getVNoRecommendGameRoomOrBuilderList() {
+        if (vNoRecommendGameRoomBuilder_ != null) {
+          return vNoRecommendGameRoomBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vNoRecommendGameRoom_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.Builder addVNoRecommendGameRoomBuilder() {
+        return getVNoRecommendGameRoomFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.Builder addVNoRecommendGameRoomBuilder(
+          int index) {
+        return getVNoRecommendGameRoomFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 1;</code>
+       *
+       * <pre>
+       *非推荐牌局
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.Builder> 
+           getVNoRecommendGameRoomBuilderList() {
+        return getVNoRecommendGameRoomFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.Builder, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoomOrBuilder> 
+          getVNoRecommendGameRoomFieldBuilder() {
+        if (vNoRecommendGameRoomBuilder_ == null) {
+          vNoRecommendGameRoomBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.Builder, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoomOrBuilder>(
+                  vNoRecommendGameRoom_,
+                  ((bitField0_ & 0x00000001) == 0x00000001),
+                  getParentForChildren(),
+                  isClean());
+          vNoRecommendGameRoom_ = null;
+        }
+        return vNoRecommendGameRoomBuilder_;
+      }
+
+      private java.util.List<com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom> vtRecommendGameRoom_ =
+        java.util.Collections.emptyList();
+      private void ensureVtRecommendGameRoomIsMutable() {
+        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
+          vtRecommendGameRoom_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom>(vtRecommendGameRoom_);
+          bitField0_ |= 0x00000002;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.Builder, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoomOrBuilder> vtRecommendGameRoomBuilder_;
+
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom> getVtRecommendGameRoomList() {
+        if (vtRecommendGameRoomBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(vtRecommendGameRoom_);
+        } else {
+          return vtRecommendGameRoomBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public int getVtRecommendGameRoomCount() {
+        if (vtRecommendGameRoomBuilder_ == null) {
+          return vtRecommendGameRoom_.size();
+        } else {
+          return vtRecommendGameRoomBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom getVtRecommendGameRoom(int index) {
+        if (vtRecommendGameRoomBuilder_ == null) {
+          return vtRecommendGameRoom_.get(index);
+        } else {
+          return vtRecommendGameRoomBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public Builder setVtRecommendGameRoom(
+          int index, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom value) {
+        if (vtRecommendGameRoomBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVtRecommendGameRoomIsMutable();
+          vtRecommendGameRoom_.set(index, value);
+          onChanged();
+        } else {
+          vtRecommendGameRoomBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public Builder setVtRecommendGameRoom(
+          int index, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.Builder builderForValue) {
+        if (vtRecommendGameRoomBuilder_ == null) {
+          ensureVtRecommendGameRoomIsMutable();
+          vtRecommendGameRoom_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          vtRecommendGameRoomBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public Builder addVtRecommendGameRoom(com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom value) {
+        if (vtRecommendGameRoomBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVtRecommendGameRoomIsMutable();
+          vtRecommendGameRoom_.add(value);
+          onChanged();
+        } else {
+          vtRecommendGameRoomBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public Builder addVtRecommendGameRoom(
+          int index, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom value) {
+        if (vtRecommendGameRoomBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVtRecommendGameRoomIsMutable();
+          vtRecommendGameRoom_.add(index, value);
+          onChanged();
+        } else {
+          vtRecommendGameRoomBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public Builder addVtRecommendGameRoom(
+          com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.Builder builderForValue) {
+        if (vtRecommendGameRoomBuilder_ == null) {
+          ensureVtRecommendGameRoomIsMutable();
+          vtRecommendGameRoom_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vtRecommendGameRoomBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public Builder addVtRecommendGameRoom(
+          int index, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.Builder builderForValue) {
+        if (vtRecommendGameRoomBuilder_ == null) {
+          ensureVtRecommendGameRoomIsMutable();
+          vtRecommendGameRoom_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vtRecommendGameRoomBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public Builder addAllVtRecommendGameRoom(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom> values) {
+        if (vtRecommendGameRoomBuilder_ == null) {
+          ensureVtRecommendGameRoomIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vtRecommendGameRoom_);
+          onChanged();
+        } else {
+          vtRecommendGameRoomBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public Builder clearVtRecommendGameRoom() {
+        if (vtRecommendGameRoomBuilder_ == null) {
+          vtRecommendGameRoom_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+          onChanged();
+        } else {
+          vtRecommendGameRoomBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public Builder removeVtRecommendGameRoom(int index) {
+        if (vtRecommendGameRoomBuilder_ == null) {
+          ensureVtRecommendGameRoomIsMutable();
+          vtRecommendGameRoom_.remove(index);
+          onChanged();
+        } else {
+          vtRecommendGameRoomBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.Builder getVtRecommendGameRoomBuilder(
+          int index) {
+        return getVtRecommendGameRoomFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.RecommendGameRoomOrBuilder getVtRecommendGameRoomOrBuilder(
+          int index) {
+        if (vtRecommendGameRoomBuilder_ == null) {
+          return vtRecommendGameRoom_.get(index);  } else {
+          return vtRecommendGameRoomBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.RecommendGameRoomOrBuilder> 
+           getVtRecommendGameRoomOrBuilderList() {
+        if (vtRecommendGameRoomBuilder_ != null) {
+          return vtRecommendGameRoomBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vtRecommendGameRoom_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.Builder addVtRecommendGameRoomBuilder() {
+        return getVtRecommendGameRoomFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.Builder addVtRecommendGameRoomBuilder(
+          int index) {
+        return getVtRecommendGameRoomFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 2;</code>
+       *
+       * <pre>
+       *推荐牌局
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.Builder> 
+           getVtRecommendGameRoomBuilderList() {
+        return getVtRecommendGameRoomFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.Builder, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoomOrBuilder> 
+          getVtRecommendGameRoomFieldBuilder() {
+        if (vtRecommendGameRoomBuilder_ == null) {
+          vtRecommendGameRoomBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.Builder, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoomOrBuilder>(
+                  vtRecommendGameRoom_,
+                  ((bitField0_ & 0x00000002) == 0x00000002),
+                  getParentForChildren(),
+                  isClean());
+          vtRecommendGameRoom_ = null;
+        }
+        return vtRecommendGameRoomBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.GameRoomFilterSetting)
+    }
+
+    static {
+      defaultInstance = new GameRoomFilterSetting(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.GameRoomFilterSetting)
+  }
+
+  public interface RecommendGameRoomOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.RecommendGameRoom)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional int32 iRecommend = 1;</code>
+     *
+     * <pre>
+     *是否推荐
+     * </pre>
+     */
+    boolean hasIRecommend();
+    /**
+     * <code>optional int32 iRecommend = 1;</code>
+     *
+     * <pre>
+     *是否推荐
+     * </pre>
+     */
+    int getIRecommend();
+
+    /**
+     * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+     *
+     * <pre>
+     * 玩法类型
+     * </pre>
+     */
+    boolean hasEGameRoomFilterType();
+    /**
+     * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+     *
+     * <pre>
+     * 玩法类型
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE getEGameRoomFilterType();
+
+    /**
+     * <code>optional int32 iSort = 3;</code>
+     *
+     * <pre>
+     *排序
+     * </pre>
+     */
+    boolean hasISort();
+    /**
+     * <code>optional int32 iSort = 3;</code>
+     *
+     * <pre>
+     *排序
+     * </pre>
+     */
+    int getISort();
+
+    /**
+     * <code>optional int32 iShow = 4;</code>
+     *
+     * <pre>
+     *是否展示
+     * </pre>
+     */
+    boolean hasIShow();
+    /**
+     * <code>optional int32 iShow = 4;</code>
+     *
+     * <pre>
+     *是否展示
+     * </pre>
+     */
+    int getIShow();
+  }
+  /**
+   * Protobuf type {@code texaspoker.RecommendGameRoom}
+   *
+   * <pre>
+   *推荐牌局
+   * </pre>
+   */
+  public static final class RecommendGameRoom extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.RecommendGameRoom)
+      RecommendGameRoomOrBuilder {
+    // Use RecommendGameRoom.newBuilder() to construct.
+    private RecommendGameRoom(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private RecommendGameRoom(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final RecommendGameRoom defaultInstance;
+    public static RecommendGameRoom getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public RecommendGameRoom getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private RecommendGameRoom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              iRecommend_ = input.readInt32();
+              break;
+            }
+            case 16: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE value = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(2, rawValue);
+              } else {
+                bitField0_ |= 0x00000002;
+                eGameRoomFilterType_ = value;
+              }
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              iSort_ = input.readInt32();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              iShow_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_RecommendGameRoom_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_RecommendGameRoom_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.class, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<RecommendGameRoom> PARSER =
+        new com.google.protobuf.AbstractParser<RecommendGameRoom>() {
+      public RecommendGameRoom parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new RecommendGameRoom(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<RecommendGameRoom> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int IRECOMMEND_FIELD_NUMBER = 1;
+    private int iRecommend_;
+    /**
+     * <code>optional int32 iRecommend = 1;</code>
+     *
+     * <pre>
+     *是否推荐
+     * </pre>
+     */
+    public boolean hasIRecommend() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>optional int32 iRecommend = 1;</code>
+     *
+     * <pre>
+     *是否推荐
+     * </pre>
+     */
+    public int getIRecommend() {
+      return iRecommend_;
+    }
+
+    public static final int EGAMEROOMFILTERTYPE_FIELD_NUMBER = 2;
+    private com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE eGameRoomFilterType_;
+    /**
+     * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+     *
+     * <pre>
+     * 玩法类型
+     * </pre>
+     */
+    public boolean hasEGameRoomFilterType() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+     *
+     * <pre>
+     * 玩法类型
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE getEGameRoomFilterType() {
+      return eGameRoomFilterType_;
+    }
+
+    public static final int ISORT_FIELD_NUMBER = 3;
+    private int iSort_;
+    /**
+     * <code>optional int32 iSort = 3;</code>
+     *
+     * <pre>
+     *排序
+     * </pre>
+     */
+    public boolean hasISort() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 iSort = 3;</code>
+     *
+     * <pre>
+     *排序
+     * </pre>
+     */
+    public int getISort() {
+      return iSort_;
+    }
+
+    public static final int ISHOW_FIELD_NUMBER = 4;
+    private int iShow_;
+    /**
+     * <code>optional int32 iShow = 4;</code>
+     *
+     * <pre>
+     *是否展示
+     * </pre>
+     */
+    public boolean hasIShow() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int32 iShow = 4;</code>
+     *
+     * <pre>
+     *是否展示
+     * </pre>
+     */
+    public int getIShow() {
+      return iShow_;
+    }
+
+    private void initFields() {
+      iRecommend_ = 0;
+      eGameRoomFilterType_ = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE.GAME_ROOM_FILTER_TYPE_TEXAS;
+      iSort_ = 0;
+      iShow_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, iRecommend_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeEnum(2, eGameRoomFilterType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, iSort_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt32(4, iShow_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, iRecommend_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(2, eGameRoomFilterType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, iSort_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, iShow_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.RecommendGameRoom}
+     *
+     * <pre>
+     *推荐牌局
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.RecommendGameRoom)
+        com.texaspoker.moment.TexasPokerCommon.RecommendGameRoomOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_RecommendGameRoom_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_RecommendGameRoom_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.class, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        iRecommend_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eGameRoomFilterType_ = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE.GAME_ROOM_FILTER_TYPE_TEXAS;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        iSort_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        iShow_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_RecommendGameRoom_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom build() {
+        com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom buildPartial() {
+        com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom result = new com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.iRecommend_ = iRecommend_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.eGameRoomFilterType_ = eGameRoomFilterType_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.iSort_ = iSort_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.iShow_ = iShow_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom other) {
+        if (other == com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.getDefaultInstance()) return this;
+        if (other.hasIRecommend()) {
+          setIRecommend(other.getIRecommend());
+        }
+        if (other.hasEGameRoomFilterType()) {
+          setEGameRoomFilterType(other.getEGameRoomFilterType());
+        }
+        if (other.hasISort()) {
+          setISort(other.getISort());
+        }
+        if (other.hasIShow()) {
+          setIShow(other.getIShow());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int iRecommend_ ;
+      /**
+       * <code>optional int32 iRecommend = 1;</code>
+       *
+       * <pre>
+       *是否推荐
+       * </pre>
+       */
+      public boolean hasIRecommend() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional int32 iRecommend = 1;</code>
+       *
+       * <pre>
+       *是否推荐
+       * </pre>
+       */
+      public int getIRecommend() {
+        return iRecommend_;
+      }
+      /**
+       * <code>optional int32 iRecommend = 1;</code>
+       *
+       * <pre>
+       *是否推荐
+       * </pre>
+       */
+      public Builder setIRecommend(int value) {
+        bitField0_ |= 0x00000001;
+        iRecommend_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iRecommend = 1;</code>
+       *
+       * <pre>
+       *是否推荐
+       * </pre>
+       */
+      public Builder clearIRecommend() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iRecommend_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE eGameRoomFilterType_ = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE.GAME_ROOM_FILTER_TYPE_TEXAS;
+      /**
+       * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+       *
+       * <pre>
+       * 玩法类型
+       * </pre>
+       */
+      public boolean hasEGameRoomFilterType() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+       *
+       * <pre>
+       * 玩法类型
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE getEGameRoomFilterType() {
+        return eGameRoomFilterType_;
+      }
+      /**
+       * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+       *
+       * <pre>
+       * 玩法类型
+       * </pre>
+       */
+      public Builder setEGameRoomFilterType(com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000002;
+        eGameRoomFilterType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+       *
+       * <pre>
+       * 玩法类型
+       * </pre>
+       */
+      public Builder clearEGameRoomFilterType() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        eGameRoomFilterType_ = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE.GAME_ROOM_FILTER_TYPE_TEXAS;
+        onChanged();
+        return this;
+      }
+
+      private int iSort_ ;
+      /**
+       * <code>optional int32 iSort = 3;</code>
+       *
+       * <pre>
+       *排序
+       * </pre>
+       */
+      public boolean hasISort() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 iSort = 3;</code>
+       *
+       * <pre>
+       *排序
+       * </pre>
+       */
+      public int getISort() {
+        return iSort_;
+      }
+      /**
+       * <code>optional int32 iSort = 3;</code>
+       *
+       * <pre>
+       *排序
+       * </pre>
+       */
+      public Builder setISort(int value) {
+        bitField0_ |= 0x00000004;
+        iSort_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iSort = 3;</code>
+       *
+       * <pre>
+       *排序
+       * </pre>
+       */
+      public Builder clearISort() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        iSort_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int iShow_ ;
+      /**
+       * <code>optional int32 iShow = 4;</code>
+       *
+       * <pre>
+       *是否展示
+       * </pre>
+       */
+      public boolean hasIShow() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int32 iShow = 4;</code>
+       *
+       * <pre>
+       *是否展示
+       * </pre>
+       */
+      public int getIShow() {
+        return iShow_;
+      }
+      /**
+       * <code>optional int32 iShow = 4;</code>
+       *
+       * <pre>
+       *是否展示
+       * </pre>
+       */
+      public Builder setIShow(int value) {
+        bitField0_ |= 0x00000008;
+        iShow_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iShow = 4;</code>
+       *
+       * <pre>
+       *是否展示
+       * </pre>
+       */
+      public Builder clearIShow() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        iShow_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.RecommendGameRoom)
+    }
+
+    static {
+      defaultInstance = new RecommendGameRoom(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.RecommendGameRoom)
+  }
+
+  public interface UnRecommendGameRoomOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.UnRecommendGameRoom)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional int32 iRecommend = 1;</code>
+     *
+     * <pre>
+     *是否推荐
+     * </pre>
+     */
+    boolean hasIRecommend();
+    /**
+     * <code>optional int32 iRecommend = 1;</code>
+     *
+     * <pre>
+     *是否推荐
+     * </pre>
+     */
+    int getIRecommend();
+
+    /**
+     * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+     *
+     * <pre>
+     * 玩法类型
+     * </pre>
+     */
+    boolean hasEGameRoomFilterType();
+    /**
+     * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+     *
+     * <pre>
+     * 玩法类型
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE getEGameRoomFilterType();
+
+    /**
+     * <code>optional int32 iSort = 3;</code>
+     *
+     * <pre>
+     *排序
+     * </pre>
+     */
+    boolean hasISort();
+    /**
+     * <code>optional int32 iSort = 3;</code>
+     *
+     * <pre>
+     *排序
+     * </pre>
+     */
+    int getISort();
+
+    /**
+     * <code>optional int32 iShow = 4;</code>
+     *
+     * <pre>
+     *是否展示
+     * </pre>
+     */
+    boolean hasIShow();
+    /**
+     * <code>optional int32 iShow = 4;</code>
+     *
+     * <pre>
+     *是否展示
+     * </pre>
+     */
+    int getIShow();
+  }
+  /**
+   * Protobuf type {@code texaspoker.UnRecommendGameRoom}
+   *
+   * <pre>
+   *非推荐牌局
+   * </pre>
+   */
+  public static final class UnRecommendGameRoom extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.UnRecommendGameRoom)
+      UnRecommendGameRoomOrBuilder {
+    // Use UnRecommendGameRoom.newBuilder() to construct.
+    private UnRecommendGameRoom(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private UnRecommendGameRoom(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final UnRecommendGameRoom defaultInstance;
+    public static UnRecommendGameRoom getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public UnRecommendGameRoom getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private UnRecommendGameRoom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              iRecommend_ = input.readInt32();
+              break;
+            }
+            case 16: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE value = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(2, rawValue);
+              } else {
+                bitField0_ |= 0x00000002;
+                eGameRoomFilterType_ = value;
+              }
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              iSort_ = input.readInt32();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              iShow_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_UnRecommendGameRoom_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_UnRecommendGameRoom_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.class, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<UnRecommendGameRoom> PARSER =
+        new com.google.protobuf.AbstractParser<UnRecommendGameRoom>() {
+      public UnRecommendGameRoom parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new UnRecommendGameRoom(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<UnRecommendGameRoom> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int IRECOMMEND_FIELD_NUMBER = 1;
+    private int iRecommend_;
+    /**
+     * <code>optional int32 iRecommend = 1;</code>
+     *
+     * <pre>
+     *是否推荐
+     * </pre>
+     */
+    public boolean hasIRecommend() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>optional int32 iRecommend = 1;</code>
+     *
+     * <pre>
+     *是否推荐
+     * </pre>
+     */
+    public int getIRecommend() {
+      return iRecommend_;
+    }
+
+    public static final int EGAMEROOMFILTERTYPE_FIELD_NUMBER = 2;
+    private com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE eGameRoomFilterType_;
+    /**
+     * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+     *
+     * <pre>
+     * 玩法类型
+     * </pre>
+     */
+    public boolean hasEGameRoomFilterType() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+     *
+     * <pre>
+     * 玩法类型
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE getEGameRoomFilterType() {
+      return eGameRoomFilterType_;
+    }
+
+    public static final int ISORT_FIELD_NUMBER = 3;
+    private int iSort_;
+    /**
+     * <code>optional int32 iSort = 3;</code>
+     *
+     * <pre>
+     *排序
+     * </pre>
+     */
+    public boolean hasISort() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 iSort = 3;</code>
+     *
+     * <pre>
+     *排序
+     * </pre>
+     */
+    public int getISort() {
+      return iSort_;
+    }
+
+    public static final int ISHOW_FIELD_NUMBER = 4;
+    private int iShow_;
+    /**
+     * <code>optional int32 iShow = 4;</code>
+     *
+     * <pre>
+     *是否展示
+     * </pre>
+     */
+    public boolean hasIShow() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int32 iShow = 4;</code>
+     *
+     * <pre>
+     *是否展示
+     * </pre>
+     */
+    public int getIShow() {
+      return iShow_;
+    }
+
+    private void initFields() {
+      iRecommend_ = 0;
+      eGameRoomFilterType_ = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE.GAME_ROOM_FILTER_TYPE_TEXAS;
+      iSort_ = 0;
+      iShow_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, iRecommend_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeEnum(2, eGameRoomFilterType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, iSort_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt32(4, iShow_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, iRecommend_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(2, eGameRoomFilterType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, iSort_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, iShow_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.UnRecommendGameRoom}
+     *
+     * <pre>
+     *非推荐牌局
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.UnRecommendGameRoom)
+        com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoomOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_UnRecommendGameRoom_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_UnRecommendGameRoom_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.class, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        iRecommend_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eGameRoomFilterType_ = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE.GAME_ROOM_FILTER_TYPE_TEXAS;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        iSort_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        iShow_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCommon.internal_static_texaspoker_UnRecommendGameRoom_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom build() {
+        com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom buildPartial() {
+        com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom result = new com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.iRecommend_ = iRecommend_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.eGameRoomFilterType_ = eGameRoomFilterType_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.iSort_ = iSort_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.iShow_ = iShow_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom other) {
+        if (other == com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.getDefaultInstance()) return this;
+        if (other.hasIRecommend()) {
+          setIRecommend(other.getIRecommend());
+        }
+        if (other.hasEGameRoomFilterType()) {
+          setEGameRoomFilterType(other.getEGameRoomFilterType());
+        }
+        if (other.hasISort()) {
+          setISort(other.getISort());
+        }
+        if (other.hasIShow()) {
+          setIShow(other.getIShow());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int iRecommend_ ;
+      /**
+       * <code>optional int32 iRecommend = 1;</code>
+       *
+       * <pre>
+       *是否推荐
+       * </pre>
+       */
+      public boolean hasIRecommend() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional int32 iRecommend = 1;</code>
+       *
+       * <pre>
+       *是否推荐
+       * </pre>
+       */
+      public int getIRecommend() {
+        return iRecommend_;
+      }
+      /**
+       * <code>optional int32 iRecommend = 1;</code>
+       *
+       * <pre>
+       *是否推荐
+       * </pre>
+       */
+      public Builder setIRecommend(int value) {
+        bitField0_ |= 0x00000001;
+        iRecommend_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iRecommend = 1;</code>
+       *
+       * <pre>
+       *是否推荐
+       * </pre>
+       */
+      public Builder clearIRecommend() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iRecommend_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE eGameRoomFilterType_ = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE.GAME_ROOM_FILTER_TYPE_TEXAS;
+      /**
+       * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+       *
+       * <pre>
+       * 玩法类型
+       * </pre>
+       */
+      public boolean hasEGameRoomFilterType() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+       *
+       * <pre>
+       * 玩法类型
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE getEGameRoomFilterType() {
+        return eGameRoomFilterType_;
+      }
+      /**
+       * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+       *
+       * <pre>
+       * 玩法类型
+       * </pre>
+       */
+      public Builder setEGameRoomFilterType(com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000002;
+        eGameRoomFilterType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2;</code>
+       *
+       * <pre>
+       * 玩法类型
+       * </pre>
+       */
+      public Builder clearEGameRoomFilterType() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        eGameRoomFilterType_ = com.texaspoker.moment.TexasPokerCommon.GAME_ROOM_FILTER_TYPE.GAME_ROOM_FILTER_TYPE_TEXAS;
+        onChanged();
+        return this;
+      }
+
+      private int iSort_ ;
+      /**
+       * <code>optional int32 iSort = 3;</code>
+       *
+       * <pre>
+       *排序
+       * </pre>
+       */
+      public boolean hasISort() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 iSort = 3;</code>
+       *
+       * <pre>
+       *排序
+       * </pre>
+       */
+      public int getISort() {
+        return iSort_;
+      }
+      /**
+       * <code>optional int32 iSort = 3;</code>
+       *
+       * <pre>
+       *排序
+       * </pre>
+       */
+      public Builder setISort(int value) {
+        bitField0_ |= 0x00000004;
+        iSort_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iSort = 3;</code>
+       *
+       * <pre>
+       *排序
+       * </pre>
+       */
+      public Builder clearISort() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        iSort_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int iShow_ ;
+      /**
+       * <code>optional int32 iShow = 4;</code>
+       *
+       * <pre>
+       *是否展示
+       * </pre>
+       */
+      public boolean hasIShow() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int32 iShow = 4;</code>
+       *
+       * <pre>
+       *是否展示
+       * </pre>
+       */
+      public int getIShow() {
+        return iShow_;
+      }
+      /**
+       * <code>optional int32 iShow = 4;</code>
+       *
+       * <pre>
+       *是否展示
+       * </pre>
+       */
+      public Builder setIShow(int value) {
+        bitField0_ |= 0x00000008;
+        iShow_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iShow = 4;</code>
+       *
+       * <pre>
+       *是否展示
+       * </pre>
+       */
+      public Builder clearIShow() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        iShow_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.UnRecommendGameRoom)
+    }
+
+    static {
+      defaultInstance = new UnRecommendGameRoom(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.UnRecommendGameRoom)
+  }
+
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_BannerInfo_descriptor;
   private static
@@ -93175,6 +96250,21 @@ public final class TexasPokerCommon {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_BullGameRoomSetting_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_GameRoomFilterSetting_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_GameRoomFilterSetting_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_RecommendGameRoom_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_RecommendGameRoom_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_UnRecommendGameRoom_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_UnRecommendGameRoom_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -93507,284 +96597,305 @@ public final class TexasPokerCommon {
       "rBets\030\001 \001(\003\022\022\n\nlUpperBets\030\002 \001(\003\022\027\n\017iMinD" +
       "ealerBuyin\030\003 \001(\005\022\027\n\017iMinPlayerBuyin\030\004 \001(" +
       "\005\022\021\n\tlBetLimit\030\005 \001(\003\")\n\023BullGameRoomSett" +
-      "ing\022\022\n\nvDurations\030\001 \003(\003*\202\001\n\007ID_TYPE\022\025\n\021I" +
-      "D_TYPE_SINAWEIBO\020\001\022\023\n\017ID_TYPE_QQWEIBO\020\002\022" +
-      "\022\n\016ID_TYPE_RENREN\020\003\022\021\n\rID_TYPE_PHONE\020\004\022\016" +
-      "\n\nID_TYPE_NA\020\005\022\024\n\020ID_TYPE_FACEBOOK\020\006*K\n\010" +
-      "VIP_TYPE\022\r\n\tBLUE_CARD\020\001\022\r\n\tGOLD_CARD\020\002\022\021" +
-      "\n\rPLATINUM_CARD\020\003\022\016\n\nBLACK_CARD\020\004*P\n\013DEV" +
-      "ICE_TYPE\022\023\n\017DEVICE_TYPE_All\020\000\022\023\n\017DEVICE_",
-      "TYPE_IOS\020\001\022\027\n\023DEVICE_TYPE_ANDROID\020\002*w\n\rL" +
-      "ANGUAGE_TYPE\022$\n LANGUAGE_TYPE_SIMPLIFIED" +
-      "_CHINESE\020\001\022\031\n\025LANGUAGE_TYPE_ENGLISH\020\002\022%\n" +
-      "!LANGUAGE_TYPE_TRADITIONAL_CHINESE\020\003*\263?\n" +
-      "\017ERROR_CODE_TYPE\022\033\n\027ERROR_CODE_TYPE_SUCC" +
-      "ESS\020\000\022\033\n\027ERROR_CODE_TYPE_NO_USER\020\001\022\037\n\033ER" +
-      "ROR_CODE_TYPE_NO_CHATROOM\020\002\022\'\n#ERROR_COD" +
-      "E_TYPE_REGISTER_USER_EXIST\020\003\022%\n!ERROR_CO" +
-      "DE_TYPE_VERIFY_CODE_ERROR\020\004\022 \n\034ERROR_COD" +
-      "E_TYPE_ID_PWD_ERROR\020\005\022$\n ERROR_CODE_TYPE",
-      "_FRIEND_NOT_EXIST\020\006\022\037\n\033ERROR_CODE_TYPE_N" +
-      "OT_INVITED\020\007\022%\n!ERROR_CODE_TYPE_CHATROOM" +
-      "_OVERFLOW\020\010\022%\n!ERROR_CODE_TYPE_GAMEROOM_" +
-      "OVERFLOW\020\t\022 \n\034ERROR_CODE_TYPE_SERVER_ERR" +
-      "OR\020\n\022 \n\034ERROR_CODE_TYPE_NO_GAME_ROOM\020\013\022\"" +
-      "\n\036ERROR_CODE_TYPE_GAME_ROOM_FULL\020\014\022)\n%ER" +
-      "ROR_CODE_TYPE_NOT_ENOUGH_POPULARITY\020\r\022\036\n" +
-      "\032ERROR_CODE_TYPE_NOT_FRIEND\020\016\022 \n\034ERROR_C" +
-      "ODE_TYPE_SHARE_ENOUGH\020\017\022!\n\035ERROR_CODE_TY" +
-      "PE_MORE_REWARDED\020\020\022\033\n\027ERROR_CODE_TYPE_NO",
-      "_BILL\020\021\022\037\n\033ERROR_CODE_TYPE_NO_FAVORITE\020\022" +
-      "\022\'\n#ERROR_CODE_TYPE_FAVORITE_DATA_ERROR\020" +
-      "\023\022#\n\037ERROR_CODE_TYPE_NO_SELLING_ITEM\020\024\022#" +
-      "\n\037ERROR_CODE_TYPE_NOT_ENOUGH_COIN\020\025\022+\n\'E" +
-      "RROR_CODE_TYPE_NO_AUTH_REMOVE_CHATROOM\020\026" +
-      "\0220\n,ERROR_CODE_TYPE_NO_AUTH_REMOVE_CHATR" +
-      "OOM_USER\020\027\022+\n\'ERROR_CODE_TYPE_NO_AUTH_MO" +
-      "DIFY_CHATROOM\020\030\0220\n,ERROR_CODE_TYPE_NO_AU" +
-      "TH_MODIFY_CHATROOM_USER\020\031\022\'\n#ERROR_CODE_" +
-      "TYPE_NO_USER_IN_CHATROOM\020\032\022\'\n#ERROR_CODE",
-      "_TYPE_LOGIN_KICKOFF_ERROR\020\033\022\033\n\027ERROR_COD" +
-      "E_TYPE_UNKNOWN\020\034\022!\n\035ERROR_CODE_TYPE_NO_U" +
-      "SER_INPOS\020\035\022\037\n\033ERROR_CODE_TYPE_BUY_LOW_V" +
-      "IP\020\036\022*\n&ERROR_CODE_TYPE_NO_AUTH_START_GA" +
-      "MEROOM\020\037\022\"\n\036ERROR_CODE_TYPE_FRIEND_ALREA" +
-      "DY\020 \022\'\n#ERROR_CODE_TYPE_OFFLINE_GAME_OVE" +
-      "RED\020!\022!\n\035ERROR_CODE_TYPE_CLUB_OVERFLOW\020\"" +
-      "\022\033\n\027ERROR_CODE_TYPE_NO_CLUB\020#\022 \n\034ERROR_C" +
-      "ODE_TYPE_NO_CLUB_AUTH\020$\022 \n\034ERROR_CODE_TY" +
-      "PE_CLUB_NO_USER\020%\0221\n-ERROR_CODE_TYPE_CRE",
-      "ATE_QUICK_GAMEROOM_ALREADY\020&\022%\n!ERROR_CO" +
-      "DE_TYPE_NO_QUICK_GAMEROOM\020\'\0220\n,ERROR_COD" +
-      "E_TYPE_QUICK_GAMEROOM_ALREADY_START\020(\022%\n" +
-      "!ERROR_CODE_TYPE_NO_USER_GET_MONEY\020)\022-\n)" +
-      "ERROR_CODE_TYPE_NO_USER_IN_QUICK_GAMEROO" +
-      "M\020*\022$\n ERROR_CODE_TYPE_NO_TRANSACTIONID\020" +
-      "+\022(\n$ERROR_CODE_TYPE_TRANSACTIONID_REPEA" +
-      "T\020,\022\'\n#ERROR_CODE_TYPE_TRANSACTIONID_ERR" +
-      "OR\020-\022$\n ERROR_CODE_TYPE_BUYIN_MAX_STACKS" +
-      "\020.\022&\n\"ERROR_CODE_TYPE_GET_BENFIT_ALREADY",
-      "\020/\022)\n%ERROR_CODE_TYPE_CLUB_MAX_MEMBER_LI" +
-      "MIT\0200\022\'\n#ERROR_CODE_TYPE_CLUB_NO_AUTH_MA" +
-      "NAGE\0201\022$\n ERROR_CODE_TYPE_CLUB_NO_MORE_M" +
-      "AX\0202\022*\n&ERROR_CODE_TYPE_NICKNAME_NOT_AVA" +
-      "ILABLE\0203\022\'\n#ERROR_CODE_TYPE_NO_SENIOR_GA" +
-      "ME_ROOM\0204\022\'\n#ERROR_CODE_TYPE_NOT_GAME_RO" +
-      "OM_OWNER\0205\022!\n\035ERROR_CODE_TYPE_NO_HANDRES" +
-      "ULT\0206\022\"\n\036ERROR_CODE_TYPE_NO_BEFORE_GAME\020" +
-      "7\022#\n\037ERROR_CODE_TYPE_NO_POKERHISTORY\0208\022(" +
-      "\n$ERROR_CODE_TYPE_ALREADY_INVITE_BUYIN\0209",
-      "\022#\n\037ERROR_CODE_TYPE_NO_USER_IN_GAME\020:\022#\n" +
-      "\037ERROR_CODE_TYPE_NO_INVITE_BUYIN\020;\022\'\n#ER" +
-      "ROR_CODE_TYPE_NO_AUTH_BUYINACTION\020<\022\032\n\026E" +
-      "RROR_CODE_TYPE_PAUSED\020=\022\'\n#ERROR_CODE_TY" +
-      "PE_ERROR_PAUSE_COMMAND\020>\022\035\n\031ERROR_CODE_T" +
-      "YPE_NOT_START\020?\022\035\n\031ERROR_CODE_TYPE_NOT_O" +
-      "WNER\020@\022#\n\037ERROR_CODE_TYPE_USER_ALREADY_I" +
-      "N\020A\022%\n!ERROR_CODE_TYPE_FAVORITE_OVERFLOW" +
-      "\020B\022.\n*ERROR_CODE_TYPE_SNG_GAMEROOM_ALREA" +
-      "DY_START\020C\022)\n%ERROR_CODE_TYPE_SNG_BUYINC",
-      "ONTROL_WAIT\020D\022)\n%ERROR_CODE_TYPE_BUYINCO" +
-      "NTROL_NO_MONEY\020E\022)\n%ERROR_CODE_TYPE_SERV" +
-      "ER_MAINTENANCEING\020F\022!\n\035ERROR_CODE_TYPE_S" +
-      "ET_INSURANCE\020G\022%\n!ERROR_CODE_TYPE_NOT_AL" +
-      "LOW_STANDUP\020H\022!\n\035ERROR_CODE_TYPE_TOKEN_E" +
-      "XPIRED\020I\022\033\n\027ERROR_CODE_TYPE_BLACKED\020J\022\"\n" +
-      "\036ERROR_CODE_TYPE_IP_CHECK_ERROR\020K\022#\n\037ERR" +
-      "OR_CODE_TYPE_GPS_CHECK_ERROR\020L\022)\n%ERROR_" +
-      "CODE_TYPE_IP_CHECK_NOT_ENTIRELY\020M\022*\n&ERR" +
-      "OR_CODE_TYPE_GPS_CHECK_NOT_ENTIRELY\020N\022\036\n",
-      "\032ERROR_CODE_TYPE_NOT_SITTED\020O\022)\n%ERROR_C" +
-      "ODE_TYPE_BUYIN_LBS_CHECK_ERROR\020P\022#\n\037ERRO" +
-      "R_CODE_TYPE_LEAGUE_OVERFLOW\020Q\022)\n%ERROR_C" +
-      "ODE_TYPE_LEAGUE_NO_AUTH_MANAGE\020R\022*\n&ERRO" +
-      "R_CODE_TYPE_CREATE_LEAGUE_OVERFLOW\020S\022&\n\"" +
-      "ERROR_CODE_TYPE_IN_LEAGUE_OVERFLOW\020T\022)\n%" +
-      "ERROR_CODE_TYPE_LEAGUE_NO_AUTH_CREATE\020U\022" +
-      "\035\n\031ERROR_CODE_TYPE_NO_LEAGUE\020V\022&\n\"ERROR_" +
-      "CODE_TYPE_LEAGUE_NO_AUTH_GET\020W\022.\n*ERROR_" +
-      "CODE_TYPE_LEAGUE_BUYIN_NOT_SAME_CLUB\020X\022\037",
-      "\n\033ERROR_CODE_TYPE_LEAGUE_MUTE\020Y\022%\n!ERROR" +
-      "_CODE_TYPE_IN_LEAGUE_ALREADY\020Z\022!\n\035ERROR_" +
-      "CODE_TYPE_NOT_IN_LEAGUE\020[\022*\n&ERROR_CODE_" +
-      "TYPE_INVITED_LEAGUE_ALREADY\020\\\022$\n ERROR_C" +
-      "ODE_TYPE_LEAGUE_SAME_NAME\020]\022%\n!ERROR_COD" +
-      "E_TYPE_CLUB_MANAGER_FULL\020^\022(\n$ERROR_CODE" +
-      "_TYPE_CLUB_LEAGUE_OVERFLOW\020_\022&\n\"ERROR_CO" +
-      "DE_TYPE_INVITE_FRIEND_MUTE\020`\022*\n&ERROR_CO" +
-      "DE_TYPE_CLUB_NOT_REMOVE_LEAGUE\020a\022+\n\'ERRO" +
-      "R_CODE_TYPE_LEAGUE_NOT_IN_WHITELIST\020b\022\"\n",
-      "\036ERROR_CODE_TYPE_NO_TICKET_TYPE\020c\022%\n!ERR" +
-      "OR_CODE_TYPE_NOT_ENOUGH_TICKET\020d\022+\n\'ERRO" +
-      "R_CODE_TYPE_REDEEMCODE_DATE_EXPIRED\020e\022#\n" +
-      "\037ERROR_CODE_TYPE_REDEEMCODE_USED\020f\022\'\n#ER" +
-      "ROR_CODE_TYPE_REDEEMCODE_NOT_EXIT\020g\022\"\n\036E" +
-      "RROR_CODE_TYPE_SIGNUP_ALREADY\020h\022%\n!ERROR" +
-      "_CODE_TYPE_SIGNUP_OVER_LIMIT\020i\022)\n%ERROR_" +
-      "CODE_TYPE_SIGNUP_NO_DELAY_LEVEL\020j\022!\n\035ERR" +
-      "OR_CODE_TYPE_SIGNUP_NO_FEE\020k\022\'\n#ERROR_CO" +
-      "DE_TYPE_SIGNUP_CANCEL_START\020l\022*\n&ERROR_C",
-      "ODE_TYPE_REENTRY_NO_DELAY_LEVEL\020m\022&\n\"ERR" +
-      "OR_CODE_TYPE_REENTRY_OVER_LIMIT\020n\022\"\n\036ERR" +
-      "OR_CODE_TYPE_REENTRY_NO_FEE\020o\022!\n\035ERROR_C" +
-      "ODE_TYPE_MTT_USER_QUIT\020p\022 \n\034ERROR_CODE_T" +
-      "YPE_MTT_NO_TABLE\020q\022\035\n\031ERROR_CODE_TYPE_MT" +
-      "T_CLOSE\020r\022$\n ERROR_CODE_TYPE_SIGNUP_NO_T" +
-      "ICKET\020s\022%\n!ERROR_CODE_TYPE_SIGNUP_CANCEL" +
-      "_MTT\020t\022%\n!ERROR_CODE_TYPE_REENTRY_NO_TIC" +
-      "KET\020u\022&\n\"ERROR_CODE_TYPE_HAS_SENSITIVE_W" +
-      "ORD\020v\022\"\n\036ERROR_CODE_TYPE_MTT_WATCH_QUIT\020",
-      "w\022.\n*ERROR_CODE_TYPE_OFFER_REWARDS_NOT_A" +
-      "CCESSED\020x\022\'\n#ERROR_CODE_TYPE_CAN_NOT_DEL" +
-      "_MANAGER\020y\022.\n*ERROR_CODE_TYPE_CLUB_NOT_R" +
-      "EMOVE_ALL_MEMBER\020z\0222\n.ERROR_CODE_TYPE_TE" +
-      "MPORARILY_LEAVE_NOT_IN_TABLE\020{\022+\n\'ERROR_" +
-      "CODE_TYPE_TEMPORARILY_LEAVE_LATER\020|\022*\n&E" +
-      "RROR_CODE_TYPE_HAND_HAS_UNLOAD_STACKS\020}\022" +
-      ",\n(ERROR_CODE_TYPE_UNLOAD_STACKS_NOT_ENO" +
-      "UGH\020~\022\'\n#ERROR_CODE_TYPE_UNLOAD_STACKS_F" +
-      "AILD\020\177\022(\n#ERROR_CODE_TYPE_GAMEROOM_OVER_",
-      "LIMIT\020\200\001\022)\n$ERROR_CODE_TYPE_CLUB_HAS_BEA" +
-      "N_FROZEN\020\201\001\022/\n*ERROR_CODE_TYPE_CAN_NOT_D" +
-      "EL_ONTABLE_PLAYER\020\202\001\022-\n(ERROR_CODE_TYPE_" +
-      "LEAGUE_CREDIT_NOT_ENOUGH\020\203\001\022$\n\037ERROR_COD" +
-      "E_TYPE_WAIT_LAST_APPLY\020\204\001\0224\n/ERROR_CODE_" +
-      "TYPE_LEAGUE_CREDIT_NOT_ENOUGH_CREATE\020\205\001\022" +
-      "3\n.ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_ENO" +
-      "UGH_BUYIN\020\206\001\022*\n%ERROR_CODE_TYPE_CLUB_LOS" +
-      "E_LIMIT_BUYIN\020\207\001\022+\n&ERROR_CODE_TYPE_CLUB" +
-      "_BUYIN_LIMIT_BUYIN\020\210\001\0220\n+ERROR_CODE_TYPE",
-      "_CAN_NOT_QUIT_ONTABLE_PLAYER\020\211\001\022.\n)ERROR" +
-      "_CODE_TYPE_CAN_NOT_DEAL_ONTABLE_CLUB\020\212\001\022" +
-      ".\n)ERROR_CODE_TYPE_CAN_NOT_QUIT_ONTABLE_" +
-      "CLUB\020\213\001\0224\n/ERROR_CODE_TYPE_CAN_ONLY_JOIN" +
-      "_ONE_CREDIT_LEAGUE\020\214\001\022/\n*ERROR_CODE_TYPE" +
-      "_CAN_NOT_JOIN_COMMON_LEAGUE\020\215\001\0227\n2ERROR_" +
-      "CODE_TYPE_QUIT_COMMON_LEAGUE_FIRST_TO_CR" +
-      "EDIT\020\216\001\022)\n$ERROR_CODE_TYPE_USER_HAS_BEAN" +
-      "_FROZEN\020\217\001\0221\n,ERROR_CODE_TYPE_ONLY_LEAGU" +
-      "E_MANAGER_UNFROZEN\020\220\001\022-\n(ERROR_CODE_TYPE",
-      "_VPIP_LIMIT_CAN_NOT_BUYIN\020\221\001\022\036\n\031ERROR_CO" +
-      "DE_TYPE_BET_LIMIT\020\222\001\0220\n+ERROR_CODE_TYPE_" +
-      "CAN_NOT_SPEAK_NO_LEAGUECOIN\020\223\001\022&\n!ERROR_" +
-      "CODE_TYPE_NO_FLOPLOTTO_ROOM\020\224\001\022,\n\'ERROR_" +
-      "CODE_TYPE_LEAGUE_HANDS_NOT_ENOUGH\020\225\001\022*\n%" +
-      "ERROR_CODE_TYPE_CLUB_HANDS_NOT_ENOUGH\020\226\001" +
-      "\022)\n$ERROR_CODE_TYPE_DRIVE_NON_CONFORMITY" +
-      "\020\227\001\022)\n$ERROR_CODE_TYPE_REGISTER_EMAIL_EX" +
-      "IST\020\230\001\022\"\n\035ERROR_CODE_TYPE_ILLEGAL_EMAIL\020" +
-      "\231\001\022$\n\037ERROR_CODE_TYPE_VERSION_TOO_LOW\020\232\001",
-      "\022\"\n\035ERROR_CODE_TYPE_UNKNOWN_ERROR\020\233\001\022(\n#" +
-      "ERROR_CODE_TYPE_VERIFY_CODE_EXPIRED\020\234\001\022\"" +
-      "\n\035ERROR_CODE_TYPE_CRB_BET_LIMIT\020\235\001\022#\n\036ER" +
-      "ROR_CODE_TYPE_USER_BET_LIMIT\020\236\001\022(\n#ERROR" +
-      "_CODE_TYPE_SECURITY_CODE_ERROR\020\237\001\022(\n#ERR" +
-      "OR_CODE_TYPE_SECURITY_CODE_LIMIT\020\240\001\022%\n E" +
-      "RROR_CODE_TYPE_SECURITY_PROTECT\020\241\001\022)\n$ER" +
-      "ROR_CODE_TYPE_FACEBOOK_NOT_SUPPORT\020\242\001\022%\n" +
-      " ERROR_CODE_TYPE_USER_VOICE_LIMIT\020\243\001\022+\n&" +
-      "ERROR_CODE_TYPE_USER_LOGIN_TOKEN_LIMIT\020\244",
-      "\001\022)\n$ERROR_CODE_TYPE_USER_VOICE_NEED_OPE" +
-      "N\020\245\001\022$\n\037ERROR_CODE_TYPE_USER_VOICE_MISP\020" +
-      "\246\001\022$\n\037ERROR_CODE_TYPE_USER_VOICE_INCP\020\247\001" +
-      "\022$\n\037ERROR_CODE_TYPE_USER_VOICE_INPP\020\250\001\022$" +
-      "\n\037ERROR_CODE_TYPE_USER_VOICE_DDNE\020\251\001\022$\n\037" +
-      "ERROR_CODE_TYPE_USER_VOICE_IFAD\020\252\001\022$\n\037ER" +
-      "ROR_CODE_TYPE_USER_VOICE_SRNR\020\253\001\022$\n\037ERRO" +
-      "R_CODE_TYPE_USER_VOICE_SSTQ\020\254\001\022$\n\037ERROR_" +
-      "CODE_TYPE_USER_VOICE_SSTL\020\255\001\022%\n ERROR_CO" +
-      "DE_TYPE_USER_VOICE_NEHSD\020\256\001\022$\n\037ERROR_COD",
-      "E_TYPE_USER_VOICE_STTF\020\257\001\022$\n\037ERROR_CODE_" +
-      "TYPE_USER_VOICE_RWPU\020\260\001\022$\n\037ERROR_CODE_TY" +
-      "PE_USER_VOICE_UNFD\020\261\001\022\'\n\"ERROR_CODE_TYPE" +
-      "_USER_VOICE_UNKNOWN\020\262\001\022,\n\'ERROR_CODE_TYP" +
-      "E_USER_VOICE_ONCE_SUCCESS\020\263\001\022.\n)ERROR_CO" +
-      "DE_TYPE_USER_VOICE_PHRASE_SUCCESS\020\264\001\022+\n&" +
-      "ERROR_CODE_TYPE_USER_VOICE_ALL_SUCCESS\020\265" +
-      "\001\022\'\n\"ERROR_CODE_TYPE_USER_VOICE_TIMEOUT\020" +
-      "\266\001\022+\n&ERROR_CODE_TYPE_MINI_GAME_INVALID_" +
-      "USER\020\251F\022\'\n\"ERROR_CODE_TYPE_MINI_GAME_NO_",
-      "MONEY\020\252F\022*\n%ERROR_CODE_TYPE_MINI_GAME_IN" +
-      "VALID_CMD\020\253F\022&\n!ERROR_CODE_TYPE_MINI_GAM" +
-      "E_TIMEOUT\020\254F\022,\n\'ERROR_CODE_TYPE_CARIBBEA" +
-      "N_STUD_NO_MONEY\020\256F\022/\n*ERROR_CODE_TYPE_CA" +
-      "RIBBEAN_STUD_INVALID_CMD\020\257F\022+\n&ERROR_COD" +
-      "E_TYPE_CARIBBEAN_STUD_TIMEOUT\020\260F\022)\n$ERRO" +
-      "R_CODE_TYPE_CARIBBEAN_STUD_ERROR\020\261F\0220\n+E" +
-      "RROR_CODE_TYPE_CARIBBEAN_STUD_INVALID_US" +
-      "ER\020\262F\022)\n$ERROR_CODE_TYPE_RedAndBlack_NO_" +
-      "MONEY\020\264F\022,\n\'ERROR_CODE_TYPE_RedAndBlack_",
-      "INVALID_CMD\020\265F\022&\n!ERROR_CODE_TYPE_RedAnd" +
-      "Black_ERROR\020\266F\022-\n(ERROR_CODE_TYPE_RedAnd" +
-      "Black_INVALID_USER\020\267F\022,\n\'ERROR_CODE_TYPE" +
-      "_RedAndBlack_INVALID_BET\020\270F\022*\n%ERROR_COD" +
-      "E_TYPE_RedAndBlack_ROOM_FULL\020\271F\022&\n!ERROR" +
-      "_CODE_TYPE_MINIGAME_NO_MONEY\020\272F\022)\n$ERROR" +
-      "_CODE_TYPE_MINIGAME_LINK_BROKEN\020\273F*E\n\020CR" +
-      "EATE_ROOM_TYPE\022\r\n\tCAHT_ROOM\020\001\022\r\n\tCLUB_RO" +
-      "OM\020\002\022\023\n\017QUICK_GAME_ROOM\020\003*\236\003\n\016GAME_ROOM_" +
-      "TYPE\022\024\n\020GAME_ROOM_NORMAL\020\001\022\021\n\rGAME_ROOM_",
-      "SNG\020\002\022\036\n\032GAME_ROOM_NORMAL_INSURANCE\020\003\022\021\n" +
-      "\rGAME_ROOM_SIX\020\004\022\023\n\017GAME_ROOM_OMAHA\020\005\022\035\n" +
-      "\031GAME_ROOM_OMAHA_INSURANCE\020\006\022\023\n\017GAME_ROO" +
-      "M_MIXED\020\007\022\021\n\rGAME_ROOM_MTT\020\010\022\021\n\rGAME_ROO" +
-      "M_OFC\020\t\022\030\n\024GAME_ROOM_SHORT_DECK\020\n\022\"\n\036GAM" +
-      "E_ROOM_SHORT_DECK_INSURANCE\020\013\022\021\n\rGAME_RO" +
-      "OM_CRB\020\014\022\025\n\021GAME_ROOM_COW_BOY\020\r\022\022\n\016GAME_" +
-      "ROOM_BULL\020\016\022\"\n\036GAME_ROOM_NORMAL_INSURANC" +
-      "E_NEW\020\017\022!\n\035GAME_ROOM_OMAHA_INSURANCE_NEW" +
-      "\020\020*J\n\rSNG_ROOM_TYPE\022\r\n\tQUICK_SNG\020\001\022\016\n\nNO",
-      "RMAL_SNG\020\002\022\014\n\010LONG_SNG\020\003\022\014\n\010DEEP_SNG\020\004*Q" +
-      "\n\rMTT_GAME_TYPE\022\021\n\rMTT_GAME_COIN\020\001\022\024\n\020MT" +
-      "T_GAME_OBJECTS\020\002\022\027\n\023MTT_GAME_POPULARITY\020" +
-      "\003*M\n\023MTT_GAME_BONUS_TYPE\022\031\n\025MTT_GAME_BON" +
-      "US_STATIC\020\001\022\033\n\027MTT_GAME_BONUS_DYNAMICS\020\002" +
-      "*O\n\023MTT_SIGNUP_FEE_TYPE\022\035\n\031MTT_SIGNUP_FE" +
-      "E_POPULARITY\020\001\022\031\n\025MTT_SIGNUP_FEE_TICKET\020" +
-      "\002*L\n\010MTT_TYPE\022\023\n\017MTT_TYPE_NORMAL\020\001\022\022\n\016MT" +
-      "T_TYPE_TURBO\020\002\022\027\n\023MTT_TYPE_HYPERTURBO\020\003*" +
-      "R\n\017MTT_GAME_STATUS\022\026\n\022MTT_GAME_NOT_START",
-      "\020\001\022\022\n\016MTT_GAME_START\020\002\022\023\n\017MTT_GAME_FINIS" +
-      "H\020\003*g\n\025BULL_PROGRESSIVE_MODE\022$\n BULL_PRO" +
-      "GRESSIVE_MODE_OPENDEALER\020\001\022(\n$BULL_PROGR" +
-      "ESSIVE_MODE_GENGRALCOMPARE\020\002*y\n\024OFC_PROG" +
-      "RESSIVE_MODE\022\035\n\031OFC_PROGRESSIVE_MODE_NON" +
-      "E\020\001\022\037\n\033OFC_PROGRESSIVE_MODE_SINGLE\020\002\022!\n\035" +
-      "OFC_PROGRESSIVE_MODE_MULTIPLE\020\003*W\n\023OFC_D" +
-      "EAL_CARDS_TYPE\022\037\n\033OFC_DEAL_CARDS_TYPE_IN" +
-      "_SYNC\020\001\022\037\n\033OFC_DEAL_CARDS_TYPE_BY_TURN\020\002" +
-      "*\216\001\n\032CLUB_MESSAGE_PUSH_ACT_TYPE\022\"\n\036CLUB_",
-      "MESSAGE_PUSH_ACT_TYPE_ADD\020\001\022%\n!CLUB_MESS" +
-      "AGE_PUSH_ACT_TYPE_DELETE\020\002\022%\n!CLUB_MESSA" +
-      "GE_PUSH_ACT_TYPE_UPDATE\020\003*L\n\nROOM_STATE\022" +
-      "\023\n\017ROOM_STATE_WAIT\020\001\022\024\n\020ROOM_STATE_START" +
-      "\020\002\022\023\n\017ROOM_STATE_OVER\020\003*\371\004\n\014BET_POSITION" +
-      "\022!\n\035BET_POSITION_WIN_STAT_BOY_WIN\020\001\022\037\n\033B" +
-      "ET_POSITION_WIN_STAT_DEUCE\020\002\022!\n\035BET_POSI" +
-      "TION_WIN_STAT_COW_WIN\020\003\022 \n\034BET_POSITION_" +
-      "HAND_CARD_FLUSH\020\013\022#\n\037BET_POSITION_HAND_C" +
-      "ARD_STRAIGHT\020\014\022#\n\037BET_POSITION_HAND_CARD",
-      "_ONE_PAIR\020\r\022)\n%BET_POSITION_HAND_CARD_FL" +
-      "USH_STRAIGHT\020\016\022%\n!BET_POSITION_HAND_CARD" +
-      "_DOUBLE_ACE\020\017\022>\n:BET_POSITION_HAND_CARD_" +
-      "FLUSH_OR_STRAIGHT_OR_FLUSH_STRAIGHT\020\020\022/\n" +
-      "+BET_POSITION_WIN_CARD_HIGH_CARD_OR_ONE_" +
-      "PAIR\020\025\022\"\n\036BET_POSITION_WIN_CARD_TWO_PAIR" +
-      "\020\026\022$\n BET_POSITION_WIN_CARD_FULL_HOUSE\020\027" +
-      "\022>\n:BET_POSITION_WIN_CARD_THREE_OF_A_KIN" +
-      "D_OR_STRAIGHT_OR_FLUSH\020\030\022I\nEBET_POSITION" +
-      "_WIN_CARD_FOUR_OF_A_KIND_OR_STRAIGHT_FLU",
-      "SH_OR_ROYAL_FLUSH\020\031*\364\002\n\022POKER_PATTERN_TY" +
-      "PE\022 \n\034POKER_PATTERN_TYPE_HIGH_CARD\020\001\022\037\n\033" +
-      "POKER_PATTERN_TYPE_ONE_PAIR\020\002\022\037\n\033POKER_P" +
-      "ATTERN_TYPE_TWO_PAIR\020\003\022&\n\"POKER_PATTERN_" +
-      "TYPE_THREE_OF_A_KIND\020\004\022\037\n\033POKER_PATTERN_" +
-      "TYPE_STRAIGHT\020\005\022\034\n\030POKER_PATTERN_TYPE_FL" +
-      "USH\020\006\022!\n\035POKER_PATTERN_TYPE_FULL_HOUSE\020\007" +
-      "\022%\n!POKER_PATTERN_TYPE_FOUR_OF_A_KIND\020\010\022" +
-      "%\n!POKER_PATTERN_TYPE_STRAIGHT_FLUSH\020\t\022\"" +
-      "\n\036POKER_PATTERN_TYPE_ROYAL_FLUSH\020\nB)\n\025co",
-      "m.texaspoker.momentB\020TexasPokerCommon"
+      "ing\022\022\n\nvDurations\030\001 \003(\003\"\222\001\n\025GameRoomFilt" +
+      "erSetting\022=\n\024vNoRecommendGameRoom\030\001 \003(\0132" +
+      "\037.texaspoker.UnRecommendGameRoom\022:\n\023vtRe" +
+      "commendGameRoom\030\002 \003(\0132\035.texaspoker.Recom" +
+      "mendGameRoom\"\205\001\n\021RecommendGameRoom\022\022\n\niR" +
+      "ecommend\030\001 \001(\005\022>\n\023eGameRoomFilterType\030\002 " +
+      "\001(\0162!.texaspoker.GAME_ROOM_FILTER_TYPE\022\r",
+      "\n\005iSort\030\003 \001(\005\022\r\n\005iShow\030\004 \001(\005\"\207\001\n\023UnRecom" +
+      "mendGameRoom\022\022\n\niRecommend\030\001 \001(\005\022>\n\023eGam" +
+      "eRoomFilterType\030\002 \001(\0162!.texaspoker.GAME_" +
+      "ROOM_FILTER_TYPE\022\r\n\005iSort\030\003 \001(\005\022\r\n\005iShow" +
+      "\030\004 \001(\005*\202\001\n\007ID_TYPE\022\025\n\021ID_TYPE_SINAWEIBO\020" +
+      "\001\022\023\n\017ID_TYPE_QQWEIBO\020\002\022\022\n\016ID_TYPE_RENREN" +
+      "\020\003\022\021\n\rID_TYPE_PHONE\020\004\022\016\n\nID_TYPE_NA\020\005\022\024\n" +
+      "\020ID_TYPE_FACEBOOK\020\006*K\n\010VIP_TYPE\022\r\n\tBLUE_" +
+      "CARD\020\001\022\r\n\tGOLD_CARD\020\002\022\021\n\rPLATINUM_CARD\020\003" +
+      "\022\016\n\nBLACK_CARD\020\004*P\n\013DEVICE_TYPE\022\023\n\017DEVIC",
+      "E_TYPE_All\020\000\022\023\n\017DEVICE_TYPE_IOS\020\001\022\027\n\023DEV" +
+      "ICE_TYPE_ANDROID\020\002*w\n\rLANGUAGE_TYPE\022$\n L" +
+      "ANGUAGE_TYPE_SIMPLIFIED_CHINESE\020\001\022\031\n\025LAN" +
+      "GUAGE_TYPE_ENGLISH\020\002\022%\n!LANGUAGE_TYPE_TR" +
+      "ADITIONAL_CHINESE\020\003*\263?\n\017ERROR_CODE_TYPE\022" +
+      "\033\n\027ERROR_CODE_TYPE_SUCCESS\020\000\022\033\n\027ERROR_CO" +
+      "DE_TYPE_NO_USER\020\001\022\037\n\033ERROR_CODE_TYPE_NO_" +
+      "CHATROOM\020\002\022\'\n#ERROR_CODE_TYPE_REGISTER_U" +
+      "SER_EXIST\020\003\022%\n!ERROR_CODE_TYPE_VERIFY_CO" +
+      "DE_ERROR\020\004\022 \n\034ERROR_CODE_TYPE_ID_PWD_ERR",
+      "OR\020\005\022$\n ERROR_CODE_TYPE_FRIEND_NOT_EXIST" +
+      "\020\006\022\037\n\033ERROR_CODE_TYPE_NOT_INVITED\020\007\022%\n!E" +
+      "RROR_CODE_TYPE_CHATROOM_OVERFLOW\020\010\022%\n!ER" +
+      "ROR_CODE_TYPE_GAMEROOM_OVERFLOW\020\t\022 \n\034ERR" +
+      "OR_CODE_TYPE_SERVER_ERROR\020\n\022 \n\034ERROR_COD" +
+      "E_TYPE_NO_GAME_ROOM\020\013\022\"\n\036ERROR_CODE_TYPE" +
+      "_GAME_ROOM_FULL\020\014\022)\n%ERROR_CODE_TYPE_NOT" +
+      "_ENOUGH_POPULARITY\020\r\022\036\n\032ERROR_CODE_TYPE_" +
+      "NOT_FRIEND\020\016\022 \n\034ERROR_CODE_TYPE_SHARE_EN" +
+      "OUGH\020\017\022!\n\035ERROR_CODE_TYPE_MORE_REWARDED\020",
+      "\020\022\033\n\027ERROR_CODE_TYPE_NO_BILL\020\021\022\037\n\033ERROR_" +
+      "CODE_TYPE_NO_FAVORITE\020\022\022\'\n#ERROR_CODE_TY" +
+      "PE_FAVORITE_DATA_ERROR\020\023\022#\n\037ERROR_CODE_T" +
+      "YPE_NO_SELLING_ITEM\020\024\022#\n\037ERROR_CODE_TYPE" +
+      "_NOT_ENOUGH_COIN\020\025\022+\n\'ERROR_CODE_TYPE_NO" +
+      "_AUTH_REMOVE_CHATROOM\020\026\0220\n,ERROR_CODE_TY" +
+      "PE_NO_AUTH_REMOVE_CHATROOM_USER\020\027\022+\n\'ERR" +
+      "OR_CODE_TYPE_NO_AUTH_MODIFY_CHATROOM\020\030\0220" +
+      "\n,ERROR_CODE_TYPE_NO_AUTH_MODIFY_CHATROO" +
+      "M_USER\020\031\022\'\n#ERROR_CODE_TYPE_NO_USER_IN_C",
+      "HATROOM\020\032\022\'\n#ERROR_CODE_TYPE_LOGIN_KICKO" +
+      "FF_ERROR\020\033\022\033\n\027ERROR_CODE_TYPE_UNKNOWN\020\034\022" +
+      "!\n\035ERROR_CODE_TYPE_NO_USER_INPOS\020\035\022\037\n\033ER" +
+      "ROR_CODE_TYPE_BUY_LOW_VIP\020\036\022*\n&ERROR_COD" +
+      "E_TYPE_NO_AUTH_START_GAMEROOM\020\037\022\"\n\036ERROR" +
+      "_CODE_TYPE_FRIEND_ALREADY\020 \022\'\n#ERROR_COD" +
+      "E_TYPE_OFFLINE_GAME_OVERED\020!\022!\n\035ERROR_CO" +
+      "DE_TYPE_CLUB_OVERFLOW\020\"\022\033\n\027ERROR_CODE_TY" +
+      "PE_NO_CLUB\020#\022 \n\034ERROR_CODE_TYPE_NO_CLUB_" +
+      "AUTH\020$\022 \n\034ERROR_CODE_TYPE_CLUB_NO_USER\020%",
+      "\0221\n-ERROR_CODE_TYPE_CREATE_QUICK_GAMEROO" +
+      "M_ALREADY\020&\022%\n!ERROR_CODE_TYPE_NO_QUICK_" +
+      "GAMEROOM\020\'\0220\n,ERROR_CODE_TYPE_QUICK_GAME" +
+      "ROOM_ALREADY_START\020(\022%\n!ERROR_CODE_TYPE_" +
+      "NO_USER_GET_MONEY\020)\022-\n)ERROR_CODE_TYPE_N" +
+      "O_USER_IN_QUICK_GAMEROOM\020*\022$\n ERROR_CODE" +
+      "_TYPE_NO_TRANSACTIONID\020+\022(\n$ERROR_CODE_T" +
+      "YPE_TRANSACTIONID_REPEAT\020,\022\'\n#ERROR_CODE" +
+      "_TYPE_TRANSACTIONID_ERROR\020-\022$\n ERROR_COD" +
+      "E_TYPE_BUYIN_MAX_STACKS\020.\022&\n\"ERROR_CODE_",
+      "TYPE_GET_BENFIT_ALREADY\020/\022)\n%ERROR_CODE_" +
+      "TYPE_CLUB_MAX_MEMBER_LIMIT\0200\022\'\n#ERROR_CO" +
+      "DE_TYPE_CLUB_NO_AUTH_MANAGE\0201\022$\n ERROR_C" +
+      "ODE_TYPE_CLUB_NO_MORE_MAX\0202\022*\n&ERROR_COD" +
+      "E_TYPE_NICKNAME_NOT_AVAILABLE\0203\022\'\n#ERROR" +
+      "_CODE_TYPE_NO_SENIOR_GAME_ROOM\0204\022\'\n#ERRO" +
+      "R_CODE_TYPE_NOT_GAME_ROOM_OWNER\0205\022!\n\035ERR" +
+      "OR_CODE_TYPE_NO_HANDRESULT\0206\022\"\n\036ERROR_CO" +
+      "DE_TYPE_NO_BEFORE_GAME\0207\022#\n\037ERROR_CODE_T" +
+      "YPE_NO_POKERHISTORY\0208\022(\n$ERROR_CODE_TYPE",
+      "_ALREADY_INVITE_BUYIN\0209\022#\n\037ERROR_CODE_TY" +
+      "PE_NO_USER_IN_GAME\020:\022#\n\037ERROR_CODE_TYPE_" +
+      "NO_INVITE_BUYIN\020;\022\'\n#ERROR_CODE_TYPE_NO_" +
+      "AUTH_BUYINACTION\020<\022\032\n\026ERROR_CODE_TYPE_PA" +
+      "USED\020=\022\'\n#ERROR_CODE_TYPE_ERROR_PAUSE_CO" +
+      "MMAND\020>\022\035\n\031ERROR_CODE_TYPE_NOT_START\020?\022\035" +
+      "\n\031ERROR_CODE_TYPE_NOT_OWNER\020@\022#\n\037ERROR_C" +
+      "ODE_TYPE_USER_ALREADY_IN\020A\022%\n!ERROR_CODE" +
+      "_TYPE_FAVORITE_OVERFLOW\020B\022.\n*ERROR_CODE_" +
+      "TYPE_SNG_GAMEROOM_ALREADY_START\020C\022)\n%ERR",
+      "OR_CODE_TYPE_SNG_BUYINCONTROL_WAIT\020D\022)\n%" +
+      "ERROR_CODE_TYPE_BUYINCONTROL_NO_MONEY\020E\022" +
+      ")\n%ERROR_CODE_TYPE_SERVER_MAINTENANCEING" +
+      "\020F\022!\n\035ERROR_CODE_TYPE_SET_INSURANCE\020G\022%\n" +
+      "!ERROR_CODE_TYPE_NOT_ALLOW_STANDUP\020H\022!\n\035" +
+      "ERROR_CODE_TYPE_TOKEN_EXPIRED\020I\022\033\n\027ERROR" +
+      "_CODE_TYPE_BLACKED\020J\022\"\n\036ERROR_CODE_TYPE_" +
+      "IP_CHECK_ERROR\020K\022#\n\037ERROR_CODE_TYPE_GPS_" +
+      "CHECK_ERROR\020L\022)\n%ERROR_CODE_TYPE_IP_CHEC" +
+      "K_NOT_ENTIRELY\020M\022*\n&ERROR_CODE_TYPE_GPS_",
+      "CHECK_NOT_ENTIRELY\020N\022\036\n\032ERROR_CODE_TYPE_" +
+      "NOT_SITTED\020O\022)\n%ERROR_CODE_TYPE_BUYIN_LB" +
+      "S_CHECK_ERROR\020P\022#\n\037ERROR_CODE_TYPE_LEAGU" +
+      "E_OVERFLOW\020Q\022)\n%ERROR_CODE_TYPE_LEAGUE_N" +
+      "O_AUTH_MANAGE\020R\022*\n&ERROR_CODE_TYPE_CREAT" +
+      "E_LEAGUE_OVERFLOW\020S\022&\n\"ERROR_CODE_TYPE_I" +
+      "N_LEAGUE_OVERFLOW\020T\022)\n%ERROR_CODE_TYPE_L" +
+      "EAGUE_NO_AUTH_CREATE\020U\022\035\n\031ERROR_CODE_TYP" +
+      "E_NO_LEAGUE\020V\022&\n\"ERROR_CODE_TYPE_LEAGUE_" +
+      "NO_AUTH_GET\020W\022.\n*ERROR_CODE_TYPE_LEAGUE_",
+      "BUYIN_NOT_SAME_CLUB\020X\022\037\n\033ERROR_CODE_TYPE" +
+      "_LEAGUE_MUTE\020Y\022%\n!ERROR_CODE_TYPE_IN_LEA" +
+      "GUE_ALREADY\020Z\022!\n\035ERROR_CODE_TYPE_NOT_IN_" +
+      "LEAGUE\020[\022*\n&ERROR_CODE_TYPE_INVITED_LEAG" +
+      "UE_ALREADY\020\\\022$\n ERROR_CODE_TYPE_LEAGUE_S" +
+      "AME_NAME\020]\022%\n!ERROR_CODE_TYPE_CLUB_MANAG" +
+      "ER_FULL\020^\022(\n$ERROR_CODE_TYPE_CLUB_LEAGUE" +
+      "_OVERFLOW\020_\022&\n\"ERROR_CODE_TYPE_INVITE_FR" +
+      "IEND_MUTE\020`\022*\n&ERROR_CODE_TYPE_CLUB_NOT_" +
+      "REMOVE_LEAGUE\020a\022+\n\'ERROR_CODE_TYPE_LEAGU",
+      "E_NOT_IN_WHITELIST\020b\022\"\n\036ERROR_CODE_TYPE_" +
+      "NO_TICKET_TYPE\020c\022%\n!ERROR_CODE_TYPE_NOT_" +
+      "ENOUGH_TICKET\020d\022+\n\'ERROR_CODE_TYPE_REDEE" +
+      "MCODE_DATE_EXPIRED\020e\022#\n\037ERROR_CODE_TYPE_" +
+      "REDEEMCODE_USED\020f\022\'\n#ERROR_CODE_TYPE_RED" +
+      "EEMCODE_NOT_EXIT\020g\022\"\n\036ERROR_CODE_TYPE_SI" +
+      "GNUP_ALREADY\020h\022%\n!ERROR_CODE_TYPE_SIGNUP" +
+      "_OVER_LIMIT\020i\022)\n%ERROR_CODE_TYPE_SIGNUP_" +
+      "NO_DELAY_LEVEL\020j\022!\n\035ERROR_CODE_TYPE_SIGN" +
+      "UP_NO_FEE\020k\022\'\n#ERROR_CODE_TYPE_SIGNUP_CA",
+      "NCEL_START\020l\022*\n&ERROR_CODE_TYPE_REENTRY_" +
+      "NO_DELAY_LEVEL\020m\022&\n\"ERROR_CODE_TYPE_REEN" +
+      "TRY_OVER_LIMIT\020n\022\"\n\036ERROR_CODE_TYPE_REEN" +
+      "TRY_NO_FEE\020o\022!\n\035ERROR_CODE_TYPE_MTT_USER" +
+      "_QUIT\020p\022 \n\034ERROR_CODE_TYPE_MTT_NO_TABLE\020" +
+      "q\022\035\n\031ERROR_CODE_TYPE_MTT_CLOSE\020r\022$\n ERRO" +
+      "R_CODE_TYPE_SIGNUP_NO_TICKET\020s\022%\n!ERROR_" +
+      "CODE_TYPE_SIGNUP_CANCEL_MTT\020t\022%\n!ERROR_C" +
+      "ODE_TYPE_REENTRY_NO_TICKET\020u\022&\n\"ERROR_CO" +
+      "DE_TYPE_HAS_SENSITIVE_WORD\020v\022\"\n\036ERROR_CO",
+      "DE_TYPE_MTT_WATCH_QUIT\020w\022.\n*ERROR_CODE_T" +
+      "YPE_OFFER_REWARDS_NOT_ACCESSED\020x\022\'\n#ERRO" +
+      "R_CODE_TYPE_CAN_NOT_DEL_MANAGER\020y\022.\n*ERR" +
+      "OR_CODE_TYPE_CLUB_NOT_REMOVE_ALL_MEMBER\020" +
+      "z\0222\n.ERROR_CODE_TYPE_TEMPORARILY_LEAVE_N" +
+      "OT_IN_TABLE\020{\022+\n\'ERROR_CODE_TYPE_TEMPORA" +
+      "RILY_LEAVE_LATER\020|\022*\n&ERROR_CODE_TYPE_HA" +
+      "ND_HAS_UNLOAD_STACKS\020}\022,\n(ERROR_CODE_TYP" +
+      "E_UNLOAD_STACKS_NOT_ENOUGH\020~\022\'\n#ERROR_CO" +
+      "DE_TYPE_UNLOAD_STACKS_FAILD\020\177\022(\n#ERROR_C",
+      "ODE_TYPE_GAMEROOM_OVER_LIMIT\020\200\001\022)\n$ERROR" +
+      "_CODE_TYPE_CLUB_HAS_BEAN_FROZEN\020\201\001\022/\n*ER" +
+      "ROR_CODE_TYPE_CAN_NOT_DEL_ONTABLE_PLAYER" +
+      "\020\202\001\022-\n(ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT" +
+      "_ENOUGH\020\203\001\022$\n\037ERROR_CODE_TYPE_WAIT_LAST_" +
+      "APPLY\020\204\001\0224\n/ERROR_CODE_TYPE_LEAGUE_CREDI" +
+      "T_NOT_ENOUGH_CREATE\020\205\001\0223\n.ERROR_CODE_TYP" +
+      "E_LEAGUE_CREDIT_NOT_ENOUGH_BUYIN\020\206\001\022*\n%E" +
+      "RROR_CODE_TYPE_CLUB_LOSE_LIMIT_BUYIN\020\207\001\022" +
+      "+\n&ERROR_CODE_TYPE_CLUB_BUYIN_LIMIT_BUYI",
+      "N\020\210\001\0220\n+ERROR_CODE_TYPE_CAN_NOT_QUIT_ONT" +
+      "ABLE_PLAYER\020\211\001\022.\n)ERROR_CODE_TYPE_CAN_NO" +
+      "T_DEAL_ONTABLE_CLUB\020\212\001\022.\n)ERROR_CODE_TYP" +
+      "E_CAN_NOT_QUIT_ONTABLE_CLUB\020\213\001\0224\n/ERROR_" +
+      "CODE_TYPE_CAN_ONLY_JOIN_ONE_CREDIT_LEAGU" +
+      "E\020\214\001\022/\n*ERROR_CODE_TYPE_CAN_NOT_JOIN_COM" +
+      "MON_LEAGUE\020\215\001\0227\n2ERROR_CODE_TYPE_QUIT_CO" +
+      "MMON_LEAGUE_FIRST_TO_CREDIT\020\216\001\022)\n$ERROR_" +
+      "CODE_TYPE_USER_HAS_BEAN_FROZEN\020\217\001\0221\n,ERR" +
+      "OR_CODE_TYPE_ONLY_LEAGUE_MANAGER_UNFROZE",
+      "N\020\220\001\022-\n(ERROR_CODE_TYPE_VPIP_LIMIT_CAN_N" +
+      "OT_BUYIN\020\221\001\022\036\n\031ERROR_CODE_TYPE_BET_LIMIT" +
+      "\020\222\001\0220\n+ERROR_CODE_TYPE_CAN_NOT_SPEAK_NO_" +
+      "LEAGUECOIN\020\223\001\022&\n!ERROR_CODE_TYPE_NO_FLOP" +
+      "LOTTO_ROOM\020\224\001\022,\n\'ERROR_CODE_TYPE_LEAGUE_" +
+      "HANDS_NOT_ENOUGH\020\225\001\022*\n%ERROR_CODE_TYPE_C" +
+      "LUB_HANDS_NOT_ENOUGH\020\226\001\022)\n$ERROR_CODE_TY" +
+      "PE_DRIVE_NON_CONFORMITY\020\227\001\022)\n$ERROR_CODE" +
+      "_TYPE_REGISTER_EMAIL_EXIST\020\230\001\022\"\n\035ERROR_C" +
+      "ODE_TYPE_ILLEGAL_EMAIL\020\231\001\022$\n\037ERROR_CODE_",
+      "TYPE_VERSION_TOO_LOW\020\232\001\022\"\n\035ERROR_CODE_TY" +
+      "PE_UNKNOWN_ERROR\020\233\001\022(\n#ERROR_CODE_TYPE_V" +
+      "ERIFY_CODE_EXPIRED\020\234\001\022\"\n\035ERROR_CODE_TYPE" +
+      "_CRB_BET_LIMIT\020\235\001\022#\n\036ERROR_CODE_TYPE_USE" +
+      "R_BET_LIMIT\020\236\001\022(\n#ERROR_CODE_TYPE_SECURI" +
+      "TY_CODE_ERROR\020\237\001\022(\n#ERROR_CODE_TYPE_SECU" +
+      "RITY_CODE_LIMIT\020\240\001\022%\n ERROR_CODE_TYPE_SE" +
+      "CURITY_PROTECT\020\241\001\022)\n$ERROR_CODE_TYPE_FAC" +
+      "EBOOK_NOT_SUPPORT\020\242\001\022%\n ERROR_CODE_TYPE_" +
+      "USER_VOICE_LIMIT\020\243\001\022+\n&ERROR_CODE_TYPE_U",
+      "SER_LOGIN_TOKEN_LIMIT\020\244\001\022)\n$ERROR_CODE_T" +
+      "YPE_USER_VOICE_NEED_OPEN\020\245\001\022$\n\037ERROR_COD" +
+      "E_TYPE_USER_VOICE_MISP\020\246\001\022$\n\037ERROR_CODE_" +
+      "TYPE_USER_VOICE_INCP\020\247\001\022$\n\037ERROR_CODE_TY" +
+      "PE_USER_VOICE_INPP\020\250\001\022$\n\037ERROR_CODE_TYPE" +
+      "_USER_VOICE_DDNE\020\251\001\022$\n\037ERROR_CODE_TYPE_U" +
+      "SER_VOICE_IFAD\020\252\001\022$\n\037ERROR_CODE_TYPE_USE" +
+      "R_VOICE_SRNR\020\253\001\022$\n\037ERROR_CODE_TYPE_USER_" +
+      "VOICE_SSTQ\020\254\001\022$\n\037ERROR_CODE_TYPE_USER_VO" +
+      "ICE_SSTL\020\255\001\022%\n ERROR_CODE_TYPE_USER_VOIC",
+      "E_NEHSD\020\256\001\022$\n\037ERROR_CODE_TYPE_USER_VOICE" +
+      "_STTF\020\257\001\022$\n\037ERROR_CODE_TYPE_USER_VOICE_R" +
+      "WPU\020\260\001\022$\n\037ERROR_CODE_TYPE_USER_VOICE_UNF" +
+      "D\020\261\001\022\'\n\"ERROR_CODE_TYPE_USER_VOICE_UNKNO" +
+      "WN\020\262\001\022,\n\'ERROR_CODE_TYPE_USER_VOICE_ONCE" +
+      "_SUCCESS\020\263\001\022.\n)ERROR_CODE_TYPE_USER_VOIC" +
+      "E_PHRASE_SUCCESS\020\264\001\022+\n&ERROR_CODE_TYPE_U" +
+      "SER_VOICE_ALL_SUCCESS\020\265\001\022\'\n\"ERROR_CODE_T" +
+      "YPE_USER_VOICE_TIMEOUT\020\266\001\022+\n&ERROR_CODE_" +
+      "TYPE_MINI_GAME_INVALID_USER\020\251F\022\'\n\"ERROR_",
+      "CODE_TYPE_MINI_GAME_NO_MONEY\020\252F\022*\n%ERROR" +
+      "_CODE_TYPE_MINI_GAME_INVALID_CMD\020\253F\022&\n!E" +
+      "RROR_CODE_TYPE_MINI_GAME_TIMEOUT\020\254F\022,\n\'E" +
+      "RROR_CODE_TYPE_CARIBBEAN_STUD_NO_MONEY\020\256" +
+      "F\022/\n*ERROR_CODE_TYPE_CARIBBEAN_STUD_INVA" +
+      "LID_CMD\020\257F\022+\n&ERROR_CODE_TYPE_CARIBBEAN_" +
+      "STUD_TIMEOUT\020\260F\022)\n$ERROR_CODE_TYPE_CARIB" +
+      "BEAN_STUD_ERROR\020\261F\0220\n+ERROR_CODE_TYPE_CA" +
+      "RIBBEAN_STUD_INVALID_USER\020\262F\022)\n$ERROR_CO" +
+      "DE_TYPE_RedAndBlack_NO_MONEY\020\264F\022,\n\'ERROR",
+      "_CODE_TYPE_RedAndBlack_INVALID_CMD\020\265F\022&\n" +
+      "!ERROR_CODE_TYPE_RedAndBlack_ERROR\020\266F\022-\n" +
+      "(ERROR_CODE_TYPE_RedAndBlack_INVALID_USE" +
+      "R\020\267F\022,\n\'ERROR_CODE_TYPE_RedAndBlack_INVA" +
+      "LID_BET\020\270F\022*\n%ERROR_CODE_TYPE_RedAndBlac" +
+      "k_ROOM_FULL\020\271F\022&\n!ERROR_CODE_TYPE_MINIGA" +
+      "ME_NO_MONEY\020\272F\022)\n$ERROR_CODE_TYPE_MINIGA" +
+      "ME_LINK_BROKEN\020\273F*E\n\020CREATE_ROOM_TYPE\022\r\n" +
+      "\tCAHT_ROOM\020\001\022\r\n\tCLUB_ROOM\020\002\022\023\n\017QUICK_GAM" +
+      "E_ROOM\020\003*\236\003\n\016GAME_ROOM_TYPE\022\024\n\020GAME_ROOM",
+      "_NORMAL\020\001\022\021\n\rGAME_ROOM_SNG\020\002\022\036\n\032GAME_ROO" +
+      "M_NORMAL_INSURANCE\020\003\022\021\n\rGAME_ROOM_SIX\020\004\022" +
+      "\023\n\017GAME_ROOM_OMAHA\020\005\022\035\n\031GAME_ROOM_OMAHA_" +
+      "INSURANCE\020\006\022\023\n\017GAME_ROOM_MIXED\020\007\022\021\n\rGAME" +
+      "_ROOM_MTT\020\010\022\021\n\rGAME_ROOM_OFC\020\t\022\030\n\024GAME_R" +
+      "OOM_SHORT_DECK\020\n\022\"\n\036GAME_ROOM_SHORT_DECK" +
+      "_INSURANCE\020\013\022\021\n\rGAME_ROOM_CRB\020\014\022\025\n\021GAME_" +
+      "ROOM_COW_BOY\020\r\022\022\n\016GAME_ROOM_BULL\020\016\022\"\n\036GA" +
+      "ME_ROOM_NORMAL_INSURANCE_NEW\020\017\022!\n\035GAME_R" +
+      "OOM_OMAHA_INSURANCE_NEW\020\020*J\n\rSNG_ROOM_TY",
+      "PE\022\r\n\tQUICK_SNG\020\001\022\016\n\nNORMAL_SNG\020\002\022\014\n\010LON" +
+      "G_SNG\020\003\022\014\n\010DEEP_SNG\020\004*Q\n\rMTT_GAME_TYPE\022\021" +
+      "\n\rMTT_GAME_COIN\020\001\022\024\n\020MTT_GAME_OBJECTS\020\002\022" +
+      "\027\n\023MTT_GAME_POPULARITY\020\003*M\n\023MTT_GAME_BON" +
+      "US_TYPE\022\031\n\025MTT_GAME_BONUS_STATIC\020\001\022\033\n\027MT" +
+      "T_GAME_BONUS_DYNAMICS\020\002*O\n\023MTT_SIGNUP_FE" +
+      "E_TYPE\022\035\n\031MTT_SIGNUP_FEE_POPULARITY\020\001\022\031\n" +
+      "\025MTT_SIGNUP_FEE_TICKET\020\002*L\n\010MTT_TYPE\022\023\n\017" +
+      "MTT_TYPE_NORMAL\020\001\022\022\n\016MTT_TYPE_TURBO\020\002\022\027\n" +
+      "\023MTT_TYPE_HYPERTURBO\020\003*R\n\017MTT_GAME_STATU",
+      "S\022\026\n\022MTT_GAME_NOT_START\020\001\022\022\n\016MTT_GAME_ST" +
+      "ART\020\002\022\023\n\017MTT_GAME_FINISH\020\003*g\n\025BULL_PROGR" +
+      "ESSIVE_MODE\022$\n BULL_PROGRESSIVE_MODE_OPE" +
+      "NDEALER\020\001\022(\n$BULL_PROGRESSIVE_MODE_GENGR" +
+      "ALCOMPARE\020\002*y\n\024OFC_PROGRESSIVE_MODE\022\035\n\031O" +
+      "FC_PROGRESSIVE_MODE_NONE\020\001\022\037\n\033OFC_PROGRE" +
+      "SSIVE_MODE_SINGLE\020\002\022!\n\035OFC_PROGRESSIVE_M" +
+      "ODE_MULTIPLE\020\003*W\n\023OFC_DEAL_CARDS_TYPE\022\037\n" +
+      "\033OFC_DEAL_CARDS_TYPE_IN_SYNC\020\001\022\037\n\033OFC_DE" +
+      "AL_CARDS_TYPE_BY_TURN\020\002*\216\001\n\032CLUB_MESSAGE",
+      "_PUSH_ACT_TYPE\022\"\n\036CLUB_MESSAGE_PUSH_ACT_" +
+      "TYPE_ADD\020\001\022%\n!CLUB_MESSAGE_PUSH_ACT_TYPE" +
+      "_DELETE\020\002\022%\n!CLUB_MESSAGE_PUSH_ACT_TYPE_" +
+      "UPDATE\020\003*L\n\nROOM_STATE\022\023\n\017ROOM_STATE_WAI" +
+      "T\020\001\022\024\n\020ROOM_STATE_START\020\002\022\023\n\017ROOM_STATE_" +
+      "OVER\020\003*\371\004\n\014BET_POSITION\022!\n\035BET_POSITION_" +
+      "WIN_STAT_BOY_WIN\020\001\022\037\n\033BET_POSITION_WIN_S" +
+      "TAT_DEUCE\020\002\022!\n\035BET_POSITION_WIN_STAT_COW" +
+      "_WIN\020\003\022 \n\034BET_POSITION_HAND_CARD_FLUSH\020\013" +
+      "\022#\n\037BET_POSITION_HAND_CARD_STRAIGHT\020\014\022#\n",
+      "\037BET_POSITION_HAND_CARD_ONE_PAIR\020\r\022)\n%BE" +
+      "T_POSITION_HAND_CARD_FLUSH_STRAIGHT\020\016\022%\n" +
+      "!BET_POSITION_HAND_CARD_DOUBLE_ACE\020\017\022>\n:" +
+      "BET_POSITION_HAND_CARD_FLUSH_OR_STRAIGHT" +
+      "_OR_FLUSH_STRAIGHT\020\020\022/\n+BET_POSITION_WIN" +
+      "_CARD_HIGH_CARD_OR_ONE_PAIR\020\025\022\"\n\036BET_POS" +
+      "ITION_WIN_CARD_TWO_PAIR\020\026\022$\n BET_POSITIO" +
+      "N_WIN_CARD_FULL_HOUSE\020\027\022>\n:BET_POSITION_" +
+      "WIN_CARD_THREE_OF_A_KIND_OR_STRAIGHT_OR_" +
+      "FLUSH\020\030\022I\nEBET_POSITION_WIN_CARD_FOUR_OF",
+      "_A_KIND_OR_STRAIGHT_FLUSH_OR_ROYAL_FLUSH" +
+      "\020\031*\364\002\n\022POKER_PATTERN_TYPE\022 \n\034POKER_PATTE" +
+      "RN_TYPE_HIGH_CARD\020\001\022\037\n\033POKER_PATTERN_TYP" +
+      "E_ONE_PAIR\020\002\022\037\n\033POKER_PATTERN_TYPE_TWO_P" +
+      "AIR\020\003\022&\n\"POKER_PATTERN_TYPE_THREE_OF_A_K" +
+      "IND\020\004\022\037\n\033POKER_PATTERN_TYPE_STRAIGHT\020\005\022\034" +
+      "\n\030POKER_PATTERN_TYPE_FLUSH\020\006\022!\n\035POKER_PA" +
+      "TTERN_TYPE_FULL_HOUSE\020\007\022%\n!POKER_PATTERN" +
+      "_TYPE_FOUR_OF_A_KIND\020\010\022%\n!POKER_PATTERN_" +
+      "TYPE_STRAIGHT_FLUSH\020\t\022\"\n\036POKER_PATTERN_T",
+      "YPE_ROYAL_FLUSH\020\n*\204\003\n\025GAME_ROOM_FILTER_T" +
+      "YPE\022\037\n\033GAME_ROOM_FILTER_TYPE_TEXAS\020\001\022!\n\035" +
+      "GAME_ROOM_FILTER_TYPE_COW_BOY\020\002\022$\n GAME_" +
+      "ROOM_FILTER_TYPE_SHORT_CARD\020\003\022\037\n\033GAME_RO" +
+      "OM_FILTER_TYPE_OMAHA\020\004\022\036\n\032GAME_ROOM_FILT" +
+      "ER_TYPE_BULL\020\005\022\035\n\031GAME_ROOM_FILTER_TYPE_" +
+      "CRB\020\006\022\035\n\031GAME_ROOM_FILTER_TYPE_SNG\020\007\022\035\n\031" +
+      "GAME_ROOM_FILTER_TYPE_AOF\020\010\022\036\n\032GAME_ROOM" +
+      "_FILTER_TYPE_PLO5\020\t\022\"\n\036GAME_ROOM_FILTER_" +
+      "TYPE_MUST_BET\020\n\022\037\n\033GAME_ROOM_FILTER_TYPE",
+      "_VOICE\020\013B)\n\025com.texaspoker.momentB\020Texas" +
+      "PokerCommon"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -94051,6 +97162,24 @@ public final class TexasPokerCommon {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_BullGameRoomSetting_descriptor,
         new java.lang.String[] { "VDurations", });
+    internal_static_texaspoker_GameRoomFilterSetting_descriptor =
+      getDescriptor().getMessageTypes().get(42);
+    internal_static_texaspoker_GameRoomFilterSetting_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_GameRoomFilterSetting_descriptor,
+        new java.lang.String[] { "VNoRecommendGameRoom", "VtRecommendGameRoom", });
+    internal_static_texaspoker_RecommendGameRoom_descriptor =
+      getDescriptor().getMessageTypes().get(43);
+    internal_static_texaspoker_RecommendGameRoom_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_RecommendGameRoom_descriptor,
+        new java.lang.String[] { "IRecommend", "EGameRoomFilterType", "ISort", "IShow", });
+    internal_static_texaspoker_UnRecommendGameRoom_descriptor =
+      getDescriptor().getMessageTypes().get(44);
+    internal_static_texaspoker_UnRecommendGameRoom_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_UnRecommendGameRoom_descriptor,
+        new java.lang.String[] { "IRecommend", "EGameRoomFilterType", "ISort", "IShow", });
     com.texaspoker.moment.TexasPokerCmd.getDescriptor();
   }
 

@@ -122,6 +122,8 @@
 @class FriendPushMsgBuilder;
 @class GameItemInfo;
 @class GameItemInfoBuilder;
+@class GameRoomFilterSetting;
+@class GameRoomFilterSettingBuilder;
 @class GameUserStatisticsInfoNet;
 @class GameUserStatisticsInfoNetBuilder;
 @class Header;
@@ -168,6 +170,8 @@
 @class PoolWinnerBuilder;
 @class RaiseShortcutsOptions;
 @class RaiseShortcutsOptionsBuilder;
+@class RecommendGameRoom;
+@class RecommendGameRoomBuilder;
 @class SCBuyNicknameRsp;
 @class SCBuyNicknameRspBuilder;
 @class SCCheckNicknameStatusRsp;
@@ -252,6 +256,8 @@
 @class ShowdownBuilder;
 @class TicketInfo;
 @class TicketInfoBuilder;
+@class UnRecommendGameRoom;
+@class UnRecommendGameRoomBuilder;
 @class UploadUserInfoNet;
 @class UploadUserInfoNetBuilder;
 @class UserBaseInfoNet;

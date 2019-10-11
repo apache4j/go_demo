@@ -43,6 +43,8 @@
 @class FavoritePokerHistoryInfoBuilder;
 @class GameItemInfo;
 @class GameItemInfoBuilder;
+@class GameRoomFilterSetting;
+@class GameRoomFilterSettingBuilder;
 @class Header;
 @class HeaderBuilder;
 @class MTTGameRoomBaseInfo;
@@ -77,6 +79,8 @@
 @class PoolInfoBuilder;
 @class PoolWinner;
 @class PoolWinnerBuilder;
+@class RecommendGameRoom;
+@class RecommendGameRoomBuilder;
 @class SharePokerHistoryInfo;
 @class SharePokerHistoryInfoBuilder;
 @class ShowPlayer;
@@ -85,6 +89,8 @@
 @class ShowdownBuilder;
 @class TicketInfo;
 @class TicketInfoBuilder;
+@class UnRecommendGameRoom;
+@class UnRecommendGameRoomBuilder;
 @class UserBaseInfoNet;
 @class UserBaseInfoNetBuilder;
 @class UserTokenInfoNet;
@@ -489,6 +495,22 @@ typedef enum {
 } POKER_PATTERN_TYPE;
 
 BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
+
+typedef enum {
+  GAME_ROOM_FILTER_TYPEGameRoomFilterTypeTexas = 1,
+  GAME_ROOM_FILTER_TYPEGameRoomFilterTypeCowBoy = 2,
+  GAME_ROOM_FILTER_TYPEGameRoomFilterTypeShortCard = 3,
+  GAME_ROOM_FILTER_TYPEGameRoomFilterTypeOmaha = 4,
+  GAME_ROOM_FILTER_TYPEGameRoomFilterTypeBull = 5,
+  GAME_ROOM_FILTER_TYPEGameRoomFilterTypeCrb = 6,
+  GAME_ROOM_FILTER_TYPEGameRoomFilterTypeSng = 7,
+  GAME_ROOM_FILTER_TYPEGameRoomFilterTypeAof = 8,
+  GAME_ROOM_FILTER_TYPEGameRoomFilterTypePlo5 = 9,
+  GAME_ROOM_FILTER_TYPEGameRoomFilterTypeMustBet = 10,
+  GAME_ROOM_FILTER_TYPEGameRoomFilterTypeVoice = 11,
+} GAME_ROOM_FILTER_TYPE;
+
+BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 
 
 @interface TexasPokerCommonRoot : NSObject {
@@ -6643,6 +6665,216 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value);
 - (BullGameRoomSettingBuilder *)setVDurationsArray:(NSArray *)array;
 - (BullGameRoomSettingBuilder *)setVDurationsValues:(const SInt64 *)values count:(NSUInteger)count;
 - (BullGameRoomSettingBuilder *)clearVDurations;
+@end
+
+@interface GameRoomFilterSetting : PBGeneratedMessage {
+@private
+  NSMutableArray * vNoRecommendGameRoomArray;
+  NSMutableArray * vtRecommendGameRoomArray;
+}
+@property (readonly, strong) NSArray * vNoRecommendGameRoom;
+@property (readonly, strong) NSArray * vtRecommendGameRoom;
+- (UnRecommendGameRoom*)vNoRecommendGameRoomAtIndex:(NSUInteger)index;
+- (RecommendGameRoom*)vtRecommendGameRoomAtIndex:(NSUInteger)index;
+
++ (GameRoomFilterSetting*) defaultInstance;
+- (GameRoomFilterSetting*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (GameRoomFilterSettingBuilder*) builder;
++ (GameRoomFilterSettingBuilder*) builder;
++ (GameRoomFilterSettingBuilder*) builderWithPrototype:(GameRoomFilterSetting*) prototype;
+- (GameRoomFilterSettingBuilder*) toBuilder;
+
++ (GameRoomFilterSetting*) parseFromData:(NSData*) data;
++ (GameRoomFilterSetting*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (GameRoomFilterSetting*) parseFromInputStream:(NSInputStream*) input;
++ (GameRoomFilterSetting*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (GameRoomFilterSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (GameRoomFilterSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface GameRoomFilterSettingBuilder : PBGeneratedMessageBuilder {
+@private
+  GameRoomFilterSetting* result;
+}
+
+- (GameRoomFilterSetting*) defaultInstance;
+
+- (GameRoomFilterSettingBuilder*) clear;
+- (GameRoomFilterSettingBuilder*) clone;
+
+- (GameRoomFilterSetting*) build;
+- (GameRoomFilterSetting*) buildPartial;
+
+- (GameRoomFilterSettingBuilder*) mergeFrom:(GameRoomFilterSetting*) other;
+- (GameRoomFilterSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (GameRoomFilterSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (NSMutableArray *)vNoRecommendGameRoom;
+- (UnRecommendGameRoom*)vNoRecommendGameRoomAtIndex:(NSUInteger)index;
+- (GameRoomFilterSettingBuilder *)addVNoRecommendGameRoom:(UnRecommendGameRoom*)value;
+- (GameRoomFilterSettingBuilder *)setVNoRecommendGameRoomArray:(NSArray *)array;
+- (GameRoomFilterSettingBuilder *)clearVNoRecommendGameRoom;
+
+- (NSMutableArray *)vtRecommendGameRoom;
+- (RecommendGameRoom*)vtRecommendGameRoomAtIndex:(NSUInteger)index;
+- (GameRoomFilterSettingBuilder *)addVtRecommendGameRoom:(RecommendGameRoom*)value;
+- (GameRoomFilterSettingBuilder *)setVtRecommendGameRoomArray:(NSArray *)array;
+- (GameRoomFilterSettingBuilder *)clearVtRecommendGameRoom;
+@end
+
+@interface RecommendGameRoom : PBGeneratedMessage {
+@private
+  BOOL hasIRecommend_:1;
+  BOOL hasISort_:1;
+  BOOL hasIShow_:1;
+  BOOL hasEGameRoomFilterType_:1;
+  SInt32 iRecommend;
+  SInt32 iSort;
+  SInt32 iShow;
+  GAME_ROOM_FILTER_TYPE eGameRoomFilterType;
+}
+- (BOOL) hasIRecommend;
+- (BOOL) hasEGameRoomFilterType;
+- (BOOL) hasISort;
+- (BOOL) hasIShow;
+@property (readonly) SInt32 iRecommend;
+@property (readonly) GAME_ROOM_FILTER_TYPE eGameRoomFilterType;
+@property (readonly) SInt32 iSort;
+@property (readonly) SInt32 iShow;
+
++ (RecommendGameRoom*) defaultInstance;
+- (RecommendGameRoom*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (RecommendGameRoomBuilder*) builder;
++ (RecommendGameRoomBuilder*) builder;
++ (RecommendGameRoomBuilder*) builderWithPrototype:(RecommendGameRoom*) prototype;
+- (RecommendGameRoomBuilder*) toBuilder;
+
++ (RecommendGameRoom*) parseFromData:(NSData*) data;
++ (RecommendGameRoom*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (RecommendGameRoom*) parseFromInputStream:(NSInputStream*) input;
++ (RecommendGameRoom*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (RecommendGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (RecommendGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface RecommendGameRoomBuilder : PBGeneratedMessageBuilder {
+@private
+  RecommendGameRoom* result;
+}
+
+- (RecommendGameRoom*) defaultInstance;
+
+- (RecommendGameRoomBuilder*) clear;
+- (RecommendGameRoomBuilder*) clone;
+
+- (RecommendGameRoom*) build;
+- (RecommendGameRoom*) buildPartial;
+
+- (RecommendGameRoomBuilder*) mergeFrom:(RecommendGameRoom*) other;
+- (RecommendGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (RecommendGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasIRecommend;
+- (SInt32) iRecommend;
+- (RecommendGameRoomBuilder*) setIRecommend:(SInt32) value;
+- (RecommendGameRoomBuilder*) clearIRecommend;
+
+- (BOOL) hasEGameRoomFilterType;
+- (GAME_ROOM_FILTER_TYPE) eGameRoomFilterType;
+- (RecommendGameRoomBuilder*) setEGameRoomFilterType:(GAME_ROOM_FILTER_TYPE) value;
+- (RecommendGameRoomBuilder*) clearEGameRoomFilterType;
+
+- (BOOL) hasISort;
+- (SInt32) iSort;
+- (RecommendGameRoomBuilder*) setISort:(SInt32) value;
+- (RecommendGameRoomBuilder*) clearISort;
+
+- (BOOL) hasIShow;
+- (SInt32) iShow;
+- (RecommendGameRoomBuilder*) setIShow:(SInt32) value;
+- (RecommendGameRoomBuilder*) clearIShow;
+@end
+
+@interface UnRecommendGameRoom : PBGeneratedMessage {
+@private
+  BOOL hasIRecommend_:1;
+  BOOL hasISort_:1;
+  BOOL hasIShow_:1;
+  BOOL hasEGameRoomFilterType_:1;
+  SInt32 iRecommend;
+  SInt32 iSort;
+  SInt32 iShow;
+  GAME_ROOM_FILTER_TYPE eGameRoomFilterType;
+}
+- (BOOL) hasIRecommend;
+- (BOOL) hasEGameRoomFilterType;
+- (BOOL) hasISort;
+- (BOOL) hasIShow;
+@property (readonly) SInt32 iRecommend;
+@property (readonly) GAME_ROOM_FILTER_TYPE eGameRoomFilterType;
+@property (readonly) SInt32 iSort;
+@property (readonly) SInt32 iShow;
+
++ (UnRecommendGameRoom*) defaultInstance;
+- (UnRecommendGameRoom*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (UnRecommendGameRoomBuilder*) builder;
++ (UnRecommendGameRoomBuilder*) builder;
++ (UnRecommendGameRoomBuilder*) builderWithPrototype:(UnRecommendGameRoom*) prototype;
+- (UnRecommendGameRoomBuilder*) toBuilder;
+
++ (UnRecommendGameRoom*) parseFromData:(NSData*) data;
++ (UnRecommendGameRoom*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (UnRecommendGameRoom*) parseFromInputStream:(NSInputStream*) input;
++ (UnRecommendGameRoom*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (UnRecommendGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (UnRecommendGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface UnRecommendGameRoomBuilder : PBGeneratedMessageBuilder {
+@private
+  UnRecommendGameRoom* result;
+}
+
+- (UnRecommendGameRoom*) defaultInstance;
+
+- (UnRecommendGameRoomBuilder*) clear;
+- (UnRecommendGameRoomBuilder*) clone;
+
+- (UnRecommendGameRoom*) build;
+- (UnRecommendGameRoom*) buildPartial;
+
+- (UnRecommendGameRoomBuilder*) mergeFrom:(UnRecommendGameRoom*) other;
+- (UnRecommendGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (UnRecommendGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasIRecommend;
+- (SInt32) iRecommend;
+- (UnRecommendGameRoomBuilder*) setIRecommend:(SInt32) value;
+- (UnRecommendGameRoomBuilder*) clearIRecommend;
+
+- (BOOL) hasEGameRoomFilterType;
+- (GAME_ROOM_FILTER_TYPE) eGameRoomFilterType;
+- (UnRecommendGameRoomBuilder*) setEGameRoomFilterType:(GAME_ROOM_FILTER_TYPE) value;
+- (UnRecommendGameRoomBuilder*) clearEGameRoomFilterType;
+
+- (BOOL) hasISort;
+- (SInt32) iSort;
+- (UnRecommendGameRoomBuilder*) setISort:(SInt32) value;
+- (UnRecommendGameRoomBuilder*) clearISort;
+
+- (BOOL) hasIShow;
+- (SInt32) iShow;
+- (UnRecommendGameRoomBuilder*) setIShow:(SInt32) value;
+- (UnRecommendGameRoomBuilder*) clearIShow;
 @end
 
 
