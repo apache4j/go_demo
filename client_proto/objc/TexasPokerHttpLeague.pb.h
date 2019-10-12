@@ -69,6 +69,8 @@
 @class FavoritePokerHistoryInfoBuilder;
 @class GameItemInfo;
 @class GameItemInfoBuilder;
+@class GameRoomFilterSetting;
+@class GameRoomFilterSettingBuilder;
 @class Header;
 @class HeaderBuilder;
 @class LeagueBaseInfo;
@@ -109,6 +111,8 @@
 @class PoolInfoBuilder;
 @class PoolWinner;
 @class PoolWinnerBuilder;
+@class RecommendGameRoom;
+@class RecommendGameRoomBuilder;
 @class SCAddLeagueMaxMemberRsp;
 @class SCAddLeagueMaxMemberRspBuilder;
 @class SCCreateLeagueRsp;
@@ -143,6 +147,8 @@
 @class ShowdownBuilder;
 @class TicketInfo;
 @class TicketInfoBuilder;
+@class UnRecommendGameRoom;
+@class UnRecommendGameRoomBuilder;
 @class UserBaseInfoNet;
 @class UserBaseInfoNetBuilder;
 @class UserTokenInfoNet;

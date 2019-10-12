@@ -4394,6 +4394,7 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
 @property (strong) PBAppendableArray * vCreditShortAntesArray;
 @property (strong) PBAppendableArray * iBullMinBuyInArray;
 @property (strong) BullGameRoomSetting* stBullGameRoomSetting;
+@property (strong) GameRoomFilterSetting* stGameRoomFilterSetting;
 @end
 
 @implementation DefaultSettingInfoNet
@@ -4551,6 +4552,13 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
   hasStBullGameRoomSetting_ = !!value_;
 }
 @synthesize stBullGameRoomSetting;
+- (BOOL) hasStGameRoomFilterSetting {
+  return !!hasStGameRoomFilterSetting_;
+}
+- (void) setHasStGameRoomFilterSetting:(BOOL) value_ {
+  hasStGameRoomFilterSetting_ = !!value_;
+}
+@synthesize stGameRoomFilterSetting;
 - (id) init {
   if ((self = [super init])) {
     self.iMaxInGameUserInfo = 0;
@@ -4570,6 +4578,7 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
     self.stCrbGameRoomSetting = [CrbGameRoomSetting defaultInstance];
     self.stCowBoyGameRoomSetting = [CowBoyGameRoomSetting defaultInstance];
     self.stBullGameRoomSetting = [BullGameRoomSetting defaultInstance];
+    self.stGameRoomFilterSetting = [GameRoomFilterSetting defaultInstance];
   }
   return self;
 }
@@ -4922,6 +4931,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   if (self.hasStBullGameRoomSetting) {
     [output writeMessage:34 value:self.stBullGameRoomSetting];
   }
+  if (self.hasStGameRoomFilterSetting) {
+    [output writeMessage:35 value:self.stGameRoomFilterSetting];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -5088,6 +5100,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   }
   if (self.hasStBullGameRoomSetting) {
     size_ += computeMessageSize(34, self.stBullGameRoomSetting);
+  }
+  if (self.hasStGameRoomFilterSetting) {
+    size_ += computeMessageSize(35, self.stGameRoomFilterSetting);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -5262,6 +5277,12 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasStGameRoomFilterSetting) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stGameRoomFilterSetting"];
+    [self.stGameRoomFilterSetting writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -5324,6 +5345,8 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
       [self.iBullMinBuyInArray isEqualToArray:otherMessage.iBullMinBuyInArray] &&
       self.hasStBullGameRoomSetting == otherMessage.hasStBullGameRoomSetting &&
       (!self.hasStBullGameRoomSetting || [self.stBullGameRoomSetting isEqual:otherMessage.stBullGameRoomSetting]) &&
+      self.hasStGameRoomFilterSetting == otherMessage.hasStGameRoomFilterSetting &&
+      (!self.hasStGameRoomFilterSetting || [self.stGameRoomFilterSetting isEqual:otherMessage.stGameRoomFilterSetting]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5429,6 +5452,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   }];
   if (self.hasStBullGameRoomSetting) {
     hashCode = hashCode * 31 + [self.stBullGameRoomSetting hash];
+  }
+  if (self.hasStGameRoomFilterSetting) {
+    hashCode = hashCode * 31 + [self.stGameRoomFilterSetting hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -5643,6 +5669,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   if (other.hasStBullGameRoomSetting) {
     [self mergeStBullGameRoomSetting:other.stBullGameRoomSetting];
   }
+  if (other.hasStGameRoomFilterSetting) {
+    [self mergeStGameRoomFilterSetting:other.stGameRoomFilterSetting];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -5831,6 +5860,15 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStBullGameRoomSetting:[subBuilder buildPartial]];
+        break;
+      }
+      case 282: {
+        GameRoomFilterSettingBuilder* subBuilder = [GameRoomFilterSetting builder];
+        if (self.hasStGameRoomFilterSetting) {
+          [subBuilder mergeFrom:self.stGameRoomFilterSetting];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStGameRoomFilterSetting:[subBuilder buildPartial]];
         break;
       }
     }
@@ -6537,6 +6575,36 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
 - (DefaultSettingInfoNetBuilder*) clearStBullGameRoomSetting {
   result.hasStBullGameRoomSetting = NO;
   result.stBullGameRoomSetting = [BullGameRoomSetting defaultInstance];
+  return self;
+}
+- (BOOL) hasStGameRoomFilterSetting {
+  return result.hasStGameRoomFilterSetting;
+}
+- (GameRoomFilterSetting*) stGameRoomFilterSetting {
+  return result.stGameRoomFilterSetting;
+}
+- (DefaultSettingInfoNetBuilder*) setStGameRoomFilterSetting:(GameRoomFilterSetting*) value {
+  result.hasStGameRoomFilterSetting = YES;
+  result.stGameRoomFilterSetting = value;
+  return self;
+}
+- (DefaultSettingInfoNetBuilder*) setStGameRoomFilterSettingBuilder:(GameRoomFilterSettingBuilder*) builderForValue {
+  return [self setStGameRoomFilterSetting:[builderForValue build]];
+}
+- (DefaultSettingInfoNetBuilder*) mergeStGameRoomFilterSetting:(GameRoomFilterSetting*) value {
+  if (result.hasStGameRoomFilterSetting &&
+      result.stGameRoomFilterSetting != [GameRoomFilterSetting defaultInstance]) {
+    result.stGameRoomFilterSetting =
+      [[[GameRoomFilterSetting builderWithPrototype:result.stGameRoomFilterSetting] mergeFrom:value] buildPartial];
+  } else {
+    result.stGameRoomFilterSetting = value;
+  }
+  result.hasStGameRoomFilterSetting = YES;
+  return self;
+}
+- (DefaultSettingInfoNetBuilder*) clearStGameRoomFilterSetting {
+  result.hasStGameRoomFilterSetting = NO;
+  result.stGameRoomFilterSetting = [GameRoomFilterSetting defaultInstance];
   return self;
 }
 @end
