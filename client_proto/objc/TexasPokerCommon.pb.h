@@ -501,13 +501,14 @@ typedef enum {
   GAME_ROOM_FILTER_TYPEGameRoomFilterTypeCowBoy = 2,
   GAME_ROOM_FILTER_TYPEGameRoomFilterTypeShortCard = 3,
   GAME_ROOM_FILTER_TYPEGameRoomFilterTypeOmaha = 4,
-  GAME_ROOM_FILTER_TYPEGameRoomFilterTypeBull = 5,
+  GAME_ROOM_FILTER_TYPEGameRoomFilterTypePofc = 5,
   GAME_ROOM_FILTER_TYPEGameRoomFilterTypeCrb = 6,
   GAME_ROOM_FILTER_TYPEGameRoomFilterTypeSng = 7,
   GAME_ROOM_FILTER_TYPEGameRoomFilterTypeAof = 8,
   GAME_ROOM_FILTER_TYPEGameRoomFilterTypePlo5 = 9,
   GAME_ROOM_FILTER_TYPEGameRoomFilterTypeMustBet = 10,
-  GAME_ROOM_FILTER_TYPEGameRoomFilterTypeVoice = 11,
+  GAME_ROOM_FILTER_TYPEGameRoomFilterTypeBull = 11,
+  GAME_ROOM_FILTER_TYPEGameRoomFilterTypeVoice = 12,
 } GAME_ROOM_FILTER_TYPE;
 
 BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);

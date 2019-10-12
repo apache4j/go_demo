@@ -456,12 +456,13 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value) {
     case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeCowBoy:
     case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeShortCard:
     case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeOmaha:
-    case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeBull:
+    case GAME_ROOM_FILTER_TYPEGameRoomFilterTypePofc:
     case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeCrb:
     case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeSng:
     case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeAof:
     case GAME_ROOM_FILTER_TYPEGameRoomFilterTypePlo5:
     case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeMustBet:
+    case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeBull:
     case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeVoice:
       return YES;
     default:

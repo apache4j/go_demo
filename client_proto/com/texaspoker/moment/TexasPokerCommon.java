@@ -6182,13 +6182,13 @@ public final class TexasPokerCommon {
      */
     GAME_ROOM_FILTER_TYPE_OMAHA(3, 4),
     /**
-     * <code>GAME_ROOM_FILTER_TYPE_BULL = 5;</code>
+     * <code>GAME_ROOM_FILTER_TYPE_POFC = 5;</code>
      *
      * <pre>
-     *牛牛
+     *大菠萝
      * </pre>
      */
-    GAME_ROOM_FILTER_TYPE_BULL(4, 5),
+    GAME_ROOM_FILTER_TYPE_POFC(4, 5),
     /**
      * <code>GAME_ROOM_FILTER_TYPE_CRB = 6;</code>
      *
@@ -6230,13 +6230,21 @@ public final class TexasPokerCommon {
      */
     GAME_ROOM_FILTER_TYPE_MUST_BET(9, 10),
     /**
-     * <code>GAME_ROOM_FILTER_TYPE_VOICE = 11;</code>
+     * <code>GAME_ROOM_FILTER_TYPE_BULL = 11;</code>
+     *
+     * <pre>
+     *牛牛
+     * </pre>
+     */
+    GAME_ROOM_FILTER_TYPE_BULL(10, 11),
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_VOICE = 12;</code>
      *
      * <pre>
      *声纹
      * </pre>
      */
-    GAME_ROOM_FILTER_TYPE_VOICE(10, 11),
+    GAME_ROOM_FILTER_TYPE_VOICE(11, 12),
     ;
 
     /**
@@ -6272,13 +6280,13 @@ public final class TexasPokerCommon {
      */
     public static final int GAME_ROOM_FILTER_TYPE_OMAHA_VALUE = 4;
     /**
-     * <code>GAME_ROOM_FILTER_TYPE_BULL = 5;</code>
+     * <code>GAME_ROOM_FILTER_TYPE_POFC = 5;</code>
      *
      * <pre>
-     *牛牛
+     *大菠萝
      * </pre>
      */
-    public static final int GAME_ROOM_FILTER_TYPE_BULL_VALUE = 5;
+    public static final int GAME_ROOM_FILTER_TYPE_POFC_VALUE = 5;
     /**
      * <code>GAME_ROOM_FILTER_TYPE_CRB = 6;</code>
      *
@@ -6320,13 +6328,21 @@ public final class TexasPokerCommon {
      */
     public static final int GAME_ROOM_FILTER_TYPE_MUST_BET_VALUE = 10;
     /**
-     * <code>GAME_ROOM_FILTER_TYPE_VOICE = 11;</code>
+     * <code>GAME_ROOM_FILTER_TYPE_BULL = 11;</code>
+     *
+     * <pre>
+     *牛牛
+     * </pre>
+     */
+    public static final int GAME_ROOM_FILTER_TYPE_BULL_VALUE = 11;
+    /**
+     * <code>GAME_ROOM_FILTER_TYPE_VOICE = 12;</code>
      *
      * <pre>
      *声纹
      * </pre>
      */
-    public static final int GAME_ROOM_FILTER_TYPE_VOICE_VALUE = 11;
+    public static final int GAME_ROOM_FILTER_TYPE_VOICE_VALUE = 12;
 
 
     public final int getNumber() { return value; }
@@ -6337,13 +6353,14 @@ public final class TexasPokerCommon {
         case 2: return GAME_ROOM_FILTER_TYPE_COW_BOY;
         case 3: return GAME_ROOM_FILTER_TYPE_SHORT_CARD;
         case 4: return GAME_ROOM_FILTER_TYPE_OMAHA;
-        case 5: return GAME_ROOM_FILTER_TYPE_BULL;
+        case 5: return GAME_ROOM_FILTER_TYPE_POFC;
         case 6: return GAME_ROOM_FILTER_TYPE_CRB;
         case 7: return GAME_ROOM_FILTER_TYPE_SNG;
         case 8: return GAME_ROOM_FILTER_TYPE_AOF;
         case 9: return GAME_ROOM_FILTER_TYPE_PLO5;
         case 10: return GAME_ROOM_FILTER_TYPE_MUST_BET;
-        case 11: return GAME_ROOM_FILTER_TYPE_VOICE;
+        case 11: return GAME_ROOM_FILTER_TYPE_BULL;
+        case 12: return GAME_ROOM_FILTER_TYPE_VOICE;
         default: return null;
       }
     }
@@ -96884,18 +96901,19 @@ public final class TexasPokerCommon {
       "TTERN_TYPE_FULL_HOUSE\020\007\022%\n!POKER_PATTERN" +
       "_TYPE_FOUR_OF_A_KIND\020\010\022%\n!POKER_PATTERN_" +
       "TYPE_STRAIGHT_FLUSH\020\t\022\"\n\036POKER_PATTERN_T",
-      "YPE_ROYAL_FLUSH\020\n*\204\003\n\025GAME_ROOM_FILTER_T" +
+      "YPE_ROYAL_FLUSH\020\n*\244\003\n\025GAME_ROOM_FILTER_T" +
       "YPE\022\037\n\033GAME_ROOM_FILTER_TYPE_TEXAS\020\001\022!\n\035" +
       "GAME_ROOM_FILTER_TYPE_COW_BOY\020\002\022$\n GAME_" +
       "ROOM_FILTER_TYPE_SHORT_CARD\020\003\022\037\n\033GAME_RO" +
       "OM_FILTER_TYPE_OMAHA\020\004\022\036\n\032GAME_ROOM_FILT" +
-      "ER_TYPE_BULL\020\005\022\035\n\031GAME_ROOM_FILTER_TYPE_" +
+      "ER_TYPE_POFC\020\005\022\035\n\031GAME_ROOM_FILTER_TYPE_" +
       "CRB\020\006\022\035\n\031GAME_ROOM_FILTER_TYPE_SNG\020\007\022\035\n\031" +
       "GAME_ROOM_FILTER_TYPE_AOF\020\010\022\036\n\032GAME_ROOM" +
       "_FILTER_TYPE_PLO5\020\t\022\"\n\036GAME_ROOM_FILTER_" +
-      "TYPE_MUST_BET\020\n\022\037\n\033GAME_ROOM_FILTER_TYPE",
-      "_VOICE\020\013B)\n\025com.texaspoker.momentB\020Texas" +
-      "PokerCommon"
+      "TYPE_MUST_BET\020\n\022\036\n\032GAME_ROOM_FILTER_TYPE",
+      "_BULL\020\013\022\037\n\033GAME_ROOM_FILTER_TYPE_VOICE\020\014" +
+      "B)\n\025com.texaspoker.momentB\020TexasPokerCom" +
+      "mon"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
