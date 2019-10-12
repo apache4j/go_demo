@@ -1073,16 +1073,17 @@ message GameRoomFilterSetting {
 //玩法类型
 enum GAME_ROOM_FILTER_TYPE {
     GAME_ROOM_FILTER_TYPE_TEXAS = 1;            //德州
-    GAME_ROOM_FILTER_TYPE_COW_BOY = 2;         //牛仔
-    GAME_ROOM_FILTER_TYPE_SHORT_CARD = 3;      //短牌
-    GAME_ROOM_FILTER_TYPE_OMAHA = 4;           //奥马哈
-    GAME_ROOM_FILTER_TYPE_BULL = 5;            //牛牛
-    GAME_ROOM_FILTER_TYPE_CRB = 6;             //加勒比
-    GAME_ROOM_FILTER_TYPE_SNG = 7;             //SNG
-    GAME_ROOM_FILTER_TYPE_AOF = 8;             //AOF
-    GAME_ROOM_FILTER_TYPE_PLO5 = 9;            //奥马哈五张
+    GAME_ROOM_FILTER_TYPE_COW_BOY = 2;          //牛仔
+    GAME_ROOM_FILTER_TYPE_SHORT_CARD = 3;       //短牌
+    GAME_ROOM_FILTER_TYPE_OMAHA = 4;            //奥马哈
+    GAME_ROOM_FILTER_TYPE_POFC = 5;              //大菠萝
+    GAME_ROOM_FILTER_TYPE_CRB = 6;              //加勒比
+    GAME_ROOM_FILTER_TYPE_SNG = 7;              //SNG
+    GAME_ROOM_FILTER_TYPE_AOF = 8;              //AOF
+    GAME_ROOM_FILTER_TYPE_PLO5 = 9;             //奥马哈五张
     GAME_ROOM_FILTER_TYPE_MUST_BET = 10;        //必下
-    GAME_ROOM_FILTER_TYPE_VOICE = 11;           //声纹
+    GAME_ROOM_FILTER_TYPE_BULL = 11;            //牛牛
+    GAME_ROOM_FILTER_TYPE_VOICE = 12;           //声纹
 
 }
 //推荐牌局
