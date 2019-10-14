@@ -66,79 +66,62 @@ message SCCancelUploadVoiceRsp{
 }
 
 
+
+
+---------------------------------------------
 //获取牌桌声纹验证玩家列表
 message CSGetRoomVoiceprintPlayerList{
-    required string roomId = 1 ;
-    required string gameType = 2 ;
+    required int64 roomId = 1 ;
+    required int32 gameType = 2 ;
 }
 message SCGetRoomVoiceprintPlayerList{
-     required ERROR_CODE_TYPE eErrCode = 1;
-     required CMSPlayerVoiceprintDetailInfo info = 2;
+    required ERROR_CODE_TYPE eErrCode = 1;
+    repeated PlayerVoiceprintDetailInfo vDatas = 2;
+    required int64 diamond = 3 ;                                                    //钻石数量
 }
 
 //获取俱乐部声纹验证历史
 message CSGetClubVoiceprintList{
-    required string token = 1 ;
-    required string startTime = 2 ;
-    required string endTime = 3 ;
-    required string roomId = 4 ;
-    required string showId = 5 ;
-    required string memberClubId = 6 ;
-    required string leagueId = 7 ;
-    required string pageNumber = 8 ;
-    required string pageSize = 9 ;
+    required int64 startTime = 1 ;
+    required int64 endTime = 2 ;
+    required int64 roomId = 3 ;
+    required int64 uuid = 4 ;
+    required int64 memberClubId = 5 ;
+    required int64 leagueId = 6 ;
+    required int32 pageNumber = 7 ;
+    required int32 pageSize = 8 ;
 }
 message SCGetClubVoiceprintList{
     required ERROR_CODE_TYPE iErrCode = 1;
-    required voiceprintListMap pageMap = 2;
+    repeated VoiceprintList vDatas = 2;
 }
 
 //开启声纹验证
 message CSVeriftyVoiceprint{
-    required string token = 1 ;
-    required string roomId = 2 ;
-    required string showIdS = 3 ;
-    required string gameType = 4 ;
+    required int64 roomId = 1 ;
+    required int64 uuid = 2 ;
+    required int64 gameType = 3 ;
 }
 message SCVeriftyVoiceprint{
     required ERROR_CODE_TYPE iErrCode = 1;
     repeated int64 failUuids = 2 ;
 }
 
-message voiceprintListMap{
-    required int32 total = 1;                                                           //uuid
-    required voiceprintList data = 2;                                                   //玩家名称
-}
-
-message voiceprintList{
+message VoiceprintList{
     required int64 time = 1;                                                            //时间
-    required int64 showId = 2;                                                          //showid
-    required int64 roomId = 1;                                                          //房间id
-    required int64 clubId = 2;                                                          //俱乐部id
-    required int32 result = 1;                                                          //uuid
-    required string resultDetailInfo = 2;                                               //玩家名称
-    required string sameTableVoice = 1;                                                 //uuid
-    required string nickName = 2;                                                       //玩家名称
-    required int64 vclubId = 1;                                                         //uuid
-    required double duration = 2;                                                       //玩家名称
-    required int32 isSelf = 1;                                                          //uuid
-    required int64 ctime = 2;                                                           //创建时间
-    required string uuids = 1;                                                          //uuids
-    required string sameConfidence = 2;                                                 //玩家名称
+    required int64 uuid = 2;                                                            //uuid
+    required int64 roomId = 3;                                                          //房间id
+    required int64 clubId = 4;                                                          //俱乐部id
+    required int32 result = 5;                                                          //验证结果
+    required int64 ctime = 6;                                                           //创建时间
+    required string uuids = 7;                                                          //同桌同声
 }
 
-message CMSPlayerVoiceprintDetailInfo{
+message PlayerVoiceprintDetailInfo{
     required int64 uuid = 1;                                                            //uuid
     required string strNickName = 2;                                                    //玩家名称
-    required double record=3;                                                           //创建房间的用户，也即房主信息
-    required string voiceprintDetail = 4;                                               //小盲注
-    required string GPSIP = 5;                                                          //大盲注
-    required int64 lastVerifyTime = 6;                                                  //牌局开始时间
-    required double passRate = 7;                                                       //牌局持续时间
-    optional string showId = 8;                                                         //showid
-    optional int32 inTable = 9;                                                         //牌局人数
-    optional int64 roomId = 10;                                                         //房间id
-    optional int32 overTag = 11;                                                        //最高买入倍数，因为pb没有小数，所以按照实际数值的10倍传入0.5串5 1传10
-    optional int32 creditType = 12;                                                     //最低买入倍数，因为pb没有小数，所以按照实际数值的10倍传入0.5串5 1传10
-    optional int32 leagueId = 13;                                                       //房主是否需要买入控制
+    required int64 roomId = 3;                                                          //房间id
+    required int32 leagueId = 4;                                                        //联盟id
+    required int64 memberClubId = 5 ;                                                   //俱乐部id
+    required int64 record = 6 ;                                                         //战绩
 };
