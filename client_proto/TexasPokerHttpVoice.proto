@@ -68,7 +68,7 @@ message SCCancelUploadVoiceRsp{
 
 
 
----------------------------------------------
+//---------------------------------------------
 //获取牌桌声纹验证玩家列表
 message CSGetRoomVoiceprintPlayerList{
     required int64 roomId = 1 ;
