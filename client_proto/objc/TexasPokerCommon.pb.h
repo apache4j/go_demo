@@ -327,6 +327,8 @@ typedef enum {
   ERROR_CODE_TYPEErrorCodeTypeUserVoicePhraseSuccess = 180,
   ERROR_CODE_TYPEErrorCodeTypeUserVoiceAllSuccess = 181,
   ERROR_CODE_TYPEErrorCodeTypeUserVoiceTimeout = 182,
+  ERROR_CODE_TYPEErrorCodeTypeUserVoiceFail = 184,
+  ERROR_CODE_TYPEErrorCodeTypeUserVoiceNetError = 185,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser = 9001,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney = 9002,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd = 9003,
