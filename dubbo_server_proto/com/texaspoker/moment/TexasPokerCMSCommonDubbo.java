@@ -5327,6 +5327,23 @@ public final class TexasPokerCMSCommonDubbo {
      * </pre>
      */
     long getLReferLimitLose();
+
+    /**
+     * <code>optional int32 bOpenVoiceLimt = 38;</code>
+     *
+     * <pre>
+     *默认为0隐藏声纹，1时打开
+     * </pre>
+     */
+    boolean hasBOpenVoiceLimt();
+    /**
+     * <code>optional int32 bOpenVoiceLimt = 38;</code>
+     *
+     * <pre>
+     *默认为0隐藏声纹，1时打开
+     * </pre>
+     */
+    int getBOpenVoiceLimt();
   }
   /**
    * Protobuf type {@code texaspoker.CMSClubInfo}
@@ -5591,6 +5608,11 @@ public final class TexasPokerCMSCommonDubbo {
             case 296: {
               bitField1_ |= 0x00000004;
               lReferLimitLose_ = input.readInt64();
+              break;
+            }
+            case 304: {
+              bitField1_ |= 0x00000008;
+              bOpenVoiceLimt_ = input.readInt32();
               break;
             }
           }
@@ -6700,6 +6722,29 @@ public final class TexasPokerCMSCommonDubbo {
       return lReferLimitLose_;
     }
 
+    public static final int BOPENVOICELIMT_FIELD_NUMBER = 38;
+    private int bOpenVoiceLimt_;
+    /**
+     * <code>optional int32 bOpenVoiceLimt = 38;</code>
+     *
+     * <pre>
+     *默认为0隐藏声纹，1时打开
+     * </pre>
+     */
+    public boolean hasBOpenVoiceLimt() {
+      return ((bitField1_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int32 bOpenVoiceLimt = 38;</code>
+     *
+     * <pre>
+     *默认为0隐藏声纹，1时打开
+     * </pre>
+     */
+    public int getBOpenVoiceLimt() {
+      return bOpenVoiceLimt_;
+    }
+
     private void initFields() {
       lClubID_ = 0L;
       stCreateUserInfo_ = com.texaspoker.moment.TexasPokerCMSCommonDubbo.CMSUserInfo.getDefaultInstance();
@@ -6738,6 +6783,7 @@ public final class TexasPokerCMSCommonDubbo {
       iCreditStatus_ = 0;
       lPotBackRate_ = 0L;
       lReferLimitLose_ = 0L;
+      bOpenVoiceLimt_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -6882,6 +6928,9 @@ public final class TexasPokerCMSCommonDubbo {
       }
       if (((bitField1_ & 0x00000004) == 0x00000004)) {
         output.writeInt64(37, lReferLimitLose_);
+      }
+      if (((bitField1_ & 0x00000008) == 0x00000008)) {
+        output.writeInt32(38, bOpenVoiceLimt_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -7049,6 +7098,10 @@ public final class TexasPokerCMSCommonDubbo {
       if (((bitField1_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(37, lReferLimitLose_);
+      }
+      if (((bitField1_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(38, bOpenVoiceLimt_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -7252,6 +7305,8 @@ public final class TexasPokerCMSCommonDubbo {
         bitField1_ = (bitField1_ & ~0x00000008);
         lReferLimitLose_ = 0L;
         bitField1_ = (bitField1_ & ~0x00000010);
+        bOpenVoiceLimt_ = 0;
+        bitField1_ = (bitField1_ & ~0x00000020);
         return this;
       }
 
@@ -7436,6 +7491,10 @@ public final class TexasPokerCMSCommonDubbo {
           to_bitField1_ |= 0x00000004;
         }
         result.lReferLimitLose_ = lReferLimitLose_;
+        if (((from_bitField1_ & 0x00000020) == 0x00000020)) {
+          to_bitField1_ |= 0x00000008;
+        }
+        result.bOpenVoiceLimt_ = bOpenVoiceLimt_;
         result.bitField0_ = to_bitField0_;
         result.bitField1_ = to_bitField1_;
         onBuilt();
@@ -7587,6 +7646,9 @@ public final class TexasPokerCMSCommonDubbo {
         }
         if (other.hasLReferLimitLose()) {
           setLReferLimitLose(other.getLReferLimitLose());
+        }
+        if (other.hasBOpenVoiceLimt()) {
+          setBOpenVoiceLimt(other.getBOpenVoiceLimt());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -9934,6 +9996,54 @@ public final class TexasPokerCMSCommonDubbo {
       public Builder clearLReferLimitLose() {
         bitField1_ = (bitField1_ & ~0x00000010);
         lReferLimitLose_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int bOpenVoiceLimt_ ;
+      /**
+       * <code>optional int32 bOpenVoiceLimt = 38;</code>
+       *
+       * <pre>
+       *默认为0隐藏声纹，1时打开
+       * </pre>
+       */
+      public boolean hasBOpenVoiceLimt() {
+        return ((bitField1_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional int32 bOpenVoiceLimt = 38;</code>
+       *
+       * <pre>
+       *默认为0隐藏声纹，1时打开
+       * </pre>
+       */
+      public int getBOpenVoiceLimt() {
+        return bOpenVoiceLimt_;
+      }
+      /**
+       * <code>optional int32 bOpenVoiceLimt = 38;</code>
+       *
+       * <pre>
+       *默认为0隐藏声纹，1时打开
+       * </pre>
+       */
+      public Builder setBOpenVoiceLimt(int value) {
+        bitField1_ |= 0x00000020;
+        bOpenVoiceLimt_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 bOpenVoiceLimt = 38;</code>
+       *
+       * <pre>
+       *默认为0隐藏声纹，1时打开
+       * </pre>
+       */
+      public Builder clearBOpenVoiceLimt() {
+        bitField1_ = (bitField1_ & ~0x00000020);
+        bOpenVoiceLimt_ = 0;
         onChanged();
         return this;
       }
@@ -31578,7 +31688,7 @@ public final class TexasPokerCMSCommonDubbo {
       "ularity\030\014 \001(\003\022,\n\013eDeviceType\030\r \001(\0162\027.tex" +
       "aspoker.DEVICE_TYPE\0220\n\reLanguageType\030\016 \001",
       "(\0162\031.texaspoker.LANGUAGE_TYPE\022\024\n\014sCountr" +
-      "yCode\030\017 \001(\t\022\017\n\007sShowID\030\020 \001(\t\"\335\006\n\013CMSClub" +
+      "yCode\030\017 \001(\t\022\017\n\007sShowID\030\020 \001(\t\"\365\006\n\013CMSClub" +
       "Info\022\017\n\007lClubID\030\001 \002(\003\0221\n\020stCreateUserInf" +
       "o\030\002 \002(\0132\027.texaspoker.CMSUserInfo\022\021\n\tsClu" +
       "bName\030\003 \002(\t\022\025\n\rsClubLocation\030\004 \002(\t\022\024\n\014sS" +
@@ -31600,135 +31710,135 @@ public final class TexasPokerCMSCommonDubbo {
       "se\030  \001(\003\022\030\n\020dCrbClubShareNum\030! \001(\001\022\032\n\022dC" +
       "rbLeagueShareNum\030\" \001(\001\022\025\n\riCreditStatus\030" +
       "# \001(\005\022\024\n\014lPotBackRate\030$ \001(\003\022\027\n\017lReferLim" +
-      "itLose\030% \001(\003\"\205\002\n\017CMSClubUserInfo\022\014\n\004uuid" +
-      "\030\001 \002(\003\022\017\n\007strNick\030\002 \002(\t\022\017\n\007sShowID\030\003 \002(\t" +
-      "\022\022\n\nlLoginTime\030\004 \002(\003\022\025\n\rstrSmallCover\030\005 " +
-      "\002(\t\022:\n\021eCmsClubUserLevel\030\006 \002(\0162\037.texaspo" +
-      "ker.CMS_CLUB_USER_LEVEL\022\017\n\007iGender\030\007 \001(\005" +
-      "\022\027\n\017iCreateGameNums\030\010 \001(\005\022\030\n\020iAcceptBuyi" +
-      "nNums\030\t \001(\005\022\027\n\017iDennyBuyinNums\030\n \001(\005\"O\n\022",
-      "CMSNormalBonusInfo\022\032\n\022iNormalBonusInfoID" +
-      "\030\001 \002(\005\022\035\n\025lNormalInsuranceBonus\030\002 \002(\003\"h\n" +
-      "\025CMSSatelliteBonusInfo\022\025\n\riTicketTypeID\030" +
-      "\001 \002(\005\022\"\n\032iSatelliteInsuranceTickets\030\002 \002(" +
-      "\005\022\024\n\014iTicketValue\030\003 \002(\005\"\353\001\n\024CMSMTTBonusL" +
-      "evelInfo\022\016\n\006iLevel\030\001 \002(\005\0228\n\020eCMSFixBonus" +
-      "Type\030\002 \002(\0162\036.texaspoker.CMS_FIX_BONUS_TY" +
-      "PE\022\030\n\020lPopularityBonus\030\003 \002(\003\022\024\n\014sObjectB" +
-      "onus\030\004 \002(\t\022\026\n\016iTicketIDBonus\030\005 \002(\005\022\026\n\016sE" +
-      "NObjectBonus\030\006 \001(\t\022\027\n\017sZHTObjectBonus\030\007 ",
-      "\001(\t\022\020\n\010iLevelId\030\010 \002(\005\"\234\001\n\021CMSFixedBonusI" +
-      "nfo\022@\n\026vCMSMTTBonusLevelInfos\030\001 \003(\0132 .te" +
-      "xaspoker.CMSMTTBonusLevelInfo\022\024\n\014sTotalB" +
-      "ounds\030\002 \001(\t\022\026\n\016sENTotalBounds\030\003 \001(\t\022\027\n\017s" +
-      "ZHTTotalBounds\030\004 \001(\t\"\276\010\n\022CMSClubMTTGameI" +
-      "nfo\022\021\n\tsMTTTitle\030\002 \002(\t\022\024\n\014eMTTBGImgUrl\030\003" +
-      " \001(\t\022\023\n\013lCreateTime\030\004 \002(\003\022\022\n\nlStartTime\030" +
-      "\005 \002(\003\022\030\n\020lRegistrationFee\030\006 \002(\003\022\023\n\013lServ" +
-      "iceFee\030\007 \002(\003\022\020\n\010bReentry\030\010 \001(\005\022\022\n\nbSatel" +
-      "lite\030\t \001(\005\022\025\n\riMinSigupNums\030\014 \001(\005\022\025\n\riMa",
-      "xSigupNums\030\r \001(\005\022\023\n\013iDelayLevel\030\016 \002(\005\022\032\n" +
-      "\022iCurrentBlindLevel\030\017 \001(\005\022/\n\014eMTTGameTyp" +
-      "e\030\020 \002(\0162\031.texaspoker.MTT_GAME_TYPE\0227\n\016eS" +
-      "ignUpFeeType\030\021 \002(\0162\037.texaspoker.MTT_SIGN" +
-      "UP_FEE_TYPE\022&\n\010eMTTType\030\022 \002(\0162\024.texaspok" +
-      "er.MTT_TYPE\022\027\n\017iReentryableNum\030\023 \002(\005\022\030\n\020" +
-      "iReentryMinLevel\030\024 \002(\005\022\030\n\020iReentryMaxLev" +
-      "el\030\025 \002(\005\022\026\n\016vTicketTypeNos\030\026 \003(\005\022\025\n\rlOri" +
-      "ginStacks\030\027 \001(\003\022\025\n\riTableMaxUser\030\030 \001(\005\0221" +
-      "\n\reCMSBonusType\030\031 \001(\0162\032.texaspoker.CMS_B",
-      "ONUS_TYPE\022<\n\024stCMSNormalBonusInfo\030\032 \001(\0132" +
-      "\036.texaspoker.CMSNormalBonusInfo\022D\n\031stCMS" +
-      "SatelliteBonusInfost\030\033 \001(\0132!.texaspoker." +
-      "CMSSatelliteBonusInfo\022:\n\023stCMSFixedBonus" +
-      "Info\030\034 \001(\0132\035.texaspoker.CMSFixedBonusInf" +
-      "o\022\027\n\017iMTTBlindTypeID\030\035 \001(\005\022\020\n\010sMTTDesc\030\036" +
-      " \001(\t\022\031\n\021iThinkingInterval\030% \001(\005\0221\n\reCMSL" +
-      "imitType\030& \001(\0162\032.texaspoker.CMS_LIMIT_TY" +
-      "PE\022\023\n\013vLimitClubs\030\' \003(\003\022\026\n\016bSignUpContro" +
-      "l\030+ \001(\005\022\027\n\017bReentryControl\030, \001(\005\022\017\n\007lClu",
-      "bID\030- \001(\003\022\021\n\tlLeagueID\030. \001(\003\022\023\n\013sLeagueN" +
-      "ame\030/ \001(\t\022\022\n\nbWhitelist\0300 \001(\005\"\273\006\n\032CMSClu" +
-      "bMTTGameRoomBaseInfo\022\026\n\016lMTTGameRoomID\030\001" +
-      " \002(\003\022\021\n\tsMTTTitle\030\002 \002(\t\022\024\n\014eMTTBGImgUrl\030" +
-      "\003 \001(\t\022\023\n\013lCreateTime\030\004 \002(\003\022\022\n\nlStartTime" +
-      "\030\005 \002(\003\022\030\n\020lRegistrationFee\030\006 \002(\003\022\023\n\013lSer" +
-      "viceFee\030\007 \002(\003\022\020\n\010bReentry\030\010 \001(\005\022\022\n\nbSate" +
-      "llite\030\t \001(\005\022\031\n\021iCurrentSigupNums\030\n \001(\005\022\024" +
-      "\n\014iPlayingNums\030\013 \001(\005\022\025\n\riMinSigupNums\030\014 " +
-      "\001(\005\022\025\n\riMaxSigupNums\030\r \001(\005\022\017\n\007bInGame\030\016 ",
-      "\001(\005\0223\n\016eMTTGameStatus\030\017 \001(\0162\033.texaspoker" +
-      ".MTT_GAME_STATUS\022\023\n\013iDelayLevel\030\020 \002(\005\022\032\n" +
-      "\022iCurrentBlindLevel\030\021 \001(\005\022/\n\014eMTTGameTyp" +
-      "e\030\022 \002(\0162\031.texaspoker.MTT_GAME_TYPE\0227\n\016eS" +
-      "ignUpFeeType\030\023 \002(\0162\037.texaspoker.MTT_SIGN" +
-      "UP_FEE_TYPE\022&\n\010eMTTType\030\024 \002(\0162\024.texaspok" +
-      "er.MTT_TYPE\022\027\n\017iReentryableNum\030\025 \002(\005\022\030\n\020" +
-      "iReentryMinLevel\030\026 \002(\005\022\030\n\020iReentryMaxLev" +
-      "el\030\027 \002(\005\022\032\n\022iCurrentReentryNum\030\030 \002(\005\022\022\n\n" +
-      "lDelayTime\030\031 \002(\003\022\023\n\013iEliminated\030\032 \001(\005\022\024\n",
-      "\014bSyncShuffle\030\033 \001(\005\022\017\n\007lClubID\030\034 \001(\003\022\021\n\t" +
-      "lLeagueID\030\035 \001(\003\022\023\n\013sLeagueName\030\036 \001(\t\022\025\n\r" +
-      "lSignUpClubID\030\037 \001(\003\"\325\001\n\023CMSClubMTTUserIn" +
-      "fos\022\026\n\016lMTTGameRoomID\030\001 \002(\003\022<\n\024vCMSClubM" +
-      "TTUserInfos\030\002 \003(\0132\036.texaspoker.CMSClubMT" +
-      "TUserInfo\022\026\n\016iMTTTotalUsers\030\003 \001(\005\022\030\n\020iMT" +
-      "TPerpageUsers\030\004 \001(\005\022\027\n\017iMTTRemainUsers\030\005" +
-      " \001(\005\022\035\n\025iMTTTotalReentryUsers\030\006 \001(\005\"\202\001\n\022" +
-      "CMSClubMTTUserInfo\022\014\n\004uuid\030\001 \002(\003\022\r\n\005iRan" +
-      "k\030\002 \002(\005\022\021\n\tsNickname\030\003 \002(\t\022\025\n\rlRemainSta",
-      "cks\030\004 \002(\003\022\020\n\010bPlaying\030\005 \002(\005\022\023\n\013iTableInd" +
-      "ex\030\006 \001(\005\"}\n\025CMSClubMTTBillInfoNet\022\017\n\007lBi" +
-      "llID\030\001 \002(\003\022@\n\021vMTTUserBillInfos\030\002 \003(\0132%." +
-      "texaspoker.CMSClubMTTUserBillInfoNet\022\021\n\t" +
-      "iTotalNum\030\003 \001(\005\"\253\001\n\031CMSClubMTTUserBillIn" +
-      "foNet\022\014\n\004uuid\030\001 \002(\003\022\021\n\tsNickName\030\002 \002(\t\022\r" +
-      "\n\005sIcon\030\003 \002(\t\022\020\n\010iMTTRank\030\004 \001(\003\022\027\n\017sMTTO" +
-      "bjectBonus\030\005 \001(\t\022\017\n\007iGender\030\006 \001(\005\022\017\n\007lCl" +
-      "ubID\030\007 \001(\003\022\021\n\tsClubName\030\010 \001(\t\"S\n\013CMSPool" +
-      "Info\022\017\n\007lClubid\030\001 \002(\003\022\020\n\010iPotType\030\002 \002(\005\022",
-      "\017\n\007lPotNum\030\003 \002(\003\022\020\n\010lPotAnte\030\004 \002(\003*\202\001\n\007I" +
-      "D_TYPE\022\021\n\rID_TYPE_PHONE\020\001\022\024\n\020ID_TYPE_FAC" +
-      "EBOOK\020\002\022\022\n\016ID_TYPE_RENREN\020\003\022\025\n\021ID_TYPE_S" +
-      "INAWEIBO\020\004\022\023\n\017ID_TYPE_QQWEIBO\020\005\022\016\n\nID_TY" +
-      "PE_NA\020\006*K\n\010VIP_TYPE\022\r\n\tBLUE_CARD\020\001\022\r\n\tGO" +
-      "LD_CARD\020\002\022\021\n\rPLATINUM_CARD\020\003\022\016\n\nBLACK_CA" +
-      "RD\020\004*;\n\013DEVICE_TYPE\022\023\n\017DEVICE_TYPE_IOS\020\001" +
-      "\022\027\n\023DEVICE_TYPE_ANDROID\020\002*w\n\rLANGUAGE_TY" +
-      "PE\022$\n LANGUAGE_TYPE_SIMPLIFIED_CHINESE\020\001" +
-      "\022\031\n\025LANGUAGE_TYPE_ENGLISH\020\002\022%\n!LANGUAGE_",
-      "TYPE_TRADITIONAL_CHINESE\020\003*\215\001\n\023CMS_CLUB_" +
-      "USER_LEVEL\022\031\n\025CMS_CLUB_USER_CREATOR\020\001\022\036\n" +
-      "\032CMS_CLUB_USER_GAME_MANAGER\020\002\022!\n\035CMS_CLU" +
-      "B_USER_AFFAIRS_MANAGER\020\003\022\030\n\024CMS_CLUB_USE" +
-      "R_IUNIOR\020\004*^\n\021CMS_RECHARGE_TYPE\022\"\n\036CMS_R" +
-      "ECHARGE_TYPE_PUSH_MESSAGE\020\001\022%\n!CMS_RECHA" +
-      "RGE_TYPE_CREATE_CUTECLUB\020\002*Q\n\rMTT_GAME_T" +
-      "YPE\022\021\n\rMTT_GAME_COIN\020\001\022\024\n\020MTT_GAME_OBJEC" +
-      "TS\020\002\022\027\n\023MTT_GAME_POPULARITY\020\003*M\n\023MTT_GAM" +
-      "E_BONUS_TYPE\022\031\n\025MTT_GAME_BONUS_STATIC\020\001\022",
-      "\033\n\027MTT_GAME_BONUS_DYNAMICS\020\002*O\n\023MTT_SIGN" +
-      "UP_FEE_TYPE\022\035\n\031MTT_SIGNUP_FEE_POPULARITY" +
-      "\020\001\022\031\n\025MTT_SIGNUP_FEE_TICKET\020\002*L\n\010MTT_TYP" +
-      "E\022\023\n\017MTT_TYPE_NORMAL\020\001\022\022\n\016MTT_TYPE_TURBO" +
-      "\020\002\022\027\n\023MTT_TYPE_HYPERTURBO\020\003*R\n\017MTT_GAME_" +
-      "STATUS\022\026\n\022MTT_GAME_NOT_START\020\001\022\022\n\016MTT_GA" +
-      "ME_START\020\002\022\023\n\017MTT_GAME_FINISH\020\003*c\n\016CMS_B" +
-      "ONUS_TYPE\022\031\n\025CMS_BONUS_TYPE_NORMAL\020\001\022\034\n\030" +
-      "CMS_BONUS_TYPE_SATELLITE\020\002\022\030\n\024CMS_BONUS_" +
-      "TYPE_FIXED\020\003*u\n\022CMS_FIX_BONUS_TYPE\022\035\n\031CM",
-      "S_FIX_BONUS_TYPE_OBJECT\020\001\022\035\n\031CMS_FIX_BON" +
-      "US_TYPE_TICKET\020\002\022!\n\035CMS_FIX_BONUS_TYPE_P" +
-      "OPULARITY\020\003*Y\n\016CMS_LIMIT_TYPE\022\026\n\022CMS_LIM" +
-      "IT_TYPE_ALL\020\001\022\027\n\023CMS_LIMIT_TYPE_CLUB\020\002\022\026" +
-      "\n\022CMS_LIMIT_TYPE_CMS\020\003*\322\001\n\032CMS_MTT_BUYIN" +
-      "_CONTROL_TYPE\022,\n(CMS_MTT_BUYIN_CONTROL_T" +
-      "YPE_SIGNUP_ACCEPT\020\001\022*\n&CMS_MTT_BUYIN_CON" +
-      "TROL_TYPE_SIGNUP_DENY\020\002\022-\n)CMS_MTT_BUYIN" +
-      "_CONTROL_TYPE_REENTRY_ACCEPT\020\003\022+\n\'CMS_MT" +
-      "T_BUYIN_CONTROL_TYPE_REENTRY_DENY\020\004B4\n\025c",
-      "om.texaspoker.momentB\030TexasPokerCMSCommo" +
-      "nDubbo\210\001\001"
+      "itLose\030% \001(\003\022\026\n\016bOpenVoiceLimt\030& \001(\005\"\205\002\n" +
+      "\017CMSClubUserInfo\022\014\n\004uuid\030\001 \002(\003\022\017\n\007strNic" +
+      "k\030\002 \002(\t\022\017\n\007sShowID\030\003 \002(\t\022\022\n\nlLoginTime\030\004" +
+      " \002(\003\022\025\n\rstrSmallCover\030\005 \002(\t\022:\n\021eCmsClubU" +
+      "serLevel\030\006 \002(\0162\037.texaspoker.CMS_CLUB_USE" +
+      "R_LEVEL\022\017\n\007iGender\030\007 \001(\005\022\027\n\017iCreateGameN" +
+      "ums\030\010 \001(\005\022\030\n\020iAcceptBuyinNums\030\t \001(\005\022\027\n\017i",
+      "DennyBuyinNums\030\n \001(\005\"O\n\022CMSNormalBonusIn" +
+      "fo\022\032\n\022iNormalBonusInfoID\030\001 \002(\005\022\035\n\025lNorma" +
+      "lInsuranceBonus\030\002 \002(\003\"h\n\025CMSSatelliteBon" +
+      "usInfo\022\025\n\riTicketTypeID\030\001 \002(\005\022\"\n\032iSatell" +
+      "iteInsuranceTickets\030\002 \002(\005\022\024\n\014iTicketValu" +
+      "e\030\003 \002(\005\"\353\001\n\024CMSMTTBonusLevelInfo\022\016\n\006iLev" +
+      "el\030\001 \002(\005\0228\n\020eCMSFixBonusType\030\002 \002(\0162\036.tex" +
+      "aspoker.CMS_FIX_BONUS_TYPE\022\030\n\020lPopularit" +
+      "yBonus\030\003 \002(\003\022\024\n\014sObjectBonus\030\004 \002(\t\022\026\n\016iT" +
+      "icketIDBonus\030\005 \002(\005\022\026\n\016sENObjectBonus\030\006 \001",
+      "(\t\022\027\n\017sZHTObjectBonus\030\007 \001(\t\022\020\n\010iLevelId\030" +
+      "\010 \002(\005\"\234\001\n\021CMSFixedBonusInfo\022@\n\026vCMSMTTBo" +
+      "nusLevelInfos\030\001 \003(\0132 .texaspoker.CMSMTTB" +
+      "onusLevelInfo\022\024\n\014sTotalBounds\030\002 \001(\t\022\026\n\016s" +
+      "ENTotalBounds\030\003 \001(\t\022\027\n\017sZHTTotalBounds\030\004" +
+      " \001(\t\"\276\010\n\022CMSClubMTTGameInfo\022\021\n\tsMTTTitle" +
+      "\030\002 \002(\t\022\024\n\014eMTTBGImgUrl\030\003 \001(\t\022\023\n\013lCreateT" +
+      "ime\030\004 \002(\003\022\022\n\nlStartTime\030\005 \002(\003\022\030\n\020lRegist" +
+      "rationFee\030\006 \002(\003\022\023\n\013lServiceFee\030\007 \002(\003\022\020\n\010" +
+      "bReentry\030\010 \001(\005\022\022\n\nbSatellite\030\t \001(\005\022\025\n\riM",
+      "inSigupNums\030\014 \001(\005\022\025\n\riMaxSigupNums\030\r \001(\005" +
+      "\022\023\n\013iDelayLevel\030\016 \002(\005\022\032\n\022iCurrentBlindLe" +
+      "vel\030\017 \001(\005\022/\n\014eMTTGameType\030\020 \002(\0162\031.texasp" +
+      "oker.MTT_GAME_TYPE\0227\n\016eSignUpFeeType\030\021 \002" +
+      "(\0162\037.texaspoker.MTT_SIGNUP_FEE_TYPE\022&\n\010e" +
+      "MTTType\030\022 \002(\0162\024.texaspoker.MTT_TYPE\022\027\n\017i" +
+      "ReentryableNum\030\023 \002(\005\022\030\n\020iReentryMinLevel" +
+      "\030\024 \002(\005\022\030\n\020iReentryMaxLevel\030\025 \002(\005\022\026\n\016vTic" +
+      "ketTypeNos\030\026 \003(\005\022\025\n\rlOriginStacks\030\027 \001(\003\022" +
+      "\025\n\riTableMaxUser\030\030 \001(\005\0221\n\reCMSBonusType\030",
+      "\031 \001(\0162\032.texaspoker.CMS_BONUS_TYPE\022<\n\024stC" +
+      "MSNormalBonusInfo\030\032 \001(\0132\036.texaspoker.CMS" +
+      "NormalBonusInfo\022D\n\031stCMSSatelliteBonusIn" +
+      "fost\030\033 \001(\0132!.texaspoker.CMSSatelliteBonu" +
+      "sInfo\022:\n\023stCMSFixedBonusInfo\030\034 \001(\0132\035.tex" +
+      "aspoker.CMSFixedBonusInfo\022\027\n\017iMTTBlindTy" +
+      "peID\030\035 \001(\005\022\020\n\010sMTTDesc\030\036 \001(\t\022\031\n\021iThinkin" +
+      "gInterval\030% \001(\005\0221\n\reCMSLimitType\030& \001(\0162\032" +
+      ".texaspoker.CMS_LIMIT_TYPE\022\023\n\013vLimitClub" +
+      "s\030\' \003(\003\022\026\n\016bSignUpControl\030+ \001(\005\022\027\n\017bReen",
+      "tryControl\030, \001(\005\022\017\n\007lClubID\030- \001(\003\022\021\n\tlLe" +
+      "agueID\030. \001(\003\022\023\n\013sLeagueName\030/ \001(\t\022\022\n\nbWh" +
+      "itelist\0300 \001(\005\"\273\006\n\032CMSClubMTTGameRoomBase" +
+      "Info\022\026\n\016lMTTGameRoomID\030\001 \002(\003\022\021\n\tsMTTTitl" +
+      "e\030\002 \002(\t\022\024\n\014eMTTBGImgUrl\030\003 \001(\t\022\023\n\013lCreate" +
+      "Time\030\004 \002(\003\022\022\n\nlStartTime\030\005 \002(\003\022\030\n\020lRegis" +
+      "trationFee\030\006 \002(\003\022\023\n\013lServiceFee\030\007 \002(\003\022\020\n" +
+      "\010bReentry\030\010 \001(\005\022\022\n\nbSatellite\030\t \001(\005\022\031\n\021i" +
+      "CurrentSigupNums\030\n \001(\005\022\024\n\014iPlayingNums\030\013" +
+      " \001(\005\022\025\n\riMinSigupNums\030\014 \001(\005\022\025\n\riMaxSigup",
+      "Nums\030\r \001(\005\022\017\n\007bInGame\030\016 \001(\005\0223\n\016eMTTGameS" +
+      "tatus\030\017 \001(\0162\033.texaspoker.MTT_GAME_STATUS" +
+      "\022\023\n\013iDelayLevel\030\020 \002(\005\022\032\n\022iCurrentBlindLe" +
+      "vel\030\021 \001(\005\022/\n\014eMTTGameType\030\022 \002(\0162\031.texasp" +
+      "oker.MTT_GAME_TYPE\0227\n\016eSignUpFeeType\030\023 \002" +
+      "(\0162\037.texaspoker.MTT_SIGNUP_FEE_TYPE\022&\n\010e" +
+      "MTTType\030\024 \002(\0162\024.texaspoker.MTT_TYPE\022\027\n\017i" +
+      "ReentryableNum\030\025 \002(\005\022\030\n\020iReentryMinLevel" +
+      "\030\026 \002(\005\022\030\n\020iReentryMaxLevel\030\027 \002(\005\022\032\n\022iCur" +
+      "rentReentryNum\030\030 \002(\005\022\022\n\nlDelayTime\030\031 \002(\003",
+      "\022\023\n\013iEliminated\030\032 \001(\005\022\024\n\014bSyncShuffle\030\033 " +
+      "\001(\005\022\017\n\007lClubID\030\034 \001(\003\022\021\n\tlLeagueID\030\035 \001(\003\022" +
+      "\023\n\013sLeagueName\030\036 \001(\t\022\025\n\rlSignUpClubID\030\037 " +
+      "\001(\003\"\325\001\n\023CMSClubMTTUserInfos\022\026\n\016lMTTGameR" +
+      "oomID\030\001 \002(\003\022<\n\024vCMSClubMTTUserInfos\030\002 \003(" +
+      "\0132\036.texaspoker.CMSClubMTTUserInfo\022\026\n\016iMT" +
+      "TTotalUsers\030\003 \001(\005\022\030\n\020iMTTPerpageUsers\030\004 " +
+      "\001(\005\022\027\n\017iMTTRemainUsers\030\005 \001(\005\022\035\n\025iMTTTota" +
+      "lReentryUsers\030\006 \001(\005\"\202\001\n\022CMSClubMTTUserIn" +
+      "fo\022\014\n\004uuid\030\001 \002(\003\022\r\n\005iRank\030\002 \002(\005\022\021\n\tsNick",
+      "name\030\003 \002(\t\022\025\n\rlRemainStacks\030\004 \002(\003\022\020\n\010bPl" +
+      "aying\030\005 \002(\005\022\023\n\013iTableIndex\030\006 \001(\005\"}\n\025CMSC" +
+      "lubMTTBillInfoNet\022\017\n\007lBillID\030\001 \002(\003\022@\n\021vM" +
+      "TTUserBillInfos\030\002 \003(\0132%.texaspoker.CMSCl" +
+      "ubMTTUserBillInfoNet\022\021\n\tiTotalNum\030\003 \001(\005\"" +
+      "\253\001\n\031CMSClubMTTUserBillInfoNet\022\014\n\004uuid\030\001 " +
+      "\002(\003\022\021\n\tsNickName\030\002 \002(\t\022\r\n\005sIcon\030\003 \002(\t\022\020\n" +
+      "\010iMTTRank\030\004 \001(\003\022\027\n\017sMTTObjectBonus\030\005 \001(\t" +
+      "\022\017\n\007iGender\030\006 \001(\005\022\017\n\007lClubID\030\007 \001(\003\022\021\n\tsC" +
+      "lubName\030\010 \001(\t\"S\n\013CMSPoolInfo\022\017\n\007lClubid\030",
+      "\001 \002(\003\022\020\n\010iPotType\030\002 \002(\005\022\017\n\007lPotNum\030\003 \002(\003" +
+      "\022\020\n\010lPotAnte\030\004 \002(\003*\202\001\n\007ID_TYPE\022\021\n\rID_TYP" +
+      "E_PHONE\020\001\022\024\n\020ID_TYPE_FACEBOOK\020\002\022\022\n\016ID_TY" +
+      "PE_RENREN\020\003\022\025\n\021ID_TYPE_SINAWEIBO\020\004\022\023\n\017ID" +
+      "_TYPE_QQWEIBO\020\005\022\016\n\nID_TYPE_NA\020\006*K\n\010VIP_T" +
+      "YPE\022\r\n\tBLUE_CARD\020\001\022\r\n\tGOLD_CARD\020\002\022\021\n\rPLA" +
+      "TINUM_CARD\020\003\022\016\n\nBLACK_CARD\020\004*;\n\013DEVICE_T" +
+      "YPE\022\023\n\017DEVICE_TYPE_IOS\020\001\022\027\n\023DEVICE_TYPE_" +
+      "ANDROID\020\002*w\n\rLANGUAGE_TYPE\022$\n LANGUAGE_T" +
+      "YPE_SIMPLIFIED_CHINESE\020\001\022\031\n\025LANGUAGE_TYP",
+      "E_ENGLISH\020\002\022%\n!LANGUAGE_TYPE_TRADITIONAL" +
+      "_CHINESE\020\003*\215\001\n\023CMS_CLUB_USER_LEVEL\022\031\n\025CM" +
+      "S_CLUB_USER_CREATOR\020\001\022\036\n\032CMS_CLUB_USER_G" +
+      "AME_MANAGER\020\002\022!\n\035CMS_CLUB_USER_AFFAIRS_M" +
+      "ANAGER\020\003\022\030\n\024CMS_CLUB_USER_IUNIOR\020\004*^\n\021CM" +
+      "S_RECHARGE_TYPE\022\"\n\036CMS_RECHARGE_TYPE_PUS" +
+      "H_MESSAGE\020\001\022%\n!CMS_RECHARGE_TYPE_CREATE_" +
+      "CUTECLUB\020\002*Q\n\rMTT_GAME_TYPE\022\021\n\rMTT_GAME_" +
+      "COIN\020\001\022\024\n\020MTT_GAME_OBJECTS\020\002\022\027\n\023MTT_GAME" +
+      "_POPULARITY\020\003*M\n\023MTT_GAME_BONUS_TYPE\022\031\n\025",
+      "MTT_GAME_BONUS_STATIC\020\001\022\033\n\027MTT_GAME_BONU" +
+      "S_DYNAMICS\020\002*O\n\023MTT_SIGNUP_FEE_TYPE\022\035\n\031M" +
+      "TT_SIGNUP_FEE_POPULARITY\020\001\022\031\n\025MTT_SIGNUP" +
+      "_FEE_TICKET\020\002*L\n\010MTT_TYPE\022\023\n\017MTT_TYPE_NO" +
+      "RMAL\020\001\022\022\n\016MTT_TYPE_TURBO\020\002\022\027\n\023MTT_TYPE_H" +
+      "YPERTURBO\020\003*R\n\017MTT_GAME_STATUS\022\026\n\022MTT_GA" +
+      "ME_NOT_START\020\001\022\022\n\016MTT_GAME_START\020\002\022\023\n\017MT" +
+      "T_GAME_FINISH\020\003*c\n\016CMS_BONUS_TYPE\022\031\n\025CMS" +
+      "_BONUS_TYPE_NORMAL\020\001\022\034\n\030CMS_BONUS_TYPE_S" +
+      "ATELLITE\020\002\022\030\n\024CMS_BONUS_TYPE_FIXED\020\003*u\n\022",
+      "CMS_FIX_BONUS_TYPE\022\035\n\031CMS_FIX_BONUS_TYPE" +
+      "_OBJECT\020\001\022\035\n\031CMS_FIX_BONUS_TYPE_TICKET\020\002" +
+      "\022!\n\035CMS_FIX_BONUS_TYPE_POPULARITY\020\003*Y\n\016C" +
+      "MS_LIMIT_TYPE\022\026\n\022CMS_LIMIT_TYPE_ALL\020\001\022\027\n" +
+      "\023CMS_LIMIT_TYPE_CLUB\020\002\022\026\n\022CMS_LIMIT_TYPE" +
+      "_CMS\020\003*\322\001\n\032CMS_MTT_BUYIN_CONTROL_TYPE\022,\n" +
+      "(CMS_MTT_BUYIN_CONTROL_TYPE_SIGNUP_ACCEP" +
+      "T\020\001\022*\n&CMS_MTT_BUYIN_CONTROL_TYPE_SIGNUP" +
+      "_DENY\020\002\022-\n)CMS_MTT_BUYIN_CONTROL_TYPE_RE" +
+      "ENTRY_ACCEPT\020\003\022+\n\'CMS_MTT_BUYIN_CONTROL_",
+      "TYPE_REENTRY_DENY\020\004B4\n\025com.texaspoker.mo" +
+      "mentB\030TexasPokerCMSCommonDubbo\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -31753,7 +31863,7 @@ public final class TexasPokerCMSCommonDubbo {
     internal_static_texaspoker_CMSClubInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CMSClubInfo_descriptor,
-        new java.lang.String[] { "LClubID", "StCreateUserInfo", "SClubName", "SClubLocation", "SSmallAlbums", "SBigAlbums", "LFund", "SSmallIcon", "SBigIcon", "SDesc", "BClubMsgMute", "BClubMsgVibrate", "BVerify", "IClubLevel", "IClubExperience", "LCreateTime", "IMaxMembers", "ICurMembers", "LClubScore", "IManagerCreate", "IMaxManageMembers", "ICurManageMembers", "IClubBuyLevel", "LBuyLevelLimitTime", "IClubChangeExp", "LDiamond", "LCreditLeagueID", "DCreditBalance", "DCreditIssued", "DInsuranceShareNum", "LLimitBuyIn", "LLimitLose", "DCrbClubShareNum", "DCrbLeagueShareNum", "ICreditStatus", "LPotBackRate", "LReferLimitLose", });
+        new java.lang.String[] { "LClubID", "StCreateUserInfo", "SClubName", "SClubLocation", "SSmallAlbums", "SBigAlbums", "LFund", "SSmallIcon", "SBigIcon", "SDesc", "BClubMsgMute", "BClubMsgVibrate", "BVerify", "IClubLevel", "IClubExperience", "LCreateTime", "IMaxMembers", "ICurMembers", "LClubScore", "IManagerCreate", "IMaxManageMembers", "ICurManageMembers", "IClubBuyLevel", "LBuyLevelLimitTime", "IClubChangeExp", "LDiamond", "LCreditLeagueID", "DCreditBalance", "DCreditIssued", "DInsuranceShareNum", "LLimitBuyIn", "LLimitLose", "DCrbClubShareNum", "DCrbLeagueShareNum", "ICreditStatus", "LPotBackRate", "LReferLimitLose", "BOpenVoiceLimt", });
     internal_static_texaspoker_CMSClubUserInfo_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_texaspoker_CMSClubUserInfo_fieldAccessorTable = new
