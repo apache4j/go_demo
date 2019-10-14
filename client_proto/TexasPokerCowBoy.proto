@@ -121,6 +121,17 @@ message CowBoyHandResultInfo{
     repeated HAND_CARD_TYPE eHandCardType = 4;                          // 手牌类型  
 }
 
+//路图--小路结果的每一列
+message CowBoyRoldMapSmallRoldList{
+    repeated int32 colour = 1;      //颜色，数量代表多少个点
+}
+
+//路图--大路结果的每一列
+message CowBoyRoldMapBigRoldList{
+    repeated WIN_STATE vWIN_STATE = 1;   //获胜状态
+}
+
+
 // 牛仔(CowBoy)玩家数据
 message CowBoyUserGameInfoNet {
     required UserBaseInfoNet stUserBaseInfoNet = 1;                     // 玩家基本信息

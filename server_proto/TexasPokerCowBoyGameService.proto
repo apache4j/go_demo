@@ -279,8 +279,10 @@ message GetCowBoyRoadMapResponse{
     repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 3;        // 每手胜负,用于展示大路和连珠图
     optional CowBoyBetPositionStatistics stCowBoyBetPositionStatistics = 4;//命中区域统计
     optional CowBoyCensus stCowBoyCensus = 5;                       // 统计模块需要的数据
-    repeated int32 vColour = 6;                                     //小路结果
+    repeated CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 6;    // 小路结果
+    repeated CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 7;        // 大路结果
 }
+
 
 // 依据牌局ID查询牌局赔付总额
 message GetTotalReturnsByRoomIdsRequest{
