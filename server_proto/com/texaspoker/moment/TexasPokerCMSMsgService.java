@@ -1392,7 +1392,24 @@ public final class TexasPokerCMSMsgService {
     long getUuid();
 
     /**
-     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+     * <code>optional int32 iType = 2;</code>
+     *
+     * <pre>
+     * 0 非推荐牌局 1推荐牌局
+     * </pre>
+     */
+    boolean hasIType();
+    /**
+     * <code>optional int32 iType = 2;</code>
+     *
+     * <pre>
+     * 0 非推荐牌局 1推荐牌局
+     * </pre>
+     */
+    int getIType();
+
+    /**
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
      *
      * <pre>
      *非推荐牌局
@@ -1401,7 +1418,7 @@ public final class TexasPokerCMSMsgService {
     java.util.List<com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom> 
         getVNoRecommendGameRoomList();
     /**
-     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
      *
      * <pre>
      *非推荐牌局
@@ -1409,7 +1426,7 @@ public final class TexasPokerCMSMsgService {
      */
     com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom getVNoRecommendGameRoom(int index);
     /**
-     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
      *
      * <pre>
      *非推荐牌局
@@ -1417,7 +1434,7 @@ public final class TexasPokerCMSMsgService {
      */
     int getVNoRecommendGameRoomCount();
     /**
-     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
      *
      * <pre>
      *非推荐牌局
@@ -1426,7 +1443,7 @@ public final class TexasPokerCMSMsgService {
     java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoomOrBuilder> 
         getVNoRecommendGameRoomOrBuilderList();
     /**
-     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
      *
      * <pre>
      *非推荐牌局
@@ -1436,7 +1453,7 @@ public final class TexasPokerCMSMsgService {
         int index);
 
     /**
-     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
      *
      * <pre>
      *推荐牌局
@@ -1445,7 +1462,7 @@ public final class TexasPokerCMSMsgService {
     java.util.List<com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom> 
         getVtRecommendGameRoomList();
     /**
-     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
      *
      * <pre>
      *推荐牌局
@@ -1453,7 +1470,7 @@ public final class TexasPokerCMSMsgService {
      */
     com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom getVtRecommendGameRoom(int index);
     /**
-     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
      *
      * <pre>
      *推荐牌局
@@ -1461,7 +1478,7 @@ public final class TexasPokerCMSMsgService {
      */
     int getVtRecommendGameRoomCount();
     /**
-     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
      *
      * <pre>
      *推荐牌局
@@ -1470,7 +1487,7 @@ public final class TexasPokerCMSMsgService {
     java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.RecommendGameRoomOrBuilder> 
         getVtRecommendGameRoomOrBuilderList();
     /**
-     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
      *
      * <pre>
      *推荐牌局
@@ -1536,18 +1553,23 @@ public final class TexasPokerCMSMsgService {
               uuid_ = input.readInt64();
               break;
             }
-            case 18: {
-              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-                vNoRecommendGameRoom_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom>();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              vNoRecommendGameRoom_.add(input.readMessage(com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.PARSER, extensionRegistry));
+            case 16: {
+              bitField0_ |= 0x00000002;
+              iType_ = input.readInt32();
               break;
             }
             case 26: {
               if (!((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
-                vtRecommendGameRoom_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom>();
+                vNoRecommendGameRoom_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom>();
                 mutable_bitField0_ |= 0x00000004;
+              }
+              vNoRecommendGameRoom_.add(input.readMessage(com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.PARSER, extensionRegistry));
+              break;
+            }
+            case 34: {
+              if (!((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+                vtRecommendGameRoom_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom>();
+                mutable_bitField0_ |= 0x00000008;
               }
               vtRecommendGameRoom_.add(input.readMessage(com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.PARSER, extensionRegistry));
               break;
@@ -1560,10 +1582,10 @@ public final class TexasPokerCMSMsgService {
         throw new com.google.protobuf.InvalidProtocolBufferException(
             e.getMessage()).setUnfinishedMessage(this);
       } finally {
-        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+        if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
           vNoRecommendGameRoom_ = java.util.Collections.unmodifiableList(vNoRecommendGameRoom_);
         }
-        if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+        if (((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
           vtRecommendGameRoom_ = java.util.Collections.unmodifiableList(vtRecommendGameRoom_);
         }
         this.unknownFields = unknownFields.build();
@@ -1613,10 +1635,33 @@ public final class TexasPokerCMSMsgService {
       return uuid_;
     }
 
-    public static final int VNORECOMMENDGAMEROOM_FIELD_NUMBER = 2;
+    public static final int ITYPE_FIELD_NUMBER = 2;
+    private int iType_;
+    /**
+     * <code>optional int32 iType = 2;</code>
+     *
+     * <pre>
+     * 0 非推荐牌局 1推荐牌局
+     * </pre>
+     */
+    public boolean hasIType() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int32 iType = 2;</code>
+     *
+     * <pre>
+     * 0 非推荐牌局 1推荐牌局
+     * </pre>
+     */
+    public int getIType() {
+      return iType_;
+    }
+
+    public static final int VNORECOMMENDGAMEROOM_FIELD_NUMBER = 3;
     private java.util.List<com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom> vNoRecommendGameRoom_;
     /**
-     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
      *
      * <pre>
      *非推荐牌局
@@ -1626,7 +1671,7 @@ public final class TexasPokerCMSMsgService {
       return vNoRecommendGameRoom_;
     }
     /**
-     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
      *
      * <pre>
      *非推荐牌局
@@ -1637,7 +1682,7 @@ public final class TexasPokerCMSMsgService {
       return vNoRecommendGameRoom_;
     }
     /**
-     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
      *
      * <pre>
      *非推荐牌局
@@ -1647,7 +1692,7 @@ public final class TexasPokerCMSMsgService {
       return vNoRecommendGameRoom_.size();
     }
     /**
-     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
      *
      * <pre>
      *非推荐牌局
@@ -1657,7 +1702,7 @@ public final class TexasPokerCMSMsgService {
       return vNoRecommendGameRoom_.get(index);
     }
     /**
-     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+     * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
      *
      * <pre>
      *非推荐牌局
@@ -1668,10 +1713,10 @@ public final class TexasPokerCMSMsgService {
       return vNoRecommendGameRoom_.get(index);
     }
 
-    public static final int VTRECOMMENDGAMEROOM_FIELD_NUMBER = 3;
+    public static final int VTRECOMMENDGAMEROOM_FIELD_NUMBER = 4;
     private java.util.List<com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom> vtRecommendGameRoom_;
     /**
-     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
      *
      * <pre>
      *推荐牌局
@@ -1681,7 +1726,7 @@ public final class TexasPokerCMSMsgService {
       return vtRecommendGameRoom_;
     }
     /**
-     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
      *
      * <pre>
      *推荐牌局
@@ -1692,7 +1737,7 @@ public final class TexasPokerCMSMsgService {
       return vtRecommendGameRoom_;
     }
     /**
-     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
      *
      * <pre>
      *推荐牌局
@@ -1702,7 +1747,7 @@ public final class TexasPokerCMSMsgService {
       return vtRecommendGameRoom_.size();
     }
     /**
-     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
      *
      * <pre>
      *推荐牌局
@@ -1712,7 +1757,7 @@ public final class TexasPokerCMSMsgService {
       return vtRecommendGameRoom_.get(index);
     }
     /**
-     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+     * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
      *
      * <pre>
      *推荐牌局
@@ -1725,6 +1770,7 @@ public final class TexasPokerCMSMsgService {
 
     private void initFields() {
       uuid_ = 0L;
+      iType_ = 0;
       vNoRecommendGameRoom_ = java.util.Collections.emptyList();
       vtRecommendGameRoom_ = java.util.Collections.emptyList();
     }
@@ -1748,11 +1794,14 @@ public final class TexasPokerCMSMsgService {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeInt64(1, uuid_);
       }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, iType_);
+      }
       for (int i = 0; i < vNoRecommendGameRoom_.size(); i++) {
-        output.writeMessage(2, vNoRecommendGameRoom_.get(i));
+        output.writeMessage(3, vNoRecommendGameRoom_.get(i));
       }
       for (int i = 0; i < vtRecommendGameRoom_.size(); i++) {
-        output.writeMessage(3, vtRecommendGameRoom_.get(i));
+        output.writeMessage(4, vtRecommendGameRoom_.get(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -1767,13 +1816,17 @@ public final class TexasPokerCMSMsgService {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(1, uuid_);
       }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, iType_);
+      }
       for (int i = 0; i < vNoRecommendGameRoom_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(2, vNoRecommendGameRoom_.get(i));
+          .computeMessageSize(3, vNoRecommendGameRoom_.get(i));
       }
       for (int i = 0; i < vtRecommendGameRoom_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(3, vtRecommendGameRoom_.get(i));
+          .computeMessageSize(4, vtRecommendGameRoom_.get(i));
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -1896,15 +1949,17 @@ public final class TexasPokerCMSMsgService {
         super.clear();
         uuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000001);
+        iType_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
         if (vNoRecommendGameRoomBuilder_ == null) {
           vNoRecommendGameRoom_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000002);
+          bitField0_ = (bitField0_ & ~0x00000004);
         } else {
           vNoRecommendGameRoomBuilder_.clear();
         }
         if (vtRecommendGameRoomBuilder_ == null) {
           vtRecommendGameRoom_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000004);
+          bitField0_ = (bitField0_ & ~0x00000008);
         } else {
           vtRecommendGameRoomBuilder_.clear();
         }
@@ -1940,19 +1995,23 @@ public final class TexasPokerCMSMsgService {
           to_bitField0_ |= 0x00000001;
         }
         result.uuid_ = uuid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.iType_ = iType_;
         if (vNoRecommendGameRoomBuilder_ == null) {
-          if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          if (((bitField0_ & 0x00000004) == 0x00000004)) {
             vNoRecommendGameRoom_ = java.util.Collections.unmodifiableList(vNoRecommendGameRoom_);
-            bitField0_ = (bitField0_ & ~0x00000002);
+            bitField0_ = (bitField0_ & ~0x00000004);
           }
           result.vNoRecommendGameRoom_ = vNoRecommendGameRoom_;
         } else {
           result.vNoRecommendGameRoom_ = vNoRecommendGameRoomBuilder_.build();
         }
         if (vtRecommendGameRoomBuilder_ == null) {
-          if (((bitField0_ & 0x00000004) == 0x00000004)) {
+          if (((bitField0_ & 0x00000008) == 0x00000008)) {
             vtRecommendGameRoom_ = java.util.Collections.unmodifiableList(vtRecommendGameRoom_);
-            bitField0_ = (bitField0_ & ~0x00000004);
+            bitField0_ = (bitField0_ & ~0x00000008);
           }
           result.vtRecommendGameRoom_ = vtRecommendGameRoom_;
         } else {
@@ -1977,11 +2036,14 @@ public final class TexasPokerCMSMsgService {
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
+        if (other.hasIType()) {
+          setIType(other.getIType());
+        }
         if (vNoRecommendGameRoomBuilder_ == null) {
           if (!other.vNoRecommendGameRoom_.isEmpty()) {
             if (vNoRecommendGameRoom_.isEmpty()) {
               vNoRecommendGameRoom_ = other.vNoRecommendGameRoom_;
-              bitField0_ = (bitField0_ & ~0x00000002);
+              bitField0_ = (bitField0_ & ~0x00000004);
             } else {
               ensureVNoRecommendGameRoomIsMutable();
               vNoRecommendGameRoom_.addAll(other.vNoRecommendGameRoom_);
@@ -1994,7 +2056,7 @@ public final class TexasPokerCMSMsgService {
               vNoRecommendGameRoomBuilder_.dispose();
               vNoRecommendGameRoomBuilder_ = null;
               vNoRecommendGameRoom_ = other.vNoRecommendGameRoom_;
-              bitField0_ = (bitField0_ & ~0x00000002);
+              bitField0_ = (bitField0_ & ~0x00000004);
               vNoRecommendGameRoomBuilder_ = 
                 com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
                    getVNoRecommendGameRoomFieldBuilder() : null;
@@ -2007,7 +2069,7 @@ public final class TexasPokerCMSMsgService {
           if (!other.vtRecommendGameRoom_.isEmpty()) {
             if (vtRecommendGameRoom_.isEmpty()) {
               vtRecommendGameRoom_ = other.vtRecommendGameRoom_;
-              bitField0_ = (bitField0_ & ~0x00000004);
+              bitField0_ = (bitField0_ & ~0x00000008);
             } else {
               ensureVtRecommendGameRoomIsMutable();
               vtRecommendGameRoom_.addAll(other.vtRecommendGameRoom_);
@@ -2020,7 +2082,7 @@ public final class TexasPokerCMSMsgService {
               vtRecommendGameRoomBuilder_.dispose();
               vtRecommendGameRoomBuilder_ = null;
               vtRecommendGameRoom_ = other.vtRecommendGameRoom_;
-              bitField0_ = (bitField0_ & ~0x00000004);
+              bitField0_ = (bitField0_ & ~0x00000008);
               vtRecommendGameRoomBuilder_ = 
                 com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
                    getVtRecommendGameRoomFieldBuilder() : null;
@@ -2092,12 +2154,60 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
 
+      private int iType_ ;
+      /**
+       * <code>optional int32 iType = 2;</code>
+       *
+       * <pre>
+       * 0 非推荐牌局 1推荐牌局
+       * </pre>
+       */
+      public boolean hasIType() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int32 iType = 2;</code>
+       *
+       * <pre>
+       * 0 非推荐牌局 1推荐牌局
+       * </pre>
+       */
+      public int getIType() {
+        return iType_;
+      }
+      /**
+       * <code>optional int32 iType = 2;</code>
+       *
+       * <pre>
+       * 0 非推荐牌局 1推荐牌局
+       * </pre>
+       */
+      public Builder setIType(int value) {
+        bitField0_ |= 0x00000002;
+        iType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iType = 2;</code>
+       *
+       * <pre>
+       * 0 非推荐牌局 1推荐牌局
+       * </pre>
+       */
+      public Builder clearIType() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        iType_ = 0;
+        onChanged();
+        return this;
+      }
+
       private java.util.List<com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom> vNoRecommendGameRoom_ =
         java.util.Collections.emptyList();
       private void ensureVNoRecommendGameRoomIsMutable() {
-        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
+        if (!((bitField0_ & 0x00000004) == 0x00000004)) {
           vNoRecommendGameRoom_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom>(vNoRecommendGameRoom_);
-          bitField0_ |= 0x00000002;
+          bitField0_ |= 0x00000004;
          }
       }
 
@@ -2105,7 +2215,7 @@ public final class TexasPokerCMSMsgService {
           com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.Builder, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoomOrBuilder> vNoRecommendGameRoomBuilder_;
 
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2119,7 +2229,7 @@ public final class TexasPokerCMSMsgService {
         }
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2133,7 +2243,7 @@ public final class TexasPokerCMSMsgService {
         }
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2147,7 +2257,7 @@ public final class TexasPokerCMSMsgService {
         }
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2168,7 +2278,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2186,7 +2296,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2206,7 +2316,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2227,7 +2337,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2245,7 +2355,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2263,7 +2373,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2282,7 +2392,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2291,7 +2401,7 @@ public final class TexasPokerCMSMsgService {
       public Builder clearVNoRecommendGameRoom() {
         if (vNoRecommendGameRoomBuilder_ == null) {
           vNoRecommendGameRoom_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000002);
+          bitField0_ = (bitField0_ & ~0x00000004);
           onChanged();
         } else {
           vNoRecommendGameRoomBuilder_.clear();
@@ -2299,7 +2409,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2316,7 +2426,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2327,7 +2437,7 @@ public final class TexasPokerCMSMsgService {
         return getVNoRecommendGameRoomFieldBuilder().getBuilder(index);
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2341,7 +2451,7 @@ public final class TexasPokerCMSMsgService {
         }
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2356,7 +2466,7 @@ public final class TexasPokerCMSMsgService {
         }
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2367,7 +2477,7 @@ public final class TexasPokerCMSMsgService {
             com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.getDefaultInstance());
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2379,7 +2489,7 @@ public final class TexasPokerCMSMsgService {
             index, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.getDefaultInstance());
       }
       /**
-       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 2;</code>
+       * <code>repeated .texaspoker.UnRecommendGameRoom vNoRecommendGameRoom = 3;</code>
        *
        * <pre>
        *非推荐牌局
@@ -2396,7 +2506,7 @@ public final class TexasPokerCMSMsgService {
           vNoRecommendGameRoomBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
               com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoom.Builder, com.texaspoker.moment.TexasPokerCommon.UnRecommendGameRoomOrBuilder>(
                   vNoRecommendGameRoom_,
-                  ((bitField0_ & 0x00000002) == 0x00000002),
+                  ((bitField0_ & 0x00000004) == 0x00000004),
                   getParentForChildren(),
                   isClean());
           vNoRecommendGameRoom_ = null;
@@ -2407,9 +2517,9 @@ public final class TexasPokerCMSMsgService {
       private java.util.List<com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom> vtRecommendGameRoom_ =
         java.util.Collections.emptyList();
       private void ensureVtRecommendGameRoomIsMutable() {
-        if (!((bitField0_ & 0x00000004) == 0x00000004)) {
+        if (!((bitField0_ & 0x00000008) == 0x00000008)) {
           vtRecommendGameRoom_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom>(vtRecommendGameRoom_);
-          bitField0_ |= 0x00000004;
+          bitField0_ |= 0x00000008;
          }
       }
 
@@ -2417,7 +2527,7 @@ public final class TexasPokerCMSMsgService {
           com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.Builder, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoomOrBuilder> vtRecommendGameRoomBuilder_;
 
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2431,7 +2541,7 @@ public final class TexasPokerCMSMsgService {
         }
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2445,7 +2555,7 @@ public final class TexasPokerCMSMsgService {
         }
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2459,7 +2569,7 @@ public final class TexasPokerCMSMsgService {
         }
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2480,7 +2590,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2498,7 +2608,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2518,7 +2628,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2539,7 +2649,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2557,7 +2667,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2575,7 +2685,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2594,7 +2704,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2603,7 +2713,7 @@ public final class TexasPokerCMSMsgService {
       public Builder clearVtRecommendGameRoom() {
         if (vtRecommendGameRoomBuilder_ == null) {
           vtRecommendGameRoom_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000004);
+          bitField0_ = (bitField0_ & ~0x00000008);
           onChanged();
         } else {
           vtRecommendGameRoomBuilder_.clear();
@@ -2611,7 +2721,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2628,7 +2738,7 @@ public final class TexasPokerCMSMsgService {
         return this;
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2639,7 +2749,7 @@ public final class TexasPokerCMSMsgService {
         return getVtRecommendGameRoomFieldBuilder().getBuilder(index);
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2653,7 +2763,7 @@ public final class TexasPokerCMSMsgService {
         }
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2668,7 +2778,7 @@ public final class TexasPokerCMSMsgService {
         }
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2679,7 +2789,7 @@ public final class TexasPokerCMSMsgService {
             com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.getDefaultInstance());
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2691,7 +2801,7 @@ public final class TexasPokerCMSMsgService {
             index, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.getDefaultInstance());
       }
       /**
-       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 3;</code>
+       * <code>repeated .texaspoker.RecommendGameRoom vtRecommendGameRoom = 4;</code>
        *
        * <pre>
        *推荐牌局
@@ -2708,7 +2818,7 @@ public final class TexasPokerCMSMsgService {
           vtRecommendGameRoomBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
               com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoom.Builder, com.texaspoker.moment.TexasPokerCommon.RecommendGameRoomOrBuilder>(
                   vtRecommendGameRoom_,
-                  ((bitField0_ & 0x00000004) == 0x00000004),
+                  ((bitField0_ & 0x00000008) == 0x00000008),
                   getParentForChildren(),
                   isClean());
           vtRecommendGameRoom_ = null;
@@ -3504,19 +3614,19 @@ public final class TexasPokerCMSMsgService {
       "ageType\030\003 \001(\0162!.texaspoker.SERVICE_LANGU" +
       "AGE_TYPE\022\016\n\006lMsgId\030\004 \002(\003\">\n\030SendGameMsgT" +
       "oAllResponse\022\022\n\niErrorCode\030\001 \002(\005\022\016\n\006lMsg" +
-      "Id\030\002 \001(\003\"\243\001\n\030SetGameRoomFilterRequest\022\014\n" +
-      "\004uuid\030\001 \002(\003\022=\n\024vNoRecommendGameRoom\030\002 \003(",
-      "\0132\037.texaspoker.UnRecommendGameRoom\022:\n\023vt" +
-      "RecommendGameRoom\030\003 \003(\0132\035.texaspoker.Rec" +
-      "ommendGameRoom\"/\n\031SetGameRoomFilterRespo" +
-      "nse\022\022\n\niErrorCode\030\001 \002(\0052\327\001\n\rCMSMsgServic" +
-      "e\022]\n\020sendGameMsgToAll\022#.texaspoker.SendG" +
-      "ameMsgToAllRequest\032$.texaspoker.SendGame" +
-      "MsgToAllResponse\022g\n\030setGameRoomFilterReq" +
-      "uest\022$.texaspoker.SetGameRoomFilterReque" +
-      "st\032%.texaspoker.SetGameRoomFilterRespons" +
-      "eB3\n\025com.texaspoker.momentB\027TexasPokerCM",
-      "SMsgService\210\001\001"
+      "Id\030\002 \001(\003\"\262\001\n\030SetGameRoomFilterRequest\022\014\n" +
+      "\004uuid\030\001 \002(\003\022\r\n\005iType\030\002 \001(\005\022=\n\024vNoRecomme",
+      "ndGameRoom\030\003 \003(\0132\037.texaspoker.UnRecommen" +
+      "dGameRoom\022:\n\023vtRecommendGameRoom\030\004 \003(\0132\035" +
+      ".texaspoker.RecommendGameRoom\"/\n\031SetGame" +
+      "RoomFilterResponse\022\022\n\niErrorCode\030\001 \002(\0052\327" +
+      "\001\n\rCMSMsgService\022]\n\020sendGameMsgToAll\022#.t" +
+      "exaspoker.SendGameMsgToAllRequest\032$.texa" +
+      "spoker.SendGameMsgToAllResponse\022g\n\030setGa" +
+      "meRoomFilterRequest\022$.texaspoker.SetGame" +
+      "RoomFilterRequest\032%.texaspoker.SetGameRo" +
+      "omFilterResponseB3\n\025com.texaspoker.momen",
+      "tB\027TexasPokerCMSMsgService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -3549,7 +3659,7 @@ public final class TexasPokerCMSMsgService {
     internal_static_texaspoker_SetGameRoomFilterRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetGameRoomFilterRequest_descriptor,
-        new java.lang.String[] { "Uuid", "VNoRecommendGameRoom", "VtRecommendGameRoom", });
+        new java.lang.String[] { "Uuid", "IType", "VNoRecommendGameRoom", "VtRecommendGameRoom", });
     internal_static_texaspoker_SetGameRoomFilterResponse_descriptor =
       getDescriptor().getMessageTypes().get(3);
     internal_static_texaspoker_SetGameRoomFilterResponse_fieldAccessorTable = new
