@@ -23,8 +23,9 @@ message SendGameMsgToAllResponse{
 
 message SetGameRoomFilterRequest{
 	required int64 uuid =1 ;
-	repeated UnRecommendGameRoom vNoRecommendGameRoom = 2;    //非推荐牌局
-    repeated RecommendGameRoom vtRecommendGameRoom = 3;        //推荐牌局
+	optional int32 iType = 2; 								 // 0 非推荐牌局 1推荐牌局
+	repeated UnRecommendGameRoom vNoRecommendGameRoom = 3;    //非推荐牌局
+    repeated RecommendGameRoom vtRecommendGameRoom = 4;        //推荐牌局
 }
 
 
