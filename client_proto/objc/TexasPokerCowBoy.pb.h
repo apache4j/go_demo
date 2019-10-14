@@ -492,6 +492,8 @@
 @class GameResultInfoBuilder;
 @class GameRoomBaseInfo;
 @class GameRoomBaseInfoBuilder;
+@class GameRoomFilterSetting;
+@class GameRoomFilterSettingBuilder;
 @class GameRoomInfo;
 @class GameRoomInfoBuilder;
 @class GameRoomPushMsg;
@@ -588,6 +590,8 @@
 @class QuickGameRoomPushMsgBuilder;
 @class RaiseShortcutsOptions;
 @class RaiseShortcutsOptionsBuilder;
+@class RecommendGameRoom;
+@class RecommendGameRoomBuilder;
 @class RecommendUserInfo;
 @class RecommendUserInfoBuilder;
 @class SCAddChatRoomUserRsp;
@@ -1006,6 +1010,8 @@
 @class SystemPushMsgBuilder;
 @class TicketInfo;
 @class TicketInfoBuilder;
+@class UnRecommendGameRoom;
+@class UnRecommendGameRoomBuilder;
 @class UploadUserInfoNet;
 @class UploadUserInfoNetBuilder;
 @class UseItemPushMsg;

@@ -450,6 +450,25 @@ BOOL POKER_PATTERN_TYPEIsValidValue(POKER_PATTERN_TYPE value) {
       return NO;
   }
 }
+BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value) {
+  switch (value) {
+    case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeTexas:
+    case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeCowBoy:
+    case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeShortCard:
+    case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeOmaha:
+    case GAME_ROOM_FILTER_TYPEGameRoomFilterTypePofc:
+    case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeCrb:
+    case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeSng:
+    case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeAof:
+    case GAME_ROOM_FILTER_TYPEGameRoomFilterTypePlo5:
+    case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeMustBet:
+    case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeBull:
+    case GAME_ROOM_FILTER_TYPEGameRoomFilterTypeVoice:
+      return YES;
+    default:
+      return NO;
+  }
+}
 @interface BannerInfo ()
 @property (strong) NSString* sImageUrl;
 @property (strong) NSString* sTargetUrl;
@@ -31088,6 +31107,964 @@ static BullGameRoomSetting* defaultBullGameRoomSettingInstance = nil;
 }
 - (BullGameRoomSettingBuilder *)clearVDurations {
   result.vDurationsArray = nil;
+  return self;
+}
+@end
+
+@interface GameRoomFilterSetting ()
+@property (strong) NSMutableArray * vNoRecommendGameRoomArray;
+@property (strong) NSMutableArray * vtRecommendGameRoomArray;
+@end
+
+@implementation GameRoomFilterSetting
+
+@synthesize vNoRecommendGameRoomArray;
+@dynamic vNoRecommendGameRoom;
+@synthesize vtRecommendGameRoomArray;
+@dynamic vtRecommendGameRoom;
+- (id) init {
+  if ((self = [super init])) {
+  }
+  return self;
+}
+static GameRoomFilterSetting* defaultGameRoomFilterSettingInstance = nil;
++ (void) initialize {
+  if (self == [GameRoomFilterSetting class]) {
+    defaultGameRoomFilterSettingInstance = [[GameRoomFilterSetting alloc] init];
+  }
+}
++ (GameRoomFilterSetting*) defaultInstance {
+  return defaultGameRoomFilterSettingInstance;
+}
+- (GameRoomFilterSetting*) defaultInstance {
+  return defaultGameRoomFilterSettingInstance;
+}
+- (NSArray *)vNoRecommendGameRoom {
+  return vNoRecommendGameRoomArray;
+}
+- (UnRecommendGameRoom*)vNoRecommendGameRoomAtIndex:(NSUInteger)index {
+  return [vNoRecommendGameRoomArray objectAtIndex:index];
+}
+- (NSArray *)vtRecommendGameRoom {
+  return vtRecommendGameRoomArray;
+}
+- (RecommendGameRoom*)vtRecommendGameRoomAtIndex:(NSUInteger)index {
+  return [vtRecommendGameRoomArray objectAtIndex:index];
+}
+- (BOOL) isInitialized {
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  [self.vNoRecommendGameRoomArray enumerateObjectsUsingBlock:^(UnRecommendGameRoom *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:1 value:element];
+  }];
+  [self.vtRecommendGameRoomArray enumerateObjectsUsingBlock:^(RecommendGameRoom *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:2 value:element];
+  }];
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  [self.vNoRecommendGameRoomArray enumerateObjectsUsingBlock:^(UnRecommendGameRoom *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(1, element);
+  }];
+  [self.vtRecommendGameRoomArray enumerateObjectsUsingBlock:^(RecommendGameRoom *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(2, element);
+  }];
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (GameRoomFilterSetting*) parseFromData:(NSData*) data {
+  return (GameRoomFilterSetting*)[[[GameRoomFilterSetting builder] mergeFromData:data] build];
+}
++ (GameRoomFilterSetting*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (GameRoomFilterSetting*)[[[GameRoomFilterSetting builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (GameRoomFilterSetting*) parseFromInputStream:(NSInputStream*) input {
+  return (GameRoomFilterSetting*)[[[GameRoomFilterSetting builder] mergeFromInputStream:input] build];
+}
++ (GameRoomFilterSetting*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (GameRoomFilterSetting*)[[[GameRoomFilterSetting builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (GameRoomFilterSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (GameRoomFilterSetting*)[[[GameRoomFilterSetting builder] mergeFromCodedInputStream:input] build];
+}
++ (GameRoomFilterSetting*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (GameRoomFilterSetting*)[[[GameRoomFilterSetting builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (GameRoomFilterSettingBuilder*) builder {
+  return [[GameRoomFilterSettingBuilder alloc] init];
+}
++ (GameRoomFilterSettingBuilder*) builderWithPrototype:(GameRoomFilterSetting*) prototype {
+  return [[GameRoomFilterSetting builder] mergeFrom:prototype];
+}
+- (GameRoomFilterSettingBuilder*) builder {
+  return [GameRoomFilterSetting builder];
+}
+- (GameRoomFilterSettingBuilder*) toBuilder {
+  return [GameRoomFilterSetting builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  [self.vNoRecommendGameRoomArray enumerateObjectsUsingBlock:^(UnRecommendGameRoom *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vNoRecommendGameRoom"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
+  [self.vtRecommendGameRoomArray enumerateObjectsUsingBlock:^(RecommendGameRoom *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vtRecommendGameRoom"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[GameRoomFilterSetting class]]) {
+    return NO;
+  }
+  GameRoomFilterSetting *otherMessage = other;
+  return
+      [self.vNoRecommendGameRoomArray isEqualToArray:otherMessage.vNoRecommendGameRoomArray] &&
+      [self.vtRecommendGameRoomArray isEqualToArray:otherMessage.vtRecommendGameRoomArray] &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  [self.vNoRecommendGameRoomArray enumerateObjectsUsingBlock:^(UnRecommendGameRoom *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  [self.vtRecommendGameRoomArray enumerateObjectsUsingBlock:^(RecommendGameRoom *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface GameRoomFilterSettingBuilder()
+@property (strong) GameRoomFilterSetting* result;
+@end
+
+@implementation GameRoomFilterSettingBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[GameRoomFilterSetting alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (GameRoomFilterSettingBuilder*) clear {
+  self.result = [[GameRoomFilterSetting alloc] init];
+  return self;
+}
+- (GameRoomFilterSettingBuilder*) clone {
+  return [GameRoomFilterSetting builderWithPrototype:result];
+}
+- (GameRoomFilterSetting*) defaultInstance {
+  return [GameRoomFilterSetting defaultInstance];
+}
+- (GameRoomFilterSetting*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (GameRoomFilterSetting*) buildPartial {
+  GameRoomFilterSetting* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (GameRoomFilterSettingBuilder*) mergeFrom:(GameRoomFilterSetting*) other {
+  if (other == [GameRoomFilterSetting defaultInstance]) {
+    return self;
+  }
+  if (other.vNoRecommendGameRoomArray.count > 0) {
+    if (result.vNoRecommendGameRoomArray == nil) {
+      result.vNoRecommendGameRoomArray = [[NSMutableArray alloc] initWithArray:other.vNoRecommendGameRoomArray];
+    } else {
+      [result.vNoRecommendGameRoomArray addObjectsFromArray:other.vNoRecommendGameRoomArray];
+    }
+  }
+  if (other.vtRecommendGameRoomArray.count > 0) {
+    if (result.vtRecommendGameRoomArray == nil) {
+      result.vtRecommendGameRoomArray = [[NSMutableArray alloc] initWithArray:other.vtRecommendGameRoomArray];
+    } else {
+      [result.vtRecommendGameRoomArray addObjectsFromArray:other.vtRecommendGameRoomArray];
+    }
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (GameRoomFilterSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (GameRoomFilterSettingBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 10: {
+        UnRecommendGameRoomBuilder* subBuilder = [UnRecommendGameRoom builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVNoRecommendGameRoom:[subBuilder buildPartial]];
+        break;
+      }
+      case 18: {
+        RecommendGameRoomBuilder* subBuilder = [RecommendGameRoom builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVtRecommendGameRoom:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (NSMutableArray *)vNoRecommendGameRoom {
+  return result.vNoRecommendGameRoomArray;
+}
+- (UnRecommendGameRoom*)vNoRecommendGameRoomAtIndex:(NSUInteger)index {
+  return [result vNoRecommendGameRoomAtIndex:index];
+}
+- (GameRoomFilterSettingBuilder *)addVNoRecommendGameRoom:(UnRecommendGameRoom*)value {
+  if (result.vNoRecommendGameRoomArray == nil) {
+    result.vNoRecommendGameRoomArray = [[NSMutableArray alloc]init];
+  }
+  [result.vNoRecommendGameRoomArray addObject:value];
+  return self;
+}
+- (GameRoomFilterSettingBuilder *)setVNoRecommendGameRoomArray:(NSArray *)array {
+  result.vNoRecommendGameRoomArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (GameRoomFilterSettingBuilder *)clearVNoRecommendGameRoom {
+  result.vNoRecommendGameRoomArray = nil;
+  return self;
+}
+- (NSMutableArray *)vtRecommendGameRoom {
+  return result.vtRecommendGameRoomArray;
+}
+- (RecommendGameRoom*)vtRecommendGameRoomAtIndex:(NSUInteger)index {
+  return [result vtRecommendGameRoomAtIndex:index];
+}
+- (GameRoomFilterSettingBuilder *)addVtRecommendGameRoom:(RecommendGameRoom*)value {
+  if (result.vtRecommendGameRoomArray == nil) {
+    result.vtRecommendGameRoomArray = [[NSMutableArray alloc]init];
+  }
+  [result.vtRecommendGameRoomArray addObject:value];
+  return self;
+}
+- (GameRoomFilterSettingBuilder *)setVtRecommendGameRoomArray:(NSArray *)array {
+  result.vtRecommendGameRoomArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (GameRoomFilterSettingBuilder *)clearVtRecommendGameRoom {
+  result.vtRecommendGameRoomArray = nil;
+  return self;
+}
+@end
+
+@interface RecommendGameRoom ()
+@property SInt32 iRecommend;
+@property GAME_ROOM_FILTER_TYPE eGameRoomFilterType;
+@property SInt32 iSort;
+@property SInt32 iShow;
+@end
+
+@implementation RecommendGameRoom
+
+- (BOOL) hasIRecommend {
+  return !!hasIRecommend_;
+}
+- (void) setHasIRecommend:(BOOL) value_ {
+  hasIRecommend_ = !!value_;
+}
+@synthesize iRecommend;
+- (BOOL) hasEGameRoomFilterType {
+  return !!hasEGameRoomFilterType_;
+}
+- (void) setHasEGameRoomFilterType:(BOOL) value_ {
+  hasEGameRoomFilterType_ = !!value_;
+}
+@synthesize eGameRoomFilterType;
+- (BOOL) hasISort {
+  return !!hasISort_;
+}
+- (void) setHasISort:(BOOL) value_ {
+  hasISort_ = !!value_;
+}
+@synthesize iSort;
+- (BOOL) hasIShow {
+  return !!hasIShow_;
+}
+- (void) setHasIShow:(BOOL) value_ {
+  hasIShow_ = !!value_;
+}
+@synthesize iShow;
+- (id) init {
+  if ((self = [super init])) {
+    self.iRecommend = 0;
+    self.eGameRoomFilterType = GAME_ROOM_FILTER_TYPEGameRoomFilterTypeTexas;
+    self.iSort = 0;
+    self.iShow = 0;
+  }
+  return self;
+}
+static RecommendGameRoom* defaultRecommendGameRoomInstance = nil;
++ (void) initialize {
+  if (self == [RecommendGameRoom class]) {
+    defaultRecommendGameRoomInstance = [[RecommendGameRoom alloc] init];
+  }
+}
++ (RecommendGameRoom*) defaultInstance {
+  return defaultRecommendGameRoomInstance;
+}
+- (RecommendGameRoom*) defaultInstance {
+  return defaultRecommendGameRoomInstance;
+}
+- (BOOL) isInitialized {
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasIRecommend) {
+    [output writeInt32:1 value:self.iRecommend];
+  }
+  if (self.hasEGameRoomFilterType) {
+    [output writeEnum:2 value:self.eGameRoomFilterType];
+  }
+  if (self.hasISort) {
+    [output writeInt32:3 value:self.iSort];
+  }
+  if (self.hasIShow) {
+    [output writeInt32:4 value:self.iShow];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasIRecommend) {
+    size_ += computeInt32Size(1, self.iRecommend);
+  }
+  if (self.hasEGameRoomFilterType) {
+    size_ += computeEnumSize(2, self.eGameRoomFilterType);
+  }
+  if (self.hasISort) {
+    size_ += computeInt32Size(3, self.iSort);
+  }
+  if (self.hasIShow) {
+    size_ += computeInt32Size(4, self.iShow);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (RecommendGameRoom*) parseFromData:(NSData*) data {
+  return (RecommendGameRoom*)[[[RecommendGameRoom builder] mergeFromData:data] build];
+}
++ (RecommendGameRoom*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (RecommendGameRoom*)[[[RecommendGameRoom builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (RecommendGameRoom*) parseFromInputStream:(NSInputStream*) input {
+  return (RecommendGameRoom*)[[[RecommendGameRoom builder] mergeFromInputStream:input] build];
+}
++ (RecommendGameRoom*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (RecommendGameRoom*)[[[RecommendGameRoom builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (RecommendGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (RecommendGameRoom*)[[[RecommendGameRoom builder] mergeFromCodedInputStream:input] build];
+}
++ (RecommendGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (RecommendGameRoom*)[[[RecommendGameRoom builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (RecommendGameRoomBuilder*) builder {
+  return [[RecommendGameRoomBuilder alloc] init];
+}
++ (RecommendGameRoomBuilder*) builderWithPrototype:(RecommendGameRoom*) prototype {
+  return [[RecommendGameRoom builder] mergeFrom:prototype];
+}
+- (RecommendGameRoomBuilder*) builder {
+  return [RecommendGameRoom builder];
+}
+- (RecommendGameRoomBuilder*) toBuilder {
+  return [RecommendGameRoom builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasIRecommend) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iRecommend", [NSNumber numberWithInteger:self.iRecommend]];
+  }
+  if (self.hasEGameRoomFilterType) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eGameRoomFilterType", self.eGameRoomFilterType];
+  }
+  if (self.hasISort) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iSort", [NSNumber numberWithInteger:self.iSort]];
+  }
+  if (self.hasIShow) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iShow", [NSNumber numberWithInteger:self.iShow]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[RecommendGameRoom class]]) {
+    return NO;
+  }
+  RecommendGameRoom *otherMessage = other;
+  return
+      self.hasIRecommend == otherMessage.hasIRecommend &&
+      (!self.hasIRecommend || self.iRecommend == otherMessage.iRecommend) &&
+      self.hasEGameRoomFilterType == otherMessage.hasEGameRoomFilterType &&
+      (!self.hasEGameRoomFilterType || self.eGameRoomFilterType == otherMessage.eGameRoomFilterType) &&
+      self.hasISort == otherMessage.hasISort &&
+      (!self.hasISort || self.iSort == otherMessage.iSort) &&
+      self.hasIShow == otherMessage.hasIShow &&
+      (!self.hasIShow || self.iShow == otherMessage.iShow) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasIRecommend) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iRecommend] hash];
+  }
+  if (self.hasEGameRoomFilterType) {
+    hashCode = hashCode * 31 + self.eGameRoomFilterType;
+  }
+  if (self.hasISort) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSort] hash];
+  }
+  if (self.hasIShow) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iShow] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface RecommendGameRoomBuilder()
+@property (strong) RecommendGameRoom* result;
+@end
+
+@implementation RecommendGameRoomBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[RecommendGameRoom alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (RecommendGameRoomBuilder*) clear {
+  self.result = [[RecommendGameRoom alloc] init];
+  return self;
+}
+- (RecommendGameRoomBuilder*) clone {
+  return [RecommendGameRoom builderWithPrototype:result];
+}
+- (RecommendGameRoom*) defaultInstance {
+  return [RecommendGameRoom defaultInstance];
+}
+- (RecommendGameRoom*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (RecommendGameRoom*) buildPartial {
+  RecommendGameRoom* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (RecommendGameRoomBuilder*) mergeFrom:(RecommendGameRoom*) other {
+  if (other == [RecommendGameRoom defaultInstance]) {
+    return self;
+  }
+  if (other.hasIRecommend) {
+    [self setIRecommend:other.iRecommend];
+  }
+  if (other.hasEGameRoomFilterType) {
+    [self setEGameRoomFilterType:other.eGameRoomFilterType];
+  }
+  if (other.hasISort) {
+    [self setISort:other.iSort];
+  }
+  if (other.hasIShow) {
+    [self setIShow:other.iShow];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (RecommendGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (RecommendGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setIRecommend:[input readInt32]];
+        break;
+      }
+      case 16: {
+        GAME_ROOM_FILTER_TYPE value = (GAME_ROOM_FILTER_TYPE)[input readEnum];
+        if (GAME_ROOM_FILTER_TYPEIsValidValue(value)) {
+          [self setEGameRoomFilterType:value];
+        } else {
+          [unknownFields mergeVarintField:2 value:value];
+        }
+        break;
+      }
+      case 24: {
+        [self setISort:[input readInt32]];
+        break;
+      }
+      case 32: {
+        [self setIShow:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasIRecommend {
+  return result.hasIRecommend;
+}
+- (SInt32) iRecommend {
+  return result.iRecommend;
+}
+- (RecommendGameRoomBuilder*) setIRecommend:(SInt32) value {
+  result.hasIRecommend = YES;
+  result.iRecommend = value;
+  return self;
+}
+- (RecommendGameRoomBuilder*) clearIRecommend {
+  result.hasIRecommend = NO;
+  result.iRecommend = 0;
+  return self;
+}
+- (BOOL) hasEGameRoomFilterType {
+  return result.hasEGameRoomFilterType;
+}
+- (GAME_ROOM_FILTER_TYPE) eGameRoomFilterType {
+  return result.eGameRoomFilterType;
+}
+- (RecommendGameRoomBuilder*) setEGameRoomFilterType:(GAME_ROOM_FILTER_TYPE) value {
+  result.hasEGameRoomFilterType = YES;
+  result.eGameRoomFilterType = value;
+  return self;
+}
+- (RecommendGameRoomBuilder*) clearEGameRoomFilterType {
+  result.hasEGameRoomFilterType = NO;
+  result.eGameRoomFilterType = GAME_ROOM_FILTER_TYPEGameRoomFilterTypeTexas;
+  return self;
+}
+- (BOOL) hasISort {
+  return result.hasISort;
+}
+- (SInt32) iSort {
+  return result.iSort;
+}
+- (RecommendGameRoomBuilder*) setISort:(SInt32) value {
+  result.hasISort = YES;
+  result.iSort = value;
+  return self;
+}
+- (RecommendGameRoomBuilder*) clearISort {
+  result.hasISort = NO;
+  result.iSort = 0;
+  return self;
+}
+- (BOOL) hasIShow {
+  return result.hasIShow;
+}
+- (SInt32) iShow {
+  return result.iShow;
+}
+- (RecommendGameRoomBuilder*) setIShow:(SInt32) value {
+  result.hasIShow = YES;
+  result.iShow = value;
+  return self;
+}
+- (RecommendGameRoomBuilder*) clearIShow {
+  result.hasIShow = NO;
+  result.iShow = 0;
+  return self;
+}
+@end
+
+@interface UnRecommendGameRoom ()
+@property SInt32 iRecommend;
+@property GAME_ROOM_FILTER_TYPE eGameRoomFilterType;
+@property SInt32 iSort;
+@property SInt32 iShow;
+@end
+
+@implementation UnRecommendGameRoom
+
+- (BOOL) hasIRecommend {
+  return !!hasIRecommend_;
+}
+- (void) setHasIRecommend:(BOOL) value_ {
+  hasIRecommend_ = !!value_;
+}
+@synthesize iRecommend;
+- (BOOL) hasEGameRoomFilterType {
+  return !!hasEGameRoomFilterType_;
+}
+- (void) setHasEGameRoomFilterType:(BOOL) value_ {
+  hasEGameRoomFilterType_ = !!value_;
+}
+@synthesize eGameRoomFilterType;
+- (BOOL) hasISort {
+  return !!hasISort_;
+}
+- (void) setHasISort:(BOOL) value_ {
+  hasISort_ = !!value_;
+}
+@synthesize iSort;
+- (BOOL) hasIShow {
+  return !!hasIShow_;
+}
+- (void) setHasIShow:(BOOL) value_ {
+  hasIShow_ = !!value_;
+}
+@synthesize iShow;
+- (id) init {
+  if ((self = [super init])) {
+    self.iRecommend = 0;
+    self.eGameRoomFilterType = GAME_ROOM_FILTER_TYPEGameRoomFilterTypeTexas;
+    self.iSort = 0;
+    self.iShow = 0;
+  }
+  return self;
+}
+static UnRecommendGameRoom* defaultUnRecommendGameRoomInstance = nil;
++ (void) initialize {
+  if (self == [UnRecommendGameRoom class]) {
+    defaultUnRecommendGameRoomInstance = [[UnRecommendGameRoom alloc] init];
+  }
+}
++ (UnRecommendGameRoom*) defaultInstance {
+  return defaultUnRecommendGameRoomInstance;
+}
+- (UnRecommendGameRoom*) defaultInstance {
+  return defaultUnRecommendGameRoomInstance;
+}
+- (BOOL) isInitialized {
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasIRecommend) {
+    [output writeInt32:1 value:self.iRecommend];
+  }
+  if (self.hasEGameRoomFilterType) {
+    [output writeEnum:2 value:self.eGameRoomFilterType];
+  }
+  if (self.hasISort) {
+    [output writeInt32:3 value:self.iSort];
+  }
+  if (self.hasIShow) {
+    [output writeInt32:4 value:self.iShow];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasIRecommend) {
+    size_ += computeInt32Size(1, self.iRecommend);
+  }
+  if (self.hasEGameRoomFilterType) {
+    size_ += computeEnumSize(2, self.eGameRoomFilterType);
+  }
+  if (self.hasISort) {
+    size_ += computeInt32Size(3, self.iSort);
+  }
+  if (self.hasIShow) {
+    size_ += computeInt32Size(4, self.iShow);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (UnRecommendGameRoom*) parseFromData:(NSData*) data {
+  return (UnRecommendGameRoom*)[[[UnRecommendGameRoom builder] mergeFromData:data] build];
+}
++ (UnRecommendGameRoom*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (UnRecommendGameRoom*)[[[UnRecommendGameRoom builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (UnRecommendGameRoom*) parseFromInputStream:(NSInputStream*) input {
+  return (UnRecommendGameRoom*)[[[UnRecommendGameRoom builder] mergeFromInputStream:input] build];
+}
++ (UnRecommendGameRoom*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (UnRecommendGameRoom*)[[[UnRecommendGameRoom builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (UnRecommendGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (UnRecommendGameRoom*)[[[UnRecommendGameRoom builder] mergeFromCodedInputStream:input] build];
+}
++ (UnRecommendGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (UnRecommendGameRoom*)[[[UnRecommendGameRoom builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (UnRecommendGameRoomBuilder*) builder {
+  return [[UnRecommendGameRoomBuilder alloc] init];
+}
++ (UnRecommendGameRoomBuilder*) builderWithPrototype:(UnRecommendGameRoom*) prototype {
+  return [[UnRecommendGameRoom builder] mergeFrom:prototype];
+}
+- (UnRecommendGameRoomBuilder*) builder {
+  return [UnRecommendGameRoom builder];
+}
+- (UnRecommendGameRoomBuilder*) toBuilder {
+  return [UnRecommendGameRoom builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasIRecommend) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iRecommend", [NSNumber numberWithInteger:self.iRecommend]];
+  }
+  if (self.hasEGameRoomFilterType) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eGameRoomFilterType", self.eGameRoomFilterType];
+  }
+  if (self.hasISort) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iSort", [NSNumber numberWithInteger:self.iSort]];
+  }
+  if (self.hasIShow) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iShow", [NSNumber numberWithInteger:self.iShow]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[UnRecommendGameRoom class]]) {
+    return NO;
+  }
+  UnRecommendGameRoom *otherMessage = other;
+  return
+      self.hasIRecommend == otherMessage.hasIRecommend &&
+      (!self.hasIRecommend || self.iRecommend == otherMessage.iRecommend) &&
+      self.hasEGameRoomFilterType == otherMessage.hasEGameRoomFilterType &&
+      (!self.hasEGameRoomFilterType || self.eGameRoomFilterType == otherMessage.eGameRoomFilterType) &&
+      self.hasISort == otherMessage.hasISort &&
+      (!self.hasISort || self.iSort == otherMessage.iSort) &&
+      self.hasIShow == otherMessage.hasIShow &&
+      (!self.hasIShow || self.iShow == otherMessage.iShow) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasIRecommend) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iRecommend] hash];
+  }
+  if (self.hasEGameRoomFilterType) {
+    hashCode = hashCode * 31 + self.eGameRoomFilterType;
+  }
+  if (self.hasISort) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSort] hash];
+  }
+  if (self.hasIShow) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iShow] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface UnRecommendGameRoomBuilder()
+@property (strong) UnRecommendGameRoom* result;
+@end
+
+@implementation UnRecommendGameRoomBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[UnRecommendGameRoom alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (UnRecommendGameRoomBuilder*) clear {
+  self.result = [[UnRecommendGameRoom alloc] init];
+  return self;
+}
+- (UnRecommendGameRoomBuilder*) clone {
+  return [UnRecommendGameRoom builderWithPrototype:result];
+}
+- (UnRecommendGameRoom*) defaultInstance {
+  return [UnRecommendGameRoom defaultInstance];
+}
+- (UnRecommendGameRoom*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (UnRecommendGameRoom*) buildPartial {
+  UnRecommendGameRoom* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (UnRecommendGameRoomBuilder*) mergeFrom:(UnRecommendGameRoom*) other {
+  if (other == [UnRecommendGameRoom defaultInstance]) {
+    return self;
+  }
+  if (other.hasIRecommend) {
+    [self setIRecommend:other.iRecommend];
+  }
+  if (other.hasEGameRoomFilterType) {
+    [self setEGameRoomFilterType:other.eGameRoomFilterType];
+  }
+  if (other.hasISort) {
+    [self setISort:other.iSort];
+  }
+  if (other.hasIShow) {
+    [self setIShow:other.iShow];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (UnRecommendGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (UnRecommendGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setIRecommend:[input readInt32]];
+        break;
+      }
+      case 16: {
+        GAME_ROOM_FILTER_TYPE value = (GAME_ROOM_FILTER_TYPE)[input readEnum];
+        if (GAME_ROOM_FILTER_TYPEIsValidValue(value)) {
+          [self setEGameRoomFilterType:value];
+        } else {
+          [unknownFields mergeVarintField:2 value:value];
+        }
+        break;
+      }
+      case 24: {
+        [self setISort:[input readInt32]];
+        break;
+      }
+      case 32: {
+        [self setIShow:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasIRecommend {
+  return result.hasIRecommend;
+}
+- (SInt32) iRecommend {
+  return result.iRecommend;
+}
+- (UnRecommendGameRoomBuilder*) setIRecommend:(SInt32) value {
+  result.hasIRecommend = YES;
+  result.iRecommend = value;
+  return self;
+}
+- (UnRecommendGameRoomBuilder*) clearIRecommend {
+  result.hasIRecommend = NO;
+  result.iRecommend = 0;
+  return self;
+}
+- (BOOL) hasEGameRoomFilterType {
+  return result.hasEGameRoomFilterType;
+}
+- (GAME_ROOM_FILTER_TYPE) eGameRoomFilterType {
+  return result.eGameRoomFilterType;
+}
+- (UnRecommendGameRoomBuilder*) setEGameRoomFilterType:(GAME_ROOM_FILTER_TYPE) value {
+  result.hasEGameRoomFilterType = YES;
+  result.eGameRoomFilterType = value;
+  return self;
+}
+- (UnRecommendGameRoomBuilder*) clearEGameRoomFilterType {
+  result.hasEGameRoomFilterType = NO;
+  result.eGameRoomFilterType = GAME_ROOM_FILTER_TYPEGameRoomFilterTypeTexas;
+  return self;
+}
+- (BOOL) hasISort {
+  return result.hasISort;
+}
+- (SInt32) iSort {
+  return result.iSort;
+}
+- (UnRecommendGameRoomBuilder*) setISort:(SInt32) value {
+  result.hasISort = YES;
+  result.iSort = value;
+  return self;
+}
+- (UnRecommendGameRoomBuilder*) clearISort {
+  result.hasISort = NO;
+  result.iSort = 0;
+  return self;
+}
+- (BOOL) hasIShow {
+  return result.hasIShow;
+}
+- (SInt32) iShow {
+  return result.iShow;
+}
+- (UnRecommendGameRoomBuilder*) setIShow:(SInt32) value {
+  result.hasIShow = YES;
+  result.iShow = value;
+  return self;
+}
+- (UnRecommendGameRoomBuilder*) clearIShow {
+  result.hasIShow = NO;
+  result.iShow = 0;
   return self;
 }
 @end

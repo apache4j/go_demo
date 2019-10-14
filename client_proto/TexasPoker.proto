@@ -361,6 +361,7 @@ message DefaultSettingInfoNet
     repeated int32 vCreditShortAntes = 32;                                   //可以设置授信短牌的前注 *100了
     repeated int32 iBullMinBuyIn  = 33;                                      //牛牛牌局最低带入
     optional BullGameRoomSetting stBullGameRoomSetting = 34;                 //牛牛创建牌局设置
+    optional GameRoomFilterSetting stGameRoomFilterSetting = 35;             //首页推荐/非推荐牌局设置
 };
 
 

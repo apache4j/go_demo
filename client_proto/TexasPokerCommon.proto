@@ -1065,4 +1065,41 @@ message BullGameRoomSetting {
     repeated int64 vDurations = 1;                                       // 牌局持续时间列表，按秒计
 }
 
+// 首页推荐/非推荐牌局
+message GameRoomFilterSetting {
+    repeated UnRecommendGameRoom vNoRecommendGameRoom = 1;    //非推荐牌局
+    repeated RecommendGameRoom vtRecommendGameRoom = 2;        //推荐牌局
+
+}
+//玩法类型
+enum GAME_ROOM_FILTER_TYPE {
+    GAME_ROOM_FILTER_TYPE_TEXAS = 1;            //德州
+    GAME_ROOM_FILTER_TYPE_COW_BOY = 2;          //牛仔
+    GAME_ROOM_FILTER_TYPE_SHORT_CARD = 3;       //短牌
+    GAME_ROOM_FILTER_TYPE_OMAHA = 4;            //奥马哈
+    GAME_ROOM_FILTER_TYPE_POFC = 5;              //大菠萝
+    GAME_ROOM_FILTER_TYPE_CRB = 6;              //加勒比
+    GAME_ROOM_FILTER_TYPE_SNG = 7;              //SNG
+    GAME_ROOM_FILTER_TYPE_AOF = 8;              //AOF
+    GAME_ROOM_FILTER_TYPE_PLO5 = 9;             //奥马哈五张
+    GAME_ROOM_FILTER_TYPE_MUST_BET = 10;        //必下
+    GAME_ROOM_FILTER_TYPE_BULL = 11;            //牛牛
+    GAME_ROOM_FILTER_TYPE_VOICE = 12;           //声纹
+
+}
+//推荐牌局
+message RecommendGameRoom {
+    optional int32 iRecommend = 1;      //是否推荐
+    optional GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2; // 玩法类型
+    optional int32 iSort = 3;                   //排序
+    optional int32 iShow = 4;           //是否展示
+
+}
+//非推荐牌局
+message UnRecommendGameRoom {
+    optional int32 iRecommend = 1;      //是否推荐
+    optional GAME_ROOM_FILTER_TYPE eGameRoomFilterType = 2; // 玩法类型
+    optional int32 iSort = 3;                   //排序
+    optional int32 iShow = 4;           //是否展示
+}
 

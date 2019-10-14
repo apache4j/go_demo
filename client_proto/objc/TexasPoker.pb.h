@@ -422,6 +422,8 @@
 @class GameResultInfoBuilder;
 @class GameRoomBaseInfo;
 @class GameRoomBaseInfoBuilder;
+@class GameRoomFilterSetting;
+@class GameRoomFilterSettingBuilder;
 @class GameRoomInfo;
 @class GameRoomInfoBuilder;
 @class GameRoomPushMsg;
@@ -518,6 +520,8 @@
 @class QuickGameRoomPushMsgBuilder;
 @class RaiseShortcutsOptions;
 @class RaiseShortcutsOptionsBuilder;
+@class RecommendGameRoom;
+@class RecommendGameRoomBuilder;
 @class RecommendUserInfo;
 @class RecommendUserInfoBuilder;
 @class SCAddChatRoomUserRsp;
@@ -890,6 +894,8 @@
 @class SystemPushMsgBuilder;
 @class TicketInfo;
 @class TicketInfoBuilder;
+@class UnRecommendGameRoom;
+@class UnRecommendGameRoomBuilder;
 @class UploadUserInfoNet;
 @class UploadUserInfoNetBuilder;
 @class UseItemPushMsg;
@@ -2099,6 +2105,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasStCrbGameRoomSetting_:1;
   BOOL hasStCowBoyGameRoomSetting_:1;
   BOOL hasStBullGameRoomSetting_:1;
+  BOOL hasStGameRoomFilterSetting_:1;
   SInt32 iMaxInGameUserInfo;
   SInt32 iSimultaneousPlays;
   SInt32 iKickOff;
@@ -2116,6 +2123,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   CrbGameRoomSetting* stCrbGameRoomSetting;
   CowBoyGameRoomSetting* stCowBoyGameRoomSetting;
   BullGameRoomSetting* stBullGameRoomSetting;
+  GameRoomFilterSetting* stGameRoomFilterSetting;
   PBAppendableArray * vPlayDurationArray;
   PBAppendableArray * vSbsArray;
   PBAppendableArray * vOmahaSbsArray;
@@ -2151,6 +2159,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasStCrbGameRoomSetting;
 - (BOOL) hasStCowBoyGameRoomSetting;
 - (BOOL) hasStBullGameRoomSetting;
+- (BOOL) hasStGameRoomFilterSetting;
 @property (readonly) SInt32 iMaxInGameUserInfo;
 @property (readonly) SInt32 iSimultaneousPlays;
 @property (readonly) SInt32 iKickOff;
@@ -2185,6 +2194,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) PBArray * vCreditShortAntes;
 @property (readonly, strong) PBArray * iBullMinBuyIn;
 @property (readonly, strong) BullGameRoomSetting* stBullGameRoomSetting;
+@property (readonly, strong) GameRoomFilterSetting* stGameRoomFilterSetting;
 - (SInt32)vSbsAtIndex:(NSUInteger)index;
 - (SInt64)vPlayDurationAtIndex:(NSUInteger)index;
 - (SNGBlindsStructure*)vSngblindsStructuresAtIndex:(NSUInteger)index;
@@ -2438,6 +2448,13 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (DefaultSettingInfoNetBuilder*) setStBullGameRoomSettingBuilder:(BullGameRoomSettingBuilder*) builderForValue;
 - (DefaultSettingInfoNetBuilder*) mergeStBullGameRoomSetting:(BullGameRoomSetting*) value;
 - (DefaultSettingInfoNetBuilder*) clearStBullGameRoomSetting;
+
+- (BOOL) hasStGameRoomFilterSetting;
+- (GameRoomFilterSetting*) stGameRoomFilterSetting;
+- (DefaultSettingInfoNetBuilder*) setStGameRoomFilterSetting:(GameRoomFilterSetting*) value;
+- (DefaultSettingInfoNetBuilder*) setStGameRoomFilterSettingBuilder:(GameRoomFilterSettingBuilder*) builderForValue;
+- (DefaultSettingInfoNetBuilder*) mergeStGameRoomFilterSetting:(GameRoomFilterSetting*) value;
+- (DefaultSettingInfoNetBuilder*) clearStGameRoomFilterSetting;
 @end
 
 @interface GlobalDefaultSettingInfoNet : PBGeneratedMessage {

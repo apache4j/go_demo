@@ -1,6 +1,7 @@
 // See README.txt for information and build instructions.
 
 import "server_proto/TexasPokerServiceData.proto";
+import "client_proto/TexasPokerCommon.proto";
 
 package texaspoker;
 
@@ -20,8 +21,23 @@ message SendGameMsgToAllResponse{
     optional int64 lMsgId=2;                                        //用来做判断的msgid
 }
 
+message SetGameRoomFilterRequest{
+	required int64 uuid =1 ;
+	optional int32 iType = 2; 								 // 0 非推荐牌局 1推荐牌局
+	repeated UnRecommendGameRoom vNoRecommendGameRoom = 3;    //非推荐牌局
+    repeated RecommendGameRoom vtRecommendGameRoom = 4;        //推荐牌局
+}
+
+
+message SetGameRoomFilterResponse{
+	required int32 iErrorCode = 1;								//0失败 1成功
+}
+
+
 service CMSMsgService {
     rpc sendGameMsgToAll(SendGameMsgToAllRequest) returns(SendGameMsgToAllResponse);
+
+    rpc setGameRoomFilterRequest(SetGameRoomFilterRequest) returns(SetGameRoomFilterResponse);
 };
 
 option java_generic_services = true;
