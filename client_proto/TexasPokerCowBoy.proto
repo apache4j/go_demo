@@ -172,9 +172,9 @@ message CowBoyCensus{
     optional int32 iBoyWinCount = 2;    //美女胜利次数
     optional int32 iCowWinCount = 3;    //牛仔胜利次数
     optional int32 iDeuceCount = 4;     //平局次数
-    optional int32 iFlushOrStraightCount = 5    //同花、连牌、同花连牌次数
+    optional int32 iFlushOrStraightCount = 5;    //同花、连牌、同花连牌次数
     optional int32 iPairCount = 6;      //对子次数
-    optional int32 iPainCountA = 7      //对A次数
+    optional int32 iPainCountA = 7;      //对A次数
     optional int32 iHighOrPair = 8;     //高牌、一对的次数
     optional int32 iTwoPair = 9;        //两对次数
     optional int32 iFullHouse = 10;     //葫芦次数
