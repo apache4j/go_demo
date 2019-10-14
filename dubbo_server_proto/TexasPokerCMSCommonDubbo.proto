@@ -113,6 +113,7 @@ message CMSClubInfo{
     optional int32 iCreditStatus=35;                                    //加勒比授信状态，1表示授信被封
     optional int64 lPotBackRate=36;                                     //底池抽水模式 俱乐部设置比例
     optional int64 lReferLimitLose=37;                                  //设置参考的亏损总值
+    optional int32 bOpenVoiceLimt = 38;                                 //默认为0隐藏声纹，1时打开
 }
 ////////////////////////////////////////////////////////////////////////////
 //CMS俱乐部用户信息
