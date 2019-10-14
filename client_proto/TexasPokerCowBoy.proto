@@ -155,6 +155,25 @@ message CowBoyBetInfo{
    repeated int64 vBets = 3;                                            // 具体的下注数 lBet = sum(vBets), 服务器不使用本字段仅作留存
 }
 
+//牛仔路图中，统计区域需要的数据
+message CowBoyCensus{
+    optional int32 iHandCount = 1;      //总手数
+    optional int32 iBoyWinCount = 2;    //美女胜利次数
+    optional int32 iCowWinCount = 3;    //牛仔胜利次数
+    optional int32 iDeuceCount = 4;     //平局次数
+    optional int32 iFlushOrStraightCount = 5    //同花、连牌、同花连牌次数
+    optional int32 iPairCount = 6;      //对子次数
+    optional int32 iPainCountA = 7      //对A次数
+    optional int32 iHighOrPair = 8;     //高牌、一对的次数
+    optional int32 iTwoPair = 9;        //两对次数
+    optional int32 iFullHouse = 10;     //葫芦次数
+    optional int32 iThreeOrStrOrFlu = 11;   //三条、顺子、同花次数
+    optional int32 iFourOrStrOrRoyal = 12;  //金刚、同花顺、皇同次数
+    optional int32 iBoyWinPersent = 13;     //美女获胜百分比
+    optional int32 iCowWinPersent = 14;     //牛仔获胜百分比
+    optional int32 iDeucePersent = 15;      //平局百分比
+}
+
 // 牛仔的下注位置统计
 message CowBoyBetPositionStatistics{
     repeated CowBoyBetPositionStatisticsRecord stCowBoyBetPositionStatisticsRecord = 1; //具体的单个区域和他的命中次数

@@ -272,12 +272,14 @@ message GetCowBoyRoadMapRequest{
     required int64 lGameRoomId = 1;                                 // 要查询的房间ID
     optional int32 iLength = 2;                                     // 查询最近多少手
 }
-
+//路图结果，原始数据
 message GetCowBoyRoadMapResponse{
     required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     required int64 lGameRoomId = 2;                                 // 要查询的房间ID
-    repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 3;        // 每手胜负
+    repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 3;        // 每手胜负,用于展示大路和连珠图
     optional CowBoyBetPositionStatistics stCowBoyBetPositionStatistics = 4;//命中区域统计
+    optional CowBoyCensus stCowBoyCensus = 5;                       // 统计模块需要的数据
+    repeated int32 vColour = 6;                                     //小路结果
 }
 
 // 依据牌局ID查询牌局赔付总额
