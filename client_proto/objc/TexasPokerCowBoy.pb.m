@@ -18057,6 +18057,9 @@ static CSGetCowBoyRoadMap* defaultCSGetCowBoyRoadMapInstance = nil;
 @property SInt64 uuid;
 @property (strong) NSMutableArray * vCowBoyHandResultInfoArray;
 @property (strong) CowBoyBetPositionStatistics* stCowBoyBetPositionStatistics;
+@property (strong) CowBoyCensus* stCowBoyCensus;
+@property (strong) NSMutableArray * vCowBoyRoldMapSmallRoldListArray;
+@property (strong) NSMutableArray * vCowBoyRoldMapBigRoldListArray;
 @end
 
 @implementation SCGetCowBoyRoadMapRsp
@@ -18091,12 +18094,24 @@ static CSGetCowBoyRoadMap* defaultCSGetCowBoyRoadMapInstance = nil;
   hasStCowBoyBetPositionStatistics_ = !!value_;
 }
 @synthesize stCowBoyBetPositionStatistics;
+- (BOOL) hasStCowBoyCensus {
+  return !!hasStCowBoyCensus_;
+}
+- (void) setHasStCowBoyCensus:(BOOL) value_ {
+  hasStCowBoyCensus_ = !!value_;
+}
+@synthesize stCowBoyCensus;
+@synthesize vCowBoyRoldMapSmallRoldListArray;
+@dynamic vCowBoyRoldMapSmallRoldList;
+@synthesize vCowBoyRoldMapBigRoldListArray;
+@dynamic vCowBoyRoldMapBigRoldList;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lGameRoomId = 0L;
     self.uuid = 0L;
     self.stCowBoyBetPositionStatistics = [CowBoyBetPositionStatistics defaultInstance];
+    self.stCowBoyCensus = [CowBoyCensus defaultInstance];
   }
   return self;
 }
@@ -18117,6 +18132,18 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
 }
 - (CowBoyHandResultInfo*)vCowBoyHandResultInfoAtIndex:(NSUInteger)index {
   return [vCowBoyHandResultInfoArray objectAtIndex:index];
+}
+- (NSArray *)vCowBoyRoldMapSmallRoldList {
+  return vCowBoyRoldMapSmallRoldListArray;
+}
+- (CowBoyRoldMapSmallRoldList*)vCowBoyRoldMapSmallRoldListAtIndex:(NSUInteger)index {
+  return [vCowBoyRoldMapSmallRoldListArray objectAtIndex:index];
+}
+- (NSArray *)vCowBoyRoldMapBigRoldList {
+  return vCowBoyRoldMapBigRoldListArray;
+}
+- (CowBoyRoldMapBigRoldList*)vCowBoyRoldMapBigRoldListAtIndex:(NSUInteger)index {
+  return [vCowBoyRoldMapBigRoldListArray objectAtIndex:index];
 }
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
@@ -18156,6 +18183,15 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
   if (self.hasStCowBoyBetPositionStatistics) {
     [output writeMessage:5 value:self.stCowBoyBetPositionStatistics];
   }
+  if (self.hasStCowBoyCensus) {
+    [output writeMessage:6 value:self.stCowBoyCensus];
+  }
+  [self.vCowBoyRoldMapSmallRoldListArray enumerateObjectsUsingBlock:^(CowBoyRoldMapSmallRoldList *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:7 value:element];
+  }];
+  [self.vCowBoyRoldMapBigRoldListArray enumerateObjectsUsingBlock:^(CowBoyRoldMapBigRoldList *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:8 value:element];
+  }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -18180,6 +18216,15 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
   if (self.hasStCowBoyBetPositionStatistics) {
     size_ += computeMessageSize(5, self.stCowBoyBetPositionStatistics);
   }
+  if (self.hasStCowBoyCensus) {
+    size_ += computeMessageSize(6, self.stCowBoyCensus);
+  }
+  [self.vCowBoyRoldMapSmallRoldListArray enumerateObjectsUsingBlock:^(CowBoyRoldMapSmallRoldList *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(7, element);
+  }];
+  [self.vCowBoyRoldMapBigRoldListArray enumerateObjectsUsingBlock:^(CowBoyRoldMapBigRoldList *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(8, element);
+  }];
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
   return size_;
@@ -18236,6 +18281,24 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasStCowBoyCensus) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stCowBoyCensus"];
+    [self.stCowBoyCensus writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  [self.vCowBoyRoldMapSmallRoldListArray enumerateObjectsUsingBlock:^(CowBoyRoldMapSmallRoldList *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vCowBoyRoldMapSmallRoldList"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
+  [self.vCowBoyRoldMapBigRoldListArray enumerateObjectsUsingBlock:^(CowBoyRoldMapBigRoldList *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vCowBoyRoldMapBigRoldList"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -18256,6 +18319,10 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
       [self.vCowBoyHandResultInfoArray isEqualToArray:otherMessage.vCowBoyHandResultInfoArray] &&
       self.hasStCowBoyBetPositionStatistics == otherMessage.hasStCowBoyBetPositionStatistics &&
       (!self.hasStCowBoyBetPositionStatistics || [self.stCowBoyBetPositionStatistics isEqual:otherMessage.stCowBoyBetPositionStatistics]) &&
+      self.hasStCowBoyCensus == otherMessage.hasStCowBoyCensus &&
+      (!self.hasStCowBoyCensus || [self.stCowBoyCensus isEqual:otherMessage.stCowBoyCensus]) &&
+      [self.vCowBoyRoldMapSmallRoldListArray isEqualToArray:otherMessage.vCowBoyRoldMapSmallRoldListArray] &&
+      [self.vCowBoyRoldMapBigRoldListArray isEqualToArray:otherMessage.vCowBoyRoldMapBigRoldListArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -18275,6 +18342,15 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
   if (self.hasStCowBoyBetPositionStatistics) {
     hashCode = hashCode * 31 + [self.stCowBoyBetPositionStatistics hash];
   }
+  if (self.hasStCowBoyCensus) {
+    hashCode = hashCode * 31 + [self.stCowBoyCensus hash];
+  }
+  [self.vCowBoyRoldMapSmallRoldListArray enumerateObjectsUsingBlock:^(CowBoyRoldMapSmallRoldList *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  [self.vCowBoyRoldMapBigRoldListArray enumerateObjectsUsingBlock:^(CowBoyRoldMapBigRoldList *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -18337,6 +18413,23 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
   if (other.hasStCowBoyBetPositionStatistics) {
     [self mergeStCowBoyBetPositionStatistics:other.stCowBoyBetPositionStatistics];
   }
+  if (other.hasStCowBoyCensus) {
+    [self mergeStCowBoyCensus:other.stCowBoyCensus];
+  }
+  if (other.vCowBoyRoldMapSmallRoldListArray.count > 0) {
+    if (result.vCowBoyRoldMapSmallRoldListArray == nil) {
+      result.vCowBoyRoldMapSmallRoldListArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyRoldMapSmallRoldListArray];
+    } else {
+      [result.vCowBoyRoldMapSmallRoldListArray addObjectsFromArray:other.vCowBoyRoldMapSmallRoldListArray];
+    }
+  }
+  if (other.vCowBoyRoldMapBigRoldListArray.count > 0) {
+    if (result.vCowBoyRoldMapBigRoldListArray == nil) {
+      result.vCowBoyRoldMapBigRoldListArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyRoldMapBigRoldListArray];
+    } else {
+      [result.vCowBoyRoldMapBigRoldListArray addObjectsFromArray:other.vCowBoyRoldMapBigRoldListArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -18388,6 +18481,27 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStCowBoyBetPositionStatistics:[subBuilder buildPartial]];
+        break;
+      }
+      case 50: {
+        CowBoyCensusBuilder* subBuilder = [CowBoyCensus builder];
+        if (self.hasStCowBoyCensus) {
+          [subBuilder mergeFrom:self.stCowBoyCensus];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStCowBoyCensus:[subBuilder buildPartial]];
+        break;
+      }
+      case 58: {
+        CowBoyRoldMapSmallRoldListBuilder* subBuilder = [CowBoyRoldMapSmallRoldList builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVCowBoyRoldMapSmallRoldList:[subBuilder buildPartial]];
+        break;
+      }
+      case 66: {
+        CowBoyRoldMapBigRoldListBuilder* subBuilder = [CowBoyRoldMapBigRoldList builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVCowBoyRoldMapBigRoldList:[subBuilder buildPartial]];
         break;
       }
     }
@@ -18490,6 +18604,78 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
 - (SCGetCowBoyRoadMapRspBuilder*) clearStCowBoyBetPositionStatistics {
   result.hasStCowBoyBetPositionStatistics = NO;
   result.stCowBoyBetPositionStatistics = [CowBoyBetPositionStatistics defaultInstance];
+  return self;
+}
+- (BOOL) hasStCowBoyCensus {
+  return result.hasStCowBoyCensus;
+}
+- (CowBoyCensus*) stCowBoyCensus {
+  return result.stCowBoyCensus;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) setStCowBoyCensus:(CowBoyCensus*) value {
+  result.hasStCowBoyCensus = YES;
+  result.stCowBoyCensus = value;
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) setStCowBoyCensusBuilder:(CowBoyCensusBuilder*) builderForValue {
+  return [self setStCowBoyCensus:[builderForValue build]];
+}
+- (SCGetCowBoyRoadMapRspBuilder*) mergeStCowBoyCensus:(CowBoyCensus*) value {
+  if (result.hasStCowBoyCensus &&
+      result.stCowBoyCensus != [CowBoyCensus defaultInstance]) {
+    result.stCowBoyCensus =
+      [[[CowBoyCensus builderWithPrototype:result.stCowBoyCensus] mergeFrom:value] buildPartial];
+  } else {
+    result.stCowBoyCensus = value;
+  }
+  result.hasStCowBoyCensus = YES;
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder*) clearStCowBoyCensus {
+  result.hasStCowBoyCensus = NO;
+  result.stCowBoyCensus = [CowBoyCensus defaultInstance];
+  return self;
+}
+- (NSMutableArray *)vCowBoyRoldMapSmallRoldList {
+  return result.vCowBoyRoldMapSmallRoldListArray;
+}
+- (CowBoyRoldMapSmallRoldList*)vCowBoyRoldMapSmallRoldListAtIndex:(NSUInteger)index {
+  return [result vCowBoyRoldMapSmallRoldListAtIndex:index];
+}
+- (SCGetCowBoyRoadMapRspBuilder *)addVCowBoyRoldMapSmallRoldList:(CowBoyRoldMapSmallRoldList*)value {
+  if (result.vCowBoyRoldMapSmallRoldListArray == nil) {
+    result.vCowBoyRoldMapSmallRoldListArray = [[NSMutableArray alloc]init];
+  }
+  [result.vCowBoyRoldMapSmallRoldListArray addObject:value];
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder *)setVCowBoyRoldMapSmallRoldListArray:(NSArray *)array {
+  result.vCowBoyRoldMapSmallRoldListArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder *)clearVCowBoyRoldMapSmallRoldList {
+  result.vCowBoyRoldMapSmallRoldListArray = nil;
+  return self;
+}
+- (NSMutableArray *)vCowBoyRoldMapBigRoldList {
+  return result.vCowBoyRoldMapBigRoldListArray;
+}
+- (CowBoyRoldMapBigRoldList*)vCowBoyRoldMapBigRoldListAtIndex:(NSUInteger)index {
+  return [result vCowBoyRoldMapBigRoldListAtIndex:index];
+}
+- (SCGetCowBoyRoadMapRspBuilder *)addVCowBoyRoldMapBigRoldList:(CowBoyRoldMapBigRoldList*)value {
+  if (result.vCowBoyRoldMapBigRoldListArray == nil) {
+    result.vCowBoyRoldMapBigRoldListArray = [[NSMutableArray alloc]init];
+  }
+  [result.vCowBoyRoldMapBigRoldListArray addObject:value];
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder *)setVCowBoyRoldMapBigRoldListArray:(NSArray *)array {
+  result.vCowBoyRoldMapBigRoldListArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder *)clearVCowBoyRoldMapBigRoldList {
+  result.vCowBoyRoldMapBigRoldListArray = nil;
   return self;
 }
 @end

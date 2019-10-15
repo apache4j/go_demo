@@ -48876,6 +48876,119 @@ public final class TexasPokerCowBoy {
      * </pre>
      */
     com.texaspoker.moment.TexasPokerCowBoy.CowBoyBetPositionStatisticsOrBuilder getStCowBoyBetPositionStatisticsOrBuilder();
+
+    /**
+     * <code>optional .texaspoker.CowBoyCensus stCowBoyCensus = 6;</code>
+     *
+     * <pre>
+     * 统计模块需要的数据
+     * </pre>
+     */
+    boolean hasStCowBoyCensus();
+    /**
+     * <code>optional .texaspoker.CowBoyCensus stCowBoyCensus = 6;</code>
+     *
+     * <pre>
+     * 统计模块需要的数据
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus getStCowBoyCensus();
+    /**
+     * <code>optional .texaspoker.CowBoyCensus stCowBoyCensus = 6;</code>
+     *
+     * <pre>
+     * 统计模块需要的数据
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensusOrBuilder getStCowBoyCensusOrBuilder();
+
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+     *
+     * <pre>
+     * 小路结果
+     * </pre>
+     */
+    java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList> 
+        getVCowBoyRoldMapSmallRoldListList();
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+     *
+     * <pre>
+     * 小路结果
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList getVCowBoyRoldMapSmallRoldList(int index);
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+     *
+     * <pre>
+     * 小路结果
+     * </pre>
+     */
+    int getVCowBoyRoldMapSmallRoldListCount();
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+     *
+     * <pre>
+     * 小路结果
+     * </pre>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldListOrBuilder> 
+        getVCowBoyRoldMapSmallRoldListOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+     *
+     * <pre>
+     * 小路结果
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldListOrBuilder getVCowBoyRoldMapSmallRoldListOrBuilder(
+        int index);
+
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+     *
+     * <pre>
+     * 大路结果
+     * </pre>
+     */
+    java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList> 
+        getVCowBoyRoldMapBigRoldListList();
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+     *
+     * <pre>
+     * 大路结果
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList getVCowBoyRoldMapBigRoldList(int index);
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+     *
+     * <pre>
+     * 大路结果
+     * </pre>
+     */
+    int getVCowBoyRoldMapBigRoldListCount();
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+     *
+     * <pre>
+     * 大路结果
+     * </pre>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldListOrBuilder> 
+        getVCowBoyRoldMapBigRoldListOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+     *
+     * <pre>
+     * 大路结果
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldListOrBuilder getVCowBoyRoldMapBigRoldListOrBuilder(
+        int index);
   }
   /**
    * Protobuf type {@code texaspoker.SCGetCowBoyRoadMapRsp}
@@ -48971,6 +49084,35 @@ public final class TexasPokerCowBoy {
               bitField0_ |= 0x00000008;
               break;
             }
+            case 50: {
+              com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000010) == 0x00000010)) {
+                subBuilder = stCowBoyCensus_.toBuilder();
+              }
+              stCowBoyCensus_ = input.readMessage(com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(stCowBoyCensus_);
+                stCowBoyCensus_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000010;
+              break;
+            }
+            case 58: {
+              if (!((mutable_bitField0_ & 0x00000040) == 0x00000040)) {
+                vCowBoyRoldMapSmallRoldList_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList>();
+                mutable_bitField0_ |= 0x00000040;
+              }
+              vCowBoyRoldMapSmallRoldList_.add(input.readMessage(com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList.PARSER, extensionRegistry));
+              break;
+            }
+            case 66: {
+              if (!((mutable_bitField0_ & 0x00000080) == 0x00000080)) {
+                vCowBoyRoldMapBigRoldList_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList>();
+                mutable_bitField0_ |= 0x00000080;
+              }
+              vCowBoyRoldMapBigRoldList_.add(input.readMessage(com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList.PARSER, extensionRegistry));
+              break;
+            }
           }
         }
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
@@ -48981,6 +49123,12 @@ public final class TexasPokerCowBoy {
       } finally {
         if (((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
           vCowBoyHandResultInfo_ = java.util.Collections.unmodifiableList(vCowBoyHandResultInfo_);
+        }
+        if (((mutable_bitField0_ & 0x00000040) == 0x00000040)) {
+          vCowBoyRoldMapSmallRoldList_ = java.util.Collections.unmodifiableList(vCowBoyRoldMapSmallRoldList_);
+        }
+        if (((mutable_bitField0_ & 0x00000080) == 0x00000080)) {
+          vCowBoyRoldMapBigRoldList_ = java.util.Collections.unmodifiableList(vCowBoyRoldMapBigRoldList_);
         }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
@@ -49171,12 +49319,158 @@ public final class TexasPokerCowBoy {
       return stCowBoyBetPositionStatistics_;
     }
 
+    public static final int STCOWBOYCENSUS_FIELD_NUMBER = 6;
+    private com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus stCowBoyCensus_;
+    /**
+     * <code>optional .texaspoker.CowBoyCensus stCowBoyCensus = 6;</code>
+     *
+     * <pre>
+     * 统计模块需要的数据
+     * </pre>
+     */
+    public boolean hasStCowBoyCensus() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional .texaspoker.CowBoyCensus stCowBoyCensus = 6;</code>
+     *
+     * <pre>
+     * 统计模块需要的数据
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus getStCowBoyCensus() {
+      return stCowBoyCensus_;
+    }
+    /**
+     * <code>optional .texaspoker.CowBoyCensus stCowBoyCensus = 6;</code>
+     *
+     * <pre>
+     * 统计模块需要的数据
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensusOrBuilder getStCowBoyCensusOrBuilder() {
+      return stCowBoyCensus_;
+    }
+
+    public static final int VCOWBOYROLDMAPSMALLROLDLIST_FIELD_NUMBER = 7;
+    private java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList> vCowBoyRoldMapSmallRoldList_;
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+     *
+     * <pre>
+     * 小路结果
+     * </pre>
+     */
+    public java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList> getVCowBoyRoldMapSmallRoldListList() {
+      return vCowBoyRoldMapSmallRoldList_;
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+     *
+     * <pre>
+     * 小路结果
+     * </pre>
+     */
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldListOrBuilder> 
+        getVCowBoyRoldMapSmallRoldListOrBuilderList() {
+      return vCowBoyRoldMapSmallRoldList_;
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+     *
+     * <pre>
+     * 小路结果
+     * </pre>
+     */
+    public int getVCowBoyRoldMapSmallRoldListCount() {
+      return vCowBoyRoldMapSmallRoldList_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+     *
+     * <pre>
+     * 小路结果
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList getVCowBoyRoldMapSmallRoldList(int index) {
+      return vCowBoyRoldMapSmallRoldList_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+     *
+     * <pre>
+     * 小路结果
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldListOrBuilder getVCowBoyRoldMapSmallRoldListOrBuilder(
+        int index) {
+      return vCowBoyRoldMapSmallRoldList_.get(index);
+    }
+
+    public static final int VCOWBOYROLDMAPBIGROLDLIST_FIELD_NUMBER = 8;
+    private java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList> vCowBoyRoldMapBigRoldList_;
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+     *
+     * <pre>
+     * 大路结果
+     * </pre>
+     */
+    public java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList> getVCowBoyRoldMapBigRoldListList() {
+      return vCowBoyRoldMapBigRoldList_;
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+     *
+     * <pre>
+     * 大路结果
+     * </pre>
+     */
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldListOrBuilder> 
+        getVCowBoyRoldMapBigRoldListOrBuilderList() {
+      return vCowBoyRoldMapBigRoldList_;
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+     *
+     * <pre>
+     * 大路结果
+     * </pre>
+     */
+    public int getVCowBoyRoldMapBigRoldListCount() {
+      return vCowBoyRoldMapBigRoldList_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+     *
+     * <pre>
+     * 大路结果
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList getVCowBoyRoldMapBigRoldList(int index) {
+      return vCowBoyRoldMapBigRoldList_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+     *
+     * <pre>
+     * 大路结果
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldListOrBuilder getVCowBoyRoldMapBigRoldListOrBuilder(
+        int index) {
+      return vCowBoyRoldMapBigRoldList_.get(index);
+    }
+
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       lGameRoomId_ = 0L;
       uuid_ = 0L;
       vCowBoyHandResultInfo_ = java.util.Collections.emptyList();
       stCowBoyBetPositionStatistics_ = com.texaspoker.moment.TexasPokerCowBoy.CowBoyBetPositionStatistics.getDefaultInstance();
+      stCowBoyCensus_ = com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus.getDefaultInstance();
+      vCowBoyRoldMapSmallRoldList_ = java.util.Collections.emptyList();
+      vCowBoyRoldMapBigRoldList_ = java.util.Collections.emptyList();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -49226,6 +49520,15 @@ public final class TexasPokerCowBoy {
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         output.writeMessage(5, stCowBoyBetPositionStatistics_);
       }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeMessage(6, stCowBoyCensus_);
+      }
+      for (int i = 0; i < vCowBoyRoldMapSmallRoldList_.size(); i++) {
+        output.writeMessage(7, vCowBoyRoldMapSmallRoldList_.get(i));
+      }
+      for (int i = 0; i < vCowBoyRoldMapBigRoldList_.size(); i++) {
+        output.writeMessage(8, vCowBoyRoldMapBigRoldList_.get(i));
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -49254,6 +49557,18 @@ public final class TexasPokerCowBoy {
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(5, stCowBoyBetPositionStatistics_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(6, stCowBoyCensus_);
+      }
+      for (int i = 0; i < vCowBoyRoldMapSmallRoldList_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(7, vCowBoyRoldMapSmallRoldList_.get(i));
+      }
+      for (int i = 0; i < vCowBoyRoldMapBigRoldList_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(8, vCowBoyRoldMapBigRoldList_.get(i));
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -49366,6 +49681,9 @@ public final class TexasPokerCowBoy {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
           getVCowBoyHandResultInfoFieldBuilder();
           getStCowBoyBetPositionStatisticsFieldBuilder();
+          getStCowBoyCensusFieldBuilder();
+          getVCowBoyRoldMapSmallRoldListFieldBuilder();
+          getVCowBoyRoldMapBigRoldListFieldBuilder();
         }
       }
       private static Builder create() {
@@ -49392,6 +49710,24 @@ public final class TexasPokerCowBoy {
           stCowBoyBetPositionStatisticsBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000010);
+        if (stCowBoyCensusBuilder_ == null) {
+          stCowBoyCensus_ = com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus.getDefaultInstance();
+        } else {
+          stCowBoyCensusBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000020);
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          vCowBoyRoldMapSmallRoldList_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000040);
+        } else {
+          vCowBoyRoldMapSmallRoldListBuilder_.clear();
+        }
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          vCowBoyRoldMapBigRoldList_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000080);
+        } else {
+          vCowBoyRoldMapBigRoldListBuilder_.clear();
+        }
         return this;
       }
 
@@ -49449,6 +49785,32 @@ public final class TexasPokerCowBoy {
         } else {
           result.stCowBoyBetPositionStatistics_ = stCowBoyBetPositionStatisticsBuilder_.build();
         }
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        if (stCowBoyCensusBuilder_ == null) {
+          result.stCowBoyCensus_ = stCowBoyCensus_;
+        } else {
+          result.stCowBoyCensus_ = stCowBoyCensusBuilder_.build();
+        }
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          if (((bitField0_ & 0x00000040) == 0x00000040)) {
+            vCowBoyRoldMapSmallRoldList_ = java.util.Collections.unmodifiableList(vCowBoyRoldMapSmallRoldList_);
+            bitField0_ = (bitField0_ & ~0x00000040);
+          }
+          result.vCowBoyRoldMapSmallRoldList_ = vCowBoyRoldMapSmallRoldList_;
+        } else {
+          result.vCowBoyRoldMapSmallRoldList_ = vCowBoyRoldMapSmallRoldListBuilder_.build();
+        }
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          if (((bitField0_ & 0x00000080) == 0x00000080)) {
+            vCowBoyRoldMapBigRoldList_ = java.util.Collections.unmodifiableList(vCowBoyRoldMapBigRoldList_);
+            bitField0_ = (bitField0_ & ~0x00000080);
+          }
+          result.vCowBoyRoldMapBigRoldList_ = vCowBoyRoldMapBigRoldList_;
+        } else {
+          result.vCowBoyRoldMapBigRoldList_ = vCowBoyRoldMapBigRoldListBuilder_.build();
+        }
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -49502,6 +49864,61 @@ public final class TexasPokerCowBoy {
         }
         if (other.hasStCowBoyBetPositionStatistics()) {
           mergeStCowBoyBetPositionStatistics(other.getStCowBoyBetPositionStatistics());
+        }
+        if (other.hasStCowBoyCensus()) {
+          mergeStCowBoyCensus(other.getStCowBoyCensus());
+        }
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          if (!other.vCowBoyRoldMapSmallRoldList_.isEmpty()) {
+            if (vCowBoyRoldMapSmallRoldList_.isEmpty()) {
+              vCowBoyRoldMapSmallRoldList_ = other.vCowBoyRoldMapSmallRoldList_;
+              bitField0_ = (bitField0_ & ~0x00000040);
+            } else {
+              ensureVCowBoyRoldMapSmallRoldListIsMutable();
+              vCowBoyRoldMapSmallRoldList_.addAll(other.vCowBoyRoldMapSmallRoldList_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vCowBoyRoldMapSmallRoldList_.isEmpty()) {
+            if (vCowBoyRoldMapSmallRoldListBuilder_.isEmpty()) {
+              vCowBoyRoldMapSmallRoldListBuilder_.dispose();
+              vCowBoyRoldMapSmallRoldListBuilder_ = null;
+              vCowBoyRoldMapSmallRoldList_ = other.vCowBoyRoldMapSmallRoldList_;
+              bitField0_ = (bitField0_ & ~0x00000040);
+              vCowBoyRoldMapSmallRoldListBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVCowBoyRoldMapSmallRoldListFieldBuilder() : null;
+            } else {
+              vCowBoyRoldMapSmallRoldListBuilder_.addAllMessages(other.vCowBoyRoldMapSmallRoldList_);
+            }
+          }
+        }
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          if (!other.vCowBoyRoldMapBigRoldList_.isEmpty()) {
+            if (vCowBoyRoldMapBigRoldList_.isEmpty()) {
+              vCowBoyRoldMapBigRoldList_ = other.vCowBoyRoldMapBigRoldList_;
+              bitField0_ = (bitField0_ & ~0x00000080);
+            } else {
+              ensureVCowBoyRoldMapBigRoldListIsMutable();
+              vCowBoyRoldMapBigRoldList_.addAll(other.vCowBoyRoldMapBigRoldList_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vCowBoyRoldMapBigRoldList_.isEmpty()) {
+            if (vCowBoyRoldMapBigRoldListBuilder_.isEmpty()) {
+              vCowBoyRoldMapBigRoldListBuilder_.dispose();
+              vCowBoyRoldMapBigRoldListBuilder_ = null;
+              vCowBoyRoldMapBigRoldList_ = other.vCowBoyRoldMapBigRoldList_;
+              bitField0_ = (bitField0_ & ~0x00000080);
+              vCowBoyRoldMapBigRoldListBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVCowBoyRoldMapBigRoldListFieldBuilder() : null;
+            } else {
+              vCowBoyRoldMapBigRoldListBuilder_.addAllMessages(other.vCowBoyRoldMapBigRoldList_);
+            }
+          }
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -50159,6 +50576,782 @@ public final class TexasPokerCowBoy {
           stCowBoyBetPositionStatistics_ = null;
         }
         return stCowBoyBetPositionStatisticsBuilder_;
+      }
+
+      private com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus stCowBoyCensus_ = com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus, com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensusOrBuilder> stCowBoyCensusBuilder_;
+      /**
+       * <code>optional .texaspoker.CowBoyCensus stCowBoyCensus = 6;</code>
+       *
+       * <pre>
+       * 统计模块需要的数据
+       * </pre>
+       */
+      public boolean hasStCowBoyCensus() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional .texaspoker.CowBoyCensus stCowBoyCensus = 6;</code>
+       *
+       * <pre>
+       * 统计模块需要的数据
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus getStCowBoyCensus() {
+        if (stCowBoyCensusBuilder_ == null) {
+          return stCowBoyCensus_;
+        } else {
+          return stCowBoyCensusBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .texaspoker.CowBoyCensus stCowBoyCensus = 6;</code>
+       *
+       * <pre>
+       * 统计模块需要的数据
+       * </pre>
+       */
+      public Builder setStCowBoyCensus(com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus value) {
+        if (stCowBoyCensusBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          stCowBoyCensus_ = value;
+          onChanged();
+        } else {
+          stCowBoyCensusBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000020;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.CowBoyCensus stCowBoyCensus = 6;</code>
+       *
+       * <pre>
+       * 统计模块需要的数据
+       * </pre>
+       */
+      public Builder setStCowBoyCensus(
+          com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus.Builder builderForValue) {
+        if (stCowBoyCensusBuilder_ == null) {
+          stCowBoyCensus_ = builderForValue.build();
+          onChanged();
+        } else {
+          stCowBoyCensusBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000020;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.CowBoyCensus stCowBoyCensus = 6;</code>
+       *
+       * <pre>
+       * 统计模块需要的数据
+       * </pre>
+       */
+      public Builder mergeStCowBoyCensus(com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus value) {
+        if (stCowBoyCensusBuilder_ == null) {
+          if (((bitField0_ & 0x00000020) == 0x00000020) &&
+              stCowBoyCensus_ != com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus.getDefaultInstance()) {
+            stCowBoyCensus_ =
+              com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus.newBuilder(stCowBoyCensus_).mergeFrom(value).buildPartial();
+          } else {
+            stCowBoyCensus_ = value;
+          }
+          onChanged();
+        } else {
+          stCowBoyCensusBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000020;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.CowBoyCensus stCowBoyCensus = 6;</code>
+       *
+       * <pre>
+       * 统计模块需要的数据
+       * </pre>
+       */
+      public Builder clearStCowBoyCensus() {
+        if (stCowBoyCensusBuilder_ == null) {
+          stCowBoyCensus_ = com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus.getDefaultInstance();
+          onChanged();
+        } else {
+          stCowBoyCensusBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000020);
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.CowBoyCensus stCowBoyCensus = 6;</code>
+       *
+       * <pre>
+       * 统计模块需要的数据
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus.Builder getStCowBoyCensusBuilder() {
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return getStCowBoyCensusFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .texaspoker.CowBoyCensus stCowBoyCensus = 6;</code>
+       *
+       * <pre>
+       * 统计模块需要的数据
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensusOrBuilder getStCowBoyCensusOrBuilder() {
+        if (stCowBoyCensusBuilder_ != null) {
+          return stCowBoyCensusBuilder_.getMessageOrBuilder();
+        } else {
+          return stCowBoyCensus_;
+        }
+      }
+      /**
+       * <code>optional .texaspoker.CowBoyCensus stCowBoyCensus = 6;</code>
+       *
+       * <pre>
+       * 统计模块需要的数据
+       * </pre>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus, com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensusOrBuilder> 
+          getStCowBoyCensusFieldBuilder() {
+        if (stCowBoyCensusBuilder_ == null) {
+          stCowBoyCensusBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus, com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensus.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyCensusOrBuilder>(
+                  getStCowBoyCensus(),
+                  getParentForChildren(),
+                  isClean());
+          stCowBoyCensus_ = null;
+        }
+        return stCowBoyCensusBuilder_;
+      }
+
+      private java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList> vCowBoyRoldMapSmallRoldList_ =
+        java.util.Collections.emptyList();
+      private void ensureVCowBoyRoldMapSmallRoldListIsMutable() {
+        if (!((bitField0_ & 0x00000040) == 0x00000040)) {
+          vCowBoyRoldMapSmallRoldList_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList>(vCowBoyRoldMapSmallRoldList_);
+          bitField0_ |= 0x00000040;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldListOrBuilder> vCowBoyRoldMapSmallRoldListBuilder_;
+
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList> getVCowBoyRoldMapSmallRoldListList() {
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(vCowBoyRoldMapSmallRoldList_);
+        } else {
+          return vCowBoyRoldMapSmallRoldListBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public int getVCowBoyRoldMapSmallRoldListCount() {
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          return vCowBoyRoldMapSmallRoldList_.size();
+        } else {
+          return vCowBoyRoldMapSmallRoldListBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList getVCowBoyRoldMapSmallRoldList(int index) {
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          return vCowBoyRoldMapSmallRoldList_.get(index);
+        } else {
+          return vCowBoyRoldMapSmallRoldListBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public Builder setVCowBoyRoldMapSmallRoldList(
+          int index, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList value) {
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCowBoyRoldMapSmallRoldListIsMutable();
+          vCowBoyRoldMapSmallRoldList_.set(index, value);
+          onChanged();
+        } else {
+          vCowBoyRoldMapSmallRoldListBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public Builder setVCowBoyRoldMapSmallRoldList(
+          int index, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList.Builder builderForValue) {
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          ensureVCowBoyRoldMapSmallRoldListIsMutable();
+          vCowBoyRoldMapSmallRoldList_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          vCowBoyRoldMapSmallRoldListBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public Builder addVCowBoyRoldMapSmallRoldList(com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList value) {
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCowBoyRoldMapSmallRoldListIsMutable();
+          vCowBoyRoldMapSmallRoldList_.add(value);
+          onChanged();
+        } else {
+          vCowBoyRoldMapSmallRoldListBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public Builder addVCowBoyRoldMapSmallRoldList(
+          int index, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList value) {
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCowBoyRoldMapSmallRoldListIsMutable();
+          vCowBoyRoldMapSmallRoldList_.add(index, value);
+          onChanged();
+        } else {
+          vCowBoyRoldMapSmallRoldListBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public Builder addVCowBoyRoldMapSmallRoldList(
+          com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList.Builder builderForValue) {
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          ensureVCowBoyRoldMapSmallRoldListIsMutable();
+          vCowBoyRoldMapSmallRoldList_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vCowBoyRoldMapSmallRoldListBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public Builder addVCowBoyRoldMapSmallRoldList(
+          int index, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList.Builder builderForValue) {
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          ensureVCowBoyRoldMapSmallRoldListIsMutable();
+          vCowBoyRoldMapSmallRoldList_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vCowBoyRoldMapSmallRoldListBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public Builder addAllVCowBoyRoldMapSmallRoldList(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList> values) {
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          ensureVCowBoyRoldMapSmallRoldListIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vCowBoyRoldMapSmallRoldList_);
+          onChanged();
+        } else {
+          vCowBoyRoldMapSmallRoldListBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public Builder clearVCowBoyRoldMapSmallRoldList() {
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          vCowBoyRoldMapSmallRoldList_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000040);
+          onChanged();
+        } else {
+          vCowBoyRoldMapSmallRoldListBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public Builder removeVCowBoyRoldMapSmallRoldList(int index) {
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          ensureVCowBoyRoldMapSmallRoldListIsMutable();
+          vCowBoyRoldMapSmallRoldList_.remove(index);
+          onChanged();
+        } else {
+          vCowBoyRoldMapSmallRoldListBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList.Builder getVCowBoyRoldMapSmallRoldListBuilder(
+          int index) {
+        return getVCowBoyRoldMapSmallRoldListFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldListOrBuilder getVCowBoyRoldMapSmallRoldListOrBuilder(
+          int index) {
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          return vCowBoyRoldMapSmallRoldList_.get(index);  } else {
+          return vCowBoyRoldMapSmallRoldListBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldListOrBuilder> 
+           getVCowBoyRoldMapSmallRoldListOrBuilderList() {
+        if (vCowBoyRoldMapSmallRoldListBuilder_ != null) {
+          return vCowBoyRoldMapSmallRoldListBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vCowBoyRoldMapSmallRoldList_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList.Builder addVCowBoyRoldMapSmallRoldListBuilder() {
+        return getVCowBoyRoldMapSmallRoldListFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList.Builder addVCowBoyRoldMapSmallRoldListBuilder(
+          int index) {
+        return getVCowBoyRoldMapSmallRoldListFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;</code>
+       *
+       * <pre>
+       * 小路结果
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList.Builder> 
+           getVCowBoyRoldMapSmallRoldListBuilderList() {
+        return getVCowBoyRoldMapSmallRoldListFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldListOrBuilder> 
+          getVCowBoyRoldMapSmallRoldListFieldBuilder() {
+        if (vCowBoyRoldMapSmallRoldListBuilder_ == null) {
+          vCowBoyRoldMapSmallRoldListBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldList.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapSmallRoldListOrBuilder>(
+                  vCowBoyRoldMapSmallRoldList_,
+                  ((bitField0_ & 0x00000040) == 0x00000040),
+                  getParentForChildren(),
+                  isClean());
+          vCowBoyRoldMapSmallRoldList_ = null;
+        }
+        return vCowBoyRoldMapSmallRoldListBuilder_;
+      }
+
+      private java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList> vCowBoyRoldMapBigRoldList_ =
+        java.util.Collections.emptyList();
+      private void ensureVCowBoyRoldMapBigRoldListIsMutable() {
+        if (!((bitField0_ & 0x00000080) == 0x00000080)) {
+          vCowBoyRoldMapBigRoldList_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList>(vCowBoyRoldMapBigRoldList_);
+          bitField0_ |= 0x00000080;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldListOrBuilder> vCowBoyRoldMapBigRoldListBuilder_;
+
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList> getVCowBoyRoldMapBigRoldListList() {
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(vCowBoyRoldMapBigRoldList_);
+        } else {
+          return vCowBoyRoldMapBigRoldListBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public int getVCowBoyRoldMapBigRoldListCount() {
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          return vCowBoyRoldMapBigRoldList_.size();
+        } else {
+          return vCowBoyRoldMapBigRoldListBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList getVCowBoyRoldMapBigRoldList(int index) {
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          return vCowBoyRoldMapBigRoldList_.get(index);
+        } else {
+          return vCowBoyRoldMapBigRoldListBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public Builder setVCowBoyRoldMapBigRoldList(
+          int index, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList value) {
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCowBoyRoldMapBigRoldListIsMutable();
+          vCowBoyRoldMapBigRoldList_.set(index, value);
+          onChanged();
+        } else {
+          vCowBoyRoldMapBigRoldListBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public Builder setVCowBoyRoldMapBigRoldList(
+          int index, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList.Builder builderForValue) {
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          ensureVCowBoyRoldMapBigRoldListIsMutable();
+          vCowBoyRoldMapBigRoldList_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          vCowBoyRoldMapBigRoldListBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public Builder addVCowBoyRoldMapBigRoldList(com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList value) {
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCowBoyRoldMapBigRoldListIsMutable();
+          vCowBoyRoldMapBigRoldList_.add(value);
+          onChanged();
+        } else {
+          vCowBoyRoldMapBigRoldListBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public Builder addVCowBoyRoldMapBigRoldList(
+          int index, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList value) {
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCowBoyRoldMapBigRoldListIsMutable();
+          vCowBoyRoldMapBigRoldList_.add(index, value);
+          onChanged();
+        } else {
+          vCowBoyRoldMapBigRoldListBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public Builder addVCowBoyRoldMapBigRoldList(
+          com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList.Builder builderForValue) {
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          ensureVCowBoyRoldMapBigRoldListIsMutable();
+          vCowBoyRoldMapBigRoldList_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vCowBoyRoldMapBigRoldListBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public Builder addVCowBoyRoldMapBigRoldList(
+          int index, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList.Builder builderForValue) {
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          ensureVCowBoyRoldMapBigRoldListIsMutable();
+          vCowBoyRoldMapBigRoldList_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vCowBoyRoldMapBigRoldListBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public Builder addAllVCowBoyRoldMapBigRoldList(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList> values) {
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          ensureVCowBoyRoldMapBigRoldListIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vCowBoyRoldMapBigRoldList_);
+          onChanged();
+        } else {
+          vCowBoyRoldMapBigRoldListBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public Builder clearVCowBoyRoldMapBigRoldList() {
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          vCowBoyRoldMapBigRoldList_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000080);
+          onChanged();
+        } else {
+          vCowBoyRoldMapBigRoldListBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public Builder removeVCowBoyRoldMapBigRoldList(int index) {
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          ensureVCowBoyRoldMapBigRoldListIsMutable();
+          vCowBoyRoldMapBigRoldList_.remove(index);
+          onChanged();
+        } else {
+          vCowBoyRoldMapBigRoldListBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList.Builder getVCowBoyRoldMapBigRoldListBuilder(
+          int index) {
+        return getVCowBoyRoldMapBigRoldListFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldListOrBuilder getVCowBoyRoldMapBigRoldListOrBuilder(
+          int index) {
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          return vCowBoyRoldMapBigRoldList_.get(index);  } else {
+          return vCowBoyRoldMapBigRoldListBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldListOrBuilder> 
+           getVCowBoyRoldMapBigRoldListOrBuilderList() {
+        if (vCowBoyRoldMapBigRoldListBuilder_ != null) {
+          return vCowBoyRoldMapBigRoldListBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vCowBoyRoldMapBigRoldList_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList.Builder addVCowBoyRoldMapBigRoldListBuilder() {
+        return getVCowBoyRoldMapBigRoldListFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList.Builder addVCowBoyRoldMapBigRoldListBuilder(
+          int index) {
+        return getVCowBoyRoldMapBigRoldListFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;</code>
+       *
+       * <pre>
+       * 大路结果
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList.Builder> 
+           getVCowBoyRoldMapBigRoldListBuilderList() {
+        return getVCowBoyRoldMapBigRoldListFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldListOrBuilder> 
+          getVCowBoyRoldMapBigRoldListFieldBuilder() {
+        if (vCowBoyRoldMapBigRoldListBuilder_ == null) {
+          vCowBoyRoldMapBigRoldListBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldList.Builder, com.texaspoker.moment.TexasPokerCowBoy.CowBoyRoldMapBigRoldListOrBuilder>(
+                  vCowBoyRoldMapBigRoldList_,
+                  ((bitField0_ & 0x00000080) == 0x00000080),
+                  getParentForChildren(),
+                  isClean());
+          vCowBoyRoldMapBigRoldList_ = null;
+        }
+        return vCowBoyRoldMapBigRoldListBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:texaspoker.SCGetCowBoyRoadMapRsp)
@@ -64231,85 +65424,90 @@ public final class TexasPokerCowBoy {
       "s\022F\n\033stSelfCowBoyUserGameInfoNet\030\005 \001(\0132!" +
       ".texaspoker.CowBoyUserGameInfoNet\"K\n\022CSG",
       "etCowBoyRoadMap\022\023\n\013lGameRoomId\030\001 \002(\003\022\014\n\004" +
-      "uuid\030\002 \001(\003\022\022\n\niHandCount\030\003 \001(\005\"\372\001\n\025SCGet" +
+      "uuid\030\002 \001(\003\022\022\n\niHandCount\030\003 \001(\005\"\302\003\n\025SCGet" +
       "CowBoyRoadMapRsp\022-\n\010eErrCode\030\001 \002(\0162\033.tex" +
       "aspoker.ERROR_CODE_TYPE\022\023\n\013lGameRoomId\030\002" +
       " \002(\003\022\014\n\004uuid\030\003 \001(\003\022?\n\025vCowBoyHandResultI" +
       "nfo\030\004 \003(\0132 .texaspoker.CowBoyHandResultI" +
       "nfo\022N\n\035stCowBoyBetPositionStatistics\030\005 \001" +
       "(\0132\'.texaspoker.CowBoyBetPositionStatist" +
-      "ics\"S\n\032CSGetCowBoyLastNHandResult\022\023\n\013lGa" +
-      "meRoomId\030\001 \002(\003\022\014\n\004uuid\030\002 \001(\003\022\022\n\niHandCou",
+      "ics\0220\n\016stCowBoyCensus\030\006 \001(\0132\030.texaspoker" +
+      ".CowBoyCensus\022K\n\033vCowBoyRoldMapSmallRold",
+      "List\030\007 \003(\0132&.texaspoker.CowBoyRoldMapSma" +
+      "llRoldList\022G\n\031vCowBoyRoldMapBigRoldList\030" +
+      "\010 \003(\0132$.texaspoker.CowBoyRoldMapBigRoldL" +
+      "ist\"S\n\032CSGetCowBoyLastNHandResult\022\023\n\013lGa" +
+      "meRoomId\030\001 \002(\003\022\014\n\004uuid\030\002 \001(\003\022\022\n\niHandCou" +
       "nt\030\003 \001(\005\"\262\001\n\035SCGetCowBoyLastNHandResultR" +
       "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
       "CODE_TYPE\022\023\n\013lGameRoomId\030\002 \002(\003\022\014\n\004uuid\030\003" +
       " \001(\003\022?\n\025vCowBoyHandResultInfo\030\004 \003(\0132 .te" +
-      "xaspoker.CowBoyHandResultInfo\";\n$CSGetCo" +
+      "xaspoker.CowBoyHandResultInfo\";\n$CSGetCo",
       "wBoyRoomTotalReturnsByRoomIds\022\023\n\013lGameRo" +
       "omId\030\001 \003(\003\"\204\001\n\'SCGetCowBoyRoomTotalRetur" +
       "nsByRoomIdsRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texas" +
       "poker.ERROR_CODE_TYPE\022\023\n\013vGameRoomId\030\002 \003" +
-      "(\003\022\025\n\rvTotalReturns\030\003 \003(\003\"5\n\020CSCancelCal",
+      "(\003\022\025\n\rvTotalReturns\030\003 \003(\003\"5\n\020CSCancelCal" +
       "lBank\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomId\030\002 \002(\003" +
       "\"\351\001\n\023SCCancelCallBankRsp\022-\n\010eErrCode\030\001 \002" +
       "(\0162\033.texaspoker.ERROR_CODE_TYPE\022F\n\031stCow" +
       "BoyGameRoomBankInfos\030\002 \001(\0132#.texaspoker." +
-      "CowBoyGameRoomBankInfos\022F\n\033stSelfCowBoyU" +
+      "CowBoyGameRoomBankInfos\022F\n\033stSelfCowBoyU",
       "serGameInfoNet\030\003 \001(\0132!.texaspoker.CowBoy" +
       "UserGameInfoNet\022\023\n\013lGameRoomId\030\004 \001(\003\"7\n\022" +
       "CSCancelCowBoyGame\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGam" +
       "eRoomID\030\002 \002(\003\"[\n\025SCCancelCowBoyGameRsp\022-" +
-      "\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE",
+      "\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE" +
       "_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\"\311\001\n\033CSCowboyH" +
       "orizontalScreenLog\022\014\n\004uuid\030\001 \002(\003\022,\n\013eDev" +
       "iceType\030\002 \001(\0162\027.texaspoker.DEVICE_TYPE\022\025" +
       "\n\rstrSysVersion\030\003 \001(\t\022\030\n\020strPhoneLanguag" +
-      "e\030\004 \001(\t\022\025\n\riLanguageType\030\005 \001(\005\022\020\n\010iAppTy" +
+      "e\030\004 \001(\t\022\025\n\riLanguageType\030\005 \001(\005\022\020\n\010iAppTy",
       "pe\030\006 \001(\005\022\024\n\014isHorizontal\030\007 \001(\005\"O\n\036SCCowb" +
       "oyHorizontalScreenLogRsp\022-\n\010eErrCode\030\001 \002" +
       "(\0162\033.texaspoker.ERROR_CODE_TYPE\"^\n\020CowBo" +
       "yResultInfo\022.\n\014eBetPosition\030\001 \001(\0162\030.texa" +
-      "spoker.BET_POSITION\022\014\n\004lBet\030\002 \001(\003\022\014\n\004lWi",
+      "spoker.BET_POSITION\022\014\n\004lBet\030\002 \001(\003\022\014\n\004lWi" +
       "n\030\003 \001(\003\"Q\n\033CSGetCowBoyUpperBoardReview\022\014" +
       "\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\017\n\007lHa" +
       "ndID\030\003 \002(\003\"\221\002\n\031AllCowBoyUpperBoardReview" +
       "\022\023\n\013lGameRoomID\030\001 \001(\003\022\017\n\007lhandid\030\002 \001(\005\022\023" +
-      "\n\013vTableCards\030\003 \003(\005\022\024\n\014vCowBoyCards\030\004 \003(" +
+      "\n\013vTableCards\030\003 \003(\005\022\024\n\014vCowBoyCards\030\004 \003(",
       "\005\022\021\n\tvCowCards\030\005 \003(\005\0221\n\017vWinBetPosition\030" +
       "\006 \003(\0162\030.texaspoker.BET_POSITION\0227\n\021vCowB" +
       "oyResultInfo\030\007 \003(\0132\034.texaspoker.CowBoyRe" +
       "sultInfo\022\021\n\tlTotalBet\030\010 \001(\003\022\021\n\tlTotalWin" +
-      "\030\t \001(\003\"\377\002\n\036SCGetCowBoyUpperBoardReviewRs",
+      "\030\t \001(\003\"\377\002\n\036SCGetCowBoyUpperBoardReviewRs" +
       "p\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
       "ODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\022\023\n\013vTableC" +
       "ards\030\003 \003(\005\022\024\n\014vCowBoyCards\030\004 \003(\005\022\021\n\tvCow" +
       "Cards\030\005 \003(\005\0221\n\017vWinBetPosition\030\006 \003(\0162\030.t" +
-      "exaspoker.BET_POSITION\0227\n\021vCowBoyResultI" +
+      "exaspoker.BET_POSITION\0227\n\021vCowBoyResultI",
       "nfo\030\007 \003(\0132\034.texaspoker.CowBoyResultInfo\022" +
       "\021\n\tlTotalBet\030\010 \001(\003\022\021\n\tlTotalWin\030\t \001(\003\022I\n" +
       "\032vAllCowBoyUpperBoardReview\030\n \003(\0132%.texa" +
       "spoker.AllCowBoyUpperBoardReview*\221\002\n\tCAR" +
-      "D_TYPE\022\027\n\023CARD_TYPE_HIGH_CARD\020\001\022\026\n\022CARD_",
+      "D_TYPE\022\027\n\023CARD_TYPE_HIGH_CARD\020\001\022\026\n\022CARD_" +
       "TYPE_ONE_PAIR\020\002\022\026\n\022CARD_TYPE_TWO_PAIR\020\003\022" +
       "\035\n\031CARD_TYPE_THREE_OF_A_KIND\020\004\022\026\n\022CARD_T" +
       "YPE_STRAIGHT\020\005\022\023\n\017CARD_TYPE_FLUSH\020\006\022\030\n\024C" +
       "ARD_TYPE_FULL_HOUSE\020\007\022\034\n\030CARD_TYPE_FOUR_" +
-      "OF_A_KIND\020\010\022\034\n\030CARD_TYPE_STRAIGHT_FLUSH\020" +
+      "OF_A_KIND\020\010\022\034\n\030CARD_TYPE_STRAIGHT_FLUSH\020",
       "\t\022\031\n\025CARD_TYPE_ROYAL_FLUSH\020\n*\240\001\n\016HAND_CA" +
       "RD_TYPE\022\030\n\024HAND_CARD_TYPE_FLUSH\020\001\022\033\n\027HAN" +
       "D_CARD_TYPE_STRAIGHT\020\002\022\027\n\023HAND_CARD_TYPE" +
       "_PAIR\020\003\022!\n\035HAND_CARD_TYPE_FLUSH_STRAIGHT" +
-      "\020\004\022\033\n\027HAND_CARD_TYPE_PAIR_ACE\020\005*\304\003\n\nGAME",
+      "\020\004\022\033\n\027HAND_CARD_TYPE_PAIR_ACE\020\005*\304\003\n\nGAME" +
       "_STATE\022\023\n\017GAME_STATE_WAIT\020\001\022\030\n\024GAME_STAT" +
       "E_GAMESTART\020\002\022\026\n\022GAME_STATE_PREFLOP\020\003\022\023\n" +
       "\017GAME_STATE_FLOP\020\004\022\023\n\017GAME_STATE_TURN\020\005\022" +
       "\024\n\020GAME_STATE_RIVER\020\006\022\025\n\021GAME_STATE_RESU" +
-      "LT\020\007\022\027\n\023GAME_STATE_SHOWCARD\020\010\022\023\n\017GAME_ST" +
+      "LT\020\007\022\027\n\023GAME_STATE_SHOWCARD\020\010\022\023\n\017GAME_ST",
       "ATE_OVER\020\t\022\032\n\026GAME_STATE_GAMEPREPARE\020\n\022\023" +
       "\n\017GAME_STATE_ANTE\020\013\022\027\n\023GAME_STATE_FLOP_O" +
       "NE\020\014\022\027\n\023GAME_STATE_FLOP_TWO\020\r\022\031\n\025GAME_ST" +
       "ATE_FLOP_THREE\020\016\022\030\n\024GAME_STATE_CALL_BANK" +
-      "\020\017\022\030\n\024GAME_STATE_BANK_WAIT\020\020\022\026\n\022GAME_STA",
+      "\020\017\022\030\n\024GAME_STATE_BANK_WAIT\020\020\022\026\n\022GAME_STA" +
       "TE_BETTING\020\021\022 \n\034GAME_STATE_BANK_REFILL_C" +
       "HIPS\020\022*4\n\tWIN_STATE\022\t\n\005DEUCE\020\001\022\017\n\013COW_BO" +
       "Y_WIN\020\002\022\013\n\007COW_WIN\020\003B)\n\025com.texaspoker.m" +
@@ -64622,7 +65820,7 @@ public final class TexasPokerCowBoy {
     internal_static_texaspoker_SCGetCowBoyRoadMapRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetCowBoyRoadMapRsp_descriptor,
-        new java.lang.String[] { "EErrCode", "LGameRoomId", "Uuid", "VCowBoyHandResultInfo", "StCowBoyBetPositionStatistics", });
+        new java.lang.String[] { "EErrCode", "LGameRoomId", "Uuid", "VCowBoyHandResultInfo", "StCowBoyBetPositionStatistics", "StCowBoyCensus", "VCowBoyRoldMapSmallRoldList", "VCowBoyRoldMapBigRoldList", });
     internal_static_texaspoker_CSGetCowBoyLastNHandResult_descriptor =
       getDescriptor().getMessageTypes().get(49);
     internal_static_texaspoker_CSGetCowBoyLastNHandResult_fieldAccessorTable = new

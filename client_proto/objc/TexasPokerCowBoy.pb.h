@@ -4883,23 +4883,33 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasLGameRoomId_:1;
   BOOL hasUuid_:1;
   BOOL hasStCowBoyBetPositionStatistics_:1;
+  BOOL hasStCowBoyCensus_:1;
   BOOL hasEErrCode_:1;
   SInt64 lGameRoomId;
   SInt64 uuid;
   CowBoyBetPositionStatistics* stCowBoyBetPositionStatistics;
+  CowBoyCensus* stCowBoyCensus;
   ERROR_CODE_TYPE eErrCode;
   NSMutableArray * vCowBoyHandResultInfoArray;
+  NSMutableArray * vCowBoyRoldMapSmallRoldListArray;
+  NSMutableArray * vCowBoyRoldMapBigRoldListArray;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasLGameRoomId;
 - (BOOL) hasUuid;
 - (BOOL) hasStCowBoyBetPositionStatistics;
+- (BOOL) hasStCowBoyCensus;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSArray * vCowBoyHandResultInfo;
 @property (readonly, strong) CowBoyBetPositionStatistics* stCowBoyBetPositionStatistics;
+@property (readonly, strong) CowBoyCensus* stCowBoyCensus;
+@property (readonly, strong) NSArray * vCowBoyRoldMapSmallRoldList;
+@property (readonly, strong) NSArray * vCowBoyRoldMapBigRoldList;
 - (CowBoyHandResultInfo*)vCowBoyHandResultInfoAtIndex:(NSUInteger)index;
+- (CowBoyRoldMapSmallRoldList*)vCowBoyRoldMapSmallRoldListAtIndex:(NSUInteger)index;
+- (CowBoyRoldMapBigRoldList*)vCowBoyRoldMapBigRoldListAtIndex:(NSUInteger)index;
 
 + (SCGetCowBoyRoadMapRsp*) defaultInstance;
 - (SCGetCowBoyRoadMapRsp*) defaultInstance;
@@ -4963,6 +4973,25 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCGetCowBoyRoadMapRspBuilder*) setStCowBoyBetPositionStatisticsBuilder:(CowBoyBetPositionStatisticsBuilder*) builderForValue;
 - (SCGetCowBoyRoadMapRspBuilder*) mergeStCowBoyBetPositionStatistics:(CowBoyBetPositionStatistics*) value;
 - (SCGetCowBoyRoadMapRspBuilder*) clearStCowBoyBetPositionStatistics;
+
+- (BOOL) hasStCowBoyCensus;
+- (CowBoyCensus*) stCowBoyCensus;
+- (SCGetCowBoyRoadMapRspBuilder*) setStCowBoyCensus:(CowBoyCensus*) value;
+- (SCGetCowBoyRoadMapRspBuilder*) setStCowBoyCensusBuilder:(CowBoyCensusBuilder*) builderForValue;
+- (SCGetCowBoyRoadMapRspBuilder*) mergeStCowBoyCensus:(CowBoyCensus*) value;
+- (SCGetCowBoyRoadMapRspBuilder*) clearStCowBoyCensus;
+
+- (NSMutableArray *)vCowBoyRoldMapSmallRoldList;
+- (CowBoyRoldMapSmallRoldList*)vCowBoyRoldMapSmallRoldListAtIndex:(NSUInteger)index;
+- (SCGetCowBoyRoadMapRspBuilder *)addVCowBoyRoldMapSmallRoldList:(CowBoyRoldMapSmallRoldList*)value;
+- (SCGetCowBoyRoadMapRspBuilder *)setVCowBoyRoldMapSmallRoldListArray:(NSArray *)array;
+- (SCGetCowBoyRoadMapRspBuilder *)clearVCowBoyRoldMapSmallRoldList;
+
+- (NSMutableArray *)vCowBoyRoldMapBigRoldList;
+- (CowBoyRoldMapBigRoldList*)vCowBoyRoldMapBigRoldListAtIndex:(NSUInteger)index;
+- (SCGetCowBoyRoadMapRspBuilder *)addVCowBoyRoldMapBigRoldList:(CowBoyRoldMapBigRoldList*)value;
+- (SCGetCowBoyRoadMapRspBuilder *)setVCowBoyRoldMapBigRoldListArray:(NSArray *)array;
+- (SCGetCowBoyRoadMapRspBuilder *)clearVCowBoyRoldMapBigRoldList;
 @end
 
 @interface CSGetCowBoyLastNHandResult : PBGeneratedMessage {
