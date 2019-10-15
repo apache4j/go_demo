@@ -444,6 +444,9 @@ message SCGetCowBoyRoadMapRsp{
     optional int64 uuid = 3;                                        // 执行操作的玩家的uuid
     repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 4;        // 每手胜负
     optional CowBoyBetPositionStatistics stCowBoyBetPositionStatistics = 5;//命中区域统计
+    optional CowBoyCensus stCowBoyCensus = 6;                       // 统计模块需要的数据
+    repeated CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;    // 小路结果
+    repeated CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;        // 大路结果
 }
 
 // 查询最后N手手牌
