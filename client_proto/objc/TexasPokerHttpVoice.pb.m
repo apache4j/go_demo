@@ -23,7 +23,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
 
 @interface CSRegisterVoice ()
 @property SInt64 uuid;
-@property SInt32 iLanguageType;
+@property (strong) NSString* iLanguageType;
 @end
 
 @implementation CSRegisterVoice
@@ -45,7 +45,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
-    self.iLanguageType = 0;
+    self.iLanguageType = @"";
   }
   return self;
 }
@@ -72,7 +72,7 @@ static CSRegisterVoice* defaultCSRegisterVoiceInstance = nil;
     [output writeInt64:1 value:self.uuid];
   }
   if (self.hasILanguageType) {
-    [output writeInt32:2 value:self.iLanguageType];
+    [output writeString:2 value:self.iLanguageType];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -87,7 +87,7 @@ static CSRegisterVoice* defaultCSRegisterVoiceInstance = nil;
     size_ += computeInt64Size(1, self.uuid);
   }
   if (self.hasILanguageType) {
-    size_ += computeInt32Size(2, self.iLanguageType);
+    size_ += computeStringSize(2, self.iLanguageType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -128,7 +128,7 @@ static CSRegisterVoice* defaultCSRegisterVoiceInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
   }
   if (self.hasILanguageType) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
+    [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", self.iLanguageType];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -144,7 +144,7 @@ static CSRegisterVoice* defaultCSRegisterVoiceInstance = nil;
       self.hasUuid == otherMessage.hasUuid &&
       (!self.hasUuid || self.uuid == otherMessage.uuid) &&
       self.hasILanguageType == otherMessage.hasILanguageType &&
-      (!self.hasILanguageType || self.iLanguageType == otherMessage.iLanguageType) &&
+      (!self.hasILanguageType || [self.iLanguageType isEqual:otherMessage.iLanguageType]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -153,7 +153,7 @@ static CSRegisterVoice* defaultCSRegisterVoiceInstance = nil;
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
   }
   if (self.hasILanguageType) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iLanguageType] hash];
+    hashCode = hashCode * 31 + [self.iLanguageType hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -229,8 +229,8 @@ static CSRegisterVoice* defaultCSRegisterVoiceInstance = nil;
         [self setUuid:[input readInt64]];
         break;
       }
-      case 16: {
-        [self setILanguageType:[input readInt32]];
+      case 18: {
+        [self setILanguageType:[input readString]];
         break;
       }
     }
@@ -255,17 +255,17 @@ static CSRegisterVoice* defaultCSRegisterVoiceInstance = nil;
 - (BOOL) hasILanguageType {
   return result.hasILanguageType;
 }
-- (SInt32) iLanguageType {
+- (NSString*) iLanguageType {
   return result.iLanguageType;
 }
-- (CSRegisterVoiceBuilder*) setILanguageType:(SInt32) value {
+- (CSRegisterVoiceBuilder*) setILanguageType:(NSString*) value {
   result.hasILanguageType = YES;
   result.iLanguageType = value;
   return self;
 }
 - (CSRegisterVoiceBuilder*) clearILanguageType {
   result.hasILanguageType = NO;
-  result.iLanguageType = 0;
+  result.iLanguageType = @"";
   return self;
 }
 @end
@@ -542,6 +542,7 @@ static SCRegisterVoiceRsp* defaultSCRegisterVoiceRspInstance = nil;
 @property SInt64 uuid;
 @property (strong) NSData* voiceData;
 @property (strong) NSString* sWord;
+@property (strong) NSString* iLanguageType;
 @end
 
 @implementation CSSetVoice
@@ -567,11 +568,19 @@ static SCRegisterVoiceRsp* defaultSCRegisterVoiceRspInstance = nil;
   hasSWord_ = !!value_;
 }
 @synthesize sWord;
+- (BOOL) hasILanguageType {
+  return !!hasILanguageType_;
+}
+- (void) setHasILanguageType:(BOOL) value_ {
+  hasILanguageType_ = !!value_;
+}
+@synthesize iLanguageType;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.voiceData = [NSData data];
     self.sWord = @"";
+    self.iLanguageType = @"";
   }
   return self;
 }
@@ -603,6 +612,9 @@ static CSSetVoice* defaultCSSetVoiceInstance = nil;
   if (self.hasSWord) {
     [output writeString:3 value:self.sWord];
   }
+  if (self.hasILanguageType) {
+    [output writeString:4 value:self.iLanguageType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -620,6 +632,9 @@ static CSSetVoice* defaultCSSetVoiceInstance = nil;
   }
   if (self.hasSWord) {
     size_ += computeStringSize(3, self.sWord);
+  }
+  if (self.hasILanguageType) {
+    size_ += computeStringSize(4, self.iLanguageType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -665,6 +680,9 @@ static CSSetVoice* defaultCSSetVoiceInstance = nil;
   if (self.hasSWord) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sWord", self.sWord];
   }
+  if (self.hasILanguageType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", self.iLanguageType];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -682,6 +700,8 @@ static CSSetVoice* defaultCSSetVoiceInstance = nil;
       (!self.hasVoiceData || [self.voiceData isEqual:otherMessage.voiceData]) &&
       self.hasSWord == otherMessage.hasSWord &&
       (!self.hasSWord || [self.sWord isEqual:otherMessage.sWord]) &&
+      self.hasILanguageType == otherMessage.hasILanguageType &&
+      (!self.hasILanguageType || [self.iLanguageType isEqual:otherMessage.iLanguageType]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -694,6 +714,9 @@ static CSSetVoice* defaultCSSetVoiceInstance = nil;
   }
   if (self.hasSWord) {
     hashCode = hashCode * 31 + [self.sWord hash];
+  }
+  if (self.hasILanguageType) {
+    hashCode = hashCode * 31 + [self.iLanguageType hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -747,6 +770,9 @@ static CSSetVoice* defaultCSSetVoiceInstance = nil;
   if (other.hasSWord) {
     [self setSWord:other.sWord];
   }
+  if (other.hasILanguageType) {
+    [self setILanguageType:other.iLanguageType];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -778,6 +804,10 @@ static CSSetVoice* defaultCSSetVoiceInstance = nil;
       }
       case 26: {
         [self setSWord:[input readString]];
+        break;
+      }
+      case 34: {
+        [self setILanguageType:[input readString]];
         break;
       }
     }
@@ -829,6 +859,22 @@ static CSSetVoice* defaultCSSetVoiceInstance = nil;
 - (CSSetVoiceBuilder*) clearSWord {
   result.hasSWord = NO;
   result.sWord = @"";
+  return self;
+}
+- (BOOL) hasILanguageType {
+  return result.hasILanguageType;
+}
+- (NSString*) iLanguageType {
+  return result.iLanguageType;
+}
+- (CSSetVoiceBuilder*) setILanguageType:(NSString*) value {
+  result.hasILanguageType = YES;
+  result.iLanguageType = value;
+  return self;
+}
+- (CSSetVoiceBuilder*) clearILanguageType {
+  result.hasILanguageType = NO;
+  result.iLanguageType = @"";
   return self;
 }
 @end
@@ -1506,6 +1552,7 @@ static SCCancelRegisterVoiceRsp* defaultSCCancelRegisterVoiceRspInstance = nil;
 @property SInt64 leagueid;
 @property SInt64 clubid;
 @property SInt64 roomid;
+@property (strong) NSString* iLanguageType;
 @end
 
 @implementation CSUploadVoice
@@ -1559,6 +1606,13 @@ static SCCancelRegisterVoiceRsp* defaultSCCancelRegisterVoiceRspInstance = nil;
   hasRoomid_ = !!value_;
 }
 @synthesize roomid;
+- (BOOL) hasILanguageType {
+  return !!hasILanguageType_;
+}
+- (void) setHasILanguageType:(BOOL) value_ {
+  hasILanguageType_ = !!value_;
+}
+@synthesize iLanguageType;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -1568,6 +1622,7 @@ static SCCancelRegisterVoiceRsp* defaultSCCancelRegisterVoiceRspInstance = nil;
     self.leagueid = 0L;
     self.clubid = 0L;
     self.roomid = 0L;
+    self.iLanguageType = @"";
   }
   return self;
 }
@@ -1611,6 +1666,9 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   if (self.hasRoomid) {
     [output writeInt64:7 value:self.roomid];
   }
+  if (self.hasILanguageType) {
+    [output writeString:8 value:self.iLanguageType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1640,6 +1698,9 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   }
   if (self.hasRoomid) {
     size_ += computeInt64Size(7, self.roomid);
+  }
+  if (self.hasILanguageType) {
+    size_ += computeStringSize(8, self.iLanguageType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1697,6 +1758,9 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   if (self.hasRoomid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"roomid", [NSNumber numberWithLongLong:self.roomid]];
   }
+  if (self.hasILanguageType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", self.iLanguageType];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1722,6 +1786,8 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
       (!self.hasClubid || self.clubid == otherMessage.clubid) &&
       self.hasRoomid == otherMessage.hasRoomid &&
       (!self.hasRoomid || self.roomid == otherMessage.roomid) &&
+      self.hasILanguageType == otherMessage.hasILanguageType &&
+      (!self.hasILanguageType || [self.iLanguageType isEqual:otherMessage.iLanguageType]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1746,6 +1812,9 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   }
   if (self.hasRoomid) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.roomid] hash];
+  }
+  if (self.hasILanguageType) {
+    hashCode = hashCode * 31 + [self.iLanguageType hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1811,6 +1880,9 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
   if (other.hasRoomid) {
     [self setRoomid:other.roomid];
   }
+  if (other.hasILanguageType) {
+    [self setILanguageType:other.iLanguageType];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1858,6 +1930,10 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
       }
       case 56: {
         [self setRoomid:[input readInt64]];
+        break;
+      }
+      case 66: {
+        [self setILanguageType:[input readString]];
         break;
       }
     }
@@ -1973,6 +2049,22 @@ static CSUploadVoice* defaultCSUploadVoiceInstance = nil;
 - (CSUploadVoiceBuilder*) clearRoomid {
   result.hasRoomid = NO;
   result.roomid = 0L;
+  return self;
+}
+- (BOOL) hasILanguageType {
+  return result.hasILanguageType;
+}
+- (NSString*) iLanguageType {
+  return result.iLanguageType;
+}
+- (CSUploadVoiceBuilder*) setILanguageType:(NSString*) value {
+  result.hasILanguageType = YES;
+  result.iLanguageType = value;
+  return self;
+}
+- (CSUploadVoiceBuilder*) clearILanguageType {
+  result.hasILanguageType = NO;
+  result.iLanguageType = @"";
   return self;
 }
 @end
