@@ -58,7 +58,6 @@ message DeRegistResponse{
 //验证拉取短语
 message GetOnePhraseRequest{
 	required int64 uuid = 1;
-	required string language = 2;//语言类型
 }
 message GetOnePhraseResponse{
 	required int32 vErrCode = 1;
