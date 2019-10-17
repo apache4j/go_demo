@@ -9,7 +9,7 @@ option java_outer_classname = "TexasPokerHttpVoice";
 //开启注册声纹
 message CSRegisterVoice{
     required int64 uuid = 1 ;
-    optional string iLanguageType = 2;               //语言类型
+    optional int32 iLanguageType = 2;               //语言类型
 }
 
 message SCRegisterVoiceRsp{
@@ -23,7 +23,7 @@ message CSSetVoice{
     required int64 uuid = 1;
     optional bytes voiceData = 2  ;                 //声音数据
     optional string   sWord = 3;                            //验证单词
-    optional string iLanguageType = 4;               //语言类型
+    optional int32 iLanguageType = 4;               //语言类型
 
 };
 
@@ -50,7 +50,7 @@ message CSUploadVoice{
 	optional int64 leagueid = 5;//联盟id
 	optional int64 clubid = 6;//俱乐部id
     optional int64 roomid = 7;//房间id
-    optional string iLanguageType = 8;               //语言类型
+    optional int32 iLanguageType = 8;               //语言类型
 
 };
 
