@@ -362,6 +362,7 @@ message DefaultSettingInfoNet
     repeated int32 iBullMinBuyIn  = 33;                                      //牛牛牌局最低带入
     optional BullGameRoomSetting stBullGameRoomSetting = 34;                 //牛牛创建牌局设置
     optional GameRoomFilterSetting stGameRoomFilterSetting = 35;             //首页推荐/非推荐牌局设置
+    optional int32 iPaymentEntrance = 36;                                    //ios充值入口，自己/苹果商城
 };
 
 

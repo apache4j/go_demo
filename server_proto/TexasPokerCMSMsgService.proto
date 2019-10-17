@@ -33,11 +33,23 @@ message SetGameRoomFilterResponse{
 	required int32 iErrorCode = 1;								//0失败 1成功
 }
 
+message SetPaymentEntranceRequest{
+    required int64 uuid =1 ;
+    optional int32 iPaymentEntrance = 2; 						//ios充值入口 0自己的商城，1苹果商城
+    optional int32 iAppType = 3;                                //app类型
+}
+
+message SetPaymentEntranceResponse{
+    required int32 iErrorCode = 1;								//0失败 1成功
+}
+
 
 service CMSMsgService {
     rpc sendGameMsgToAll(SendGameMsgToAllRequest) returns(SendGameMsgToAllResponse);
 
     rpc setGameRoomFilterRequest(SetGameRoomFilterRequest) returns(SetGameRoomFilterResponse);
+
+    rpc setPaymentEntranceRequest(SetPaymentEntranceRequest) returns(SetPaymentEntranceResponse);
 };
 
 option java_generic_services = true;
