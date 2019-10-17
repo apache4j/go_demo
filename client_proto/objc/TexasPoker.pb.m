@@ -4395,6 +4395,7 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
 @property (strong) PBAppendableArray * iBullMinBuyInArray;
 @property (strong) BullGameRoomSetting* stBullGameRoomSetting;
 @property (strong) GameRoomFilterSetting* stGameRoomFilterSetting;
+@property SInt32 iPaymentEntrance;
 @end
 
 @implementation DefaultSettingInfoNet
@@ -4559,6 +4560,13 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
   hasStGameRoomFilterSetting_ = !!value_;
 }
 @synthesize stGameRoomFilterSetting;
+- (BOOL) hasIPaymentEntrance {
+  return !!hasIPaymentEntrance_;
+}
+- (void) setHasIPaymentEntrance:(BOOL) value_ {
+  hasIPaymentEntrance_ = !!value_;
+}
+@synthesize iPaymentEntrance;
 - (id) init {
   if ((self = [super init])) {
     self.iMaxInGameUserInfo = 0;
@@ -4579,6 +4587,7 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
     self.stCowBoyGameRoomSetting = [CowBoyGameRoomSetting defaultInstance];
     self.stBullGameRoomSetting = [BullGameRoomSetting defaultInstance];
     self.stGameRoomFilterSetting = [GameRoomFilterSetting defaultInstance];
+    self.iPaymentEntrance = 0;
   }
   return self;
 }
@@ -4934,6 +4943,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   if (self.hasStGameRoomFilterSetting) {
     [output writeMessage:35 value:self.stGameRoomFilterSetting];
   }
+  if (self.hasIPaymentEntrance) {
+    [output writeInt32:36 value:self.iPaymentEntrance];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -5103,6 +5115,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   }
   if (self.hasStGameRoomFilterSetting) {
     size_ += computeMessageSize(35, self.stGameRoomFilterSetting);
+  }
+  if (self.hasIPaymentEntrance) {
+    size_ += computeInt32Size(36, self.iPaymentEntrance);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -5283,6 +5298,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasIPaymentEntrance) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iPaymentEntrance", [NSNumber numberWithInteger:self.iPaymentEntrance]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -5347,6 +5365,8 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
       (!self.hasStBullGameRoomSetting || [self.stBullGameRoomSetting isEqual:otherMessage.stBullGameRoomSetting]) &&
       self.hasStGameRoomFilterSetting == otherMessage.hasStGameRoomFilterSetting &&
       (!self.hasStGameRoomFilterSetting || [self.stGameRoomFilterSetting isEqual:otherMessage.stGameRoomFilterSetting]) &&
+      self.hasIPaymentEntrance == otherMessage.hasIPaymentEntrance &&
+      (!self.hasIPaymentEntrance || self.iPaymentEntrance == otherMessage.iPaymentEntrance) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5455,6 +5475,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   }
   if (self.hasStGameRoomFilterSetting) {
     hashCode = hashCode * 31 + [self.stGameRoomFilterSetting hash];
+  }
+  if (self.hasIPaymentEntrance) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPaymentEntrance] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -5672,6 +5695,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   if (other.hasStGameRoomFilterSetting) {
     [self mergeStGameRoomFilterSetting:other.stGameRoomFilterSetting];
   }
+  if (other.hasIPaymentEntrance) {
+    [self setIPaymentEntrance:other.iPaymentEntrance];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -5869,6 +5895,10 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStGameRoomFilterSetting:[subBuilder buildPartial]];
+        break;
+      }
+      case 288: {
+        [self setIPaymentEntrance:[input readInt32]];
         break;
       }
     }
@@ -6605,6 +6635,22 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
 - (DefaultSettingInfoNetBuilder*) clearStGameRoomFilterSetting {
   result.hasStGameRoomFilterSetting = NO;
   result.stGameRoomFilterSetting = [GameRoomFilterSetting defaultInstance];
+  return self;
+}
+- (BOOL) hasIPaymentEntrance {
+  return result.hasIPaymentEntrance;
+}
+- (SInt32) iPaymentEntrance {
+  return result.iPaymentEntrance;
+}
+- (DefaultSettingInfoNetBuilder*) setIPaymentEntrance:(SInt32) value {
+  result.hasIPaymentEntrance = YES;
+  result.iPaymentEntrance = value;
+  return self;
+}
+- (DefaultSettingInfoNetBuilder*) clearIPaymentEntrance {
+  result.hasIPaymentEntrance = NO;
+  result.iPaymentEntrance = 0;
   return self;
 }
 @end

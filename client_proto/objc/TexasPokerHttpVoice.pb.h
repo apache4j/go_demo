@@ -139,12 +139,12 @@
   BOOL hasUuid_:1;
   BOOL hasILanguageType_:1;
   SInt64 uuid;
-  NSString* iLanguageType;
+  SInt32 iLanguageType;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasILanguageType;
 @property (readonly) SInt64 uuid;
-@property (readonly, strong) NSString* iLanguageType;
+@property (readonly) SInt32 iLanguageType;
 
 + (CSRegisterVoice*) defaultInstance;
 - (CSRegisterVoice*) defaultInstance;
@@ -187,8 +187,8 @@
 - (CSRegisterVoiceBuilder*) clearUuid;
 
 - (BOOL) hasILanguageType;
-- (NSString*) iLanguageType;
-- (CSRegisterVoiceBuilder*) setILanguageType:(NSString*) value;
+- (SInt32) iLanguageType;
+- (CSRegisterVoiceBuilder*) setILanguageType:(SInt32) value;
 - (CSRegisterVoiceBuilder*) clearILanguageType;
 @end
 
@@ -253,12 +253,12 @@
 @interface CSSetVoice : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
-  BOOL hasSWord_:1;
   BOOL hasILanguageType_:1;
+  BOOL hasSWord_:1;
   BOOL hasVoiceData_:1;
   SInt64 uuid;
+  SInt32 iLanguageType;
   NSString* sWord;
-  NSString* iLanguageType;
   NSData* voiceData;
 }
 - (BOOL) hasUuid;
@@ -268,7 +268,7 @@
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSData* voiceData;
 @property (readonly, strong) NSString* sWord;
-@property (readonly, strong) NSString* iLanguageType;
+@property (readonly) SInt32 iLanguageType;
 
 + (CSSetVoice*) defaultInstance;
 - (CSSetVoice*) defaultInstance;
@@ -321,8 +321,8 @@
 - (CSSetVoiceBuilder*) clearSWord;
 
 - (BOOL) hasILanguageType;
-- (NSString*) iLanguageType;
-- (CSSetVoiceBuilder*) setILanguageType:(NSString*) value;
+- (SInt32) iLanguageType;
+- (CSSetVoiceBuilder*) setILanguageType:(SInt32) value;
 - (CSSetVoiceBuilder*) clearILanguageType;
 @end
 
@@ -489,16 +489,16 @@
   BOOL hasLeagueid_:1;
   BOOL hasClubid_:1;
   BOOL hasRoomid_:1;
-  BOOL hasPhrase_:1;
   BOOL hasILanguageType_:1;
+  BOOL hasPhrase_:1;
   BOOL hasFile_:1;
   SInt64 uuid;
   SInt64 currentTime;
   SInt64 leagueid;
   SInt64 clubid;
   SInt64 roomid;
+  SInt32 iLanguageType;
   NSString* phrase;
-  NSString* iLanguageType;
   NSData* file;
 }
 - (BOOL) hasUuid;
@@ -516,7 +516,7 @@
 @property (readonly) SInt64 leagueid;
 @property (readonly) SInt64 clubid;
 @property (readonly) SInt64 roomid;
-@property (readonly, strong) NSString* iLanguageType;
+@property (readonly) SInt32 iLanguageType;
 
 + (CSUploadVoice*) defaultInstance;
 - (CSUploadVoice*) defaultInstance;
@@ -589,8 +589,8 @@
 - (CSUploadVoiceBuilder*) clearRoomid;
 
 - (BOOL) hasILanguageType;
-- (NSString*) iLanguageType;
-- (CSUploadVoiceBuilder*) setILanguageType:(NSString*) value;
+- (SInt32) iLanguageType;
+- (CSUploadVoiceBuilder*) setILanguageType:(SInt32) value;
 - (CSUploadVoiceBuilder*) clearILanguageType;
 @end
 

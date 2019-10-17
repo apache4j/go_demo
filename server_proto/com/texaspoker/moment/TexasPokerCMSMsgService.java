@@ -3274,6 +3274,1068 @@ public final class TexasPokerCMSMsgService {
     // @@protoc_insertion_point(class_scope:texaspoker.SetGameRoomFilterResponse)
   }
 
+  public interface SetPaymentEntranceRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.SetPaymentEntranceRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    boolean hasUuid();
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    long getUuid();
+
+    /**
+     * <code>optional int32 iPaymentEntrance = 2;</code>
+     *
+     * <pre>
+     *ios充值入口 0自己的商城，1苹果商城
+     * </pre>
+     */
+    boolean hasIPaymentEntrance();
+    /**
+     * <code>optional int32 iPaymentEntrance = 2;</code>
+     *
+     * <pre>
+     *ios充值入口 0自己的商城，1苹果商城
+     * </pre>
+     */
+    int getIPaymentEntrance();
+
+    /**
+     * <code>optional int32 iAppType = 3;</code>
+     *
+     * <pre>
+     *app类型
+     * </pre>
+     */
+    boolean hasIAppType();
+    /**
+     * <code>optional int32 iAppType = 3;</code>
+     *
+     * <pre>
+     *app类型
+     * </pre>
+     */
+    int getIAppType();
+  }
+  /**
+   * Protobuf type {@code texaspoker.SetPaymentEntranceRequest}
+   */
+  public static final class SetPaymentEntranceRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.SetPaymentEntranceRequest)
+      SetPaymentEntranceRequestOrBuilder {
+    // Use SetPaymentEntranceRequest.newBuilder() to construct.
+    private SetPaymentEntranceRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private SetPaymentEntranceRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final SetPaymentEntranceRequest defaultInstance;
+    public static SetPaymentEntranceRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public SetPaymentEntranceRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private SetPaymentEntranceRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              uuid_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              iPaymentEntrance_ = input.readInt32();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              iAppType_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetPaymentEntranceRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetPaymentEntranceRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest.class, com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<SetPaymentEntranceRequest> PARSER =
+        new com.google.protobuf.AbstractParser<SetPaymentEntranceRequest>() {
+      public SetPaymentEntranceRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new SetPaymentEntranceRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SetPaymentEntranceRequest> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int UUID_FIELD_NUMBER = 1;
+    private long uuid_;
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public boolean hasUuid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public long getUuid() {
+      return uuid_;
+    }
+
+    public static final int IPAYMENTENTRANCE_FIELD_NUMBER = 2;
+    private int iPaymentEntrance_;
+    /**
+     * <code>optional int32 iPaymentEntrance = 2;</code>
+     *
+     * <pre>
+     *ios充值入口 0自己的商城，1苹果商城
+     * </pre>
+     */
+    public boolean hasIPaymentEntrance() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int32 iPaymentEntrance = 2;</code>
+     *
+     * <pre>
+     *ios充值入口 0自己的商城，1苹果商城
+     * </pre>
+     */
+    public int getIPaymentEntrance() {
+      return iPaymentEntrance_;
+    }
+
+    public static final int IAPPTYPE_FIELD_NUMBER = 3;
+    private int iAppType_;
+    /**
+     * <code>optional int32 iAppType = 3;</code>
+     *
+     * <pre>
+     *app类型
+     * </pre>
+     */
+    public boolean hasIAppType() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 iAppType = 3;</code>
+     *
+     * <pre>
+     *app类型
+     * </pre>
+     */
+    public int getIAppType() {
+      return iAppType_;
+    }
+
+    private void initFields() {
+      uuid_ = 0L;
+      iPaymentEntrance_ = 0;
+      iAppType_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasUuid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, iPaymentEntrance_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, iAppType_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, iPaymentEntrance_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, iAppType_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.SetPaymentEntranceRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.SetPaymentEntranceRequest)
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetPaymentEntranceRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetPaymentEntranceRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest.class, com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        uuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iPaymentEntrance_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        iAppType_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetPaymentEntranceRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest build() {
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest result = new com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.uuid_ = uuid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.iPaymentEntrance_ = iPaymentEntrance_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.iAppType_ = iAppType_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest.getDefaultInstance()) return this;
+        if (other.hasUuid()) {
+          setUuid(other.getUuid());
+        }
+        if (other.hasIPaymentEntrance()) {
+          setIPaymentEntrance(other.getIPaymentEntrance());
+        }
+        if (other.hasIAppType()) {
+          setIAppType(other.getIAppType());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasUuid()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long uuid_ ;
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public boolean hasUuid() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public long getUuid() {
+        return uuid_;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder setUuid(long value) {
+        bitField0_ |= 0x00000001;
+        uuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder clearUuid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        uuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int iPaymentEntrance_ ;
+      /**
+       * <code>optional int32 iPaymentEntrance = 2;</code>
+       *
+       * <pre>
+       *ios充值入口 0自己的商城，1苹果商城
+       * </pre>
+       */
+      public boolean hasIPaymentEntrance() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int32 iPaymentEntrance = 2;</code>
+       *
+       * <pre>
+       *ios充值入口 0自己的商城，1苹果商城
+       * </pre>
+       */
+      public int getIPaymentEntrance() {
+        return iPaymentEntrance_;
+      }
+      /**
+       * <code>optional int32 iPaymentEntrance = 2;</code>
+       *
+       * <pre>
+       *ios充值入口 0自己的商城，1苹果商城
+       * </pre>
+       */
+      public Builder setIPaymentEntrance(int value) {
+        bitField0_ |= 0x00000002;
+        iPaymentEntrance_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iPaymentEntrance = 2;</code>
+       *
+       * <pre>
+       *ios充值入口 0自己的商城，1苹果商城
+       * </pre>
+       */
+      public Builder clearIPaymentEntrance() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        iPaymentEntrance_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int iAppType_ ;
+      /**
+       * <code>optional int32 iAppType = 3;</code>
+       *
+       * <pre>
+       *app类型
+       * </pre>
+       */
+      public boolean hasIAppType() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 iAppType = 3;</code>
+       *
+       * <pre>
+       *app类型
+       * </pre>
+       */
+      public int getIAppType() {
+        return iAppType_;
+      }
+      /**
+       * <code>optional int32 iAppType = 3;</code>
+       *
+       * <pre>
+       *app类型
+       * </pre>
+       */
+      public Builder setIAppType(int value) {
+        bitField0_ |= 0x00000004;
+        iAppType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iAppType = 3;</code>
+       *
+       * <pre>
+       *app类型
+       * </pre>
+       */
+      public Builder clearIAppType() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        iAppType_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.SetPaymentEntranceRequest)
+    }
+
+    static {
+      defaultInstance = new SetPaymentEntranceRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.SetPaymentEntranceRequest)
+  }
+
+  public interface SetPaymentEntranceResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.SetPaymentEntranceResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *0失败 1成功
+     * </pre>
+     */
+    boolean hasIErrorCode();
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *0失败 1成功
+     * </pre>
+     */
+    int getIErrorCode();
+  }
+  /**
+   * Protobuf type {@code texaspoker.SetPaymentEntranceResponse}
+   */
+  public static final class SetPaymentEntranceResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.SetPaymentEntranceResponse)
+      SetPaymentEntranceResponseOrBuilder {
+    // Use SetPaymentEntranceResponse.newBuilder() to construct.
+    private SetPaymentEntranceResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private SetPaymentEntranceResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final SetPaymentEntranceResponse defaultInstance;
+    public static SetPaymentEntranceResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public SetPaymentEntranceResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private SetPaymentEntranceResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              iErrorCode_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetPaymentEntranceResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetPaymentEntranceResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.class, com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<SetPaymentEntranceResponse> PARSER =
+        new com.google.protobuf.AbstractParser<SetPaymentEntranceResponse>() {
+      public SetPaymentEntranceResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new SetPaymentEntranceResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SetPaymentEntranceResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int IERRORCODE_FIELD_NUMBER = 1;
+    private int iErrorCode_;
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *0失败 1成功
+     * </pre>
+     */
+    public boolean hasIErrorCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *0失败 1成功
+     * </pre>
+     */
+    public int getIErrorCode() {
+      return iErrorCode_;
+    }
+
+    private void initFields() {
+      iErrorCode_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasIErrorCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, iErrorCode_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, iErrorCode_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.SetPaymentEntranceResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.SetPaymentEntranceResponse)
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetPaymentEntranceResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetPaymentEntranceResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.class, com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        iErrorCode_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetPaymentEntranceResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse build() {
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse result = new com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.iErrorCode_ = iErrorCode_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.getDefaultInstance()) return this;
+        if (other.hasIErrorCode()) {
+          setIErrorCode(other.getIErrorCode());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasIErrorCode()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int iErrorCode_ ;
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *0失败 1成功
+       * </pre>
+       */
+      public boolean hasIErrorCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *0失败 1成功
+       * </pre>
+       */
+      public int getIErrorCode() {
+        return iErrorCode_;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *0失败 1成功
+       * </pre>
+       */
+      public Builder setIErrorCode(int value) {
+        bitField0_ |= 0x00000001;
+        iErrorCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *0失败 1成功
+       * </pre>
+       */
+      public Builder clearIErrorCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iErrorCode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.SetPaymentEntranceResponse)
+    }
+
+    static {
+      defaultInstance = new SetPaymentEntranceResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.SetPaymentEntranceResponse)
+  }
+
   /**
    * Protobuf service {@code texaspoker.CMSMsgService}
    */
@@ -3298,6 +4360,14 @@ public final class TexasPokerCMSMsgService {
           com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterResponse> done);
 
+      /**
+       * <code>rpc setPaymentEntranceRequest(.texaspoker.SetPaymentEntranceRequest) returns (.texaspoker.SetPaymentEntranceResponse);</code>
+       */
+      public abstract void setPaymentEntranceRequest(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse> done);
+
     }
 
     public static com.google.protobuf.Service newReflectiveService(
@@ -3317,6 +4387,14 @@ public final class TexasPokerCMSMsgService {
             com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterRequest request,
             com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterResponse> done) {
           impl.setGameRoomFilterRequest(controller, request, done);
+        }
+
+        @java.lang.Override
+        public  void setPaymentEntranceRequest(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse> done) {
+          impl.setPaymentEntranceRequest(controller, request, done);
         }
 
       };
@@ -3345,6 +4423,8 @@ public final class TexasPokerCMSMsgService {
               return impl.sendGameMsgToAll(controller, (com.texaspoker.moment.TexasPokerCMSMsgService.SendGameMsgToAllRequest)request);
             case 1:
               return impl.setGameRoomFilterRequest(controller, (com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterRequest)request);
+            case 2:
+              return impl.setPaymentEntranceRequest(controller, (com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -3363,6 +4443,8 @@ public final class TexasPokerCMSMsgService {
               return com.texaspoker.moment.TexasPokerCMSMsgService.SendGameMsgToAllRequest.getDefaultInstance();
             case 1:
               return com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterRequest.getDefaultInstance();
+            case 2:
+              return com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -3381,6 +4463,8 @@ public final class TexasPokerCMSMsgService {
               return com.texaspoker.moment.TexasPokerCMSMsgService.SendGameMsgToAllResponse.getDefaultInstance();
             case 1:
               return com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterResponse.getDefaultInstance();
+            case 2:
+              return com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -3404,6 +4488,14 @@ public final class TexasPokerCMSMsgService {
         com.google.protobuf.RpcController controller,
         com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterRequest request,
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterResponse> done);
+
+    /**
+     * <code>rpc setPaymentEntranceRequest(.texaspoker.SetPaymentEntranceRequest) returns (.texaspoker.SetPaymentEntranceResponse);</code>
+     */
+    public abstract void setPaymentEntranceRequest(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse> done);
 
     public static final
         com.google.protobuf.Descriptors.ServiceDescriptor
@@ -3437,6 +4529,11 @@ public final class TexasPokerCMSMsgService {
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterResponse>specializeCallback(
               done));
           return;
+        case 2:
+          this.setPaymentEntranceRequest(controller, (com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse>specializeCallback(
+              done));
+          return;
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -3455,6 +4552,8 @@ public final class TexasPokerCMSMsgService {
           return com.texaspoker.moment.TexasPokerCMSMsgService.SendGameMsgToAllRequest.getDefaultInstance();
         case 1:
           return com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterRequest.getDefaultInstance();
+        case 2:
+          return com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -3473,6 +4572,8 @@ public final class TexasPokerCMSMsgService {
           return com.texaspoker.moment.TexasPokerCMSMsgService.SendGameMsgToAllResponse.getDefaultInstance();
         case 1:
           return com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterResponse.getDefaultInstance();
+        case 2:
+          return com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -3523,6 +4624,21 @@ public final class TexasPokerCMSMsgService {
             com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterResponse.class,
             com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterResponse.getDefaultInstance()));
       }
+
+      public  void setPaymentEntranceRequest(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(2),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.class,
+            com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.getDefaultInstance()));
+      }
     }
 
     public static BlockingInterface newBlockingStub(
@@ -3539,6 +4655,11 @@ public final class TexasPokerCMSMsgService {
       public com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterResponse setGameRoomFilterRequest(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse setPaymentEntranceRequest(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest request)
           throws com.google.protobuf.ServiceException;
     }
 
@@ -3572,6 +4693,18 @@ public final class TexasPokerCMSMsgService {
           com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterResponse.getDefaultInstance());
       }
 
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse setPaymentEntranceRequest(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(2),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.getDefaultInstance());
+      }
+
     }
 
     // @@protoc_insertion_point(class_scope:texaspoker.CMSMsgService)
@@ -3597,6 +4730,16 @@ public final class TexasPokerCMSMsgService {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_SetGameRoomFilterResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_SetPaymentEntranceRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_SetPaymentEntranceRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_SetPaymentEntranceResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_SetPaymentEntranceResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -3619,14 +4762,20 @@ public final class TexasPokerCMSMsgService {
       "ndGameRoom\030\003 \003(\0132\037.texaspoker.UnRecommen" +
       "dGameRoom\022:\n\023vtRecommendGameRoom\030\004 \003(\0132\035" +
       ".texaspoker.RecommendGameRoom\"/\n\031SetGame" +
-      "RoomFilterResponse\022\022\n\niErrorCode\030\001 \002(\0052\327" +
-      "\001\n\rCMSMsgService\022]\n\020sendGameMsgToAll\022#.t" +
-      "exaspoker.SendGameMsgToAllRequest\032$.texa" +
-      "spoker.SendGameMsgToAllResponse\022g\n\030setGa" +
-      "meRoomFilterRequest\022$.texaspoker.SetGame" +
-      "RoomFilterRequest\032%.texaspoker.SetGameRo" +
-      "omFilterResponseB3\n\025com.texaspoker.momen",
-      "tB\027TexasPokerCMSMsgService\210\001\001"
+      "RoomFilterResponse\022\022\n\niErrorCode\030\001 \002(\005\"U" +
+      "\n\031SetPaymentEntranceRequest\022\014\n\004uuid\030\001 \002(" +
+      "\003\022\030\n\020iPaymentEntrance\030\002 \001(\005\022\020\n\010iAppType\030" +
+      "\003 \001(\005\"0\n\032SetPaymentEntranceResponse\022\022\n\ni" +
+      "ErrorCode\030\001 \002(\0052\303\002\n\rCMSMsgService\022]\n\020sen" +
+      "dGameMsgToAll\022#.texaspoker.SendGameMsgTo" +
+      "AllRequest\032$.texaspoker.SendGameMsgToAll",
+      "Response\022g\n\030setGameRoomFilterRequest\022$.t" +
+      "exaspoker.SetGameRoomFilterRequest\032%.tex" +
+      "aspoker.SetGameRoomFilterResponse\022j\n\031set" +
+      "PaymentEntranceRequest\022%.texaspoker.SetP" +
+      "aymentEntranceRequest\032&.texaspoker.SetPa" +
+      "ymentEntranceResponseB3\n\025com.texaspoker." +
+      "momentB\027TexasPokerCMSMsgService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -3665,6 +4814,18 @@ public final class TexasPokerCMSMsgService {
     internal_static_texaspoker_SetGameRoomFilterResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetGameRoomFilterResponse_descriptor,
+        new java.lang.String[] { "IErrorCode", });
+    internal_static_texaspoker_SetPaymentEntranceRequest_descriptor =
+      getDescriptor().getMessageTypes().get(4);
+    internal_static_texaspoker_SetPaymentEntranceRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_SetPaymentEntranceRequest_descriptor,
+        new java.lang.String[] { "Uuid", "IPaymentEntrance", "IAppType", });
+    internal_static_texaspoker_SetPaymentEntranceResponse_descriptor =
+      getDescriptor().getMessageTypes().get(5);
+    internal_static_texaspoker_SetPaymentEntranceResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_SetPaymentEntranceResponse_descriptor,
         new java.lang.String[] { "IErrorCode", });
     com.texaspoker.moment.TexasPokerServiceData.getDescriptor();
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
