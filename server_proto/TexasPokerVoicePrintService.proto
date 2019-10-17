@@ -10,6 +10,7 @@ option java_outer_classname = "TexasPokerVoicePrintService";
 //注册拉取短语
 message GetAllPhrasesRequest{
 	required int64 uuid = 1;
+	required string language = 2; //语言类型
 }
 
 message GetAllPhrasesResponse{
@@ -22,6 +23,7 @@ message CreateVoiceEnrollmentRequest{
 	required int64 uuid = 1 ;
 	optional string phrase = 2 ;//用户选择的注册短语
 	optional bytes file = 3 ;//语音文件路径
+	required string language = 4;//语言类型
 }
 
 message CreateVoiceEnrollmentResponse{
@@ -84,9 +86,12 @@ message VerifyVoiceRequest{
 	optional int64 leagueid = 5;//联盟id
 	optional int64 clubid = 6;//俱乐部id
     optional int64 roomid = 7;//房间id
+	required string language = 8;//语言类型
 }
 message VerifyVoiceResponse{
-	/*		SUCC	Successful API call							//注册成功					返回1
+
+	/*		                                                            返回0,表示超时和三次验证不成功
+	        SUCC	Successful API call							//注册成功					返回1
 			FAIL	The API call completed but failed. Example: Verification Unsuccessful	返回10
         	MISP	Missing Parameters							//缺少参数             		返回11
         	INCP	Incorrect contentLanguage Parameters		//不正确的语言参数				返回12
