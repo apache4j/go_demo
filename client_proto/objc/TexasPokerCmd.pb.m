@@ -468,6 +468,9 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCscancelRegisterVoice:
     case TEXAS_CMDCmdCsuploadVoice:
     case TEXAS_CMDCmdCscancelUploadVoice:
+    case TEXAS_CMDCmdCsgetRoomVoiceprintPlayerList:
+    case TEXAS_CMDCmdCsgetClubVoiceprintList:
+    case TEXAS_CMDCmdCsveriftyVoiceprint:
     case TEXAS_CMDCmdScregisterRsp:
     case TEXAS_CMDCmdScuploadPhoneNumberRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeRsp:
@@ -913,6 +916,9 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdSccancelRegisterVoiceRsp:
     case TEXAS_CMDCmdScuploadVoiceRsp:
     case TEXAS_CMDCmdSccancelUploadVoiceRsp:
+    case TEXAS_CMDCmdScgetRoomVoiceprintPlayerList:
+    case TEXAS_CMDCmdScgetClubVoiceprintList:
+    case TEXAS_CMDCmdScveriftyVoiceprint:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:

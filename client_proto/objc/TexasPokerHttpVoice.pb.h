@@ -19,12 +19,18 @@
 @class CSCancelRegisterVoiceBuilder;
 @class CSCancelUploadVoice;
 @class CSCancelUploadVoiceBuilder;
+@class CSGetClubVoiceprintList;
+@class CSGetClubVoiceprintListBuilder;
+@class CSGetRoomVoiceprintPlayerList;
+@class CSGetRoomVoiceprintPlayerListBuilder;
 @class CSRegisterVoice;
 @class CSRegisterVoiceBuilder;
 @class CSSetVoice;
 @class CSSetVoiceBuilder;
 @class CSUploadVoice;
 @class CSUploadVoiceBuilder;
+@class CSVeriftyVoiceprint;
+@class CSVeriftyVoiceprintBuilder;
 @class ClubBaseInfo;
 @class ClubBaseInfoBuilder;
 @class ClubMessagePushInfo;
@@ -69,6 +75,8 @@
 @class OfcGameRoomBaseInfoBuilder;
 @class Package;
 @class PackageBuilder;
+@class PlayerVoiceprintDetailInfo;
+@class PlayerVoiceprintDetailInfoBuilder;
 @class PokerHandAliasInfo;
 @class PokerHandAliasInfoBuilder;
 @class PokerHandResult;
@@ -95,12 +103,18 @@
 @class SCCancelRegisterVoiceRspBuilder;
 @class SCCancelUploadVoiceRsp;
 @class SCCancelUploadVoiceRspBuilder;
+@class SCGetClubVoiceprintList;
+@class SCGetClubVoiceprintListBuilder;
+@class SCGetRoomVoiceprintPlayerList;
+@class SCGetRoomVoiceprintPlayerListBuilder;
 @class SCRegisterVoiceRsp;
 @class SCRegisterVoiceRspBuilder;
 @class SCSetVoiceRsp;
 @class SCSetVoiceRspBuilder;
 @class SCUploadVoiceRsp;
 @class SCUploadVoiceRspBuilder;
+@class SCVeriftyVoiceprint;
+@class SCVeriftyVoiceprintBuilder;
 @class SharePokerHistoryInfo;
 @class SharePokerHistoryInfoBuilder;
 @class ShowPlayer;
@@ -115,6 +129,8 @@
 @class UserBaseInfoNetBuilder;
 @class UserTokenInfoNet;
 @class UserTokenInfoNetBuilder;
+@class VoiceprintInfo;
+@class VoiceprintInfoBuilder;
 #ifndef __has_feature
   #define __has_feature(x) 0 // Compatibility with non-clang compilers.
 #endif // __has_feature
@@ -748,6 +764,626 @@
 - (ERROR_CODE_TYPE) eErrCode;
 - (SCCancelUploadVoiceRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (SCCancelUploadVoiceRspBuilder*) clearEErrCode;
+@end
+
+@interface CSGetRoomVoiceprintPlayerList : PBGeneratedMessage {
+@private
+  BOOL hasRoomId_:1;
+  BOOL hasUuid_:1;
+  BOOL hasGameType_:1;
+  SInt64 roomId;
+  SInt64 uuid;
+  SInt32 gameType;
+}
+- (BOOL) hasRoomId;
+- (BOOL) hasGameType;
+- (BOOL) hasUuid;
+@property (readonly) SInt64 roomId;
+@property (readonly) SInt32 gameType;
+@property (readonly) SInt64 uuid;
+
++ (CSGetRoomVoiceprintPlayerList*) defaultInstance;
+- (CSGetRoomVoiceprintPlayerList*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetRoomVoiceprintPlayerListBuilder*) builder;
++ (CSGetRoomVoiceprintPlayerListBuilder*) builder;
++ (CSGetRoomVoiceprintPlayerListBuilder*) builderWithPrototype:(CSGetRoomVoiceprintPlayerList*) prototype;
+- (CSGetRoomVoiceprintPlayerListBuilder*) toBuilder;
+
++ (CSGetRoomVoiceprintPlayerList*) parseFromData:(NSData*) data;
++ (CSGetRoomVoiceprintPlayerList*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetRoomVoiceprintPlayerList*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetRoomVoiceprintPlayerList*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetRoomVoiceprintPlayerList*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetRoomVoiceprintPlayerList*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetRoomVoiceprintPlayerListBuilder : PBGeneratedMessageBuilder {
+@private
+  CSGetRoomVoiceprintPlayerList* result;
+}
+
+- (CSGetRoomVoiceprintPlayerList*) defaultInstance;
+
+- (CSGetRoomVoiceprintPlayerListBuilder*) clear;
+- (CSGetRoomVoiceprintPlayerListBuilder*) clone;
+
+- (CSGetRoomVoiceprintPlayerList*) build;
+- (CSGetRoomVoiceprintPlayerList*) buildPartial;
+
+- (CSGetRoomVoiceprintPlayerListBuilder*) mergeFrom:(CSGetRoomVoiceprintPlayerList*) other;
+- (CSGetRoomVoiceprintPlayerListBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetRoomVoiceprintPlayerListBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasRoomId;
+- (SInt64) roomId;
+- (CSGetRoomVoiceprintPlayerListBuilder*) setRoomId:(SInt64) value;
+- (CSGetRoomVoiceprintPlayerListBuilder*) clearRoomId;
+
+- (BOOL) hasGameType;
+- (SInt32) gameType;
+- (CSGetRoomVoiceprintPlayerListBuilder*) setGameType:(SInt32) value;
+- (CSGetRoomVoiceprintPlayerListBuilder*) clearGameType;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSGetRoomVoiceprintPlayerListBuilder*) setUuid:(SInt64) value;
+- (CSGetRoomVoiceprintPlayerListBuilder*) clearUuid;
+@end
+
+@interface SCGetRoomVoiceprintPlayerList : PBGeneratedMessage {
+@private
+  BOOL hasDiamond_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 diamond;
+  ERROR_CODE_TYPE eErrCode;
+  NSMutableArray * vDatasArray;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasDiamond;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly, strong) NSArray * vDatas;
+@property (readonly) SInt64 diamond;
+- (PlayerVoiceprintDetailInfo*)vDatasAtIndex:(NSUInteger)index;
+
++ (SCGetRoomVoiceprintPlayerList*) defaultInstance;
+- (SCGetRoomVoiceprintPlayerList*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetRoomVoiceprintPlayerListBuilder*) builder;
++ (SCGetRoomVoiceprintPlayerListBuilder*) builder;
++ (SCGetRoomVoiceprintPlayerListBuilder*) builderWithPrototype:(SCGetRoomVoiceprintPlayerList*) prototype;
+- (SCGetRoomVoiceprintPlayerListBuilder*) toBuilder;
+
++ (SCGetRoomVoiceprintPlayerList*) parseFromData:(NSData*) data;
++ (SCGetRoomVoiceprintPlayerList*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetRoomVoiceprintPlayerList*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetRoomVoiceprintPlayerList*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetRoomVoiceprintPlayerList*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetRoomVoiceprintPlayerList*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetRoomVoiceprintPlayerListBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetRoomVoiceprintPlayerList* result;
+}
+
+- (SCGetRoomVoiceprintPlayerList*) defaultInstance;
+
+- (SCGetRoomVoiceprintPlayerListBuilder*) clear;
+- (SCGetRoomVoiceprintPlayerListBuilder*) clone;
+
+- (SCGetRoomVoiceprintPlayerList*) build;
+- (SCGetRoomVoiceprintPlayerList*) buildPartial;
+
+- (SCGetRoomVoiceprintPlayerListBuilder*) mergeFrom:(SCGetRoomVoiceprintPlayerList*) other;
+- (SCGetRoomVoiceprintPlayerListBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetRoomVoiceprintPlayerListBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetRoomVoiceprintPlayerListBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetRoomVoiceprintPlayerListBuilder*) clearEErrCode;
+
+- (NSMutableArray *)vDatas;
+- (PlayerVoiceprintDetailInfo*)vDatasAtIndex:(NSUInteger)index;
+- (SCGetRoomVoiceprintPlayerListBuilder *)addVDatas:(PlayerVoiceprintDetailInfo*)value;
+- (SCGetRoomVoiceprintPlayerListBuilder *)setVDatasArray:(NSArray *)array;
+- (SCGetRoomVoiceprintPlayerListBuilder *)clearVDatas;
+
+- (BOOL) hasDiamond;
+- (SInt64) diamond;
+- (SCGetRoomVoiceprintPlayerListBuilder*) setDiamond:(SInt64) value;
+- (SCGetRoomVoiceprintPlayerListBuilder*) clearDiamond;
+@end
+
+@interface CSGetClubVoiceprintList : PBGeneratedMessage {
+@private
+  BOOL hasStartTime_:1;
+  BOOL hasEndTime_:1;
+  BOOL hasRoomId_:1;
+  BOOL hasUuid_:1;
+  BOOL hasMemberClubId_:1;
+  BOOL hasLeagueId_:1;
+  SInt64 startTime;
+  SInt64 endTime;
+  SInt64 roomId;
+  SInt64 uuid;
+  SInt64 memberClubId;
+  SInt64 leagueId;
+}
+- (BOOL) hasStartTime;
+- (BOOL) hasEndTime;
+- (BOOL) hasRoomId;
+- (BOOL) hasUuid;
+- (BOOL) hasMemberClubId;
+- (BOOL) hasLeagueId;
+@property (readonly) SInt64 startTime;
+@property (readonly) SInt64 endTime;
+@property (readonly) SInt64 roomId;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 memberClubId;
+@property (readonly) SInt64 leagueId;
+
++ (CSGetClubVoiceprintList*) defaultInstance;
+- (CSGetClubVoiceprintList*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetClubVoiceprintListBuilder*) builder;
++ (CSGetClubVoiceprintListBuilder*) builder;
++ (CSGetClubVoiceprintListBuilder*) builderWithPrototype:(CSGetClubVoiceprintList*) prototype;
+- (CSGetClubVoiceprintListBuilder*) toBuilder;
+
++ (CSGetClubVoiceprintList*) parseFromData:(NSData*) data;
++ (CSGetClubVoiceprintList*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetClubVoiceprintList*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetClubVoiceprintList*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetClubVoiceprintList*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetClubVoiceprintList*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetClubVoiceprintListBuilder : PBGeneratedMessageBuilder {
+@private
+  CSGetClubVoiceprintList* result;
+}
+
+- (CSGetClubVoiceprintList*) defaultInstance;
+
+- (CSGetClubVoiceprintListBuilder*) clear;
+- (CSGetClubVoiceprintListBuilder*) clone;
+
+- (CSGetClubVoiceprintList*) build;
+- (CSGetClubVoiceprintList*) buildPartial;
+
+- (CSGetClubVoiceprintListBuilder*) mergeFrom:(CSGetClubVoiceprintList*) other;
+- (CSGetClubVoiceprintListBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetClubVoiceprintListBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasStartTime;
+- (SInt64) startTime;
+- (CSGetClubVoiceprintListBuilder*) setStartTime:(SInt64) value;
+- (CSGetClubVoiceprintListBuilder*) clearStartTime;
+
+- (BOOL) hasEndTime;
+- (SInt64) endTime;
+- (CSGetClubVoiceprintListBuilder*) setEndTime:(SInt64) value;
+- (CSGetClubVoiceprintListBuilder*) clearEndTime;
+
+- (BOOL) hasRoomId;
+- (SInt64) roomId;
+- (CSGetClubVoiceprintListBuilder*) setRoomId:(SInt64) value;
+- (CSGetClubVoiceprintListBuilder*) clearRoomId;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSGetClubVoiceprintListBuilder*) setUuid:(SInt64) value;
+- (CSGetClubVoiceprintListBuilder*) clearUuid;
+
+- (BOOL) hasMemberClubId;
+- (SInt64) memberClubId;
+- (CSGetClubVoiceprintListBuilder*) setMemberClubId:(SInt64) value;
+- (CSGetClubVoiceprintListBuilder*) clearMemberClubId;
+
+- (BOOL) hasLeagueId;
+- (SInt64) leagueId;
+- (CSGetClubVoiceprintListBuilder*) setLeagueId:(SInt64) value;
+- (CSGetClubVoiceprintListBuilder*) clearLeagueId;
+@end
+
+@interface SCGetClubVoiceprintList : PBGeneratedMessage {
+@private
+  BOOL hasIErrCode_:1;
+  ERROR_CODE_TYPE iErrCode;
+  NSMutableArray * vDatasArray;
+}
+- (BOOL) hasIErrCode;
+@property (readonly) ERROR_CODE_TYPE iErrCode;
+@property (readonly, strong) NSArray * vDatas;
+- (VoiceprintInfo*)vDatasAtIndex:(NSUInteger)index;
+
++ (SCGetClubVoiceprintList*) defaultInstance;
+- (SCGetClubVoiceprintList*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetClubVoiceprintListBuilder*) builder;
++ (SCGetClubVoiceprintListBuilder*) builder;
++ (SCGetClubVoiceprintListBuilder*) builderWithPrototype:(SCGetClubVoiceprintList*) prototype;
+- (SCGetClubVoiceprintListBuilder*) toBuilder;
+
++ (SCGetClubVoiceprintList*) parseFromData:(NSData*) data;
++ (SCGetClubVoiceprintList*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetClubVoiceprintList*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetClubVoiceprintList*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetClubVoiceprintList*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetClubVoiceprintList*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetClubVoiceprintListBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetClubVoiceprintList* result;
+}
+
+- (SCGetClubVoiceprintList*) defaultInstance;
+
+- (SCGetClubVoiceprintListBuilder*) clear;
+- (SCGetClubVoiceprintListBuilder*) clone;
+
+- (SCGetClubVoiceprintList*) build;
+- (SCGetClubVoiceprintList*) buildPartial;
+
+- (SCGetClubVoiceprintListBuilder*) mergeFrom:(SCGetClubVoiceprintList*) other;
+- (SCGetClubVoiceprintListBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetClubVoiceprintListBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasIErrCode;
+- (ERROR_CODE_TYPE) iErrCode;
+- (SCGetClubVoiceprintListBuilder*) setIErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetClubVoiceprintListBuilder*) clearIErrCode;
+
+- (NSMutableArray *)vDatas;
+- (VoiceprintInfo*)vDatasAtIndex:(NSUInteger)index;
+- (SCGetClubVoiceprintListBuilder *)addVDatas:(VoiceprintInfo*)value;
+- (SCGetClubVoiceprintListBuilder *)setVDatasArray:(NSArray *)array;
+- (SCGetClubVoiceprintListBuilder *)clearVDatas;
+@end
+
+@interface CSVeriftyVoiceprint : PBGeneratedMessage {
+@private
+  BOOL hasRoomId_:1;
+  BOOL hasGameType_:1;
+  SInt64 roomId;
+  SInt64 gameType;
+  PBAppendableArray * vUuidArray;
+}
+- (BOOL) hasRoomId;
+- (BOOL) hasGameType;
+@property (readonly) SInt64 roomId;
+@property (readonly, strong) PBArray * vUuid;
+@property (readonly) SInt64 gameType;
+- (SInt64)vUuidAtIndex:(NSUInteger)index;
+
++ (CSVeriftyVoiceprint*) defaultInstance;
+- (CSVeriftyVoiceprint*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSVeriftyVoiceprintBuilder*) builder;
++ (CSVeriftyVoiceprintBuilder*) builder;
++ (CSVeriftyVoiceprintBuilder*) builderWithPrototype:(CSVeriftyVoiceprint*) prototype;
+- (CSVeriftyVoiceprintBuilder*) toBuilder;
+
++ (CSVeriftyVoiceprint*) parseFromData:(NSData*) data;
++ (CSVeriftyVoiceprint*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSVeriftyVoiceprint*) parseFromInputStream:(NSInputStream*) input;
++ (CSVeriftyVoiceprint*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSVeriftyVoiceprint*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSVeriftyVoiceprint*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSVeriftyVoiceprintBuilder : PBGeneratedMessageBuilder {
+@private
+  CSVeriftyVoiceprint* result;
+}
+
+- (CSVeriftyVoiceprint*) defaultInstance;
+
+- (CSVeriftyVoiceprintBuilder*) clear;
+- (CSVeriftyVoiceprintBuilder*) clone;
+
+- (CSVeriftyVoiceprint*) build;
+- (CSVeriftyVoiceprint*) buildPartial;
+
+- (CSVeriftyVoiceprintBuilder*) mergeFrom:(CSVeriftyVoiceprint*) other;
+- (CSVeriftyVoiceprintBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSVeriftyVoiceprintBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasRoomId;
+- (SInt64) roomId;
+- (CSVeriftyVoiceprintBuilder*) setRoomId:(SInt64) value;
+- (CSVeriftyVoiceprintBuilder*) clearRoomId;
+
+- (PBAppendableArray *)vUuid;
+- (SInt64)vUuidAtIndex:(NSUInteger)index;
+- (CSVeriftyVoiceprintBuilder *)addVUuid:(SInt64)value;
+- (CSVeriftyVoiceprintBuilder *)setVUuidArray:(NSArray *)array;
+- (CSVeriftyVoiceprintBuilder *)setVUuidValues:(const SInt64 *)values count:(NSUInteger)count;
+- (CSVeriftyVoiceprintBuilder *)clearVUuid;
+
+- (BOOL) hasGameType;
+- (SInt64) gameType;
+- (CSVeriftyVoiceprintBuilder*) setGameType:(SInt64) value;
+- (CSVeriftyVoiceprintBuilder*) clearGameType;
+@end
+
+@interface SCVeriftyVoiceprint : PBGeneratedMessage {
+@private
+  BOOL hasIErrCode_:1;
+  ERROR_CODE_TYPE iErrCode;
+  PBAppendableArray * failUuidsArray;
+}
+- (BOOL) hasIErrCode;
+@property (readonly) ERROR_CODE_TYPE iErrCode;
+@property (readonly, strong) PBArray * failUuids;
+- (SInt64)failUuidsAtIndex:(NSUInteger)index;
+
++ (SCVeriftyVoiceprint*) defaultInstance;
+- (SCVeriftyVoiceprint*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCVeriftyVoiceprintBuilder*) builder;
++ (SCVeriftyVoiceprintBuilder*) builder;
++ (SCVeriftyVoiceprintBuilder*) builderWithPrototype:(SCVeriftyVoiceprint*) prototype;
+- (SCVeriftyVoiceprintBuilder*) toBuilder;
+
++ (SCVeriftyVoiceprint*) parseFromData:(NSData*) data;
++ (SCVeriftyVoiceprint*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCVeriftyVoiceprint*) parseFromInputStream:(NSInputStream*) input;
++ (SCVeriftyVoiceprint*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCVeriftyVoiceprint*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCVeriftyVoiceprint*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCVeriftyVoiceprintBuilder : PBGeneratedMessageBuilder {
+@private
+  SCVeriftyVoiceprint* result;
+}
+
+- (SCVeriftyVoiceprint*) defaultInstance;
+
+- (SCVeriftyVoiceprintBuilder*) clear;
+- (SCVeriftyVoiceprintBuilder*) clone;
+
+- (SCVeriftyVoiceprint*) build;
+- (SCVeriftyVoiceprint*) buildPartial;
+
+- (SCVeriftyVoiceprintBuilder*) mergeFrom:(SCVeriftyVoiceprint*) other;
+- (SCVeriftyVoiceprintBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCVeriftyVoiceprintBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasIErrCode;
+- (ERROR_CODE_TYPE) iErrCode;
+- (SCVeriftyVoiceprintBuilder*) setIErrCode:(ERROR_CODE_TYPE) value;
+- (SCVeriftyVoiceprintBuilder*) clearIErrCode;
+
+- (PBAppendableArray *)failUuids;
+- (SInt64)failUuidsAtIndex:(NSUInteger)index;
+- (SCVeriftyVoiceprintBuilder *)addFailUuids:(SInt64)value;
+- (SCVeriftyVoiceprintBuilder *)setFailUuidsArray:(NSArray *)array;
+- (SCVeriftyVoiceprintBuilder *)setFailUuidsValues:(const SInt64 *)values count:(NSUInteger)count;
+- (SCVeriftyVoiceprintBuilder *)clearFailUuids;
+@end
+
+@interface VoiceprintInfo : PBGeneratedMessage {
+@private
+  BOOL hasTime_:1;
+  BOOL hasUuid_:1;
+  BOOL hasRoomId_:1;
+  BOOL hasClubId_:1;
+  BOOL hasCtime_:1;
+  BOOL hasResult_:1;
+  SInt64 time;
+  SInt64 uuid;
+  SInt64 roomId;
+  SInt64 clubId;
+  SInt64 ctime;
+  SInt32 result;
+  PBAppendableArray * uuidsArray;
+}
+- (BOOL) hasTime;
+- (BOOL) hasUuid;
+- (BOOL) hasRoomId;
+- (BOOL) hasClubId;
+- (BOOL) hasResult;
+- (BOOL) hasCtime;
+@property (readonly) SInt64 time;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 roomId;
+@property (readonly) SInt64 clubId;
+@property (readonly) SInt32 result;
+@property (readonly) SInt64 ctime;
+@property (readonly, strong) PBArray * uuids;
+- (SInt64)uuidsAtIndex:(NSUInteger)index;
+
++ (VoiceprintInfo*) defaultInstance;
+- (VoiceprintInfo*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (VoiceprintInfoBuilder*) builder;
++ (VoiceprintInfoBuilder*) builder;
++ (VoiceprintInfoBuilder*) builderWithPrototype:(VoiceprintInfo*) prototype;
+- (VoiceprintInfoBuilder*) toBuilder;
+
++ (VoiceprintInfo*) parseFromData:(NSData*) data;
++ (VoiceprintInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (VoiceprintInfo*) parseFromInputStream:(NSInputStream*) input;
++ (VoiceprintInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (VoiceprintInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (VoiceprintInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface VoiceprintInfoBuilder : PBGeneratedMessageBuilder {
+@private
+  VoiceprintInfo* result;
+}
+
+- (VoiceprintInfo*) defaultInstance;
+
+- (VoiceprintInfoBuilder*) clear;
+- (VoiceprintInfoBuilder*) clone;
+
+- (VoiceprintInfo*) build;
+- (VoiceprintInfo*) buildPartial;
+
+- (VoiceprintInfoBuilder*) mergeFrom:(VoiceprintInfo*) other;
+- (VoiceprintInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (VoiceprintInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasTime;
+- (SInt64) time;
+- (VoiceprintInfoBuilder*) setTime:(SInt64) value;
+- (VoiceprintInfoBuilder*) clearTime;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (VoiceprintInfoBuilder*) setUuid:(SInt64) value;
+- (VoiceprintInfoBuilder*) clearUuid;
+
+- (BOOL) hasRoomId;
+- (SInt64) roomId;
+- (VoiceprintInfoBuilder*) setRoomId:(SInt64) value;
+- (VoiceprintInfoBuilder*) clearRoomId;
+
+- (BOOL) hasClubId;
+- (SInt64) clubId;
+- (VoiceprintInfoBuilder*) setClubId:(SInt64) value;
+- (VoiceprintInfoBuilder*) clearClubId;
+
+- (BOOL) hasResult;
+- (SInt32) result;
+- (VoiceprintInfoBuilder*) setResult:(SInt32) value;
+- (VoiceprintInfoBuilder*) clearResult;
+
+- (BOOL) hasCtime;
+- (SInt64) ctime;
+- (VoiceprintInfoBuilder*) setCtime:(SInt64) value;
+- (VoiceprintInfoBuilder*) clearCtime;
+
+- (PBAppendableArray *)uuids;
+- (SInt64)uuidsAtIndex:(NSUInteger)index;
+- (VoiceprintInfoBuilder *)addUuids:(SInt64)value;
+- (VoiceprintInfoBuilder *)setUuidsArray:(NSArray *)array;
+- (VoiceprintInfoBuilder *)setUuidsValues:(const SInt64 *)values count:(NSUInteger)count;
+- (VoiceprintInfoBuilder *)clearUuids;
+@end
+
+@interface PlayerVoiceprintDetailInfo : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasRoomId_:1;
+  BOOL hasLeagueId_:1;
+  BOOL hasMemberClubId_:1;
+  BOOL hasRecord_:1;
+  BOOL hasVerificationum_:1;
+  BOOL hasStrNickName_:1;
+  SInt64 uuid;
+  SInt64 roomId;
+  SInt64 leagueId;
+  SInt64 memberClubId;
+  SInt64 record;
+  SInt32 verificationum;
+  NSString* strNickName;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasStrNickName;
+- (BOOL) hasRoomId;
+- (BOOL) hasLeagueId;
+- (BOOL) hasMemberClubId;
+- (BOOL) hasRecord;
+- (BOOL) hasVerificationum;
+@property (readonly) SInt64 uuid;
+@property (readonly, strong) NSString* strNickName;
+@property (readonly) SInt64 roomId;
+@property (readonly) SInt64 leagueId;
+@property (readonly) SInt64 memberClubId;
+@property (readonly) SInt64 record;
+@property (readonly) SInt32 verificationum;
+
++ (PlayerVoiceprintDetailInfo*) defaultInstance;
+- (PlayerVoiceprintDetailInfo*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (PlayerVoiceprintDetailInfoBuilder*) builder;
++ (PlayerVoiceprintDetailInfoBuilder*) builder;
++ (PlayerVoiceprintDetailInfoBuilder*) builderWithPrototype:(PlayerVoiceprintDetailInfo*) prototype;
+- (PlayerVoiceprintDetailInfoBuilder*) toBuilder;
+
++ (PlayerVoiceprintDetailInfo*) parseFromData:(NSData*) data;
++ (PlayerVoiceprintDetailInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (PlayerVoiceprintDetailInfo*) parseFromInputStream:(NSInputStream*) input;
++ (PlayerVoiceprintDetailInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (PlayerVoiceprintDetailInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (PlayerVoiceprintDetailInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface PlayerVoiceprintDetailInfoBuilder : PBGeneratedMessageBuilder {
+@private
+  PlayerVoiceprintDetailInfo* result;
+}
+
+- (PlayerVoiceprintDetailInfo*) defaultInstance;
+
+- (PlayerVoiceprintDetailInfoBuilder*) clear;
+- (PlayerVoiceprintDetailInfoBuilder*) clone;
+
+- (PlayerVoiceprintDetailInfo*) build;
+- (PlayerVoiceprintDetailInfo*) buildPartial;
+
+- (PlayerVoiceprintDetailInfoBuilder*) mergeFrom:(PlayerVoiceprintDetailInfo*) other;
+- (PlayerVoiceprintDetailInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (PlayerVoiceprintDetailInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (PlayerVoiceprintDetailInfoBuilder*) setUuid:(SInt64) value;
+- (PlayerVoiceprintDetailInfoBuilder*) clearUuid;
+
+- (BOOL) hasStrNickName;
+- (NSString*) strNickName;
+- (PlayerVoiceprintDetailInfoBuilder*) setStrNickName:(NSString*) value;
+- (PlayerVoiceprintDetailInfoBuilder*) clearStrNickName;
+
+- (BOOL) hasRoomId;
+- (SInt64) roomId;
+- (PlayerVoiceprintDetailInfoBuilder*) setRoomId:(SInt64) value;
+- (PlayerVoiceprintDetailInfoBuilder*) clearRoomId;
+
+- (BOOL) hasLeagueId;
+- (SInt64) leagueId;
+- (PlayerVoiceprintDetailInfoBuilder*) setLeagueId:(SInt64) value;
+- (PlayerVoiceprintDetailInfoBuilder*) clearLeagueId;
+
+- (BOOL) hasMemberClubId;
+- (SInt64) memberClubId;
+- (PlayerVoiceprintDetailInfoBuilder*) setMemberClubId:(SInt64) value;
+- (PlayerVoiceprintDetailInfoBuilder*) clearMemberClubId;
+
+- (BOOL) hasRecord;
+- (SInt64) record;
+- (PlayerVoiceprintDetailInfoBuilder*) setRecord:(SInt64) value;
+- (PlayerVoiceprintDetailInfoBuilder*) clearRecord;
+
+- (BOOL) hasVerificationum;
+- (SInt32) verificationum;
+- (PlayerVoiceprintDetailInfoBuilder*) setVerificationum:(SInt32) value;
+- (PlayerVoiceprintDetailInfoBuilder*) clearVerificationum;
 @end
 
 
