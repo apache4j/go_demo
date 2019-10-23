@@ -91,6 +91,8 @@ message PlayerBetRequest{
     required int64 uuid = 1;                                        // 下注的玩家的uuid
     required int64 lGameRoomId = 2;                                 // 所在的房间Id
     optional CowBoyBetInfos stCowBoyBetInfos = 3;                   // 下注信息 
+    optional int32 bIsBetFromBettingStart = 4;                      // 此次下注是否从开始下注开始计算。1:是  0:不是
+    optional int64 lBetDiffTime = 5;                                // 下注时间差，毫秒
 }
 
 message PlayerBetResponse{
