@@ -70,3 +70,62 @@ message SCCancelUploadVoiceRsp{
 
 
 
+
+//---------------------------------------------
+//获取牌桌声纹验证玩家列表
+message CSGetRoomVoiceprintPlayerList{
+    required int64 roomId = 1 ;
+    required int32 gameType = 2 ;
+    required int64 uuid = 3 ;
+}
+message SCGetRoomVoiceprintPlayerList{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    repeated PlayerVoiceprintDetailInfo vDatas = 2;
+    required int64 diamond = 3 ;                                                    //钻石数量
+}
+
+//获取俱乐部声纹验证历史
+message CSGetClubVoiceprintList{
+    required int64 startTime = 1 ;
+    required int64 endTime = 2 ;
+    required int64 roomId = 3 ;
+    required int64 uuid = 4 ;                                                      //登陆者uuid
+    required int64 memberClubId = 5 ;
+    required int64 leagueId = 6 ;
+}
+message SCGetClubVoiceprintList{
+    required ERROR_CODE_TYPE iErrCode = 1;
+    repeated VoiceprintInfo vDatas = 2;
+}
+
+//开启声纹验证
+message CSVeriftyVoiceprint{
+    required int64 roomId = 1 ;
+    repeated int64 vUuid = 2 ;                                                   //需要被验证的用户uuid
+    required int64 gameType = 3 ;
+}
+message SCVeriftyVoiceprint{
+    required ERROR_CODE_TYPE iErrCode = 1;
+    repeated int64 failUuids = 2 ;
+}
+
+message VoiceprintInfo{
+    required int64 time = 1;                                                            //时间
+    required int64 uuid = 2;                                                            //uuid
+    required int64 roomId = 3;                                                          //房间id
+    required int64 clubId = 4;                                                          //俱乐部id
+    required int32 result = 5;                                                          //验证结果
+    required int64 ctime = 6;                                                           //创建时间
+    repeated int64 uuids = 7;                                                           //同桌同声
+
+}
+
+message PlayerVoiceprintDetailInfo{
+    required int64 uuid = 1;                                                            //uuid
+    required string strNickName = 2;                                                    //玩家名称
+    required int64 roomId = 3;                                                          //房间id
+    required int64 leagueId = 4;                                                        //联盟id
+    required int64 memberClubId = 5 ;                                                   //俱乐部id
+    required int64 record = 6 ;                                                         //战绩
+    required int32 verificationum = 7 ;                                                 //验证次数
+};

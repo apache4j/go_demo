@@ -467,11 +467,14 @@ enum TEXAS_CMD{
 
 
     //声纹相关
-    Cmd_CSRegisterVoice = 476;                         //开启注册声纹
-    Cmd_CSSetVoice = 477;                              //设置声纹
-    Cmd_CSCancelRegisterVoice = 478;                   //取消注册声纹
-    Cmd_CSUploadVoice = 479;                           //验证协议
-    Cmd_CSCancelUploadVoice = 480;                     //取消验证协议
+    Cmd_CSRegisterVoice = 476;                          //开启注册声纹
+    Cmd_CSSetVoice = 477;                               //设置声纹
+    Cmd_CSCancelRegisterVoice = 478;                    //取消注册声纹
+    Cmd_CSUploadVoice = 479;                            //验证协议
+    Cmd_CSCancelUploadVoice = 480;                      //取消验证协议
+    Cmd_CSGetRoomVoiceprintPlayerList = 481;            //获取牌桌声纹验证玩家列表
+    Cmd_CSGetClubVoiceprintList = 482;                  //获取俱乐部声纹验证历史
+    Cmd_CSVeriftyVoiceprint = 483;                      //开启声纹验证
 
 
 
@@ -934,6 +937,9 @@ enum TEXAS_CMD{
     Cmd_SCCancelRegisterVoiceRsp = 10478;
     Cmd_SCUploadVoiceRsp = 10479;
     Cmd_SCCancelUploadVoiceRsp = 10480;
+    Cmd_SCGetRoomVoiceprintPlayerList = 10481;                  //获取牌桌声纹验证玩家列表
+    Cmd_SCGetClubVoiceprintList = 10482;                     //获取俱乐部声纹验证历史
+    Cmd_SCVeriftyVoiceprint = 10483;                    //开启声纹验证
 
 
     //小游戏
