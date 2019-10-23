@@ -10555,6 +10555,8 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
 @property SInt64 uuid;
 @property SInt64 lGameRoomId;
 @property (strong) CowBoyBetInfos* stCowBoyBetInfos;
+@property SInt32 bIsBetFromBettingStart;
+@property SInt64 lBetDiffTime;
 @end
 
 @implementation CSBetInCowBoyGameRoom
@@ -10580,11 +10582,27 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
   hasStCowBoyBetInfos_ = !!value_;
 }
 @synthesize stCowBoyBetInfos;
+- (BOOL) hasBIsBetFromBettingStart {
+  return !!hasBIsBetFromBettingStart_;
+}
+- (void) setHasBIsBetFromBettingStart:(BOOL) value_ {
+  hasBIsBetFromBettingStart_ = !!value_;
+}
+@synthesize bIsBetFromBettingStart;
+- (BOOL) hasLBetDiffTime {
+  return !!hasLBetDiffTime_;
+}
+- (void) setHasLBetDiffTime:(BOOL) value_ {
+  hasLBetDiffTime_ = !!value_;
+}
+@synthesize lBetDiffTime;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
     self.stCowBoyBetInfos = [CowBoyBetInfos defaultInstance];
+    self.bIsBetFromBettingStart = 0;
+    self.lBetDiffTime = 0L;
   }
   return self;
 }
@@ -10621,6 +10639,12 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
   if (self.hasStCowBoyBetInfos) {
     [output writeMessage:3 value:self.stCowBoyBetInfos];
   }
+  if (self.hasBIsBetFromBettingStart) {
+    [output writeInt32:4 value:self.bIsBetFromBettingStart];
+  }
+  if (self.hasLBetDiffTime) {
+    [output writeInt64:5 value:self.lBetDiffTime];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -10638,6 +10662,12 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
   }
   if (self.hasStCowBoyBetInfos) {
     size_ += computeMessageSize(3, self.stCowBoyBetInfos);
+  }
+  if (self.hasBIsBetFromBettingStart) {
+    size_ += computeInt32Size(4, self.bIsBetFromBettingStart);
+  }
+  if (self.hasLBetDiffTime) {
+    size_ += computeInt64Size(5, self.lBetDiffTime);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -10686,6 +10716,12 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasBIsBetFromBettingStart) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bIsBetFromBettingStart", [NSNumber numberWithInteger:self.bIsBetFromBettingStart]];
+  }
+  if (self.hasLBetDiffTime) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBetDiffTime", [NSNumber numberWithLongLong:self.lBetDiffTime]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -10703,6 +10739,10 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
       (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
       self.hasStCowBoyBetInfos == otherMessage.hasStCowBoyBetInfos &&
       (!self.hasStCowBoyBetInfos || [self.stCowBoyBetInfos isEqual:otherMessage.stCowBoyBetInfos]) &&
+      self.hasBIsBetFromBettingStart == otherMessage.hasBIsBetFromBettingStart &&
+      (!self.hasBIsBetFromBettingStart || self.bIsBetFromBettingStart == otherMessage.bIsBetFromBettingStart) &&
+      self.hasLBetDiffTime == otherMessage.hasLBetDiffTime &&
+      (!self.hasLBetDiffTime || self.lBetDiffTime == otherMessage.lBetDiffTime) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -10715,6 +10755,12 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
   }
   if (self.hasStCowBoyBetInfos) {
     hashCode = hashCode * 31 + [self.stCowBoyBetInfos hash];
+  }
+  if (self.hasBIsBetFromBettingStart) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bIsBetFromBettingStart] hash];
+  }
+  if (self.hasLBetDiffTime) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBetDiffTime] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -10768,6 +10814,12 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
   if (other.hasStCowBoyBetInfos) {
     [self mergeStCowBoyBetInfos:other.stCowBoyBetInfos];
   }
+  if (other.hasBIsBetFromBettingStart) {
+    [self setBIsBetFromBettingStart:other.bIsBetFromBettingStart];
+  }
+  if (other.hasLBetDiffTime) {
+    [self setLBetDiffTime:other.lBetDiffTime];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -10804,6 +10856,14 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStCowBoyBetInfos:[subBuilder buildPartial]];
+        break;
+      }
+      case 32: {
+        [self setBIsBetFromBettingStart:[input readInt32]];
+        break;
+      }
+      case 40: {
+        [self setLBetDiffTime:[input readInt64]];
         break;
       }
     }
@@ -10869,6 +10929,38 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
 - (CSBetInCowBoyGameRoomBuilder*) clearStCowBoyBetInfos {
   result.hasStCowBoyBetInfos = NO;
   result.stCowBoyBetInfos = [CowBoyBetInfos defaultInstance];
+  return self;
+}
+- (BOOL) hasBIsBetFromBettingStart {
+  return result.hasBIsBetFromBettingStart;
+}
+- (SInt32) bIsBetFromBettingStart {
+  return result.bIsBetFromBettingStart;
+}
+- (CSBetInCowBoyGameRoomBuilder*) setBIsBetFromBettingStart:(SInt32) value {
+  result.hasBIsBetFromBettingStart = YES;
+  result.bIsBetFromBettingStart = value;
+  return self;
+}
+- (CSBetInCowBoyGameRoomBuilder*) clearBIsBetFromBettingStart {
+  result.hasBIsBetFromBettingStart = NO;
+  result.bIsBetFromBettingStart = 0;
+  return self;
+}
+- (BOOL) hasLBetDiffTime {
+  return result.hasLBetDiffTime;
+}
+- (SInt64) lBetDiffTime {
+  return result.lBetDiffTime;
+}
+- (CSBetInCowBoyGameRoomBuilder*) setLBetDiffTime:(SInt64) value {
+  result.hasLBetDiffTime = YES;
+  result.lBetDiffTime = value;
+  return self;
+}
+- (CSBetInCowBoyGameRoomBuilder*) clearLBetDiffTime {
+  result.hasLBetDiffTime = NO;
+  result.lBetDiffTime = 0L;
   return self;
 }
 @end

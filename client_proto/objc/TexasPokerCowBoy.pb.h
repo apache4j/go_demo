@@ -3275,17 +3275,25 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @private
   BOOL hasUuid_:1;
   BOOL hasLGameRoomId_:1;
+  BOOL hasLBetDiffTime_:1;
+  BOOL hasBIsBetFromBettingStart_:1;
   BOOL hasStCowBoyBetInfos_:1;
   SInt64 uuid;
   SInt64 lGameRoomId;
+  SInt64 lBetDiffTime;
+  SInt32 bIsBetFromBettingStart;
   CowBoyBetInfos* stCowBoyBetInfos;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasLGameRoomId;
 - (BOOL) hasStCowBoyBetInfos;
+- (BOOL) hasBIsBetFromBettingStart;
+- (BOOL) hasLBetDiffTime;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) CowBoyBetInfos* stCowBoyBetInfos;
+@property (readonly) SInt32 bIsBetFromBettingStart;
+@property (readonly) SInt64 lBetDiffTime;
 
 + (CSBetInCowBoyGameRoom*) defaultInstance;
 - (CSBetInCowBoyGameRoom*) defaultInstance;
@@ -3338,6 +3346,16 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (CSBetInCowBoyGameRoomBuilder*) setStCowBoyBetInfosBuilder:(CowBoyBetInfosBuilder*) builderForValue;
 - (CSBetInCowBoyGameRoomBuilder*) mergeStCowBoyBetInfos:(CowBoyBetInfos*) value;
 - (CSBetInCowBoyGameRoomBuilder*) clearStCowBoyBetInfos;
+
+- (BOOL) hasBIsBetFromBettingStart;
+- (SInt32) bIsBetFromBettingStart;
+- (CSBetInCowBoyGameRoomBuilder*) setBIsBetFromBettingStart:(SInt32) value;
+- (CSBetInCowBoyGameRoomBuilder*) clearBIsBetFromBettingStart;
+
+- (BOOL) hasLBetDiffTime;
+- (SInt64) lBetDiffTime;
+- (CSBetInCowBoyGameRoomBuilder*) setLBetDiffTime:(SInt64) value;
+- (CSBetInCowBoyGameRoomBuilder*) clearLBetDiffTime;
 @end
 
 @interface SCBetInCowBoyGameRoom : PBGeneratedMessage {
