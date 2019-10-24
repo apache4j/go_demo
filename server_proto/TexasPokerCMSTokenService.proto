@@ -15,7 +15,7 @@ message GetStatInfoResponse{
 	
 }
 service cmsTokenService{
-	    rpc getStatInfo(GetStatInfoRequest)	returns(GetStatInfoRequest);
+	    rpc getStatInfo(GetStatInfoRequest)	returns(GetStatInfoResponse);
 }
 
 option java_generic_services = true;
