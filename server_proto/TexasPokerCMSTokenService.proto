@@ -1,0 +1,21 @@
+// See README.txt for information and build instructions.
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerCMSTokenService";
+
+message GetStatInfoRequest{
+	required string sToken = 1;
+}
+
+message GetStatInfoResponse{
+    required int32 vErrCode = 1;// 1-成功 0-失败
+    optional string sStatInfo = 2;  //json 
+	
+}
+service cmsTokenService{
+	    rpc getStatInfo(GetStatInfoRequest)	returns(GetStatInfoRequest);
+}
+
+option java_generic_services = true;
