@@ -72,6 +72,7 @@ message ReceiveCurrentTimeRequest{
 	required int32 timeTaken = 4;//给定验证总时长
 	optional GAME_ROOM_TYPE eGameRoomType = 5; //牌局类型
 	optional int64 clubid = 6;
+	repeated int64 otherUuid = 7;  //在桌玩家uuid
 }
 message ReceiveCurrentTimeResponse{
 	required int32 vErrCode = 1;
