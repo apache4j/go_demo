@@ -15,6 +15,7 @@ message CSRegisterVoice{
 message SCRegisterVoiceRsp{
     required ERROR_CODE_TYPE eErrCode = 1;
     repeated string vWords = 2;
+    optional int32  iResetHour = 3;                  //当错误码为ERROR_CODE_TYPE_USER_VOICE_RESET_LIMIT  重置的需要的时间 单位:小时
 }
 
 
