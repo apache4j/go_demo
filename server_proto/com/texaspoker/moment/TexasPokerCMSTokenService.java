@@ -1143,12 +1143,12 @@ public final class TexasPokerCMSTokenService {
 
     public interface Interface {
       /**
-       * <code>rpc getStatInfo(.texaspoker.GetStatInfoRequest) returns (.texaspoker.GetStatInfoRequest);</code>
+       * <code>rpc getStatInfo(.texaspoker.GetStatInfoRequest) returns (.texaspoker.GetStatInfoResponse);</code>
        */
       public abstract void getStatInfo(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest> done);
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoResponse> done);
 
     }
 
@@ -1159,7 +1159,7 @@ public final class TexasPokerCMSTokenService {
         public  void getStatInfo(
             com.google.protobuf.RpcController controller,
             com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest> done) {
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoResponse> done) {
           impl.getStatInfo(controller, request, done);
         }
 
@@ -1218,7 +1218,7 @@ public final class TexasPokerCMSTokenService {
           }
           switch(method.getIndex()) {
             case 0:
-              return com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -1228,12 +1228,12 @@ public final class TexasPokerCMSTokenService {
     }
 
     /**
-     * <code>rpc getStatInfo(.texaspoker.GetStatInfoRequest) returns (.texaspoker.GetStatInfoRequest);</code>
+     * <code>rpc getStatInfo(.texaspoker.GetStatInfoRequest) returns (.texaspoker.GetStatInfoResponse);</code>
      */
     public abstract void getStatInfo(
         com.google.protobuf.RpcController controller,
         com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest> done);
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoResponse> done);
 
     public static final
         com.google.protobuf.Descriptors.ServiceDescriptor
@@ -1259,7 +1259,7 @@ public final class TexasPokerCMSTokenService {
       switch(method.getIndex()) {
         case 0:
           this.getStatInfo(controller, (com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest>specializeCallback(
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoResponse>specializeCallback(
               done));
           return;
         default:
@@ -1293,7 +1293,7 @@ public final class TexasPokerCMSTokenService {
       }
       switch(method.getIndex()) {
         case 0:
-          return com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -1318,16 +1318,16 @@ public final class TexasPokerCMSTokenService {
       public  void getStatInfo(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest> done) {
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(0),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest.class,
-            com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoResponse.class,
+            com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoResponse.getDefaultInstance()));
       }
     }
 
@@ -1337,7 +1337,7 @@ public final class TexasPokerCMSTokenService {
     }
 
     public interface BlockingInterface {
-      public com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest getStatInfo(
+      public com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoResponse getStatInfo(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest request)
           throws com.google.protobuf.ServiceException;
@@ -1350,15 +1350,15 @@ public final class TexasPokerCMSTokenService {
 
       private final com.google.protobuf.BlockingRpcChannel channel;
 
-      public com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest getStatInfo(
+      public com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoResponse getStatInfo(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(0),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoRequest.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerCMSTokenService.GetStatInfoResponse.getDefaultInstance());
       }
 
     }
@@ -1388,11 +1388,11 @@ public final class TexasPokerCMSTokenService {
       "\n,server_proto/TexasPokerCMSTokenService" +
       ".proto\022\ntexaspoker\"$\n\022GetStatInfoRequest" +
       "\022\016\n\006sToken\030\001 \002(\t\":\n\023GetStatInfoResponse\022" +
-      "\020\n\010vErrCode\030\001 \002(\005\022\021\n\tsStatInfo\030\002 \001(\t2`\n\017" +
-      "cmsTokenService\022M\n\013getStatInfo\022\036.texaspo" +
-      "ker.GetStatInfoRequest\032\036.texaspoker.GetS" +
-      "tatInfoRequestB5\n\025com.texaspoker.momentB" +
-      "\031TexasPokerCMSTokenService\210\001\001"
+      "\020\n\010vErrCode\030\001 \002(\005\022\021\n\tsStatInfo\030\002 \001(\t2a\n\017" +
+      "cmsTokenService\022N\n\013getStatInfo\022\036.texaspo" +
+      "ker.GetStatInfoRequest\032\037.texaspoker.GetS" +
+      "tatInfoResponseB5\n\025com.texaspoker.moment" +
+      "B\031TexasPokerCMSTokenService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
