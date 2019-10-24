@@ -273,6 +273,7 @@ static CSRegisterVoice* defaultCSRegisterVoiceInstance = nil;
 @interface SCRegisterVoiceRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property (strong) NSMutableArray * vWordsArray;
+@property SInt32 iResetHour;
 @end
 
 @implementation SCRegisterVoiceRsp
@@ -286,9 +287,17 @@ static CSRegisterVoice* defaultCSRegisterVoiceInstance = nil;
 @synthesize eErrCode;
 @synthesize vWordsArray;
 @dynamic vWords;
+- (BOOL) hasIResetHour {
+  return !!hasIResetHour_;
+}
+- (void) setHasIResetHour:(BOOL) value_ {
+  hasIResetHour_ = !!value_;
+}
+@synthesize iResetHour;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.iResetHour = 0;
   }
   return self;
 }
@@ -323,6 +332,9 @@ static SCRegisterVoiceRsp* defaultSCRegisterVoiceRspInstance = nil;
   [self.vWordsArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
     [output writeString:2 value:element];
   }];
+  if (self.hasIResetHour) {
+    [output writeInt32:3 value:self.iResetHour];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -343,6 +355,9 @@ static SCRegisterVoiceRsp* defaultSCRegisterVoiceRspInstance = nil;
     }];
     size_ += dataSize;
     size_ += (SInt32)(1 * count);
+  }
+  if (self.hasIResetHour) {
+    size_ += computeInt32Size(3, self.iResetHour);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -385,6 +400,9 @@ static SCRegisterVoiceRsp* defaultSCRegisterVoiceRspInstance = nil;
   [self.vWordsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vWords", obj];
   }];
+  if (self.hasIResetHour) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iResetHour", [NSNumber numberWithInteger:self.iResetHour]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -399,6 +417,8 @@ static SCRegisterVoiceRsp* defaultSCRegisterVoiceRspInstance = nil;
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       [self.vWordsArray isEqualToArray:otherMessage.vWordsArray] &&
+      self.hasIResetHour == otherMessage.hasIResetHour &&
+      (!self.hasIResetHour || self.iResetHour == otherMessage.iResetHour) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -409,6 +429,9 @@ static SCRegisterVoiceRsp* defaultSCRegisterVoiceRspInstance = nil;
   [self.vWordsArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
+  if (self.hasIResetHour) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iResetHour] hash];
+  }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -462,6 +485,9 @@ static SCRegisterVoiceRsp* defaultSCRegisterVoiceRspInstance = nil;
       [result.vWordsArray addObjectsFromArray:other.vWordsArray];
     }
   }
+  if (other.hasIResetHour) {
+    [self setIResetHour:other.iResetHour];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -494,6 +520,10 @@ static SCRegisterVoiceRsp* defaultSCRegisterVoiceRspInstance = nil;
       }
       case 18: {
         [self addVWords:[input readString]];
+        break;
+      }
+      case 24: {
+        [self setIResetHour:[input readInt32]];
         break;
       }
     }
@@ -534,6 +564,22 @@ static SCRegisterVoiceRsp* defaultSCRegisterVoiceRspInstance = nil;
 }
 - (SCRegisterVoiceRspBuilder *)clearVWords {
   result.vWordsArray = nil;
+  return self;
+}
+- (BOOL) hasIResetHour {
+  return result.hasIResetHour;
+}
+- (SInt32) iResetHour {
+  return result.iResetHour;
+}
+- (SCRegisterVoiceRspBuilder*) setIResetHour:(SInt32) value {
+  result.hasIResetHour = YES;
+  result.iResetHour = value;
+  return self;
+}
+- (SCRegisterVoiceRspBuilder*) clearIResetHour {
+  result.hasIResetHour = NO;
+  result.iResetHour = 0;
   return self;
 }
 @end

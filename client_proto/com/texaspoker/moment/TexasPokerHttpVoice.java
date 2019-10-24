@@ -562,6 +562,23 @@ public final class TexasPokerHttpVoice {
      */
     com.google.protobuf.ByteString
         getVWordsBytes(int index);
+
+    /**
+     * <code>optional int32 iResetHour = 3;</code>
+     *
+     * <pre>
+     *当错误码为ERROR_CODE_TYPE_USER_VOICE_RESET_LIMIT  重置的需要的时间 单位:小时
+     * </pre>
+     */
+    boolean hasIResetHour();
+    /**
+     * <code>optional int32 iResetHour = 3;</code>
+     *
+     * <pre>
+     *当错误码为ERROR_CODE_TYPE_USER_VOICE_RESET_LIMIT  重置的需要的时间 单位:小时
+     * </pre>
+     */
+    int getIResetHour();
   }
   /**
    * Protobuf type {@code texaspoker.SCRegisterVoiceRsp}
@@ -633,6 +650,11 @@ public final class TexasPokerHttpVoice {
                 mutable_bitField0_ |= 0x00000002;
               }
               vWords_.add(bs);
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000002;
+              iResetHour_ = input.readInt32();
               break;
             }
           }
@@ -722,9 +744,33 @@ public final class TexasPokerHttpVoice {
       return vWords_.getByteString(index);
     }
 
+    public static final int IRESETHOUR_FIELD_NUMBER = 3;
+    private int iResetHour_;
+    /**
+     * <code>optional int32 iResetHour = 3;</code>
+     *
+     * <pre>
+     *当错误码为ERROR_CODE_TYPE_USER_VOICE_RESET_LIMIT  重置的需要的时间 单位:小时
+     * </pre>
+     */
+    public boolean hasIResetHour() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int32 iResetHour = 3;</code>
+     *
+     * <pre>
+     *当错误码为ERROR_CODE_TYPE_USER_VOICE_RESET_LIMIT  重置的需要的时间 单位:小时
+     * </pre>
+     */
+    public int getIResetHour() {
+      return iResetHour_;
+    }
+
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       vWords_ = com.google.protobuf.LazyStringArrayList.EMPTY;
+      iResetHour_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -749,6 +795,9 @@ public final class TexasPokerHttpVoice {
       for (int i = 0; i < vWords_.size(); i++) {
         output.writeBytes(2, vWords_.getByteString(i));
       }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(3, iResetHour_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -770,6 +819,10 @@ public final class TexasPokerHttpVoice {
         }
         size += dataSize;
         size += 1 * getVWordsList().size();
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, iResetHour_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -892,6 +945,8 @@ public final class TexasPokerHttpVoice {
         bitField0_ = (bitField0_ & ~0x00000001);
         vWords_ = com.google.protobuf.LazyStringArrayList.EMPTY;
         bitField0_ = (bitField0_ & ~0x00000002);
+        iResetHour_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -929,6 +984,10 @@ public final class TexasPokerHttpVoice {
           bitField0_ = (bitField0_ & ~0x00000002);
         }
         result.vWords_ = vWords_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.iResetHour_ = iResetHour_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -957,6 +1016,9 @@ public final class TexasPokerHttpVoice {
             vWords_.addAll(other.vWords_);
           }
           onChanged();
+        }
+        if (other.hasIResetHour()) {
+          setIResetHour(other.getIResetHour());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -1113,6 +1175,54 @@ public final class TexasPokerHttpVoice {
   }
   ensureVWordsIsMutable();
         vWords_.add(value);
+        onChanged();
+        return this;
+      }
+
+      private int iResetHour_ ;
+      /**
+       * <code>optional int32 iResetHour = 3;</code>
+       *
+       * <pre>
+       *当错误码为ERROR_CODE_TYPE_USER_VOICE_RESET_LIMIT  重置的需要的时间 单位:小时
+       * </pre>
+       */
+      public boolean hasIResetHour() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 iResetHour = 3;</code>
+       *
+       * <pre>
+       *当错误码为ERROR_CODE_TYPE_USER_VOICE_RESET_LIMIT  重置的需要的时间 单位:小时
+       * </pre>
+       */
+      public int getIResetHour() {
+        return iResetHour_;
+      }
+      /**
+       * <code>optional int32 iResetHour = 3;</code>
+       *
+       * <pre>
+       *当错误码为ERROR_CODE_TYPE_USER_VOICE_RESET_LIMIT  重置的需要的时间 单位:小时
+       * </pre>
+       */
+      public Builder setIResetHour(int value) {
+        bitField0_ |= 0x00000004;
+        iResetHour_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iResetHour = 3;</code>
+       *
+       * <pre>
+       *当错误码为ERROR_CODE_TYPE_USER_VOICE_RESET_LIMIT  重置的需要的时间 单位:小时
+       * </pre>
+       */
+      public Builder clearIResetHour() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        iResetHour_ = 0;
         onChanged();
         return this;
       }
@@ -13050,49 +13160,50 @@ public final class TexasPokerHttpVoice {
       "\n&client_proto/TexasPokerHttpVoice.proto" +
       "\022\ntexaspoker\032#client_proto/TexasPokerCom" +
       "mon.proto\"6\n\017CSRegisterVoice\022\014\n\004uuid\030\001 \002" +
-      "(\003\022\025\n\riLanguageType\030\002 \001(\005\"S\n\022SCRegisterV" +
+      "(\003\022\025\n\riLanguageType\030\002 \001(\005\"g\n\022SCRegisterV" +
       "oiceRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.E" +
-      "RROR_CODE_TYPE\022\016\n\006vWords\030\002 \003(\t\"S\n\nCSSetV" +
-      "oice\022\014\n\004uuid\030\001 \002(\003\022\021\n\tvoiceData\030\002 \001(\014\022\r\n" +
-      "\005sWord\030\003 \001(\t\022\025\n\riLanguageType\030\004 \001(\005\"M\n\rS" +
-      "CSetVoiceRsp\022-\n\010iErrCode\030\001 \002(\0162\033.texaspo" +
-      "ker.ERROR_CODE_TYPE\022\r\n\005words\030\002 \001(\t\"%\n\025CS",
-      "CancelRegisterVoice\022\014\n\004uuid\030\001 \002(\003\"I\n\030SCC" +
-      "ancelRegisterVoiceRsp\022-\n\010eErrCode\030\001 \002(\0162" +
-      "\033.texaspoker.ERROR_CODE_TYPE\"\231\001\n\rCSUploa" +
-      "dVoice\022\014\n\004uuid\030\001 \002(\003\022\016\n\006phrase\030\002 \001(\t\022\014\n\004" +
-      "file\030\003 \001(\014\022\023\n\013currentTime\030\004 \001(\003\022\020\n\010leagu" +
-      "eid\030\005 \001(\003\022\016\n\006clubid\030\006 \001(\003\022\016\n\006roomid\030\007 \001(" +
-      "\003\022\025\n\riLanguageType\030\010 \001(\005\"O\n\020SCUploadVoic" +
-      "eRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
-      "R_CODE_TYPE\022\014\n\004iNum\030\002 \001(\005\"#\n\023CSCancelUpl" +
-      "oadVoice\022\014\n\004uuid\030\001 \002(\003\"G\n\026SCCancelUpload",
-      "VoiceRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker." +
-      "ERROR_CODE_TYPE\"O\n\035CSGetRoomVoiceprintPl" +
-      "ayerList\022\016\n\006roomId\030\001 \002(\003\022\020\n\010gameType\030\002 \002" +
-      "(\005\022\014\n\004uuid\030\003 \002(\003\"\227\001\n\035SCGetRoomVoiceprint" +
-      "PlayerList\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
-      "r.ERROR_CODE_TYPE\0226\n\006vDatas\030\002 \003(\0132&.texa" +
-      "spoker.PlayerVoiceprintDetailInfo\022\017\n\007dia" +
-      "mond\030\003 \002(\003\"\203\001\n\027CSGetClubVoiceprintList\022\021" +
-      "\n\tstartTime\030\001 \002(\003\022\017\n\007endTime\030\002 \002(\003\022\016\n\006ro" +
-      "omId\030\003 \002(\003\022\014\n\004uuid\030\004 \002(\003\022\024\n\014memberClubId",
-      "\030\005 \002(\003\022\020\n\010leagueId\030\006 \002(\003\"t\n\027SCGetClubVoi" +
-      "ceprintList\022-\n\010iErrCode\030\001 \002(\0162\033.texaspok" +
-      "er.ERROR_CODE_TYPE\022*\n\006vDatas\030\002 \003(\0132\032.tex" +
-      "aspoker.VoiceprintInfo\"F\n\023CSVeriftyVoice" +
-      "print\022\016\n\006roomId\030\001 \002(\003\022\r\n\005vUuid\030\002 \003(\003\022\020\n\010" +
-      "gameType\030\003 \002(\003\"W\n\023SCVeriftyVoiceprint\022-\n" +
-      "\010iErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_" +
-      "TYPE\022\021\n\tfailUuids\030\002 \003(\003\"z\n\016VoiceprintInf" +
-      "o\022\014\n\004time\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\022\016\n\006roomId\030" +
-      "\003 \002(\003\022\016\n\006clubId\030\004 \002(\003\022\016\n\006result\030\005 \002(\005\022\r\n",
-      "\005ctime\030\006 \002(\003\022\r\n\005uuids\030\007 \003(\003\"\237\001\n\032PlayerVo" +
-      "iceprintDetailInfo\022\014\n\004uuid\030\001 \002(\003\022\023\n\013strN" +
-      "ickName\030\002 \002(\t\022\016\n\006roomId\030\003 \002(\003\022\020\n\010leagueI" +
-      "d\030\004 \002(\003\022\024\n\014memberClubId\030\005 \002(\003\022\016\n\006record\030" +
-      "\006 \002(\003\022\026\n\016verificationum\030\007 \002(\005B,\n\025com.tex" +
-      "aspoker.momentB\023TexasPokerHttpVoice"
+      "RROR_CODE_TYPE\022\016\n\006vWords\030\002 \003(\t\022\022\n\niReset" +
+      "Hour\030\003 \001(\005\"S\n\nCSSetVoice\022\014\n\004uuid\030\001 \002(\003\022\021" +
+      "\n\tvoiceData\030\002 \001(\014\022\r\n\005sWord\030\003 \001(\t\022\025\n\riLan" +
+      "guageType\030\004 \001(\005\"M\n\rSCSetVoiceRsp\022-\n\010iErr" +
+      "Code\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022",
+      "\r\n\005words\030\002 \001(\t\"%\n\025CSCancelRegisterVoice\022" +
+      "\014\n\004uuid\030\001 \002(\003\"I\n\030SCCancelRegisterVoiceRs" +
+      "p\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
+      "ODE_TYPE\"\231\001\n\rCSUploadVoice\022\014\n\004uuid\030\001 \002(\003" +
+      "\022\016\n\006phrase\030\002 \001(\t\022\014\n\004file\030\003 \001(\014\022\023\n\013curren" +
+      "tTime\030\004 \001(\003\022\020\n\010leagueid\030\005 \001(\003\022\016\n\006clubid\030" +
+      "\006 \001(\003\022\016\n\006roomid\030\007 \001(\003\022\025\n\riLanguageType\030\010" +
+      " \001(\005\"O\n\020SCUploadVoiceRsp\022-\n\010eErrCode\030\001 \002" +
+      "(\0162\033.texaspoker.ERROR_CODE_TYPE\022\014\n\004iNum\030" +
+      "\002 \001(\005\"#\n\023CSCancelUploadVoice\022\014\n\004uuid\030\001 \002",
+      "(\003\"G\n\026SCCancelUploadVoiceRsp\022-\n\010eErrCode" +
+      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"O\n\035C" +
+      "SGetRoomVoiceprintPlayerList\022\016\n\006roomId\030\001" +
+      " \002(\003\022\020\n\010gameType\030\002 \002(\005\022\014\n\004uuid\030\003 \002(\003\"\227\001\n" +
+      "\035SCGetRoomVoiceprintPlayerList\022-\n\010eErrCo" +
+      "de\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0226\n" +
+      "\006vDatas\030\002 \003(\0132&.texaspoker.PlayerVoicepr" +
+      "intDetailInfo\022\017\n\007diamond\030\003 \002(\003\"\203\001\n\027CSGet" +
+      "ClubVoiceprintList\022\021\n\tstartTime\030\001 \002(\003\022\017\n" +
+      "\007endTime\030\002 \002(\003\022\016\n\006roomId\030\003 \002(\003\022\014\n\004uuid\030\004",
+      " \002(\003\022\024\n\014memberClubId\030\005 \002(\003\022\020\n\010leagueId\030\006" +
+      " \002(\003\"t\n\027SCGetClubVoiceprintList\022-\n\010iErrC" +
+      "ode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022*" +
+      "\n\006vDatas\030\002 \003(\0132\032.texaspoker.VoiceprintIn" +
+      "fo\"F\n\023CSVeriftyVoiceprint\022\016\n\006roomId\030\001 \002(" +
+      "\003\022\r\n\005vUuid\030\002 \003(\003\022\020\n\010gameType\030\003 \002(\003\"W\n\023SC" +
+      "VeriftyVoiceprint\022-\n\010iErrCode\030\001 \002(\0162\033.te" +
+      "xaspoker.ERROR_CODE_TYPE\022\021\n\tfailUuids\030\002 " +
+      "\003(\003\"z\n\016VoiceprintInfo\022\014\n\004time\030\001 \002(\003\022\014\n\004u" +
+      "uid\030\002 \002(\003\022\016\n\006roomId\030\003 \002(\003\022\016\n\006clubId\030\004 \002(",
+      "\003\022\016\n\006result\030\005 \002(\005\022\r\n\005ctime\030\006 \002(\003\022\r\n\005uuid" +
+      "s\030\007 \003(\003\"\237\001\n\032PlayerVoiceprintDetailInfo\022\014" +
+      "\n\004uuid\030\001 \002(\003\022\023\n\013strNickName\030\002 \002(\t\022\016\n\006roo" +
+      "mId\030\003 \002(\003\022\020\n\010leagueId\030\004 \002(\003\022\024\n\014memberClu" +
+      "bId\030\005 \002(\003\022\016\n\006record\030\006 \002(\003\022\026\n\016verificatio" +
+      "num\030\007 \002(\005B,\n\025com.texaspoker.momentB\023Texa" +
+      "sPokerHttpVoice"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -13118,7 +13229,7 @@ public final class TexasPokerHttpVoice {
     internal_static_texaspoker_SCRegisterVoiceRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCRegisterVoiceRsp_descriptor,
-        new java.lang.String[] { "EErrCode", "VWords", });
+        new java.lang.String[] { "EErrCode", "VWords", "IResetHour", });
     internal_static_texaspoker_CSSetVoice_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_texaspoker_CSSetVoice_fieldAccessorTable = new

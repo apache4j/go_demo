@@ -210,13 +210,17 @@
 
 @interface SCRegisterVoiceRsp : PBGeneratedMessage {
 @private
+  BOOL hasIResetHour_:1;
   BOOL hasEErrCode_:1;
+  SInt32 iResetHour;
   ERROR_CODE_TYPE eErrCode;
   NSMutableArray * vWordsArray;
 }
 - (BOOL) hasEErrCode;
+- (BOOL) hasIResetHour;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) PBArray * vWords;
+@property (readonly) SInt32 iResetHour;
 - (NSString*)vWordsAtIndex:(NSUInteger)index;
 
 + (SCRegisterVoiceRsp*) defaultInstance;
@@ -264,6 +268,11 @@
 - (SCRegisterVoiceRspBuilder *)addVWords:(NSString*)value;
 - (SCRegisterVoiceRspBuilder *)setVWordsArray:(NSArray *)array;
 - (SCRegisterVoiceRspBuilder *)clearVWords;
+
+- (BOOL) hasIResetHour;
+- (SInt32) iResetHour;
+- (SCRegisterVoiceRspBuilder*) setIResetHour:(SInt32) value;
+- (SCRegisterVoiceRspBuilder*) clearIResetHour;
 @end
 
 @interface CSSetVoice : PBGeneratedMessage {
