@@ -4731,7 +4731,7 @@ static SCVeriftyVoiceprint* defaultSCVeriftyVoiceprintInstance = nil;
 @property SInt64 uuid;
 @property SInt64 roomId;
 @property SInt64 clubId;
-@property SInt32 result;
+@property SInt32 iResult;
 @property SInt64 ctime;
 @property (strong) PBAppendableArray * uuidsArray;
 @end
@@ -4766,13 +4766,13 @@ static SCVeriftyVoiceprint* defaultSCVeriftyVoiceprintInstance = nil;
   hasClubId_ = !!value_;
 }
 @synthesize clubId;
-- (BOOL) hasResult {
-  return !!hasResult_;
+- (BOOL) hasIResult {
+  return !!hasIResult_;
 }
-- (void) setHasResult:(BOOL) value_ {
-  hasResult_ = !!value_;
+- (void) setHasIResult:(BOOL) value_ {
+  hasIResult_ = !!value_;
 }
-@synthesize result;
+@synthesize iResult;
 - (BOOL) hasCtime {
   return !!hasCtime_;
 }
@@ -4788,7 +4788,7 @@ static SCVeriftyVoiceprint* defaultSCVeriftyVoiceprintInstance = nil;
     self.uuid = 0L;
     self.roomId = 0L;
     self.clubId = 0L;
-    self.result = 0;
+    self.iResult = 0;
     self.ctime = 0L;
   }
   return self;
@@ -4824,7 +4824,7 @@ static VoiceprintInfo* defaultVoiceprintInfoInstance = nil;
   if (!self.hasClubId) {
     return NO;
   }
-  if (!self.hasResult) {
+  if (!self.hasIResult) {
     return NO;
   }
   if (!self.hasCtime) {
@@ -4845,8 +4845,8 @@ static VoiceprintInfo* defaultVoiceprintInfoInstance = nil;
   if (self.hasClubId) {
     [output writeInt64:4 value:self.clubId];
   }
-  if (self.hasResult) {
-    [output writeInt32:5 value:self.result];
+  if (self.hasIResult) {
+    [output writeInt32:5 value:self.iResult];
   }
   if (self.hasCtime) {
     [output writeInt64:6 value:self.ctime];
@@ -4879,8 +4879,8 @@ static VoiceprintInfo* defaultVoiceprintInfoInstance = nil;
   if (self.hasClubId) {
     size_ += computeInt64Size(4, self.clubId);
   }
-  if (self.hasResult) {
-    size_ += computeInt32Size(5, self.result);
+  if (self.hasIResult) {
+    size_ += computeInt32Size(5, self.iResult);
   }
   if (self.hasCtime) {
     size_ += computeInt64Size(6, self.ctime);
@@ -4942,8 +4942,8 @@ static VoiceprintInfo* defaultVoiceprintInfoInstance = nil;
   if (self.hasClubId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"clubId", [NSNumber numberWithLongLong:self.clubId]];
   }
-  if (self.hasResult) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"result", [NSNumber numberWithInteger:self.result]];
+  if (self.hasIResult) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iResult", [NSNumber numberWithInteger:self.iResult]];
   }
   if (self.hasCtime) {
     [output appendFormat:@"%@%@: %@\n", indent, @"ctime", [NSNumber numberWithLongLong:self.ctime]];
@@ -4970,8 +4970,8 @@ static VoiceprintInfo* defaultVoiceprintInfoInstance = nil;
       (!self.hasRoomId || self.roomId == otherMessage.roomId) &&
       self.hasClubId == otherMessage.hasClubId &&
       (!self.hasClubId || self.clubId == otherMessage.clubId) &&
-      self.hasResult == otherMessage.hasResult &&
-      (!self.hasResult || self.result == otherMessage.result) &&
+      self.hasIResult == otherMessage.hasIResult &&
+      (!self.hasIResult || self.iResult == otherMessage.iResult) &&
       self.hasCtime == otherMessage.hasCtime &&
       (!self.hasCtime || self.ctime == otherMessage.ctime) &&
       [self.uuidsArray isEqualToArray:otherMessage.uuidsArray] &&
@@ -4991,8 +4991,8 @@ static VoiceprintInfo* defaultVoiceprintInfoInstance = nil;
   if (self.hasClubId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.clubId] hash];
   }
-  if (self.hasResult) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.result] hash];
+  if (self.hasIResult) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iResult] hash];
   }
   if (self.hasCtime) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.ctime] hash];
@@ -5055,8 +5055,8 @@ static VoiceprintInfo* defaultVoiceprintInfoInstance = nil;
   if (other.hasClubId) {
     [self setClubId:other.clubId];
   }
-  if (other.hasResult) {
-    [self setResult:other.result];
+  if (other.hasIResult) {
+    [self setIResult:other.iResult];
   }
   if (other.hasCtime) {
     [self setCtime:other.ctime];
@@ -5106,7 +5106,7 @@ static VoiceprintInfo* defaultVoiceprintInfoInstance = nil;
         break;
       }
       case 40: {
-        [self setResult:[input readInt32]];
+        [self setIResult:[input readInt32]];
         break;
       }
       case 48: {
@@ -5184,20 +5184,20 @@ static VoiceprintInfo* defaultVoiceprintInfoInstance = nil;
   result.clubId = 0L;
   return self;
 }
-- (BOOL) hasResult {
-  return result.hasResult;
+- (BOOL) hasIResult {
+  return result.hasIResult;
 }
-- (SInt32) result {
-  return result.result;
+- (SInt32) iResult {
+  return result.iResult;
 }
-- (VoiceprintInfoBuilder*) setResult:(SInt32) value {
-  result.hasResult = YES;
-  result.result = value;
+- (VoiceprintInfoBuilder*) setIResult:(SInt32) value {
+  result.hasIResult = YES;
+  result.iResult = value;
   return self;
 }
-- (VoiceprintInfoBuilder*) clearResult {
-  result.hasResult = NO;
-  result.result = 0;
+- (VoiceprintInfoBuilder*) clearIResult {
+  result.hasIResult = NO;
+  result.iResult = 0;
   return self;
 }
 - (BOOL) hasCtime {

@@ -1195,26 +1195,26 @@
   BOOL hasRoomId_:1;
   BOOL hasClubId_:1;
   BOOL hasCtime_:1;
-  BOOL hasResult_:1;
+  BOOL hasIResult_:1;
   SInt64 time;
   SInt64 uuid;
   SInt64 roomId;
   SInt64 clubId;
   SInt64 ctime;
-  SInt32 result;
+  SInt32 iResult;
   PBAppendableArray * uuidsArray;
 }
 - (BOOL) hasTime;
 - (BOOL) hasUuid;
 - (BOOL) hasRoomId;
 - (BOOL) hasClubId;
-- (BOOL) hasResult;
+- (BOOL) hasIResult;
 - (BOOL) hasCtime;
 @property (readonly) SInt64 time;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 roomId;
 @property (readonly) SInt64 clubId;
-@property (readonly) SInt32 result;
+@property (readonly) SInt32 iResult;
 @property (readonly) SInt64 ctime;
 @property (readonly, strong) PBArray * uuids;
 - (SInt64)uuidsAtIndex:(NSUInteger)index;
@@ -1274,10 +1274,10 @@
 - (VoiceprintInfoBuilder*) setClubId:(SInt64) value;
 - (VoiceprintInfoBuilder*) clearClubId;
 
-- (BOOL) hasResult;
-- (SInt32) result;
-- (VoiceprintInfoBuilder*) setResult:(SInt32) value;
-- (VoiceprintInfoBuilder*) clearResult;
+- (BOOL) hasIResult;
+- (SInt32) iResult;
+- (VoiceprintInfoBuilder*) setIResult:(SInt32) value;
+- (VoiceprintInfoBuilder*) clearIResult;
 
 - (BOOL) hasCtime;
 - (SInt64) ctime;

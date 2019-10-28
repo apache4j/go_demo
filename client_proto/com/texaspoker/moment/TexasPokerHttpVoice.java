@@ -10657,21 +10657,21 @@ public final class TexasPokerHttpVoice {
     long getClubId();
 
     /**
-     * <code>required int32 result = 5;</code>
+     * <code>required int32 iResult = 5;</code>
      *
      * <pre>
      *验证结果
      * </pre>
      */
-    boolean hasResult();
+    boolean hasIResult();
     /**
-     * <code>required int32 result = 5;</code>
+     * <code>required int32 iResult = 5;</code>
      *
      * <pre>
      *验证结果
      * </pre>
      */
-    int getResult();
+    int getIResult();
 
     /**
      * <code>required int64 ctime = 6;</code>
@@ -10789,7 +10789,7 @@ public final class TexasPokerHttpVoice {
             }
             case 40: {
               bitField0_ |= 0x00000010;
-              result_ = input.readInt32();
+              iResult_ = input.readInt32();
               break;
             }
             case 48: {
@@ -10953,27 +10953,27 @@ public final class TexasPokerHttpVoice {
       return clubId_;
     }
 
-    public static final int RESULT_FIELD_NUMBER = 5;
-    private int result_;
+    public static final int IRESULT_FIELD_NUMBER = 5;
+    private int iResult_;
     /**
-     * <code>required int32 result = 5;</code>
+     * <code>required int32 iResult = 5;</code>
      *
      * <pre>
      *验证结果
      * </pre>
      */
-    public boolean hasResult() {
+    public boolean hasIResult() {
       return ((bitField0_ & 0x00000010) == 0x00000010);
     }
     /**
-     * <code>required int32 result = 5;</code>
+     * <code>required int32 iResult = 5;</code>
      *
      * <pre>
      *验证结果
      * </pre>
      */
-    public int getResult() {
-      return result_;
+    public int getIResult() {
+      return iResult_;
     }
 
     public static final int CTIME_FIELD_NUMBER = 6;
@@ -11038,7 +11038,7 @@ public final class TexasPokerHttpVoice {
       uuid_ = 0L;
       roomId_ = 0L;
       clubId_ = 0L;
-      result_ = 0;
+      iResult_ = 0;
       ctime_ = 0L;
       uuids_ = java.util.Collections.emptyList();
     }
@@ -11064,7 +11064,7 @@ public final class TexasPokerHttpVoice {
         memoizedIsInitialized = 0;
         return false;
       }
-      if (!hasResult()) {
+      if (!hasIResult()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -11092,7 +11092,7 @@ public final class TexasPokerHttpVoice {
         output.writeInt64(4, clubId_);
       }
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
-        output.writeInt32(5, result_);
+        output.writeInt32(5, iResult_);
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         output.writeInt64(6, ctime_);
@@ -11127,7 +11127,7 @@ public final class TexasPokerHttpVoice {
       }
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(5, result_);
+          .computeInt32Size(5, iResult_);
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         size += com.google.protobuf.CodedOutputStream
@@ -11267,7 +11267,7 @@ public final class TexasPokerHttpVoice {
         bitField0_ = (bitField0_ & ~0x00000004);
         clubId_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000008);
-        result_ = 0;
+        iResult_ = 0;
         bitField0_ = (bitField0_ & ~0x00000010);
         ctime_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000020);
@@ -11320,7 +11320,7 @@ public final class TexasPokerHttpVoice {
         if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
           to_bitField0_ |= 0x00000010;
         }
-        result.result_ = result_;
+        result.iResult_ = iResult_;
         if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
           to_bitField0_ |= 0x00000020;
         }
@@ -11358,8 +11358,8 @@ public final class TexasPokerHttpVoice {
         if (other.hasClubId()) {
           setClubId(other.getClubId());
         }
-        if (other.hasResult()) {
-          setResult(other.getResult());
+        if (other.hasIResult()) {
+          setIResult(other.getIResult());
         }
         if (other.hasCtime()) {
           setCtime(other.getCtime());
@@ -11395,7 +11395,7 @@ public final class TexasPokerHttpVoice {
           
           return false;
         }
-        if (!hasResult()) {
+        if (!hasIResult()) {
           
           return false;
         }
@@ -11617,50 +11617,50 @@ public final class TexasPokerHttpVoice {
         return this;
       }
 
-      private int result_ ;
+      private int iResult_ ;
       /**
-       * <code>required int32 result = 5;</code>
+       * <code>required int32 iResult = 5;</code>
        *
        * <pre>
        *验证结果
        * </pre>
        */
-      public boolean hasResult() {
+      public boolean hasIResult() {
         return ((bitField0_ & 0x00000010) == 0x00000010);
       }
       /**
-       * <code>required int32 result = 5;</code>
+       * <code>required int32 iResult = 5;</code>
        *
        * <pre>
        *验证结果
        * </pre>
        */
-      public int getResult() {
-        return result_;
+      public int getIResult() {
+        return iResult_;
       }
       /**
-       * <code>required int32 result = 5;</code>
+       * <code>required int32 iResult = 5;</code>
        *
        * <pre>
        *验证结果
        * </pre>
        */
-      public Builder setResult(int value) {
+      public Builder setIResult(int value) {
         bitField0_ |= 0x00000010;
-        result_ = value;
+        iResult_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int32 result = 5;</code>
+       * <code>required int32 iResult = 5;</code>
        *
        * <pre>
        *验证结果
        * </pre>
        */
-      public Builder clearResult() {
+      public Builder clearIResult() {
         bitField0_ = (bitField0_ & ~0x00000010);
-        result_ = 0;
+        iResult_ = 0;
         onChanged();
         return this;
       }
@@ -13195,15 +13195,15 @@ public final class TexasPokerHttpVoice {
       "\003\022\r\n\005vUuid\030\002 \003(\003\022\020\n\010gameType\030\003 \002(\003\"W\n\023SC" +
       "VeriftyVoiceprint\022-\n\010iErrCode\030\001 \002(\0162\033.te" +
       "xaspoker.ERROR_CODE_TYPE\022\021\n\tfailUuids\030\002 " +
-      "\003(\003\"z\n\016VoiceprintInfo\022\014\n\004time\030\001 \002(\003\022\014\n\004u" +
+      "\003(\003\"{\n\016VoiceprintInfo\022\014\n\004time\030\001 \002(\003\022\014\n\004u" +
       "uid\030\002 \002(\003\022\016\n\006roomId\030\003 \002(\003\022\016\n\006clubId\030\004 \002(",
-      "\003\022\016\n\006result\030\005 \002(\005\022\r\n\005ctime\030\006 \002(\003\022\r\n\005uuid" +
-      "s\030\007 \003(\003\"\237\001\n\032PlayerVoiceprintDetailInfo\022\014" +
-      "\n\004uuid\030\001 \002(\003\022\023\n\013strNickName\030\002 \002(\t\022\016\n\006roo" +
-      "mId\030\003 \002(\003\022\020\n\010leagueId\030\004 \002(\003\022\024\n\014memberClu" +
-      "bId\030\005 \002(\003\022\016\n\006record\030\006 \002(\003\022\026\n\016verificatio" +
-      "num\030\007 \002(\005B,\n\025com.texaspoker.momentB\023Texa" +
-      "sPokerHttpVoice"
+      "\003\022\017\n\007iResult\030\005 \002(\005\022\r\n\005ctime\030\006 \002(\003\022\r\n\005uui" +
+      "ds\030\007 \003(\003\"\237\001\n\032PlayerVoiceprintDetailInfo\022" +
+      "\014\n\004uuid\030\001 \002(\003\022\023\n\013strNickName\030\002 \002(\t\022\016\n\006ro" +
+      "omId\030\003 \002(\003\022\020\n\010leagueId\030\004 \002(\003\022\024\n\014memberCl" +
+      "ubId\030\005 \002(\003\022\016\n\006record\030\006 \002(\003\022\026\n\016verificati" +
+      "onum\030\007 \002(\005B,\n\025com.texaspoker.momentB\023Tex" +
+      "asPokerHttpVoice"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -13319,7 +13319,7 @@ public final class TexasPokerHttpVoice {
     internal_static_texaspoker_VoiceprintInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_VoiceprintInfo_descriptor,
-        new java.lang.String[] { "Time", "Uuid", "RoomId", "ClubId", "Result", "Ctime", "Uuids", });
+        new java.lang.String[] { "Time", "Uuid", "RoomId", "ClubId", "IResult", "Ctime", "Uuids", });
     internal_static_texaspoker_PlayerVoiceprintDetailInfo_descriptor =
       getDescriptor().getMessageTypes().get(17);
     internal_static_texaspoker_PlayerVoiceprintDetailInfo_fieldAccessorTable = new
