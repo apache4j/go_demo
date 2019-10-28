@@ -115,7 +115,7 @@ message VoiceprintInfo{
     required int64 uuid = 2;                                                            //uuid
     required int64 roomId = 3;                                                          //房间id
     required int64 clubId = 4;                                                          //俱乐部id
-    required int32 result = 5;                                                          //验证结果
+    required int32 iResult = 5;                                                         //验证结果
     required int64 ctime = 6;                                                           //创建时间
     repeated int64 uuids = 7;                                                           //同桌同声
 
