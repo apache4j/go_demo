@@ -487,6 +487,8 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_USER_VOICE_NET_ERROR = 185;             //网络错误
     ERROR_CODE_TYPE_USER_VOICE_PDNM = 186;                  //短语不符合
     ERROR_CODE_TYPE_USER_VOICE_RESET_LIMIT = 187;           //声纹重置限制
+    ERROR_CODE_TYPE_LEAGUE_CREDIT_NOT_CANCEL = 188;         //超级联盟不能解散，请联系客服
+
 
 
 
