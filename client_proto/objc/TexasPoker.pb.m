@@ -35379,6 +35379,7 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
 @property SInt32 bRecommend;
 @property SInt32 bBlindSupportDecimal;
 @property SInt32 bVoice;
+@property SInt32 bSimultAction;
 @end
 
 @implementation GameRoomBaseInfo
@@ -35831,6 +35832,13 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
   hasBVoice_ = !!value_;
 }
 @synthesize bVoice;
+- (BOOL) hasBSimultAction {
+  return !!hasBSimultAction_;
+}
+- (void) setHasBSimultAction:(BOOL) value_ {
+  hasBSimultAction_ = !!value_;
+}
+@synthesize bSimultAction;
 - (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -35897,6 +35905,7 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
     self.bRecommend = 0;
     self.bBlindSupportDecimal = 0;
     self.bVoice = 0;
+    self.bSimultAction = 0;
   }
   return self;
 }
@@ -36141,6 +36150,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBVoice) {
     [output writeInt32:64 value:self.bVoice];
   }
+  if (self.hasBSimultAction) {
+    [output writeInt32:65 value:self.bSimultAction];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -36341,6 +36353,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBVoice) {
     size_ += computeInt32Size(64, self.bVoice);
+  }
+  if (self.hasBSimultAction) {
+    size_ += computeInt32Size(65, self.bSimultAction);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -36572,6 +36587,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBVoice) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bVoice", [NSNumber numberWithInteger:self.bVoice]];
   }
+  if (self.hasBSimultAction) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bSimultAction", [NSNumber numberWithInteger:self.bSimultAction]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -36711,6 +36729,8 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       (!self.hasBBlindSupportDecimal || self.bBlindSupportDecimal == otherMessage.bBlindSupportDecimal) &&
       self.hasBVoice == otherMessage.hasBVoice &&
       (!self.hasBVoice || self.bVoice == otherMessage.bVoice) &&
+      self.hasBSimultAction == otherMessage.hasBSimultAction &&
+      (!self.hasBSimultAction || self.bSimultAction == otherMessage.bSimultAction) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -36906,6 +36926,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBVoice) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bVoice] hash];
+  }
+  if (self.hasBSimultAction) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bSimultAction] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -37141,6 +37164,9 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBVoice) {
     [self setBVoice:other.bVoice];
+  }
+  if (other.hasBSimultAction) {
+    [self setBSimultAction:other.bSimultAction];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -37437,6 +37463,10 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       }
       case 512: {
         [self setBVoice:[input readInt32]];
+        break;
+      }
+      case 520: {
+        [self setBSimultAction:[input readInt32]];
         break;
       }
     }
@@ -38478,6 +38508,22 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
 - (GameRoomBaseInfoBuilder*) clearBVoice {
   result.hasBVoice = NO;
   result.bVoice = 0;
+  return self;
+}
+- (BOOL) hasBSimultAction {
+  return result.hasBSimultAction;
+}
+- (SInt32) bSimultAction {
+  return result.bSimultAction;
+}
+- (GameRoomBaseInfoBuilder*) setBSimultAction:(SInt32) value {
+  result.hasBSimultAction = YES;
+  result.bSimultAction = value;
+  return self;
+}
+- (GameRoomBaseInfoBuilder*) clearBSimultAction {
+  result.hasBSimultAction = NO;
+  result.bSimultAction = 0;
   return self;
 }
 @end
@@ -41945,6 +41991,7 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
 @property SInt32 bIosLimit;
 @property SInt32 bBlindSupportDecimal;
 @property SInt32 bVoice;
+@property SInt32 bSimultAction;
 @end
 
 @implementation CSCreateGameRoom
@@ -42259,6 +42306,13 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
   hasBVoice_ = !!value_;
 }
 @synthesize bVoice;
+- (BOOL) hasBSimultAction {
+  return !!hasBSimultAction_;
+}
+- (void) setHasBSimultAction:(BOOL) value_ {
+  hasBSimultAction_ = !!value_;
+}
+@synthesize bSimultAction;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -42305,6 +42359,7 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
     self.bIosLimit = 0;
     self.bBlindSupportDecimal = 0;
     self.bVoice = 0;
+    self.bSimultAction = 0;
   }
   return self;
 }
@@ -42500,6 +42555,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBVoice) {
     [output writeInt32:45 value:self.bVoice];
   }
+  if (self.hasBSimultAction) {
+    [output writeInt32:46 value:self.bSimultAction];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -42643,6 +42701,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBVoice) {
     size_ += computeInt32Size(45, self.bVoice);
+  }
+  if (self.hasBSimultAction) {
+    size_ += computeInt32Size(46, self.bSimultAction);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -42817,6 +42878,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBVoice) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bVoice", [NSNumber numberWithInteger:self.bVoice]];
   }
+  if (self.hasBSimultAction) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bSimultAction", [NSNumber numberWithInteger:self.bSimultAction]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -42917,6 +42981,8 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       (!self.hasBBlindSupportDecimal || self.bBlindSupportDecimal == otherMessage.bBlindSupportDecimal) &&
       self.hasBVoice == otherMessage.hasBVoice &&
       (!self.hasBVoice || self.bVoice == otherMessage.bVoice) &&
+      self.hasBSimultAction == otherMessage.hasBSimultAction &&
+      (!self.hasBSimultAction || self.bSimultAction == otherMessage.bSimultAction) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -43055,6 +43121,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBVoice) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bVoice] hash];
+  }
+  if (self.hasBSimultAction) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bSimultAction] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -43237,6 +43306,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (other.hasBVoice) {
     [self setBVoice:other.bVoice];
+  }
+  if (other.hasBSimultAction) {
+    [self setBSimultAction:other.bSimultAction];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -43454,6 +43526,10 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       }
       case 360: {
         [self setBVoice:[input readInt32]];
+        break;
+      }
+      case 368: {
+        [self setBSimultAction:[input readInt32]];
         break;
       }
     }
@@ -44182,6 +44258,22 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
 - (CSCreateGameRoomBuilder*) clearBVoice {
   result.hasBVoice = NO;
   result.bVoice = 0;
+  return self;
+}
+- (BOOL) hasBSimultAction {
+  return result.hasBSimultAction;
+}
+- (SInt32) bSimultAction {
+  return result.bSimultAction;
+}
+- (CSCreateGameRoomBuilder*) setBSimultAction:(SInt32) value {
+  result.hasBSimultAction = YES;
+  result.bSimultAction = value;
+  return self;
+}
+- (CSCreateGameRoomBuilder*) clearBSimultAction {
+  result.hasBSimultAction = NO;
+  result.bSimultAction = 0;
   return self;
 }
 @end
@@ -64488,6 +64580,7 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
 @property SInt32 iHandsLimit;
 @property SInt32 bIosLimit;
 @property SInt32 bVoice;
+@property SInt32 bSimultAction;
 @end
 
 @implementation CSCreateQuickGameRoom
@@ -64730,6 +64823,13 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
   hasBVoice_ = !!value_;
 }
 @synthesize bVoice;
+- (BOOL) hasBSimultAction {
+  return !!hasBSimultAction_;
+}
+- (void) setHasBSimultAction:(BOOL) value_ {
+  hasBSimultAction_ = !!value_;
+}
+@synthesize bSimultAction;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -64766,6 +64866,7 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
     self.iHandsLimit = 0;
     self.bIosLimit = 0;
     self.bVoice = 0;
+    self.bSimultAction = 0;
   }
   return self;
 }
@@ -64908,6 +65009,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   if (self.hasBVoice) {
     [output writeInt32:34 value:self.bVoice];
   }
+  if (self.hasBSimultAction) {
+    [output writeInt32:35 value:self.bSimultAction];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -65018,6 +65122,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (self.hasBVoice) {
     size_ += computeInt32Size(34, self.bVoice);
+  }
+  if (self.hasBSimultAction) {
+    size_ += computeInt32Size(35, self.bSimultAction);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -65156,6 +65263,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   if (self.hasBVoice) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bVoice", [NSNumber numberWithInteger:self.bVoice]];
   }
+  if (self.hasBSimultAction) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bSimultAction", [NSNumber numberWithInteger:self.bSimultAction]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -65235,6 +65345,8 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
       (!self.hasBIosLimit || self.bIosLimit == otherMessage.bIosLimit) &&
       self.hasBVoice == otherMessage.hasBVoice &&
       (!self.hasBVoice || self.bVoice == otherMessage.bVoice) &&
+      self.hasBSimultAction == otherMessage.hasBSimultAction &&
+      (!self.hasBSimultAction || self.bSimultAction == otherMessage.bSimultAction) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -65340,6 +65452,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (self.hasBVoice) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bVoice] hash];
+  }
+  if (self.hasBSimultAction) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bSimultAction] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -65485,6 +65600,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (other.hasBVoice) {
     [self setBVoice:other.bVoice];
+  }
+  if (other.hasBSimultAction) {
+    [self setBSimultAction:other.bSimultAction];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -65651,6 +65769,10 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
       }
       case 272: {
         [self setBVoice:[input readInt32]];
+        break;
+      }
+      case 280: {
+        [self setBSimultAction:[input readInt32]];
         break;
       }
     }
@@ -66198,6 +66320,22 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
 - (CSCreateQuickGameRoomBuilder*) clearBVoice {
   result.hasBVoice = NO;
   result.bVoice = 0;
+  return self;
+}
+- (BOOL) hasBSimultAction {
+  return result.hasBSimultAction;
+}
+- (SInt32) bSimultAction {
+  return result.bSimultAction;
+}
+- (CSCreateQuickGameRoomBuilder*) setBSimultAction:(SInt32) value {
+  result.hasBSimultAction = YES;
+  result.bSimultAction = value;
+  return self;
+}
+- (CSCreateQuickGameRoomBuilder*) clearBSimultAction {
+  result.hasBSimultAction = NO;
+  result.bSimultAction = 0;
   return self;
 }
 @end
