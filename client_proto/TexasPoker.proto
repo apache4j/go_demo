@@ -2780,4 +2780,15 @@ message SCHelloGameH5Rsp{
     required ERROR_CODE_TYPE eErrCode = 1;                              //命令是否成功 0 成功 1 不成功
 }
 
+//下发玩家货币信息
+message SCUserStacksMsg{
+    required int64 uuid=1;                                  //玩家uuid
+    optional int64 lClubid=2;                               //玩家所在俱乐部ID
+    optional int64 lCreditBalance=3;                        //联盟币账户余额
+    optional int64 lStacks=4;                               //德扑币账户余额
+};
+
+message CSUserStacksMsg{
+    required int64 uuid=1;
+};
 

@@ -476,6 +476,18 @@ message PushVoicePrintVerificationResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
 }
 
+//push玩家货币信息
+message PushUserStacksRequest{
+    required int64 uuid=1;                                  //玩家uuid
+    optional int64 lClubid=2;                               //玩家所在俱乐部ID
+    optional int64 lCreditBalance=3;                        //联盟币账户余额
+    optional int64 lStacks=4;                               //德扑币账户余额
+}
+
+message PushUserStacksResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
+
 service MsgService {
     rpc pushFriendMsg(FriendMsgRequest) returns (FriendMsgResponse);
     rpc pushClubMsg(ClubMsgRequest) returns (ClubMsgResponse);
@@ -540,6 +552,8 @@ service MsgService {
 
     //声纹验证push
     rpc pushVoicePrintVerification(PushVoicePrintVerificationRequest) returns (PushVoicePrintVerificationResponse);//触发玩家验证时下发
+
+    rpc pushUserStacks(PushUserStacksRequest) returns (PushUserStacksResponse);
 };
 
 option java_generic_services = true;

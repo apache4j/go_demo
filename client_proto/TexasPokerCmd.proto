@@ -476,6 +476,8 @@ enum TEXAS_CMD{
     Cmd_CSGetClubVoiceprintList = 482;                  //获取俱乐部声纹验证历史
     Cmd_CSVeriftyVoiceprint = 483;                      //开启声纹验证
 
+    Cmd_SCUserStacksMsg = 484;                          //下发玩家货币信息
+
 
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
@@ -940,6 +942,8 @@ enum TEXAS_CMD{
     Cmd_SCGetRoomVoiceprintPlayerList = 10481;                  //获取牌桌声纹验证玩家列表
     Cmd_SCGetClubVoiceprintList = 10482;                     //获取俱乐部声纹验证历史
     Cmd_SCVeriftyVoiceprint = 10483;                    //开启声纹验证
+
+    Cmd_CSUserStacksMsg = 10484;                        //下发玩家货币信息
 
 
     //小游戏
