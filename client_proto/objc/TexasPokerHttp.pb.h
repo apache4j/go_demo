@@ -551,6 +551,8 @@
 @class CSUserDelegateBuilder;
 @class CSUserInsuranceSetting;
 @class CSUserInsuranceSettingBuilder;
+@class CSUserStacksMsg;
+@class CSUserStacksMsgBuilder;
 @class CSUserUnloadStacks;
 @class CSUserUnloadStacksBuilder;
 @class CSWatchSNGGameRoom;
@@ -1275,6 +1277,8 @@
 @class SCUserDelegateRspBuilder;
 @class SCUserInsuranceSettingRsp;
 @class SCUserInsuranceSettingRspBuilder;
+@class SCUserStacksMsg;
+@class SCUserStacksMsgBuilder;
 @class SCUserUnloadStacksRsp;
 @class SCUserUnloadStacksRspBuilder;
 @class SCWatchSNGGameRoomRsp;

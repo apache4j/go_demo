@@ -116185,5 +116185,549 @@ static SCHelloGameH5Rsp* defaultSCHelloGameH5RspInstance = nil;
 }
 @end
 
+@interface SCUserStacksMsg ()
+@property SInt64 uuid;
+@property SInt64 lClubid;
+@property SInt64 lCreditBalance;
+@property SInt64 lStacks;
+@end
+
+@implementation SCUserStacksMsg
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLClubid {
+  return !!hasLClubid_;
+}
+- (void) setHasLClubid:(BOOL) value_ {
+  hasLClubid_ = !!value_;
+}
+@synthesize lClubid;
+- (BOOL) hasLCreditBalance {
+  return !!hasLCreditBalance_;
+}
+- (void) setHasLCreditBalance:(BOOL) value_ {
+  hasLCreditBalance_ = !!value_;
+}
+@synthesize lCreditBalance;
+- (BOOL) hasLStacks {
+  return !!hasLStacks_;
+}
+- (void) setHasLStacks:(BOOL) value_ {
+  hasLStacks_ = !!value_;
+}
+@synthesize lStacks;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lClubid = 0L;
+    self.lCreditBalance = 0L;
+    self.lStacks = 0L;
+  }
+  return self;
+}
+static SCUserStacksMsg* defaultSCUserStacksMsgInstance = nil;
++ (void) initialize {
+  if (self == [SCUserStacksMsg class]) {
+    defaultSCUserStacksMsgInstance = [[SCUserStacksMsg alloc] init];
+  }
+}
++ (SCUserStacksMsg*) defaultInstance {
+  return defaultSCUserStacksMsgInstance;
+}
+- (SCUserStacksMsg*) defaultInstance {
+  return defaultSCUserStacksMsgInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLClubid) {
+    [output writeInt64:2 value:self.lClubid];
+  }
+  if (self.hasLCreditBalance) {
+    [output writeInt64:3 value:self.lCreditBalance];
+  }
+  if (self.hasLStacks) {
+    [output writeInt64:4 value:self.lStacks];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLClubid) {
+    size_ += computeInt64Size(2, self.lClubid);
+  }
+  if (self.hasLCreditBalance) {
+    size_ += computeInt64Size(3, self.lCreditBalance);
+  }
+  if (self.hasLStacks) {
+    size_ += computeInt64Size(4, self.lStacks);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCUserStacksMsg*) parseFromData:(NSData*) data {
+  return (SCUserStacksMsg*)[[[SCUserStacksMsg builder] mergeFromData:data] build];
+}
++ (SCUserStacksMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCUserStacksMsg*)[[[SCUserStacksMsg builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCUserStacksMsg*) parseFromInputStream:(NSInputStream*) input {
+  return (SCUserStacksMsg*)[[[SCUserStacksMsg builder] mergeFromInputStream:input] build];
+}
++ (SCUserStacksMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCUserStacksMsg*)[[[SCUserStacksMsg builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCUserStacksMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCUserStacksMsg*)[[[SCUserStacksMsg builder] mergeFromCodedInputStream:input] build];
+}
++ (SCUserStacksMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCUserStacksMsg*)[[[SCUserStacksMsg builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCUserStacksMsgBuilder*) builder {
+  return [[SCUserStacksMsgBuilder alloc] init];
+}
++ (SCUserStacksMsgBuilder*) builderWithPrototype:(SCUserStacksMsg*) prototype {
+  return [[SCUserStacksMsg builder] mergeFrom:prototype];
+}
+- (SCUserStacksMsgBuilder*) builder {
+  return [SCUserStacksMsg builder];
+}
+- (SCUserStacksMsgBuilder*) toBuilder {
+  return [SCUserStacksMsg builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLClubid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubid", [NSNumber numberWithLongLong:self.lClubid]];
+  }
+  if (self.hasLCreditBalance) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCreditBalance", [NSNumber numberWithLongLong:self.lCreditBalance]];
+  }
+  if (self.hasLStacks) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lStacks", [NSNumber numberWithLongLong:self.lStacks]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCUserStacksMsg class]]) {
+    return NO;
+  }
+  SCUserStacksMsg *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLClubid == otherMessage.hasLClubid &&
+      (!self.hasLClubid || self.lClubid == otherMessage.lClubid) &&
+      self.hasLCreditBalance == otherMessage.hasLCreditBalance &&
+      (!self.hasLCreditBalance || self.lCreditBalance == otherMessage.lCreditBalance) &&
+      self.hasLStacks == otherMessage.hasLStacks &&
+      (!self.hasLStacks || self.lStacks == otherMessage.lStacks) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLClubid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubid] hash];
+  }
+  if (self.hasLCreditBalance) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditBalance] hash];
+  }
+  if (self.hasLStacks) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lStacks] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCUserStacksMsgBuilder()
+@property (strong) SCUserStacksMsg* result;
+@end
+
+@implementation SCUserStacksMsgBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCUserStacksMsg alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCUserStacksMsgBuilder*) clear {
+  self.result = [[SCUserStacksMsg alloc] init];
+  return self;
+}
+- (SCUserStacksMsgBuilder*) clone {
+  return [SCUserStacksMsg builderWithPrototype:result];
+}
+- (SCUserStacksMsg*) defaultInstance {
+  return [SCUserStacksMsg defaultInstance];
+}
+- (SCUserStacksMsg*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCUserStacksMsg*) buildPartial {
+  SCUserStacksMsg* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCUserStacksMsgBuilder*) mergeFrom:(SCUserStacksMsg*) other {
+  if (other == [SCUserStacksMsg defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLClubid) {
+    [self setLClubid:other.lClubid];
+  }
+  if (other.hasLCreditBalance) {
+    [self setLCreditBalance:other.lCreditBalance];
+  }
+  if (other.hasLStacks) {
+    [self setLStacks:other.lStacks];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCUserStacksMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCUserStacksMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLClubid:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLCreditBalance:[input readInt64]];
+        break;
+      }
+      case 32: {
+        [self setLStacks:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (SCUserStacksMsgBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (SCUserStacksMsgBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLClubid {
+  return result.hasLClubid;
+}
+- (SInt64) lClubid {
+  return result.lClubid;
+}
+- (SCUserStacksMsgBuilder*) setLClubid:(SInt64) value {
+  result.hasLClubid = YES;
+  result.lClubid = value;
+  return self;
+}
+- (SCUserStacksMsgBuilder*) clearLClubid {
+  result.hasLClubid = NO;
+  result.lClubid = 0L;
+  return self;
+}
+- (BOOL) hasLCreditBalance {
+  return result.hasLCreditBalance;
+}
+- (SInt64) lCreditBalance {
+  return result.lCreditBalance;
+}
+- (SCUserStacksMsgBuilder*) setLCreditBalance:(SInt64) value {
+  result.hasLCreditBalance = YES;
+  result.lCreditBalance = value;
+  return self;
+}
+- (SCUserStacksMsgBuilder*) clearLCreditBalance {
+  result.hasLCreditBalance = NO;
+  result.lCreditBalance = 0L;
+  return self;
+}
+- (BOOL) hasLStacks {
+  return result.hasLStacks;
+}
+- (SInt64) lStacks {
+  return result.lStacks;
+}
+- (SCUserStacksMsgBuilder*) setLStacks:(SInt64) value {
+  result.hasLStacks = YES;
+  result.lStacks = value;
+  return self;
+}
+- (SCUserStacksMsgBuilder*) clearLStacks {
+  result.hasLStacks = NO;
+  result.lStacks = 0L;
+  return self;
+}
+@end
+
+@interface CSUserStacksMsg ()
+@property SInt64 uuid;
+@end
+
+@implementation CSUserStacksMsg
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+  }
+  return self;
+}
+static CSUserStacksMsg* defaultCSUserStacksMsgInstance = nil;
++ (void) initialize {
+  if (self == [CSUserStacksMsg class]) {
+    defaultCSUserStacksMsgInstance = [[CSUserStacksMsg alloc] init];
+  }
+}
++ (CSUserStacksMsg*) defaultInstance {
+  return defaultCSUserStacksMsgInstance;
+}
+- (CSUserStacksMsg*) defaultInstance {
+  return defaultCSUserStacksMsgInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSUserStacksMsg*) parseFromData:(NSData*) data {
+  return (CSUserStacksMsg*)[[[CSUserStacksMsg builder] mergeFromData:data] build];
+}
++ (CSUserStacksMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSUserStacksMsg*)[[[CSUserStacksMsg builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSUserStacksMsg*) parseFromInputStream:(NSInputStream*) input {
+  return (CSUserStacksMsg*)[[[CSUserStacksMsg builder] mergeFromInputStream:input] build];
+}
++ (CSUserStacksMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSUserStacksMsg*)[[[CSUserStacksMsg builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSUserStacksMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSUserStacksMsg*)[[[CSUserStacksMsg builder] mergeFromCodedInputStream:input] build];
+}
++ (CSUserStacksMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSUserStacksMsg*)[[[CSUserStacksMsg builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSUserStacksMsgBuilder*) builder {
+  return [[CSUserStacksMsgBuilder alloc] init];
+}
++ (CSUserStacksMsgBuilder*) builderWithPrototype:(CSUserStacksMsg*) prototype {
+  return [[CSUserStacksMsg builder] mergeFrom:prototype];
+}
+- (CSUserStacksMsgBuilder*) builder {
+  return [CSUserStacksMsg builder];
+}
+- (CSUserStacksMsgBuilder*) toBuilder {
+  return [CSUserStacksMsg builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSUserStacksMsg class]]) {
+    return NO;
+  }
+  CSUserStacksMsg *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSUserStacksMsgBuilder()
+@property (strong) CSUserStacksMsg* result;
+@end
+
+@implementation CSUserStacksMsgBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSUserStacksMsg alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSUserStacksMsgBuilder*) clear {
+  self.result = [[CSUserStacksMsg alloc] init];
+  return self;
+}
+- (CSUserStacksMsgBuilder*) clone {
+  return [CSUserStacksMsg builderWithPrototype:result];
+}
+- (CSUserStacksMsg*) defaultInstance {
+  return [CSUserStacksMsg defaultInstance];
+}
+- (CSUserStacksMsg*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSUserStacksMsg*) buildPartial {
+  CSUserStacksMsg* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSUserStacksMsgBuilder*) mergeFrom:(CSUserStacksMsg*) other {
+  if (other == [CSUserStacksMsg defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSUserStacksMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSUserStacksMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSUserStacksMsgBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSUserStacksMsgBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+@end
+
 
 // @@protoc_insertion_point(global_scope)

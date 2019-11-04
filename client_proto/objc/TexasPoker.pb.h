@@ -368,6 +368,8 @@
 @class CSUserDelegateBuilder;
 @class CSUserInsuranceSetting;
 @class CSUserInsuranceSettingBuilder;
+@class CSUserStacksMsg;
+@class CSUserStacksMsgBuilder;
 @class CSUserUnloadStacks;
 @class CSUserUnloadStacksBuilder;
 @class CSWatchSNGGameRoom;
@@ -864,6 +866,8 @@
 @class SCUserDelegateRspBuilder;
 @class SCUserInsuranceSettingRsp;
 @class SCUserInsuranceSettingRspBuilder;
+@class SCUserStacksMsg;
+@class SCUserStacksMsgBuilder;
 @class SCUserUnloadStacksRsp;
 @class SCUserUnloadStacksRspBuilder;
 @class SCWatchSNGGameRoomRsp;
@@ -25466,6 +25470,131 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (ERROR_CODE_TYPE) eErrCode;
 - (SCHelloGameH5RspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (SCHelloGameH5RspBuilder*) clearEErrCode;
+@end
+
+@interface SCUserStacksMsg : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLClubid_:1;
+  BOOL hasLCreditBalance_:1;
+  BOOL hasLStacks_:1;
+  SInt64 uuid;
+  SInt64 lClubid;
+  SInt64 lCreditBalance;
+  SInt64 lStacks;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLClubid;
+- (BOOL) hasLCreditBalance;
+- (BOOL) hasLStacks;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lClubid;
+@property (readonly) SInt64 lCreditBalance;
+@property (readonly) SInt64 lStacks;
+
++ (SCUserStacksMsg*) defaultInstance;
+- (SCUserStacksMsg*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCUserStacksMsgBuilder*) builder;
++ (SCUserStacksMsgBuilder*) builder;
++ (SCUserStacksMsgBuilder*) builderWithPrototype:(SCUserStacksMsg*) prototype;
+- (SCUserStacksMsgBuilder*) toBuilder;
+
++ (SCUserStacksMsg*) parseFromData:(NSData*) data;
++ (SCUserStacksMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCUserStacksMsg*) parseFromInputStream:(NSInputStream*) input;
++ (SCUserStacksMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCUserStacksMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCUserStacksMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCUserStacksMsgBuilder : PBGeneratedMessageBuilder {
+@private
+  SCUserStacksMsg* result;
+}
+
+- (SCUserStacksMsg*) defaultInstance;
+
+- (SCUserStacksMsgBuilder*) clear;
+- (SCUserStacksMsgBuilder*) clone;
+
+- (SCUserStacksMsg*) build;
+- (SCUserStacksMsg*) buildPartial;
+
+- (SCUserStacksMsgBuilder*) mergeFrom:(SCUserStacksMsg*) other;
+- (SCUserStacksMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCUserStacksMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (SCUserStacksMsgBuilder*) setUuid:(SInt64) value;
+- (SCUserStacksMsgBuilder*) clearUuid;
+
+- (BOOL) hasLClubid;
+- (SInt64) lClubid;
+- (SCUserStacksMsgBuilder*) setLClubid:(SInt64) value;
+- (SCUserStacksMsgBuilder*) clearLClubid;
+
+- (BOOL) hasLCreditBalance;
+- (SInt64) lCreditBalance;
+- (SCUserStacksMsgBuilder*) setLCreditBalance:(SInt64) value;
+- (SCUserStacksMsgBuilder*) clearLCreditBalance;
+
+- (BOOL) hasLStacks;
+- (SInt64) lStacks;
+- (SCUserStacksMsgBuilder*) setLStacks:(SInt64) value;
+- (SCUserStacksMsgBuilder*) clearLStacks;
+@end
+
+@interface CSUserStacksMsg : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  SInt64 uuid;
+}
+- (BOOL) hasUuid;
+@property (readonly) SInt64 uuid;
+
++ (CSUserStacksMsg*) defaultInstance;
+- (CSUserStacksMsg*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSUserStacksMsgBuilder*) builder;
++ (CSUserStacksMsgBuilder*) builder;
++ (CSUserStacksMsgBuilder*) builderWithPrototype:(CSUserStacksMsg*) prototype;
+- (CSUserStacksMsgBuilder*) toBuilder;
+
++ (CSUserStacksMsg*) parseFromData:(NSData*) data;
++ (CSUserStacksMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSUserStacksMsg*) parseFromInputStream:(NSInputStream*) input;
++ (CSUserStacksMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSUserStacksMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSUserStacksMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSUserStacksMsgBuilder : PBGeneratedMessageBuilder {
+@private
+  CSUserStacksMsg* result;
+}
+
+- (CSUserStacksMsg*) defaultInstance;
+
+- (CSUserStacksMsgBuilder*) clear;
+- (CSUserStacksMsgBuilder*) clone;
+
+- (CSUserStacksMsg*) build;
+- (CSUserStacksMsg*) buildPartial;
+
+- (CSUserStacksMsgBuilder*) mergeFrom:(CSUserStacksMsg*) other;
+- (CSUserStacksMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSUserStacksMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSUserStacksMsgBuilder*) setUuid:(SInt64) value;
+- (CSUserStacksMsgBuilder*) clearUuid;
 @end
 
 
