@@ -44,12 +44,25 @@ message SetPaymentEntranceResponse{
 }
 
 
+message SetGlobalDataRequest{
+    required int64 uuid =1 ;
+    optional string sGlobalKey = 2; 						          //全局配置的key
+    optional string sGlobalValue = 3;                                //全局配置的value
+}
+
+message SetGlobalDataResponse{
+    required int32 iErrorCode = 1;								//0失败 1成功
+}
+
+
 service CMSMsgService {
     rpc sendGameMsgToAll(SendGameMsgToAllRequest) returns(SendGameMsgToAllResponse);
 
     rpc setGameRoomFilterRequest(SetGameRoomFilterRequest) returns(SetGameRoomFilterResponse);
 
     rpc setPaymentEntranceRequest(SetPaymentEntranceRequest) returns(SetPaymentEntranceResponse);
+
+    rpc setGlobalDataRequest(SetGlobalDataRequest) returns(SetGlobalDataResponse);
 };
 
 option java_generic_services = true;
