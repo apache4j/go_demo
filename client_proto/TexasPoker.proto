@@ -363,6 +363,7 @@ message DefaultSettingInfoNet
     optional BullGameRoomSetting stBullGameRoomSetting = 34;                 //牛牛创建牌局设置
     optional GameRoomFilterSetting stGameRoomFilterSetting = 35;             //首页推荐/非推荐牌局设置
     optional int32 iPaymentEntrance = 36;                                    //ios充值入口，自己/苹果商城
+    optional string sOpinionFeedbackLink = 37;                               //意见反馈的固定链接地址
 };
 
 
