@@ -4336,6 +4336,1258 @@ public final class TexasPokerCMSMsgService {
     // @@protoc_insertion_point(class_scope:texaspoker.SetPaymentEntranceResponse)
   }
 
+  public interface SetGlobalDataRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.SetGlobalDataRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    boolean hasUuid();
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    long getUuid();
+
+    /**
+     * <code>optional string sGlobalKey = 2;</code>
+     *
+     * <pre>
+     *全局配置的key
+     * </pre>
+     */
+    boolean hasSGlobalKey();
+    /**
+     * <code>optional string sGlobalKey = 2;</code>
+     *
+     * <pre>
+     *全局配置的key
+     * </pre>
+     */
+    java.lang.String getSGlobalKey();
+    /**
+     * <code>optional string sGlobalKey = 2;</code>
+     *
+     * <pre>
+     *全局配置的key
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSGlobalKeyBytes();
+
+    /**
+     * <code>optional string sGlobalValue = 3;</code>
+     *
+     * <pre>
+     *全局配置的value
+     * </pre>
+     */
+    boolean hasSGlobalValue();
+    /**
+     * <code>optional string sGlobalValue = 3;</code>
+     *
+     * <pre>
+     *全局配置的value
+     * </pre>
+     */
+    java.lang.String getSGlobalValue();
+    /**
+     * <code>optional string sGlobalValue = 3;</code>
+     *
+     * <pre>
+     *全局配置的value
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSGlobalValueBytes();
+  }
+  /**
+   * Protobuf type {@code texaspoker.SetGlobalDataRequest}
+   */
+  public static final class SetGlobalDataRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.SetGlobalDataRequest)
+      SetGlobalDataRequestOrBuilder {
+    // Use SetGlobalDataRequest.newBuilder() to construct.
+    private SetGlobalDataRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private SetGlobalDataRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final SetGlobalDataRequest defaultInstance;
+    public static SetGlobalDataRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public SetGlobalDataRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private SetGlobalDataRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              uuid_ = input.readInt64();
+              break;
+            }
+            case 18: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000002;
+              sGlobalKey_ = bs;
+              break;
+            }
+            case 26: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000004;
+              sGlobalValue_ = bs;
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetGlobalDataRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetGlobalDataRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest.class, com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<SetGlobalDataRequest> PARSER =
+        new com.google.protobuf.AbstractParser<SetGlobalDataRequest>() {
+      public SetGlobalDataRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new SetGlobalDataRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SetGlobalDataRequest> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int UUID_FIELD_NUMBER = 1;
+    private long uuid_;
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public boolean hasUuid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public long getUuid() {
+      return uuid_;
+    }
+
+    public static final int SGLOBALKEY_FIELD_NUMBER = 2;
+    private java.lang.Object sGlobalKey_;
+    /**
+     * <code>optional string sGlobalKey = 2;</code>
+     *
+     * <pre>
+     *全局配置的key
+     * </pre>
+     */
+    public boolean hasSGlobalKey() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional string sGlobalKey = 2;</code>
+     *
+     * <pre>
+     *全局配置的key
+     * </pre>
+     */
+    public java.lang.String getSGlobalKey() {
+      java.lang.Object ref = sGlobalKey_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sGlobalKey_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sGlobalKey = 2;</code>
+     *
+     * <pre>
+     *全局配置的key
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSGlobalKeyBytes() {
+      java.lang.Object ref = sGlobalKey_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sGlobalKey_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int SGLOBALVALUE_FIELD_NUMBER = 3;
+    private java.lang.Object sGlobalValue_;
+    /**
+     * <code>optional string sGlobalValue = 3;</code>
+     *
+     * <pre>
+     *全局配置的value
+     * </pre>
+     */
+    public boolean hasSGlobalValue() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional string sGlobalValue = 3;</code>
+     *
+     * <pre>
+     *全局配置的value
+     * </pre>
+     */
+    public java.lang.String getSGlobalValue() {
+      java.lang.Object ref = sGlobalValue_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sGlobalValue_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sGlobalValue = 3;</code>
+     *
+     * <pre>
+     *全局配置的value
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSGlobalValueBytes() {
+      java.lang.Object ref = sGlobalValue_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sGlobalValue_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private void initFields() {
+      uuid_ = 0L;
+      sGlobalKey_ = "";
+      sGlobalValue_ = "";
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasUuid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeBytes(2, getSGlobalKeyBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(3, getSGlobalValueBytes());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, getSGlobalKeyBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, getSGlobalValueBytes());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.SetGlobalDataRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.SetGlobalDataRequest)
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetGlobalDataRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetGlobalDataRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest.class, com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        uuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        sGlobalKey_ = "";
+        bitField0_ = (bitField0_ & ~0x00000002);
+        sGlobalValue_ = "";
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetGlobalDataRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest build() {
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest result = new com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.uuid_ = uuid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.sGlobalKey_ = sGlobalKey_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.sGlobalValue_ = sGlobalValue_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest.getDefaultInstance()) return this;
+        if (other.hasUuid()) {
+          setUuid(other.getUuid());
+        }
+        if (other.hasSGlobalKey()) {
+          bitField0_ |= 0x00000002;
+          sGlobalKey_ = other.sGlobalKey_;
+          onChanged();
+        }
+        if (other.hasSGlobalValue()) {
+          bitField0_ |= 0x00000004;
+          sGlobalValue_ = other.sGlobalValue_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasUuid()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long uuid_ ;
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public boolean hasUuid() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public long getUuid() {
+        return uuid_;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder setUuid(long value) {
+        bitField0_ |= 0x00000001;
+        uuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder clearUuid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        uuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sGlobalKey_ = "";
+      /**
+       * <code>optional string sGlobalKey = 2;</code>
+       *
+       * <pre>
+       *全局配置的key
+       * </pre>
+       */
+      public boolean hasSGlobalKey() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional string sGlobalKey = 2;</code>
+       *
+       * <pre>
+       *全局配置的key
+       * </pre>
+       */
+      public java.lang.String getSGlobalKey() {
+        java.lang.Object ref = sGlobalKey_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sGlobalKey_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sGlobalKey = 2;</code>
+       *
+       * <pre>
+       *全局配置的key
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSGlobalKeyBytes() {
+        java.lang.Object ref = sGlobalKey_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sGlobalKey_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sGlobalKey = 2;</code>
+       *
+       * <pre>
+       *全局配置的key
+       * </pre>
+       */
+      public Builder setSGlobalKey(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        sGlobalKey_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sGlobalKey = 2;</code>
+       *
+       * <pre>
+       *全局配置的key
+       * </pre>
+       */
+      public Builder clearSGlobalKey() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        sGlobalKey_ = getDefaultInstance().getSGlobalKey();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sGlobalKey = 2;</code>
+       *
+       * <pre>
+       *全局配置的key
+       * </pre>
+       */
+      public Builder setSGlobalKeyBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        sGlobalKey_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sGlobalValue_ = "";
+      /**
+       * <code>optional string sGlobalValue = 3;</code>
+       *
+       * <pre>
+       *全局配置的value
+       * </pre>
+       */
+      public boolean hasSGlobalValue() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional string sGlobalValue = 3;</code>
+       *
+       * <pre>
+       *全局配置的value
+       * </pre>
+       */
+      public java.lang.String getSGlobalValue() {
+        java.lang.Object ref = sGlobalValue_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sGlobalValue_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sGlobalValue = 3;</code>
+       *
+       * <pre>
+       *全局配置的value
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSGlobalValueBytes() {
+        java.lang.Object ref = sGlobalValue_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sGlobalValue_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sGlobalValue = 3;</code>
+       *
+       * <pre>
+       *全局配置的value
+       * </pre>
+       */
+      public Builder setSGlobalValue(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        sGlobalValue_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sGlobalValue = 3;</code>
+       *
+       * <pre>
+       *全局配置的value
+       * </pre>
+       */
+      public Builder clearSGlobalValue() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        sGlobalValue_ = getDefaultInstance().getSGlobalValue();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sGlobalValue = 3;</code>
+       *
+       * <pre>
+       *全局配置的value
+       * </pre>
+       */
+      public Builder setSGlobalValueBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        sGlobalValue_ = value;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.SetGlobalDataRequest)
+    }
+
+    static {
+      defaultInstance = new SetGlobalDataRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.SetGlobalDataRequest)
+  }
+
+  public interface SetGlobalDataResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.SetGlobalDataResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *0失败 1成功
+     * </pre>
+     */
+    boolean hasIErrorCode();
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *0失败 1成功
+     * </pre>
+     */
+    int getIErrorCode();
+  }
+  /**
+   * Protobuf type {@code texaspoker.SetGlobalDataResponse}
+   */
+  public static final class SetGlobalDataResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.SetGlobalDataResponse)
+      SetGlobalDataResponseOrBuilder {
+    // Use SetGlobalDataResponse.newBuilder() to construct.
+    private SetGlobalDataResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private SetGlobalDataResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final SetGlobalDataResponse defaultInstance;
+    public static SetGlobalDataResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public SetGlobalDataResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private SetGlobalDataResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              iErrorCode_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetGlobalDataResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetGlobalDataResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse.class, com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<SetGlobalDataResponse> PARSER =
+        new com.google.protobuf.AbstractParser<SetGlobalDataResponse>() {
+      public SetGlobalDataResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new SetGlobalDataResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SetGlobalDataResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int IERRORCODE_FIELD_NUMBER = 1;
+    private int iErrorCode_;
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *0失败 1成功
+     * </pre>
+     */
+    public boolean hasIErrorCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *0失败 1成功
+     * </pre>
+     */
+    public int getIErrorCode() {
+      return iErrorCode_;
+    }
+
+    private void initFields() {
+      iErrorCode_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasIErrorCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, iErrorCode_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, iErrorCode_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.SetGlobalDataResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.SetGlobalDataResponse)
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetGlobalDataResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetGlobalDataResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse.class, com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        iErrorCode_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.internal_static_texaspoker_SetGlobalDataResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse build() {
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse result = new com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.iErrorCode_ = iErrorCode_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse.getDefaultInstance()) return this;
+        if (other.hasIErrorCode()) {
+          setIErrorCode(other.getIErrorCode());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasIErrorCode()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int iErrorCode_ ;
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *0失败 1成功
+       * </pre>
+       */
+      public boolean hasIErrorCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *0失败 1成功
+       * </pre>
+       */
+      public int getIErrorCode() {
+        return iErrorCode_;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *0失败 1成功
+       * </pre>
+       */
+      public Builder setIErrorCode(int value) {
+        bitField0_ |= 0x00000001;
+        iErrorCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *0失败 1成功
+       * </pre>
+       */
+      public Builder clearIErrorCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iErrorCode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.SetGlobalDataResponse)
+    }
+
+    static {
+      defaultInstance = new SetGlobalDataResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.SetGlobalDataResponse)
+  }
+
   /**
    * Protobuf service {@code texaspoker.CMSMsgService}
    */
@@ -4368,6 +5620,14 @@ public final class TexasPokerCMSMsgService {
           com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse> done);
 
+      /**
+       * <code>rpc setGlobalDataRequest(.texaspoker.SetGlobalDataRequest) returns (.texaspoker.SetGlobalDataResponse);</code>
+       */
+      public abstract void setGlobalDataRequest(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse> done);
+
     }
 
     public static com.google.protobuf.Service newReflectiveService(
@@ -4395,6 +5655,14 @@ public final class TexasPokerCMSMsgService {
             com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest request,
             com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse> done) {
           impl.setPaymentEntranceRequest(controller, request, done);
+        }
+
+        @java.lang.Override
+        public  void setGlobalDataRequest(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse> done) {
+          impl.setGlobalDataRequest(controller, request, done);
         }
 
       };
@@ -4425,6 +5693,8 @@ public final class TexasPokerCMSMsgService {
               return impl.setGameRoomFilterRequest(controller, (com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterRequest)request);
             case 2:
               return impl.setPaymentEntranceRequest(controller, (com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest)request);
+            case 3:
+              return impl.setGlobalDataRequest(controller, (com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -4445,6 +5715,8 @@ public final class TexasPokerCMSMsgService {
               return com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterRequest.getDefaultInstance();
             case 2:
               return com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest.getDefaultInstance();
+            case 3:
+              return com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -4465,6 +5737,8 @@ public final class TexasPokerCMSMsgService {
               return com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterResponse.getDefaultInstance();
             case 2:
               return com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.getDefaultInstance();
+            case 3:
+              return com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -4496,6 +5770,14 @@ public final class TexasPokerCMSMsgService {
         com.google.protobuf.RpcController controller,
         com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest request,
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse> done);
+
+    /**
+     * <code>rpc setGlobalDataRequest(.texaspoker.SetGlobalDataRequest) returns (.texaspoker.SetGlobalDataResponse);</code>
+     */
+    public abstract void setGlobalDataRequest(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse> done);
 
     public static final
         com.google.protobuf.Descriptors.ServiceDescriptor
@@ -4534,6 +5816,11 @@ public final class TexasPokerCMSMsgService {
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse>specializeCallback(
               done));
           return;
+        case 3:
+          this.setGlobalDataRequest(controller, (com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse>specializeCallback(
+              done));
+          return;
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -4554,6 +5841,8 @@ public final class TexasPokerCMSMsgService {
           return com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterRequest.getDefaultInstance();
         case 2:
           return com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest.getDefaultInstance();
+        case 3:
+          return com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -4574,6 +5863,8 @@ public final class TexasPokerCMSMsgService {
           return com.texaspoker.moment.TexasPokerCMSMsgService.SetGameRoomFilterResponse.getDefaultInstance();
         case 2:
           return com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.getDefaultInstance();
+        case 3:
+          return com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -4639,6 +5930,21 @@ public final class TexasPokerCMSMsgService {
             com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.class,
             com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.getDefaultInstance()));
       }
+
+      public  void setGlobalDataRequest(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(3),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse.class,
+            com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse.getDefaultInstance()));
+      }
     }
 
     public static BlockingInterface newBlockingStub(
@@ -4660,6 +5966,11 @@ public final class TexasPokerCMSMsgService {
       public com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse setPaymentEntranceRequest(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse setGlobalDataRequest(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest request)
           throws com.google.protobuf.ServiceException;
     }
 
@@ -4705,6 +6016,18 @@ public final class TexasPokerCMSMsgService {
           com.texaspoker.moment.TexasPokerCMSMsgService.SetPaymentEntranceResponse.getDefaultInstance());
       }
 
+
+      public com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse setGlobalDataRequest(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(3),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerCMSMsgService.SetGlobalDataResponse.getDefaultInstance());
+      }
+
     }
 
     // @@protoc_insertion_point(class_scope:texaspoker.CMSMsgService)
@@ -4740,6 +6063,16 @@ public final class TexasPokerCMSMsgService {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_SetPaymentEntranceResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_SetGlobalDataRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_SetGlobalDataRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_SetGlobalDataResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_SetGlobalDataResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -4766,16 +6099,22 @@ public final class TexasPokerCMSMsgService {
       "\n\031SetPaymentEntranceRequest\022\014\n\004uuid\030\001 \002(" +
       "\003\022\030\n\020iPaymentEntrance\030\002 \001(\005\022\020\n\010iAppType\030" +
       "\003 \001(\005\"0\n\032SetPaymentEntranceResponse\022\022\n\ni" +
-      "ErrorCode\030\001 \002(\0052\303\002\n\rCMSMsgService\022]\n\020sen" +
-      "dGameMsgToAll\022#.texaspoker.SendGameMsgTo" +
-      "AllRequest\032$.texaspoker.SendGameMsgToAll",
-      "Response\022g\n\030setGameRoomFilterRequest\022$.t" +
-      "exaspoker.SetGameRoomFilterRequest\032%.tex" +
-      "aspoker.SetGameRoomFilterResponse\022j\n\031set" +
-      "PaymentEntranceRequest\022%.texaspoker.SetP" +
-      "aymentEntranceRequest\032&.texaspoker.SetPa" +
-      "ymentEntranceResponseB3\n\025com.texaspoker." +
-      "momentB\027TexasPokerCMSMsgService\210\001\001"
+      "ErrorCode\030\001 \002(\005\"N\n\024SetGlobalDataRequest\022" +
+      "\014\n\004uuid\030\001 \002(\003\022\022\n\nsGlobalKey\030\002 \001(\t\022\024\n\014sGl" +
+      "obalValue\030\003 \001(\t\"+\n\025SetGlobalDataResponse",
+      "\022\022\n\niErrorCode\030\001 \002(\0052\240\003\n\rCMSMsgService\022]" +
+      "\n\020sendGameMsgToAll\022#.texaspoker.SendGame" +
+      "MsgToAllRequest\032$.texaspoker.SendGameMsg" +
+      "ToAllResponse\022g\n\030setGameRoomFilterReques" +
+      "t\022$.texaspoker.SetGameRoomFilterRequest\032" +
+      "%.texaspoker.SetGameRoomFilterResponse\022j" +
+      "\n\031setPaymentEntranceRequest\022%.texaspoker" +
+      ".SetPaymentEntranceRequest\032&.texaspoker." +
+      "SetPaymentEntranceResponse\022[\n\024setGlobalD" +
+      "ataRequest\022 .texaspoker.SetGlobalDataReq",
+      "uest\032!.texaspoker.SetGlobalDataResponseB" +
+      "3\n\025com.texaspoker.momentB\027TexasPokerCMSM" +
+      "sgService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -4826,6 +6165,18 @@ public final class TexasPokerCMSMsgService {
     internal_static_texaspoker_SetPaymentEntranceResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetPaymentEntranceResponse_descriptor,
+        new java.lang.String[] { "IErrorCode", });
+    internal_static_texaspoker_SetGlobalDataRequest_descriptor =
+      getDescriptor().getMessageTypes().get(6);
+    internal_static_texaspoker_SetGlobalDataRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_SetGlobalDataRequest_descriptor,
+        new java.lang.String[] { "Uuid", "SGlobalKey", "SGlobalValue", });
+    internal_static_texaspoker_SetGlobalDataResponse_descriptor =
+      getDescriptor().getMessageTypes().get(7);
+    internal_static_texaspoker_SetGlobalDataResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_SetGlobalDataResponse_descriptor,
         new java.lang.String[] { "IErrorCode", });
     com.texaspoker.moment.TexasPokerServiceData.getDescriptor();
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
