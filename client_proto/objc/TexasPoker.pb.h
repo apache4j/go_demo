@@ -2107,6 +2107,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasIEnableChattingMute_:1;
   BOOL hasIEnableGamingMute_:1;
   BOOL hasIEnableFourColorDeck_:1;
+  BOOL hasSOpinionFeedbackLink_:1;
   BOOL hasStCrbGameRoomSetting_:1;
   BOOL hasStCowBoyGameRoomSetting_:1;
   BOOL hasStBullGameRoomSetting_:1;
@@ -2126,6 +2127,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt32 iEnableChattingMute;
   SInt32 iEnableGamingMute;
   SInt32 iEnableFourColorDeck;
+  NSString* sOpinionFeedbackLink;
   CrbGameRoomSetting* stCrbGameRoomSetting;
   CowBoyGameRoomSetting* stCowBoyGameRoomSetting;
   BullGameRoomSetting* stBullGameRoomSetting;
@@ -2167,6 +2169,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasStBullGameRoomSetting;
 - (BOOL) hasStGameRoomFilterSetting;
 - (BOOL) hasIPaymentEntrance;
+- (BOOL) hasSOpinionFeedbackLink;
 @property (readonly) SInt32 iMaxInGameUserInfo;
 @property (readonly) SInt32 iSimultaneousPlays;
 @property (readonly) SInt32 iKickOff;
@@ -2203,6 +2206,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) BullGameRoomSetting* stBullGameRoomSetting;
 @property (readonly, strong) GameRoomFilterSetting* stGameRoomFilterSetting;
 @property (readonly) SInt32 iPaymentEntrance;
+@property (readonly, strong) NSString* sOpinionFeedbackLink;
 - (SInt32)vSbsAtIndex:(NSUInteger)index;
 - (SInt64)vPlayDurationAtIndex:(NSUInteger)index;
 - (SNGBlindsStructure*)vSngblindsStructuresAtIndex:(NSUInteger)index;
@@ -2468,6 +2472,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) iPaymentEntrance;
 - (DefaultSettingInfoNetBuilder*) setIPaymentEntrance:(SInt32) value;
 - (DefaultSettingInfoNetBuilder*) clearIPaymentEntrance;
+
+- (BOOL) hasSOpinionFeedbackLink;
+- (NSString*) sOpinionFeedbackLink;
+- (DefaultSettingInfoNetBuilder*) setSOpinionFeedbackLink:(NSString*) value;
+- (DefaultSettingInfoNetBuilder*) clearSOpinionFeedbackLink;
 @end
 
 @interface GlobalDefaultSettingInfoNet : PBGeneratedMessage {

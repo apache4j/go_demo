@@ -4396,6 +4396,7 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
 @property (strong) BullGameRoomSetting* stBullGameRoomSetting;
 @property (strong) GameRoomFilterSetting* stGameRoomFilterSetting;
 @property SInt32 iPaymentEntrance;
+@property (strong) NSString* sOpinionFeedbackLink;
 @end
 
 @implementation DefaultSettingInfoNet
@@ -4567,6 +4568,13 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
   hasIPaymentEntrance_ = !!value_;
 }
 @synthesize iPaymentEntrance;
+- (BOOL) hasSOpinionFeedbackLink {
+  return !!hasSOpinionFeedbackLink_;
+}
+- (void) setHasSOpinionFeedbackLink:(BOOL) value_ {
+  hasSOpinionFeedbackLink_ = !!value_;
+}
+@synthesize sOpinionFeedbackLink;
 - (id) init {
   if ((self = [super init])) {
     self.iMaxInGameUserInfo = 0;
@@ -4588,6 +4596,7 @@ static GameServiceRate* defaultGameServiceRateInstance = nil;
     self.stBullGameRoomSetting = [BullGameRoomSetting defaultInstance];
     self.stGameRoomFilterSetting = [GameRoomFilterSetting defaultInstance];
     self.iPaymentEntrance = 0;
+    self.sOpinionFeedbackLink = @"";
   }
   return self;
 }
@@ -4946,6 +4955,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   if (self.hasIPaymentEntrance) {
     [output writeInt32:36 value:self.iPaymentEntrance];
   }
+  if (self.hasSOpinionFeedbackLink) {
+    [output writeString:37 value:self.sOpinionFeedbackLink];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -5118,6 +5130,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   }
   if (self.hasIPaymentEntrance) {
     size_ += computeInt32Size(36, self.iPaymentEntrance);
+  }
+  if (self.hasSOpinionFeedbackLink) {
+    size_ += computeStringSize(37, self.sOpinionFeedbackLink);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -5301,6 +5316,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   if (self.hasIPaymentEntrance) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iPaymentEntrance", [NSNumber numberWithInteger:self.iPaymentEntrance]];
   }
+  if (self.hasSOpinionFeedbackLink) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sOpinionFeedbackLink", self.sOpinionFeedbackLink];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -5367,6 +5385,8 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
       (!self.hasStGameRoomFilterSetting || [self.stGameRoomFilterSetting isEqual:otherMessage.stGameRoomFilterSetting]) &&
       self.hasIPaymentEntrance == otherMessage.hasIPaymentEntrance &&
       (!self.hasIPaymentEntrance || self.iPaymentEntrance == otherMessage.iPaymentEntrance) &&
+      self.hasSOpinionFeedbackLink == otherMessage.hasSOpinionFeedbackLink &&
+      (!self.hasSOpinionFeedbackLink || [self.sOpinionFeedbackLink isEqual:otherMessage.sOpinionFeedbackLink]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5478,6 +5498,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   }
   if (self.hasIPaymentEntrance) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPaymentEntrance] hash];
+  }
+  if (self.hasSOpinionFeedbackLink) {
+    hashCode = hashCode * 31 + [self.sOpinionFeedbackLink hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -5698,6 +5721,9 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
   if (other.hasIPaymentEntrance) {
     [self setIPaymentEntrance:other.iPaymentEntrance];
   }
+  if (other.hasSOpinionFeedbackLink) {
+    [self setSOpinionFeedbackLink:other.sOpinionFeedbackLink];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -5899,6 +5925,10 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
       }
       case 288: {
         [self setIPaymentEntrance:[input readInt32]];
+        break;
+      }
+      case 298: {
+        [self setSOpinionFeedbackLink:[input readString]];
         break;
       }
     }
@@ -6651,6 +6681,22 @@ static DefaultSettingInfoNet* defaultDefaultSettingInfoNetInstance = nil;
 - (DefaultSettingInfoNetBuilder*) clearIPaymentEntrance {
   result.hasIPaymentEntrance = NO;
   result.iPaymentEntrance = 0;
+  return self;
+}
+- (BOOL) hasSOpinionFeedbackLink {
+  return result.hasSOpinionFeedbackLink;
+}
+- (NSString*) sOpinionFeedbackLink {
+  return result.sOpinionFeedbackLink;
+}
+- (DefaultSettingInfoNetBuilder*) setSOpinionFeedbackLink:(NSString*) value {
+  result.hasSOpinionFeedbackLink = YES;
+  result.sOpinionFeedbackLink = value;
+  return self;
+}
+- (DefaultSettingInfoNetBuilder*) clearSOpinionFeedbackLink {
+  result.hasSOpinionFeedbackLink = NO;
+  result.sOpinionFeedbackLink = @"";
   return self;
 }
 @end
