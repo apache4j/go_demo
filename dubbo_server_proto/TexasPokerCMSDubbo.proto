@@ -1371,7 +1371,7 @@ message createCMSNormlRoomRequest{
     optional int32 iHandsLimit=42;                                          //总手数限制,0不限制,50表示总手数低于50不能入座
     optional int32 bIosLimit=43;                                            //是否仅支持苹果手机,默认0不开启
     optional int32 bVoiceLimit=44;                                          //声纹开关
-
+    optional int32 bSimultAction=45;                                        //是否同时行动,0不开启 1开启
 
 }
 
