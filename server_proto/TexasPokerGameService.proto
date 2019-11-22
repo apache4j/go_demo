@@ -85,6 +85,7 @@ message GameActionResponse{
     optional int64 lStacks = 4;                         //发的筹码数
     optional int64 lRemainStacks = 5;                   //目前还省得筹码数
     optional int64 lBettingID = 6;
+    optional UserGameInfoNet stUserGameInfoNet = 7;     //玩家信息
 };
 
 //离开牌局
