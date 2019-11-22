@@ -13514,12 +13514,14 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasLStacks_:1;
   BOOL hasLRemainStacks_:1;
   BOOL hasLBettingId_:1;
+  BOOL hasStUserGameInfoNet_:1;
   BOOL hasEErrCode_:1;
   BOOL hasEGameActType_:1;
   SInt64 lRoomId;
   SInt64 lStacks;
   SInt64 lRemainStacks;
   SInt64 lBettingId;
+  UserGameInfoNet* stUserGameInfoNet;
   ERROR_CODE_TYPE eErrCode;
   GAME_ACT_TYPE eGameActType;
 }
@@ -13529,12 +13531,14 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasLStacks;
 - (BOOL) hasLRemainStacks;
 - (BOOL) hasLBettingId;
+- (BOOL) hasStUserGameInfoNet;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lRoomId;
 @property (readonly) GAME_ACT_TYPE eGameActType;
 @property (readonly) SInt64 lStacks;
 @property (readonly) SInt64 lRemainStacks;
 @property (readonly) SInt64 lBettingId;
+@property (readonly, strong) UserGameInfoNet* stUserGameInfoNet;
 
 + (SCGameActionRsp*) defaultInstance;
 - (SCGameActionRsp*) defaultInstance;
@@ -13600,6 +13604,13 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) lBettingId;
 - (SCGameActionRspBuilder*) setLBettingId:(SInt64) value;
 - (SCGameActionRspBuilder*) clearLBettingId;
+
+- (BOOL) hasStUserGameInfoNet;
+- (UserGameInfoNet*) stUserGameInfoNet;
+- (SCGameActionRspBuilder*) setStUserGameInfoNet:(UserGameInfoNet*) value;
+- (SCGameActionRspBuilder*) setStUserGameInfoNetBuilder:(UserGameInfoNetBuilder*) builderForValue;
+- (SCGameActionRspBuilder*) mergeStUserGameInfoNet:(UserGameInfoNet*) value;
+- (SCGameActionRspBuilder*) clearStUserGameInfoNet;
 @end
 
 @interface CSStandUp : PBGeneratedMessage {

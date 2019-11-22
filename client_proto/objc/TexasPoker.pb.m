@@ -59444,6 +59444,7 @@ static CSGameAction* defaultCSGameActionInstance = nil;
 @property SInt64 lStacks;
 @property SInt64 lRemainStacks;
 @property SInt64 lBettingId;
+@property (strong) UserGameInfoNet* stUserGameInfoNet;
 @end
 
 @implementation SCGameActionRsp
@@ -59490,6 +59491,13 @@ static CSGameAction* defaultCSGameActionInstance = nil;
   hasLBettingId_ = !!value_;
 }
 @synthesize lBettingId;
+- (BOOL) hasStUserGameInfoNet {
+  return !!hasStUserGameInfoNet_;
+}
+- (void) setHasStUserGameInfoNet:(BOOL) value_ {
+  hasStUserGameInfoNet_ = !!value_;
+}
+@synthesize stUserGameInfoNet;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -59498,6 +59506,7 @@ static CSGameAction* defaultCSGameActionInstance = nil;
     self.lStacks = 0L;
     self.lRemainStacks = 0L;
     self.lBettingId = 0L;
+    self.stUserGameInfoNet = [UserGameInfoNet defaultInstance];
   }
   return self;
 }
@@ -59516,6 +59525,11 @@ static SCGameActionRsp* defaultSCGameActionRspInstance = nil;
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
     return NO;
+  }
+  if (self.hasStUserGameInfoNet) {
+    if (!self.stUserGameInfoNet.isInitialized) {
+      return NO;
+    }
   }
   return YES;
 }
@@ -59537,6 +59551,9 @@ static SCGameActionRsp* defaultSCGameActionRspInstance = nil;
   }
   if (self.hasLBettingId) {
     [output writeInt64:6 value:self.lBettingId];
+  }
+  if (self.hasStUserGameInfoNet) {
+    [output writeMessage:7 value:self.stUserGameInfoNet];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -59564,6 +59581,9 @@ static SCGameActionRsp* defaultSCGameActionRspInstance = nil;
   }
   if (self.hasLBettingId) {
     size_ += computeInt64Size(6, self.lBettingId);
+  }
+  if (self.hasStUserGameInfoNet) {
+    size_ += computeMessageSize(7, self.stUserGameInfoNet);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -59618,6 +59638,12 @@ static SCGameActionRsp* defaultSCGameActionRspInstance = nil;
   if (self.hasLBettingId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBettingId", [NSNumber numberWithLongLong:self.lBettingId]];
   }
+  if (self.hasStUserGameInfoNet) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stUserGameInfoNet"];
+    [self.stUserGameInfoNet writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -59641,6 +59667,8 @@ static SCGameActionRsp* defaultSCGameActionRspInstance = nil;
       (!self.hasLRemainStacks || self.lRemainStacks == otherMessage.lRemainStacks) &&
       self.hasLBettingId == otherMessage.hasLBettingId &&
       (!self.hasLBettingId || self.lBettingId == otherMessage.lBettingId) &&
+      self.hasStUserGameInfoNet == otherMessage.hasStUserGameInfoNet &&
+      (!self.hasStUserGameInfoNet || [self.stUserGameInfoNet isEqual:otherMessage.stUserGameInfoNet]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -59662,6 +59690,9 @@ static SCGameActionRsp* defaultSCGameActionRspInstance = nil;
   }
   if (self.hasLBettingId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBettingId] hash];
+  }
+  if (self.hasStUserGameInfoNet) {
+    hashCode = hashCode * 31 + [self.stUserGameInfoNet hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -59724,6 +59755,9 @@ static SCGameActionRsp* defaultSCGameActionRspInstance = nil;
   if (other.hasLBettingId) {
     [self setLBettingId:other.lBettingId];
   }
+  if (other.hasStUserGameInfoNet) {
+    [self mergeStUserGameInfoNet:other.stUserGameInfoNet];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -59777,6 +59811,15 @@ static SCGameActionRsp* defaultSCGameActionRspInstance = nil;
       }
       case 48: {
         [self setLBettingId:[input readInt64]];
+        break;
+      }
+      case 58: {
+        UserGameInfoNetBuilder* subBuilder = [UserGameInfoNet builder];
+        if (self.hasStUserGameInfoNet) {
+          [subBuilder mergeFrom:self.stUserGameInfoNet];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStUserGameInfoNet:[subBuilder buildPartial]];
         break;
       }
     }
@@ -59876,6 +59919,36 @@ static SCGameActionRsp* defaultSCGameActionRspInstance = nil;
 - (SCGameActionRspBuilder*) clearLBettingId {
   result.hasLBettingId = NO;
   result.lBettingId = 0L;
+  return self;
+}
+- (BOOL) hasStUserGameInfoNet {
+  return result.hasStUserGameInfoNet;
+}
+- (UserGameInfoNet*) stUserGameInfoNet {
+  return result.stUserGameInfoNet;
+}
+- (SCGameActionRspBuilder*) setStUserGameInfoNet:(UserGameInfoNet*) value {
+  result.hasStUserGameInfoNet = YES;
+  result.stUserGameInfoNet = value;
+  return self;
+}
+- (SCGameActionRspBuilder*) setStUserGameInfoNetBuilder:(UserGameInfoNetBuilder*) builderForValue {
+  return [self setStUserGameInfoNet:[builderForValue build]];
+}
+- (SCGameActionRspBuilder*) mergeStUserGameInfoNet:(UserGameInfoNet*) value {
+  if (result.hasStUserGameInfoNet &&
+      result.stUserGameInfoNet != [UserGameInfoNet defaultInstance]) {
+    result.stUserGameInfoNet =
+      [[[UserGameInfoNet builderWithPrototype:result.stUserGameInfoNet] mergeFrom:value] buildPartial];
+  } else {
+    result.stUserGameInfoNet = value;
+  }
+  result.hasStUserGameInfoNet = YES;
+  return self;
+}
+- (SCGameActionRspBuilder*) clearStUserGameInfoNet {
+  result.hasStUserGameInfoNet = NO;
+  result.stUserGameInfoNet = [UserGameInfoNet defaultInstance];
   return self;
 }
 @end
