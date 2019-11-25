@@ -1098,11 +1098,11 @@ public final class TexasPokerUploadService {
   }
 
   /**
-   * Protobuf service {@code texaspoker.CowBoyBillService}
+   * Protobuf service {@code texaspoker.UploadService}
    */
-  public static abstract class CowBoyBillService
+  public static abstract class UploadService
       implements com.google.protobuf.Service {
-    protected CowBoyBillService() {}
+    protected UploadService() {}
 
     public interface Interface {
       /**
@@ -1121,7 +1121,7 @@ public final class TexasPokerUploadService {
 
     public static com.google.protobuf.Service newReflectiveService(
         final Interface impl) {
-      return new CowBoyBillService() {
+      return new UploadService() {
         @java.lang.Override
         public  void uploadFile(
             com.google.protobuf.RpcController controller,
@@ -1275,7 +1275,7 @@ public final class TexasPokerUploadService {
       return new Stub(channel);
     }
 
-    public static final class Stub extends com.texaspoker.moment.TexasPokerUploadService.CowBoyBillService implements Interface {
+    public static final class Stub extends com.texaspoker.moment.TexasPokerUploadService.UploadService implements Interface {
       private Stub(com.google.protobuf.RpcChannel channel) {
         this.channel = channel;
       }
@@ -1334,7 +1334,7 @@ public final class TexasPokerUploadService {
 
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.CowBoyBillService)
+    // @@protoc_insertion_point(class_scope:texaspoker.UploadService)
   }
 
   private static final com.google.protobuf.Descriptors.Descriptor
@@ -1361,11 +1361,11 @@ public final class TexasPokerUploadService {
       "rCommon.proto\"5\n\021UploadFileRequest\022\014\n\004uu" +
       "id\030\001 \002(\003\022\022\n\nvIconDatas\030\002 \001(\014\"U\n\022UploadFi" +
       "leResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
-      "r.ERROR_CODE_TYPE\022\020\n\010sIconUrl\030\002 \001(\t2`\n\021C" +
-      "owBoyBillService\022K\n\nuploadFile\022\035.texaspo" +
-      "ker.UploadFileRequest\032\036.texaspoker.Uploa" +
-      "dFileResponseB3\n\025com.texaspoker.momentB\027" +
-      "TexasPokerUploadService\210\001\001"
+      "r.ERROR_CODE_TYPE\022\020\n\010sIconUrl\030\002 \001(\t2\\\n\rU" +
+      "ploadService\022K\n\nuploadFile\022\035.texaspoker." +
+      "UploadFileRequest\032\036.texaspoker.UploadFil" +
+      "eResponseB3\n\025com.texaspoker.momentB\027Texa" +
+      "sPokerUploadService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
