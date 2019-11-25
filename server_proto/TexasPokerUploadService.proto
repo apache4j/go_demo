@@ -17,7 +17,7 @@ message UploadFileResponse{
     optional string sIconUrl = 2;
 }
 
-service CowBoyBillService {
+service UploadService {
     rpc uploadFile(UploadFileRequest) returns (UploadFileResponse);  //庄家再分配，12小时自动
 };
 
