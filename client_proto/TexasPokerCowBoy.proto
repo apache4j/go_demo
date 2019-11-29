@@ -312,14 +312,16 @@ message SCStandUpCowBoyGameRoomRsp{
 
 //通过牌局ID获取牌局信息
 message CSGetCowBoyGameRoomInfoByRoomID{
-    required int64 lRoomID=1;                                           //用户的uuid
+    required int64 lRoomID=1;                                           //房间的uuid
     optional int64 uuid=2;                                              //用户的uuid
+    optional int32 type=3;                                              //用来区分此次请求是短线重连还是普通请求数据，客户端需要。服务器对于这两种请求的处理都是一致的。0:短线重连；1:普通
 };
 
 message SCGetCowBoyGameRoomInfoByRoomIDRsp{
     required ERROR_CODE_TYPE eErrCode = 1;                              //命令是否成功 0 成功 1 不成功
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo=2;                 //房间信息
     optional int64 lGameRoomID=3;                                       //牌局的id
+    optional int32 type=4;                                              //用来区分此次请求是短线重连还是普通请求数据，客户端需要。服务器对于这两种请求的处理都是一致的。0:短线重连；1:普通
 };
 
 // 牛仔游戏的房间状态变化
