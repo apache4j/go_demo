@@ -3580,13 +3580,17 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @private
   BOOL hasLRoomId_:1;
   BOOL hasUuid_:1;
+  BOOL hasType_:1;
   SInt64 lRoomId;
   SInt64 uuid;
+  SInt32 type;
 }
 - (BOOL) hasLRoomId;
 - (BOOL) hasUuid;
+- (BOOL) hasType;
 @property (readonly) SInt64 lRoomId;
 @property (readonly) SInt64 uuid;
+@property (readonly) SInt32 type;
 
 + (CSGetCowBoyGameRoomInfoByRoomID*) defaultInstance;
 - (CSGetCowBoyGameRoomInfoByRoomID*) defaultInstance;
@@ -3632,23 +3636,32 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) uuid;
 - (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) setUuid:(SInt64) value;
 - (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) clearUuid;
+
+- (BOOL) hasType;
+- (SInt32) type;
+- (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) setType:(SInt32) value;
+- (CSGetCowBoyGameRoomInfoByRoomIDBuilder*) clearType;
 @end
 
 @interface SCGetCowBoyGameRoomInfoByRoomIDRsp : PBGeneratedMessage {
 @private
   BOOL hasLGameRoomId_:1;
+  BOOL hasType_:1;
   BOOL hasStCowBoyGameRoomInfo_:1;
   BOOL hasEErrCode_:1;
   SInt64 lGameRoomId;
+  SInt32 type;
   CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasStCowBoyGameRoomInfo;
 - (BOOL) hasLGameRoomId;
+- (BOOL) hasType;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) CowBoyGameRoomInfo* stCowBoyGameRoomInfo;
 @property (readonly) SInt64 lGameRoomId;
+@property (readonly) SInt32 type;
 
 + (SCGetCowBoyGameRoomInfoByRoomIDRsp*) defaultInstance;
 - (SCGetCowBoyGameRoomInfoByRoomIDRsp*) defaultInstance;
@@ -3701,6 +3714,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) lGameRoomId;
 - (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) setLGameRoomId:(SInt64) value;
 - (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) clearLGameRoomId;
+
+- (BOOL) hasType;
+- (SInt32) type;
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) setType:(SInt32) value;
+- (SCGetCowBoyGameRoomInfoByRoomIDRspBuilder*) clearType;
 @end
 
 @interface SCCowBoyGameRoomStateChange : PBGeneratedMessage {
