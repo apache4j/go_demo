@@ -1733,7 +1733,7 @@ service CMSService {
 
     //新CMS协议
     rpc setCMSCreditLeagueSettingV2(SetCMSCreditLeagueSettingV2Request) returns (SetCMSCreditLeagueSettingV2Response);
-    rpc setCMSCreditLeaguePotSettingV2(SetCreditLeaguePotSettingV2Request) returns (SetCreditLeaguePotSettingV2Response);
+    rpc setCMSCreditLeaguePotSettingV2(SetCMSCreditLeaguePotSettingV2Request) returns (SetCMSCreditLeaguePotSettingV2Response);
 
     rpc setCMSCreditClubSettingV2(SetCMSCreditClubSettingV2Request) returns (SetCMSCreditClubSettingV2Response);
     rpc setCMSCreditClubPotSettingV2(SetCMSCreditClubPotSettingV2Request) returns (SetCMSCreditClubPotSettingV2Response); 
