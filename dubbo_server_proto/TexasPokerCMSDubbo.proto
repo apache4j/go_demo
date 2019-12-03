@@ -960,7 +960,7 @@ message UpdateCmsPotInfoResponse {
 /////////////////////////////////////////////
 //设置联盟再分配比例
 /////////////////////////////////////////////
-message  {
+message  SetCreditLeagueReDistriRequest{
     required int64 lUuid=1;                       //用户UUID
     required int64 lLeagueID=2;                   //授信联盟id
     required double dUpRatio=3;                   //水上俱乐部分配比例
