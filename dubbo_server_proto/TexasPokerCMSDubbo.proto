@@ -1591,16 +1591,15 @@ message  SetCMSCreditClubSettingV2Request{
       required int64 lLeagueID = 1 ;                                //联盟id
       required int64 lClubID  = 2 ;     
       optional double dInsuranceProportion =3;                      //保险
-      optional double dFlopLeagueRate =4;                           //野保险联盟分成
-      optional double dFlopClubRate =5;                             //野保险俱乐部分成  
-      optional double dCrbLeagueRate =6;                            //加勒比联盟分成
-      optional double dCrbClubRate =7;                              //加勒比俱乐部分成
-      optional double dCowBoyClubRate =8;                           //牛仔俱乐部分成
-      optional double dCowBoybetBackRate =9;                        //牛仔下注量比例   
-      optional int64 lAllowloseNum = 10;                            //亏损固定值 默认值0
-      optional int64 lTotalLoseNum = 11;                            //亏损总值  默认值0 
-      optional int64 lMostbuyinNum = 12;                            //-1 不修改   100 倍
-      optional int32 lUuId = 13;                                    // UUID               
+      optional double dFlopClubRate =4;                             //野保险俱乐部分成  
+      optional double dCrbLeagueRate =5;                            //加勒比联盟分成
+      optional double dCrbClubRate =6;                              //加勒比俱乐部分成
+      optional double dCowBoyClubRate =7;                           //牛仔俱乐部分成
+      optional double dCowBoybetBackRate =8;                        //牛仔下注量比例   
+      optional int64 lAllowloseNum = 9;                            //亏损固定值 默认值0
+      optional int64 lTotalLoseNum = 10;                            //亏损总值  默认值0 
+      optional int64 lMostbuyinNum = 11;                            //-1 不修改   100 倍
+      optional int32 lUuId = 12;                                    // UUID               
 }
 
 
@@ -1615,17 +1614,16 @@ message  SetCMSCreditClubPotSettingV2Request{
       required int64 lLeagueID = 1 ;                                //联盟id
       required int64 lClubID  = 2 ;     
       optional double dInsuranceProportion =3;                      //保险
-      optional double dFlopLeagueRate =4;                           //野保险联盟分成
-      optional double dFlopClubRate =5;                             //野保险俱乐部分成  
-      optional double dCrbLeagueRate =6;                            //加勒比联盟分成
-      optional double dCrbClubRate =7;                              //加勒比俱乐部分成
-      optional double dCowBoyClubRate =8;                           //牛仔俱乐部分成
-      optional double dCowBoybetBackRate =9;                        //牛仔下注量比例   
-      optional int64 lAllowloseNum = 10;                            //亏损固定值 默认值0
-      optional int64 lTotalLoseNum = 11;                            //亏损总值  默认值0 
-      optional int64 lMostbuyinNum = 12;                            //-1 不修改   100 倍 
-      optional double dClubBackNum = 13;                            //底池模式 返点比例 
-      optional int32 lUuId= 14;                                     //UUID            
+      optional double dFlopClubRate =4;                             //野保险俱乐部分成  
+      optional double dCrbLeagueRate =5;                            //加勒比联盟分成
+      optional double dCrbClubRate =6;                              //加勒比俱乐部分成
+      optional double dCowBoyClubRate =7;                           //牛仔俱乐部分成
+      optional double dCowBoybetBackRate =8;                        //牛仔下注量比例   
+      optional int64 lAllowloseNum = 9;                            //亏损固定值 默认值0
+      optional int64 lTotalLoseNum = 10;                            //亏损总值  默认值0 
+      optional int64 lMostbuyinNum = 11;                            //-1 不修改   100 倍 
+      optional double dClubBackNum = 12;                            //底池模式 返点比例 
+      optional int32 lUuId= 13;                                     //UUID            
 }
 
 message  SetCMSCreditClubPotSettingV2Response{
