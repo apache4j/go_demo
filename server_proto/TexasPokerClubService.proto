@@ -1491,7 +1491,7 @@ message  SetCreditClubSettingV2Request{
 
 message  SetCreditClubSettingV2Response{
     required int32 iErrorCode = 1;                                    //1 成功 0失败        
-    optional LeagueBaseInfo stLeagueBaseInfo=2;      
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //俱乐部信息      
 }
 
 
@@ -1514,7 +1514,7 @@ message  SetCreditClubPotSettingV2Request{
 
 message  SetCreditClubPotSettingV2Response{
     required int32 iErrorCode = 1;                                    //1 成功 0失败        
-    optional LeagueBaseInfo stLeagueBaseInfo=2;      
+    optional ClubBaseInfo stClubBaseInfo = 2;                           //俱乐部信息      
 }
 
 
