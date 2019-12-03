@@ -37,6 +37,23 @@ public final class TexasPokerUploadService {
      * </pre>
      */
     com.google.protobuf.ByteString getVIconDatas();
+
+    /**
+     * <code>optional int32 coverSize = 3;</code>
+     *
+     * <pre>
+     *大小图标，0：大图标；1：小图标
+     * </pre>
+     */
+    boolean hasCoverSize();
+    /**
+     * <code>optional int32 coverSize = 3;</code>
+     *
+     * <pre>
+     *大小图标，0：大图标；1：小图标
+     * </pre>
+     */
+    int getCoverSize();
   }
   /**
    * Protobuf type {@code texaspoker.UploadFileRequest}
@@ -98,6 +115,11 @@ public final class TexasPokerUploadService {
             case 18: {
               bitField0_ |= 0x00000002;
               vIconDatas_ = input.readBytes();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              coverSize_ = input.readInt32();
               break;
             }
           }
@@ -178,9 +200,33 @@ public final class TexasPokerUploadService {
       return vIconDatas_;
     }
 
+    public static final int COVERSIZE_FIELD_NUMBER = 3;
+    private int coverSize_;
+    /**
+     * <code>optional int32 coverSize = 3;</code>
+     *
+     * <pre>
+     *大小图标，0：大图标；1：小图标
+     * </pre>
+     */
+    public boolean hasCoverSize() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 coverSize = 3;</code>
+     *
+     * <pre>
+     *大小图标，0：大图标；1：小图标
+     * </pre>
+     */
+    public int getCoverSize() {
+      return coverSize_;
+    }
+
     private void initFields() {
       uuid_ = 0L;
       vIconDatas_ = com.google.protobuf.ByteString.EMPTY;
+      coverSize_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -205,6 +251,9 @@ public final class TexasPokerUploadService {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeBytes(2, vIconDatas_);
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, coverSize_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -221,6 +270,10 @@ public final class TexasPokerUploadService {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(2, vIconDatas_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, coverSize_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -343,6 +396,8 @@ public final class TexasPokerUploadService {
         bitField0_ = (bitField0_ & ~0x00000001);
         vIconDatas_ = com.google.protobuf.ByteString.EMPTY;
         bitField0_ = (bitField0_ & ~0x00000002);
+        coverSize_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -379,6 +434,10 @@ public final class TexasPokerUploadService {
           to_bitField0_ |= 0x00000002;
         }
         result.vIconDatas_ = vIconDatas_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.coverSize_ = coverSize_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -400,6 +459,9 @@ public final class TexasPokerUploadService {
         }
         if (other.hasVIconDatas()) {
           setVIconDatas(other.getVIconDatas());
+        }
+        if (other.hasCoverSize()) {
+          setCoverSize(other.getCoverSize());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -511,6 +573,54 @@ public final class TexasPokerUploadService {
       public Builder clearVIconDatas() {
         bitField0_ = (bitField0_ & ~0x00000002);
         vIconDatas_ = getDefaultInstance().getVIconDatas();
+        onChanged();
+        return this;
+      }
+
+      private int coverSize_ ;
+      /**
+       * <code>optional int32 coverSize = 3;</code>
+       *
+       * <pre>
+       *大小图标，0：大图标；1：小图标
+       * </pre>
+       */
+      public boolean hasCoverSize() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 coverSize = 3;</code>
+       *
+       * <pre>
+       *大小图标，0：大图标；1：小图标
+       * </pre>
+       */
+      public int getCoverSize() {
+        return coverSize_;
+      }
+      /**
+       * <code>optional int32 coverSize = 3;</code>
+       *
+       * <pre>
+       *大小图标，0：大图标；1：小图标
+       * </pre>
+       */
+      public Builder setCoverSize(int value) {
+        bitField0_ |= 0x00000004;
+        coverSize_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 coverSize = 3;</code>
+       *
+       * <pre>
+       *大小图标，0：大图标；1：小图标
+       * </pre>
+       */
+      public Builder clearCoverSize() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        coverSize_ = 0;
         onChanged();
         return this;
       }
@@ -1358,14 +1468,15 @@ public final class TexasPokerUploadService {
     java.lang.String[] descriptorData = {
       "\n*server_proto/TexasPokerUploadService.p" +
       "roto\022\ntexaspoker\032#client_proto/TexasPoke" +
-      "rCommon.proto\"5\n\021UploadFileRequest\022\014\n\004uu" +
-      "id\030\001 \002(\003\022\022\n\nvIconDatas\030\002 \001(\014\"U\n\022UploadFi" +
-      "leResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
-      "r.ERROR_CODE_TYPE\022\020\n\010sIconUrl\030\002 \001(\t2\\\n\rU" +
-      "ploadService\022K\n\nuploadFile\022\035.texaspoker." +
-      "UploadFileRequest\032\036.texaspoker.UploadFil" +
-      "eResponseB3\n\025com.texaspoker.momentB\027Texa" +
-      "sPokerUploadService\210\001\001"
+      "rCommon.proto\"H\n\021UploadFileRequest\022\014\n\004uu" +
+      "id\030\001 \002(\003\022\022\n\nvIconDatas\030\002 \001(\014\022\021\n\tcoverSiz" +
+      "e\030\003 \001(\005\"U\n\022UploadFileResponse\022-\n\010eErrCod" +
+      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\020\n\010" +
+      "sIconUrl\030\002 \001(\t2\\\n\rUploadService\022K\n\nuploa" +
+      "dFile\022\035.texaspoker.UploadFileRequest\032\036.t" +
+      "exaspoker.UploadFileResponseB3\n\025com.texa" +
+      "spoker.momentB\027TexasPokerUploadService\210\001",
+      "\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -1385,7 +1496,7 @@ public final class TexasPokerUploadService {
     internal_static_texaspoker_UploadFileRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_UploadFileRequest_descriptor,
-        new java.lang.String[] { "Uuid", "VIconDatas", });
+        new java.lang.String[] { "Uuid", "VIconDatas", "CoverSize", });
     internal_static_texaspoker_UploadFileResponse_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_texaspoker_UploadFileResponse_fieldAccessorTable = new
