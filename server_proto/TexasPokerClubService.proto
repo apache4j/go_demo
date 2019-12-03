@@ -1911,7 +1911,7 @@ service ClubService {
     rpc setCreditLeagueSettingV2(SetCreditLeagueSettingV2Request) returns (SetCreditLeagueSettingV2Response);
     rpc setCreditLeaguePotSettingV2(SetCreditLeaguePotSettingV2Request) returns (SetCreditLeaguePotSettingV2Response);
 
-    rpc setCreditClubSettingV2(SetCreditClubSettingV2Request) returns (SetCreditClubSettingV2Resposne);
+    rpc setCreditClubSettingV2(SetCreditClubSettingV2Request) returns (SetCreditClubSettingV2Response);
     rpc setCreditClubPotSettingV2(SetCreditClubPotSettingV2Request) returns (SetCreditClubPotSettingV2Response);
 
     //调试接口
