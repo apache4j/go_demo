@@ -1441,7 +1441,7 @@ message GetCreditLeagueUserInfoResponse{
 
 --------------------新版cms接口---------------------------------------------------------------------------------------------------------------------------------
 
-messgae SetCreditLeagueSettingV2Request{
+message SetCreditLeagueSettingV2Request{
     required int64 lLeagueID = 1 ;                                 //联盟id
     optional double dInsHandsNum =2;                               //-1 为不修改   保险交接比例
     optional double dDrawNum = 3;                                   //-1 为不修改   德州系抽水比列
@@ -1452,13 +1452,13 @@ messgae SetCreditLeagueSettingV2Request{
     optional double dOfcLoseBackNum =8;                            //-1 为不修改   菠萝返点下比例
 }
 
-messgae SetCreditLeagueSettingV2Response{
+message SetCreditLeagueSettingV2Response{
     required int32 iErrorCode = 1;                                  //1 成功 0失败                    
     optional LeagueBaseInfo stLeagueBaseInfo=2;                         
 }
 
 
-messgae SetCreditLeaguePotSettingV2Request{
+message SetCreditLeaguePotSettingV2Request{
     required int64 lLeagueID = 1 ;                                 //联盟id
     optional double dClubPotBackNum =2;                            //联盟返点设置
     optional double dOfcDrawNum =3;                                //-1 为不修改   菠萝抽水比例
@@ -1466,7 +1466,7 @@ messgae SetCreditLeaguePotSettingV2Request{
     optional double dOfcLoseBackNum =5;                            //-1 为不修改   菠萝返点下比例
 }
 
-messgae SetCreditLeagueSettingV2Response{
+message SetCreditLeagueSettingV2Response{
     required int32 iErrorCode = 1;                                    //1 成功 0失败        
     optional LeagueBaseInfo stLeagueBaseInfo=2;                         
 }
