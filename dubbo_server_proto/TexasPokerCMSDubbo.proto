@@ -960,7 +960,7 @@ message UpdateCmsPotInfoResponse {
 /////////////////////////////////////////////
 //设置联盟再分配比例
 /////////////////////////////////////////////
-message SetCreditLeagueReDistriRequest {
+message  {
     required int64 lUuid=1;                       //用户UUID
     required int64 lLeagueID=2;                   //授信联盟id
     required double dUpRatio=3;                   //水上俱乐部分配比例
@@ -1544,6 +1544,99 @@ message GetGameRoomInTablePlayerInfoResponse {
 }
 
 
+
+
+////////////////////////////////////////////////////////////////
+///以下是新版CMS协议
+///////////////////////////////////////////////////////////////
+
+
+message SetCMSCreditLeagueSettingV2Request{
+    required int64 lLeagueID = 1 ;                                 //联盟id
+    optional double dInsHandsNum =2;                               //-1 为不修改   保险交接比例
+    optional double dDrawNum = 3;                                   //-1 为不修改   德州系抽水比列
+    optional double dWinBackNum = 4;                                //-1 为不修改   德州系返点上比例
+    optional double dLoseBackNum = 5;                               //-1 为不修改   德州系返点下比例
+    optional double dOfcDrawNum =6;                                //-1 为不修改   菠萝抽水比例
+    optional double dOfcWinBackNum =7;                             //-1 为不修改   菠萝返点上比例
+    optional double dOfcLoseBackNum =8;                            //-1 为不修改   菠萝返点下比例
+    optional int64 lClubID = 9;                                    //俱乐部ID
+    optional int32 lUuId = 10;                                     //UUID
+}
+
+message SetCMSCreditLeagueSettingV2Response{
+    required int32 iErrorCode = 1;                                  //1 成功 0失败                    
+    optional LeagueInfoResult stLeagueBaseInfo=2;                         
+}
+
+
+message SetCMSCreditLeaguePotSettingV2Request{
+    required int64 lLeagueID = 1 ;                                 //联盟id
+    optional double dClubPotBackNum =2;                            //联盟返点设置
+    optional double dOfcDrawNum =3;                                //-1 为不修改   菠萝抽水比例
+    optional double dOfcWinBackNum =4;                             //-1 为不修改   菠萝返点上比例
+    optional double dOfcLoseBackNum =5;                            //-1 为不修改   菠萝返点下比例
+    optional int64 lClubID = 6;                                    //俱乐部ID
+    optional int32 lUuId = 7;                                     //UUID
+}
+
+message SetCMSCreditLeaguePotSettingV2Response{
+    required int32 iErrorCode = 1;                                    //1 成功 0失败        
+    optional LeagueInfoResult stLeagueBaseInfo=2;                         
+}
+
+
+
+message  SetCMSCreditClubSettingV2Request{
+      required int64 lLeagueID = 1 ;                                //联盟id
+      required int64 lClubID  = 2 ;     
+      optional double dInsuranceProportion =3;                      //保险
+      optional double dFlopLeagueRate =4;                           //野保险联盟分成
+      optional double dFlopClubRate =5;                             //野保险俱乐部分成  
+      optional double dCrbLeagueRate =6;                            //加勒比联盟分成
+      optional double dCrbClubRate =7;                              //加勒比俱乐部分成
+      optional double dCowBoyClubRate =8;                           //牛仔俱乐部分成
+      optional double dCowBoybetBackRate =9;                        //牛仔下注量比例   
+      optional int64 lAllowloseNum = 10;                            //亏损固定值 默认值0
+      optional int64 lTotalLoseNum = 11;                            //亏损总值  默认值0 
+      optional int64 lMostbuyinNum = 12;                            //-1 不修改   100 倍
+      optional int32 lUuId = 13;                                    // UUID               
+}
+
+
+message  SetCMSCreditClubSettingV2Response{
+    required int32 iErrorCode = 1;                                    //1 成功 0失败        
+    optional CMSClubInfo vCmsClubInfo=2;      
+}
+
+
+
+message  SetCMSCreditClubPotSettingV2Request{
+      required int64 lLeagueID = 1 ;                                //联盟id
+      required int64 lClubID  = 2 ;     
+      optional double dInsuranceProportion =3;                      //保险
+      optional double dFlopLeagueRate =4;                           //野保险联盟分成
+      optional double dFlopClubRate =5;                             //野保险俱乐部分成  
+      optional double dCrbLeagueRate =6;                            //加勒比联盟分成
+      optional double dCrbClubRate =7;                              //加勒比俱乐部分成
+      optional double dCowBoyClubRate =8;                           //牛仔俱乐部分成
+      optional double dCowBoybetBackRate =9;                        //牛仔下注量比例   
+      optional int64 lAllowloseNum = 10;                            //亏损固定值 默认值0
+      optional int64 lTotalLoseNum = 11;                            //亏损总值  默认值0 
+      optional int64 lMostbuyinNum = 12;                            //-1 不修改   100 倍 
+      optional double dClubBackNum = 13;                            //底池模式 返点比例 
+      optional int32 lUuId= 14;                                     //UUID            
+}
+
+message  SetCMSCreditClubPotSettingV2Response{
+    required int32 iErrorCode = 1;                                    //1 成功 0失败        
+    optional CMSClubInfo vCmsClubInfo=2;      
+}
+
+
+
+
+
 service CMSService {
     rpc removeClubUser(RemoveClubUserRequest) returns (RemoveClubUserResponse);
     rpc setClubFund(SetClubFundRequest) returns (SetClubFundResponse);
@@ -1637,6 +1730,15 @@ service CMSService {
     //用户Token限制
     rpc updateUserLimtToken(UpdateUserLimtTokenCMSRequest) returns(UpdateUserLimtTokenCMSResponse);
     rpc getGameRoomInTablePlayerInfo(GetGameRoomInTablePlayerInfoRequest) returns(GetGameRoomInTablePlayerInfoResponse);
+
+
+
+    //新CMS协议
+    rpc setCMSCreditLeagueSettingV2(SetCMSCreditLeagueSettingV2Request) returns (SetCMSCreditLeagueSettingV2Response);
+    rpc setCMSCreditLeaguePotSettingV2(SetCreditLeaguePotSettingV2Request) returns (SetCreditLeaguePotSettingV2Response);
+
+    rpc setCMSCreditClubSettingV2(SetCMSCreditClubSettingV2Request) returns (SetCMSCreditClubSettingV2Response);
+    rpc setCMSCreditClubPotSettingV2(SetCMSCreditClubPotSettingV2Request) returns (SetCMSCreditClubPotSettingV2Response); 
 
 }
 
