@@ -1466,7 +1466,7 @@ message SetCreditLeaguePotSettingV2Request{
     optional double dOfcLoseBackNum =5;                            //-1 为不修改   菠萝返点下比例
 }
 
-message SetCreditLeagueSettingV2Response{
+message SetCreditLeaguePotSettingV2Response{
     required int32 iErrorCode = 1;                                    //1 成功 0失败        
     optional LeagueBaseInfo stLeagueBaseInfo=2;                         
 }
@@ -1512,7 +1512,7 @@ message  SetCreditClubPotSettingV2Request{
       optional double dClubBackNum = 13;                            //底池模式 返点比例             
 }
 
-message  SetCreditClubPotSettingV2Request{
+message  SetCreditClubPotSettingV2Response{
     required int32 iErrorCode = 1;                                    //1 成功 0失败        
     optional LeagueBaseInfo stLeagueBaseInfo=2;      
 }
