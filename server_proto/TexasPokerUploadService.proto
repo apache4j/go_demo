@@ -8,8 +8,9 @@ option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerUploadService";
 
 message UploadFileRequest{
-        required int64 uuid=1;
-    optional bytes vIconDatas=2;                       //用户的头像
+    required int64 uuid = 1;
+    optional bytes vIconDatas = 2;                       	//用户的头像
+    optional int32 coverSize = 3;							//大小图标，0：大图标；1：小图标
 }
 
 message UploadFileResponse{
