@@ -1439,6 +1439,89 @@ message GetCreditLeagueUserInfoResponse{
 
 
 
+--------------------新版cms接口---------------------------------------------------------------------------------------------------------------------------------
+
+messgae SetCreditLeagueSettingV2Request{
+    required int64 lLeagueID = 1 ;                                 //联盟id
+    optional double dInsHandsNum =2;                               //-1 为不修改   保险交接比例
+    optional double dDrawNum = 3;                                   //-1 为不修改   德州系抽水比列
+    optional double dWinBackNum = 4;                                //-1 为不修改   德州系返点上比例
+    optional double dLoseBackNum = 5;                               //-1 为不修改   德州系返点下比例
+    optional double dOfcDrawNum =6;                                //-1 为不修改   菠萝抽水比例
+    optional double dOfcWinBackNum =7;                             //-1 为不修改   菠萝返点上比例
+    optional double dOfcLoseBackNum =8;                            //-1 为不修改   菠萝返点下比例
+}
+
+messgae SetCreditLeagueSettingV2Response{
+    required int32 iErrorCode = 1;                                  //1 成功 0失败                    
+    optional LeagueBaseInfo stLeagueBaseInfo=2;                         
+}
+
+
+messgae SetCreditLeaguePotSettingV2Request{
+    required int64 lLeagueID = 1 ;                                 //联盟id
+    optional double dClubPotBackNum =2;                            //联盟返点设置
+    optional double dOfcDrawNum =3;                                //-1 为不修改   菠萝抽水比例
+    optional double dOfcWinBackNum =4;                             //-1 为不修改   菠萝返点上比例
+    optional double dOfcLoseBackNum =5;                            //-1 为不修改   菠萝返点下比例
+}
+
+messgae SetCreditLeagueSettingV2Response{
+    required int32 iErrorCode = 1;                                    //1 成功 0失败        
+    optional LeagueBaseInfo stLeagueBaseInfo=2;                         
+}
+
+
+
+message  SetCreditClubSettingV2Request{
+      required int64 lLeagueID = 1 ;                                //联盟id
+      required int64 lClubID  = 2 ;     
+      optional double dInsuranceProportion =3;                      //保险
+      optional double dFlopLeagueRate =4;                           //野保险联盟分成
+      optional double dFlopClubRate =5;                             //野保险俱乐部分成  
+      optional double dCrbLeagueRate =6;                            //加勒比联盟分成
+      optional double dCrbClubRate =7;                              //加勒比俱乐部分成
+      optional double dCowBoyClubRate =8;                           //牛仔俱乐部分成
+      optional double dCowBoybetBackRate =9;                        //牛仔下注量比例   
+      optional int64 lAllowloseNum = 10;                            //亏损固定值 默认值0
+      optional int64 lTotalLoseNum = 11;                            //亏损总值  默认值0 
+      optional int64 lMostbuyinNum = 12;                            //-1 不修改   100 倍                   
+}
+
+
+message  SetCreditClubSettingV2Response{
+    required int32 iErrorCode = 1;                                    //1 成功 0失败        
+    optional LeagueBaseInfo stLeagueBaseInfo=2;      
+}
+
+
+
+message  SetCreditClubPotSettingV2Request{
+      required int64 lLeagueID = 1 ;                                //联盟id
+      required int64 lClubID  = 2 ;     
+      optional double dInsuranceProportion =3;                      //保险
+      optional double dFlopLeagueRate =4;                           //野保险联盟分成
+      optional double dFlopClubRate =5;                             //野保险俱乐部分成  
+      optional double dCrbLeagueRate =6;                            //加勒比联盟分成
+      optional double dCrbClubRate =7;                              //加勒比俱乐部分成
+      optional double dCowBoyClubRate =8;                           //牛仔俱乐部分成
+      optional double dCowBoybetBackRate =9;                        //牛仔下注量比例   
+      optional int64 lAllowloseNum = 10;                            //亏损固定值 默认值0
+      optional int64 lTotalLoseNum = 11;                            //亏损总值  默认值0 
+      optional int64 lMostbuyinNum = 12;                            //-1 不修改   100 倍 
+      optional double dClubBackNum = 13;                            //底池模式 返点比例             
+}
+
+message  SetCreditClubPotSettingV2Request{
+    required int32 iErrorCode = 1;                                    //1 成功 0失败        
+    optional LeagueBaseInfo stLeagueBaseInfo=2;      
+}
+
+
+
+
+
+
 //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
@@ -1820,6 +1903,16 @@ service ClubService {
 
     //声纹 
     rpc setClubGameVoiceLimit(SetClubGameVoiceLimitRequest) returns (SetClubGameVoiceLimitResponse);
+
+
+
+
+    //新cms
+    rpc setCreditLeagueSettingV2(SetCreditLeagueSettingV2Request) returns (SetCreditLeagueSettingV2Response);
+    rpc setCreditLeaguePotSettingV2(SetCreditLeaguePotSettingV2Request) returns (SetCreditLeaguePotSettingV2Response);
+
+    rpc setCreditClubSettingV2(SetCreditClubSettingV2Request) returns (SetCreditClubSettingV2Resposne);
+    rpc setCreditClubPotSettingV2(SetCreditClubPotSettingV2Request) returns (SetCreditClubPotSettingV2Response);
 
     //调试接口
     rpc getClubInfoDebug(GetClubInfoDebugRequest) returns (GetClubInfoDebugResponse);
