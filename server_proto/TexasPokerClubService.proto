@@ -1509,7 +1509,9 @@ message  SetCreditClubPotSettingV2Request{
       optional int64 lAllowloseNum = 10;                            //亏损固定值 默认值0
       optional int64 lTotalLoseNum = 11;                            //亏损总值  默认值0 
       optional int64 lMostbuyinNum = 12;                            //-1 不修改   100 倍 
-      optional double dClubBackNum = 13;                            //底池模式 返点比例             
+      optional double dClubBackNum = 13;                            //底池模式 返点比例 
+      optional int32 iPotSettingType = 14;                          //0单独设置  1随联盟默认设置  (默认值 99999999900) 
+
 }
 
 message  SetCreditClubPotSettingV2Response{
