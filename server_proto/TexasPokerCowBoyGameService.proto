@@ -196,6 +196,7 @@ message GetCowBoyGameRoomBaseInfosResponse{
 message GetCowBoyGameRoomInfosRequest{
     repeated int64 vGameRoomIds = 1;                                // 要查询的房间ID 集合
     optional int64 uuid = 2;                                        // 玩家的uuid
+    optional int32 type = 3;										// 获取全部的玩家信息还是精简后的。0:精简，1:全部
 }
 
 message GetCowBoyGameRoomInfosResponse{
