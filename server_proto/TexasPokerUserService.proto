@@ -780,6 +780,33 @@ message SetLastUserLoginTokenResponse{
     required int32 iErrorCode = 1;                                          //成功码   
 }
 
+message CheckReWardRequest{
+    required int64 uuid = 1;
+    optional int64 lVersion = 2;                                           //预留字段
+    optional int32 iType = 3;                                              //预留字段
+}
+message CheckReWardResponse{
+    required int32 iErrorCode = 1;                                          //成功码   
+}
+
+message UpdateSuperVisaVesionRequest{
+    required int64 lVersion = 1;                                            //超级签版本号
+    optional int32 iType  = 2;                                              //0 添加 1删除
+}
+
+message UpdateSuperVisaVesionResponse{
+    required int32 iErrorCode = 1;                                          //成功码   
+}
+
+message GetSuperVisaVesionInfoRequest{
+    required int64 uuid = 1;                                               //-1 为查看当前设置的超级签版本
+}
+
+message GetSuperVisaVesionInfoRequest{
+    required int32 iErrorCode = 1;                                         // 成功码   
+    repeated int64 vVersions = 1;                                          // 当前用户已经获得奖励的版本
+}
+
 
 
 
@@ -891,6 +918,10 @@ service UserService {
     rpc checkUserLimtToken(CheckUserLimtTokenRequest) returns(CheckUserLimtTokenResponse);
 
     rpc setUserVoiceRecognition(SetUserVoiceRecognitionRequest) returns(SetUserVoiceRecognitionResponse);
+
+    rpc checkReWardRequest(CheckReWardRequest) returns (CheckReWardResponse);
+    rpc updateSuperVisaVesion(UpdateSuperVisaVesionRequest) returns(UpdateSuperVisaVesionResponse);
+    rpc getSuperVisaVesionInfo(GetSuperVisaVesionInfoRequest) returns(GetSuperVisaVesionInfoResponse);
 
     rpc debugClearUserInfo(DebugClearUserInfoRequest) returns(DebugClearUserInfoResponse);
 
