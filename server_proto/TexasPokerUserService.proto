@@ -802,9 +802,9 @@ message GetSuperVisaVesionInfoRequest{
     required int64 uuid = 1;                                               //-1 为查看当前设置的超级签版本
 }
 
-message GetSuperVisaVesionInfoRequest{
+message GetSuperVisaVesionInfoResponse{
     required int32 iErrorCode = 1;                                         // 成功码   
-    repeated int64 vVersions = 1;                                          // 当前用户已经获得奖励的版本
+    repeated int64 vVersions = 2;                                          // 当前用户已经获得奖励的版本
 }
 
 
