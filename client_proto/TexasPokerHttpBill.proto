@@ -39,6 +39,7 @@ message UserBillInfoNet{
     optional int64 lUnloadStacks=9;                         //用户卸下的筹码
     optional int64 lPlayTime=10;                            //游戏离桌时间
     optional int32 iRound=11;                               //玩家玩的轮次
+    optional int32 iPlayHandNum=12;                         //玩家本局玩的手数和
 };
 
 //账单结构

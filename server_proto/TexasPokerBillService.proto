@@ -116,6 +116,7 @@ message SetCurrentStacksInRoomRequest{
     required int64 lStacks = 6;
     required int32 iSNGRank = 7;
     optional int64 lUnloadStacks = 8;
+    optional int32 iPlayHandNum=9;                    //截止到本手玩家本局玩的手数和
 };
 
 message SetCurrentStacksInRoomResponse{
