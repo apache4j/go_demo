@@ -1792,7 +1792,6 @@ message SetClubWelcomeRequest{
     optional int64  uuid = 3 ;                                      //操作人 
 }
 
-
 message SetClubWelcomeResponse{
    required int32 iErrorCode = 1;                                  // 0 失败  1 成功 
 }
@@ -1948,7 +1947,7 @@ service ClubService {
     //客服
     rpc setClubCustomerLimit(SetClubCustomerLimitRequest) returns(SetClubCustomerLimitResponse);
     rpc updateClubCustomer(UpdateClubCustomerRequest) returns(UpdateClubCustomerResponse);
-    rpc setClubWelcomeRequest(SetClubWelcomeRequest) returns(SetClubWelcomeResponse);
+    rpc setClubWelcome(SetClubWelcomeRequest) returns(SetClubWelcomeResponse);
 
 
     //新cms
