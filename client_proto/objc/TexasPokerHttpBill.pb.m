@@ -825,6 +825,7 @@ static GameUserStatisticsInfoNet* defaultGameUserStatisticsInfoNetInstance = nil
 @property SInt64 lUnloadStacks;
 @property SInt64 lPlayTime;
 @property SInt32 iRound;
+@property SInt32 iPlayHandNum;
 @end
 
 @implementation UserBillInfoNet
@@ -906,6 +907,13 @@ static GameUserStatisticsInfoNet* defaultGameUserStatisticsInfoNetInstance = nil
   hasIRound_ = !!value_;
 }
 @synthesize iRound;
+- (BOOL) hasIPlayHandNum {
+  return !!hasIPlayHandNum_;
+}
+- (void) setHasIPlayHandNum:(BOOL) value_ {
+  hasIPlayHandNum_ = !!value_;
+}
+@synthesize iPlayHandNum;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -919,6 +927,7 @@ static GameUserStatisticsInfoNet* defaultGameUserStatisticsInfoNetInstance = nil
     self.lUnloadStacks = 0L;
     self.lPlayTime = 0L;
     self.iRound = 0;
+    self.iPlayHandNum = 0;
   }
   return self;
 }
@@ -974,6 +983,9 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
   if (self.hasIRound) {
     [output writeInt32:11 value:self.iRound];
   }
+  if (self.hasIPlayHandNum) {
+    [output writeInt32:12 value:self.iPlayHandNum];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1015,6 +1027,9 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
   }
   if (self.hasIRound) {
     size_ += computeInt32Size(11, self.iRound);
+  }
+  if (self.hasIPlayHandNum) {
+    size_ += computeInt32Size(12, self.iPlayHandNum);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1084,6 +1099,9 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
   if (self.hasIRound) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iRound", [NSNumber numberWithInteger:self.iRound]];
   }
+  if (self.hasIPlayHandNum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iPlayHandNum", [NSNumber numberWithInteger:self.iPlayHandNum]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1117,6 +1135,8 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
       (!self.hasLPlayTime || self.lPlayTime == otherMessage.lPlayTime) &&
       self.hasIRound == otherMessage.hasIRound &&
       (!self.hasIRound || self.iRound == otherMessage.iRound) &&
+      self.hasIPlayHandNum == otherMessage.hasIPlayHandNum &&
+      (!self.hasIPlayHandNum || self.iPlayHandNum == otherMessage.iPlayHandNum) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1153,6 +1173,9 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
   }
   if (self.hasIRound) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iRound] hash];
+  }
+  if (self.hasIPlayHandNum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPlayHandNum] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1230,6 +1253,9 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
   if (other.hasIRound) {
     [self setIRound:other.iRound];
   }
+  if (other.hasIPlayHandNum) {
+    [self setIPlayHandNum:other.iPlayHandNum];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1293,6 +1319,10 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
       }
       case 88: {
         [self setIRound:[input readInt32]];
+        break;
+      }
+      case 96: {
+        [self setIPlayHandNum:[input readInt32]];
         break;
       }
     }
@@ -1472,6 +1502,22 @@ static UserBillInfoNet* defaultUserBillInfoNetInstance = nil;
 - (UserBillInfoNetBuilder*) clearIRound {
   result.hasIRound = NO;
   result.iRound = 0;
+  return self;
+}
+- (BOOL) hasIPlayHandNum {
+  return result.hasIPlayHandNum;
+}
+- (SInt32) iPlayHandNum {
+  return result.iPlayHandNum;
+}
+- (UserBillInfoNetBuilder*) setIPlayHandNum:(SInt32) value {
+  result.hasIPlayHandNum = YES;
+  result.iPlayHandNum = value;
+  return self;
+}
+- (UserBillInfoNetBuilder*) clearIPlayHandNum {
+  result.hasIPlayHandNum = NO;
+  result.iPlayHandNum = 0;
   return self;
 }
 @end

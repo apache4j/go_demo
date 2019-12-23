@@ -466,6 +466,7 @@
   BOOL hasLUnloadStacks_:1;
   BOOL hasLPlayTime_:1;
   BOOL hasIRound_:1;
+  BOOL hasIPlayHandNum_:1;
   BOOL hasSClubName_:1;
   SInt64 uuid;
   SInt64 lTotalBuyStacks;
@@ -477,6 +478,7 @@
   SInt64 lUnloadStacks;
   SInt64 lPlayTime;
   SInt32 iRound;
+  SInt32 iPlayHandNum;
   NSString* sClubName;
 }
 - (BOOL) hasUuid;
@@ -490,6 +492,7 @@
 - (BOOL) hasLUnloadStacks;
 - (BOOL) hasLPlayTime;
 - (BOOL) hasIRound;
+- (BOOL) hasIPlayHandNum;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lTotalBuyStacks;
 @property (readonly) SInt64 lRemainBuyStacks;
@@ -501,6 +504,7 @@
 @property (readonly) SInt64 lUnloadStacks;
 @property (readonly) SInt64 lPlayTime;
 @property (readonly) SInt32 iRound;
+@property (readonly) SInt32 iPlayHandNum;
 
 + (UserBillInfoNet*) defaultInstance;
 - (UserBillInfoNet*) defaultInstance;
@@ -591,6 +595,11 @@
 - (SInt32) iRound;
 - (UserBillInfoNetBuilder*) setIRound:(SInt32) value;
 - (UserBillInfoNetBuilder*) clearIRound;
+
+- (BOOL) hasIPlayHandNum;
+- (SInt32) iPlayHandNum;
+- (UserBillInfoNetBuilder*) setIPlayHandNum:(SInt32) value;
+- (UserBillInfoNetBuilder*) clearIPlayHandNum;
 @end
 
 @interface NormalBillInfoNet : PBGeneratedMessage {
