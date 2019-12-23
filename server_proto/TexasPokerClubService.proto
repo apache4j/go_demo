@@ -1763,6 +1763,44 @@ message GetLeagueClubManagersResponse{
 }
 
 
+
+//设置俱乐部是否开启客服
+message SetClubCustomerLimitRequest{
+    required int64 lClubID = 1;
+    optional int32 bOpen = 2;                                       //0关闭 1开启
+}
+
+message SetClubCustomerLimitResponse{
+    required int32 iErrorCode = 1;                                   // 0 失败  1 成功
+}
+
+//设置客服
+message UpdateClubCustomerRequest{
+    required int64 lClubID = 1;
+    optional int64 vCustomerID = 2;                                  //客服id
+    optional int32 type = 3 ;                                        // 类型 0 添加 1删除
+}
+
+message UpdateClubCustomerResponse{
+    required int32 iErrorCode = 1;                                  // 0 失败  1 成功 
+}
+
+//设置欢迎语
+message SetClubWelcomeRequest{
+    required int64 lClubID = 1;
+    optional string sWords = 2 ;                                    //欢迎语
+    optional int64  uuid = 3 ;                                      //操作人 
+}
+
+
+message SetClubWelcomeResponse{
+   required int32 iErrorCode = 1;                                  // 0 失败  1 成功 
+}
+
+
+
+
+
 service ClubService {
     //俱乐部相关接口
     rpc getClubInfo(GetClubInfoRequest) returns (GetClubInfoResponse);
@@ -1907,6 +1945,10 @@ service ClubService {
     rpc setClubGameVoiceLimit(SetClubGameVoiceLimitRequest) returns (SetClubGameVoiceLimitResponse);
 
 
+    //客服
+    rpc setClubCustomerLimit(SetClubCustomerLimitRequest) returns(SetClubCustomerLimitResponse);
+    rpc updateClubCustomer(UpdateClubCustomerRequest) returns(UpdateClubCustomerResponse);
+    rpc setClubWelcomeRequest(SetClubWelcomeRequest) returns(SetClubWelcomeResponse);
 
 
     //新cms
