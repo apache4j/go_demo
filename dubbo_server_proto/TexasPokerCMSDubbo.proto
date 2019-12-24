@@ -864,6 +864,7 @@ message ClubCMSUserCreditInfo{
     repeated CMSAgentRationDetail eAgentRationDetail=8;                 //代理比例设置
     optional int32 bFrozen = 9;                                         //是否冻结  0未冻结   1冻结
     optional int32 bBoss = 10;                                          //0 不是 1是老板号
+    optional int32 bClubCustomer = 11;                                  //0 不是 1是客服号
 
 }
 ////////////////////////////////////////////////////////////////////////////
