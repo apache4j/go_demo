@@ -1212,6 +1212,7 @@ static AgentRationDetail* defaultAgentRationDetailInstance = nil;
 @property (strong) NSMutableArray * eAgentRationDetailArray;
 @property SInt32 bFrozen;
 @property SInt32 bBoss;
+@property SInt32 bCustomer;
 @end
 
 @implementation ClubUserCrditInfo
@@ -1281,6 +1282,13 @@ static AgentRationDetail* defaultAgentRationDetailInstance = nil;
   hasBBoss_ = !!value_;
 }
 @synthesize bBoss;
+- (BOOL) hasBCustomer {
+  return !!hasBCustomer_;
+}
+- (void) setHasBCustomer:(BOOL) value_ {
+  hasBCustomer_ = !!value_;
+}
+@synthesize bCustomer;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -1292,6 +1300,7 @@ static AgentRationDetail* defaultAgentRationDetailInstance = nil;
     self.lAgentUuid = 0L;
     self.bFrozen = 0;
     self.bBoss = 0;
+    self.bCustomer = 0;
   }
   return self;
 }
@@ -1347,6 +1356,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   if (self.hasBBoss) {
     [output writeInt32:10 value:self.bBoss];
   }
+  if (self.hasBCustomer) {
+    [output writeInt32:11 value:self.bCustomer];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1385,6 +1397,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   }
   if (self.hasBBoss) {
     size_ += computeInt32Size(10, self.bBoss);
+  }
+  if (self.hasBCustomer) {
+    size_ += computeInt32Size(11, self.bCustomer);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1454,6 +1469,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   if (self.hasBBoss) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bBoss", [NSNumber numberWithInteger:self.bBoss]];
   }
+  if (self.hasBCustomer) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bCustomer", [NSNumber numberWithInteger:self.bCustomer]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1484,6 +1502,8 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
       (!self.hasBFrozen || self.bFrozen == otherMessage.bFrozen) &&
       self.hasBBoss == otherMessage.hasBBoss &&
       (!self.hasBBoss || self.bBoss == otherMessage.bBoss) &&
+      self.hasBCustomer == otherMessage.hasBCustomer &&
+      (!self.hasBCustomer || self.bCustomer == otherMessage.bCustomer) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1517,6 +1537,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   }
   if (self.hasBBoss) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bBoss] hash];
+  }
+  if (self.hasBCustomer) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bCustomer] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1595,6 +1618,9 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
   if (other.hasBBoss) {
     [self setBBoss:other.bBoss];
   }
+  if (other.hasBCustomer) {
+    [self setBCustomer:other.bCustomer];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1656,6 +1682,10 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
       }
       case 80: {
         [self setBBoss:[input readInt32]];
+        break;
+      }
+      case 88: {
+        [self setBCustomer:[input readInt32]];
         break;
       }
     }
@@ -1824,6 +1854,22 @@ static ClubUserCrditInfo* defaultClubUserCrditInfoInstance = nil;
 - (ClubUserCrditInfoBuilder*) clearBBoss {
   result.hasBBoss = NO;
   result.bBoss = 0;
+  return self;
+}
+- (BOOL) hasBCustomer {
+  return result.hasBCustomer;
+}
+- (SInt32) bCustomer {
+  return result.bCustomer;
+}
+- (ClubUserCrditInfoBuilder*) setBCustomer:(SInt32) value {
+  result.hasBCustomer = YES;
+  result.bCustomer = value;
+  return self;
+}
+- (ClubUserCrditInfoBuilder*) clearBCustomer {
+  result.hasBCustomer = NO;
+  result.bCustomer = 0;
   return self;
 }
 @end

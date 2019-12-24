@@ -1533,6 +1533,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   BOOL hasBAgent_:1;
   BOOL hasBFrozen_:1;
   BOOL hasBBoss_:1;
+  BOOL hasBCustomer_:1;
   SInt64 uuid;
   SInt64 lClubId;
   SInt64 lCreditBalance;
@@ -1542,6 +1543,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   SInt32 bAgent;
   SInt32 bFrozen;
   SInt32 bBoss;
+  SInt32 bCustomer;
   NSMutableArray * eAgentRationDetailArray;
 }
 - (BOOL) hasUuid;
@@ -1553,6 +1555,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (BOOL) hasLAgentUuid;
 - (BOOL) hasBFrozen;
 - (BOOL) hasBBoss;
+- (BOOL) hasBCustomer;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lClubId;
 @property (readonly) SInt64 lCreditBalance;
@@ -1563,6 +1566,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @property (readonly, strong) NSArray * eAgentRationDetail;
 @property (readonly) SInt32 bFrozen;
 @property (readonly) SInt32 bBoss;
+@property (readonly) SInt32 bCustomer;
 - (AgentRationDetail*)eAgentRationDetailAtIndex:(NSUInteger)index;
 
 + (ClubUserCrditInfo*) defaultInstance;
@@ -1650,6 +1654,11 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SInt32) bBoss;
 - (ClubUserCrditInfoBuilder*) setBBoss:(SInt32) value;
 - (ClubUserCrditInfoBuilder*) clearBBoss;
+
+- (BOOL) hasBCustomer;
+- (SInt32) bCustomer;
+- (ClubUserCrditInfoBuilder*) setBCustomer:(SInt32) value;
+- (ClubUserCrditInfoBuilder*) clearBCustomer;
 @end
 
 @interface ClubInfo : PBGeneratedMessage {
