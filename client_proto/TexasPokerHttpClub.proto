@@ -64,6 +64,7 @@ message ClubUserCrditInfo{
     repeated AgentRationDetail eAgentRationDetail=8;                    //代理比例设置
     optional int32 bFrozen = 9;                                         //是否冻结  0未冻结   1冻结
     optional int32 bBoss = 10;                                          //0 不是 1是老板号
+    optional int32 bCustomer = 11;                                      //0 不是 1是客服
 }
 
 //俱乐部信息新版
