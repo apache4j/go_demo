@@ -1,0 +1,60 @@
+import "client_proto/TexasPoker.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerMsgDataService";
+
+
+// 写入要存的消息ID
+message	WriteMsgDataRequest{
+	required int64 uuid = 1;                             //消息发送者
+	required int64 lMsgId = 2;                           //消息ID
+}
+
+message	WriteMsgDataResponse{
+	required int32 iErrorCode = 1;                       //成功码 0成功 1失败
+}
+
+// 分页拉取消息列表
+message GetSingleMsgByPageRequest{
+	required int64 uuid = 1;                             //命令请求者uuid
+	required int64 lMsgUuid = 2;                         //聊天对象uuid
+	optional int64 lMsgId = 3;                           //客户端聊天信息中最新的那个，0代表获取最新的iNum条，如果有数值，则获取这个消息ID之后的iNum条（）
+	optional int32 iNum = 4;                             //获取数量
+}
+message GetSingleMsgByPageResponse{
+	required int32 iErrorCode = 1;                       //成功码 0成功 1失败
+	repeated PushMsg vPushMsgs = 2;                      //消息集合
+	optional int64 lMsgId = 3;                           //返回request中的请求参数
+	optional int32 iNum = 4;                             //返回request中的请求参数
+}
+// 客服取消后，删除消息
+message CancelClubCustomerRequest{
+	required int64 uuid = 1;                             //被取消客服身份的uuid
+	required int64 lClubId = 2;                          //所在俱乐部的俱乐部id
+}
+
+message CancelClubCustomerResponse{
+	required int32 iErrorCode = 1;                       //成功码 0成功 1失败
+}
+
+// 新增客服身份，转移消息
+message AddClubClubCustomerRequest{
+	required int64 uuid = 1;                             //被取消客服身份的uuid
+	required int64 lClubId = 2;                          //所在俱乐部的俱乐部id
+}
+message AddClubClubCustomerRequest{
+	required int32 iErrorCode = 1;                       //成功码 0成功 1失败
+}
+
+
+service MsgDataService {
+	// 写入要存的消息ID
+	rpc writeMsgData(WriteMsgDataRequest) returns (WriteMsgDataResponse);
+	// 分页拉取消息列表
+	rpc getSingleMsgByPage(GetSingleMsgByPageRequest) returns (GetSingleMsgByPageResponse);
+}
+
+
+option java_generic_services = true;

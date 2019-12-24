@@ -483,6 +483,8 @@ message FriendPushMsg
     required UserBaseInfoNet stToUser=4;                    //to 单聊，启用这个字段
     required string sMsg=5;                                 //这里面放置好友备注
     optional int64 lCreateTime=6;                           //创建的时间，从1970年开始的毫秒
+    optional int32 bClubCustomer=7;                         //是否是俱乐部客服消息
+    optional ClubBaseInfo stClubBaseInfo=8;                 //相关俱乐部信息
 };
 
 //下发friend相关消息
