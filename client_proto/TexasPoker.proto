@@ -90,7 +90,9 @@ enum CHAT_MESSAGE_TYPE{
     CHAT_MESSAGE_TYPE_CLUB_PUSH = 17;                // 牌局内展示的俱乐部推送消息
     CHAT_MESSAGE_TYPE_OFC_BILL = 18;                 // OFC 账单
     CHAT_MESSAGE_TYPE_CRB_BILL = 19;                 // CRB 账单
-};
+    CHAT_MESSAGE_TYPE_ADD_FRIEND = 20;               // 加好友提示
+    CHAT_MESSAGE_TYPE_ADD_CUSTOMER = 21;             // 加俱乐部客服提示
+}
 
 //[好友动作系统消息类型]
 enum CLUB_MESSAGE_TYPE{
@@ -1878,7 +1880,6 @@ message PushMsg
     optional BARRAGE_TYPE eBarrageType = 24;                        //弹幕样式类型
     optional ShareOfcBillInfoNet stShareOfcBillInfoNet = 25;        //OFC 账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_OFC_BILL
     optional ShareCrbBillInfoNet stShareCrbBillInfoNet = 26;        //CRB 账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_CRB_BILL
-    optional int32 bClubCustomer=27;                                //是否是俱乐部客服消息
 };
 
 //图片结构体

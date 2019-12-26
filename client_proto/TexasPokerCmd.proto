@@ -477,6 +477,7 @@ enum TEXAS_CMD{
     Cmd_CSVeriftyVoiceprint = 483;                      //开启声纹验证
 
     Cmd_SCUserStacksMsg = 484;                          //下发玩家货币信息
+    Cmd_CSGetSingleChatMsg = 485;                       //拉取个人聊天信息
 
 
 
@@ -944,6 +945,7 @@ enum TEXAS_CMD{
     Cmd_SCVeriftyVoiceprint = 10483;                    //开启声纹验证
 
     Cmd_CSUserStacksMsg = 10484;                        //下发玩家货币信息
+    Cmd_SCGetSingleChatMsgRsp = 10485;                  //拉取个人聊天信息
 
 
     //小游戏

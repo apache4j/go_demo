@@ -28,26 +28,9 @@ message GetSingleMsgByPageResponse{
 	repeated PushMsg vPushMsgs = 2;                      //消息集合
 	optional int64 lMsgId = 3;                           //返回request中的请求参数
 	optional int32 iNum = 4;                             //返回request中的请求参数
+	optional int32 bCustomer = 5;                        //聊天对象是不是客服
+	optional ClubBaseInfo stClubBaseInfo = 6;            //相关俱乐部信息
 }
-// 客服取消后，删除消息
-message CancelClubCustomerRequest{
-	required int64 uuid = 1;                             //被取消客服身份的uuid
-	required int64 lClubId = 2;                          //所在俱乐部的俱乐部id
-}
-
-message CancelClubCustomerResponse{
-	required int32 iErrorCode = 1;                       //成功码 0成功 1失败
-}
-
-// 新增客服身份，转移消息
-message AddClubClubCustomerRequest{
-	required int64 uuid = 1;                             //被取消客服身份的uuid
-	required int64 lClubId = 2;                          //所在俱乐部的俱乐部id
-}
-message AddClubClubCustomerRequest{
-	required int32 iErrorCode = 1;                       //成功码 0成功 1失败
-}
-
 
 service MsgDataService {
 	// 写入要存的消息ID
