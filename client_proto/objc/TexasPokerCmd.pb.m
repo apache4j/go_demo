@@ -472,6 +472,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsgetClubVoiceprintList:
     case TEXAS_CMDCmdCsveriftyVoiceprint:
     case TEXAS_CMDCmdScuserStacksMsg:
+    case TEXAS_CMDCmdCsgetSingleChatMsg:
     case TEXAS_CMDCmdScregisterRsp:
     case TEXAS_CMDCmdScuploadPhoneNumberRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeRsp:
@@ -921,6 +922,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScgetClubVoiceprintList:
     case TEXAS_CMDCmdScveriftyVoiceprint:
     case TEXAS_CMDCmdCsuserStacksMsg:
+    case TEXAS_CMDCmdScgetSingleChatMsgRsp:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:

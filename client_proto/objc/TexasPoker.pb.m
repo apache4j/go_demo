@@ -117,6 +117,8 @@ BOOL CHAT_MESSAGE_TYPEIsValidValue(CHAT_MESSAGE_TYPE value) {
     case CHAT_MESSAGE_TYPEChatMessageTypeClubPush:
     case CHAT_MESSAGE_TYPEChatMessageTypeOfcBill:
     case CHAT_MESSAGE_TYPEChatMessageTypeCrbBill:
+    case CHAT_MESSAGE_TYPEChatMessageTypeAddFriend:
+    case CHAT_MESSAGE_TYPEChatMessageTypeAddCustomer:
       return YES;
     default:
       return NO;
@@ -73557,7 +73559,6 @@ static SCReturnGameRsp* defaultSCReturnGameRspInstance = nil;
 @property BARRAGE_TYPE eBarrageType;
 @property (strong) ShareOfcBillInfoNet* stShareOfcBillInfoNet;
 @property (strong) ShareCrbBillInfoNet* stShareCrbBillInfoNet;
-@property SInt32 bClubCustomer;
 @end
 
 @implementation PushMsg
@@ -73739,13 +73740,6 @@ static SCReturnGameRsp* defaultSCReturnGameRspInstance = nil;
   hasStShareCrbBillInfoNet_ = !!value_;
 }
 @synthesize stShareCrbBillInfoNet;
-- (BOOL) hasBClubCustomer {
-  return !!hasBClubCustomer_;
-}
-- (void) setHasBClubCustomer:(BOOL) value_ {
-  hasBClubCustomer_ = !!value_;
-}
-@synthesize bClubCustomer;
 - (id) init {
   if ((self = [super init])) {
     self.lMsgId = 0L;
@@ -73773,7 +73767,6 @@ static SCReturnGameRsp* defaultSCReturnGameRspInstance = nil;
     self.eBarrageType = BARRAGE_TYPEBarrageTypeLow;
     self.stShareOfcBillInfoNet = [ShareOfcBillInfoNet defaultInstance];
     self.stShareCrbBillInfoNet = [ShareCrbBillInfoNet defaultInstance];
-    self.bClubCustomer = 0;
   }
   return self;
 }
@@ -73946,9 +73939,6 @@ static PushMsg* defaultPushMsgInstance = nil;
   if (self.hasStShareCrbBillInfoNet) {
     [output writeMessage:26 value:self.stShareCrbBillInfoNet];
   }
-  if (self.hasBClubCustomer) {
-    [output writeInt32:27 value:self.bClubCustomer];
-  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -74041,9 +74031,6 @@ static PushMsg* defaultPushMsgInstance = nil;
   }
   if (self.hasStShareCrbBillInfoNet) {
     size_ += computeMessageSize(26, self.stShareCrbBillInfoNet);
-  }
-  if (self.hasBClubCustomer) {
-    size_ += computeInt32Size(27, self.bClubCustomer);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -74194,9 +74181,6 @@ static PushMsg* defaultPushMsgInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
-  if (self.hasBClubCustomer) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"bClubCustomer", [NSNumber numberWithInteger:self.bClubCustomer]];
-  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -74259,8 +74243,6 @@ static PushMsg* defaultPushMsgInstance = nil;
       (!self.hasStShareOfcBillInfoNet || [self.stShareOfcBillInfoNet isEqual:otherMessage.stShareOfcBillInfoNet]) &&
       self.hasStShareCrbBillInfoNet == otherMessage.hasStShareCrbBillInfoNet &&
       (!self.hasStShareCrbBillInfoNet || [self.stShareCrbBillInfoNet isEqual:otherMessage.stShareCrbBillInfoNet]) &&
-      self.hasBClubCustomer == otherMessage.hasBClubCustomer &&
-      (!self.hasBClubCustomer || self.bClubCustomer == otherMessage.bClubCustomer) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -74342,9 +74324,6 @@ static PushMsg* defaultPushMsgInstance = nil;
   }
   if (self.hasStShareCrbBillInfoNet) {
     hashCode = hashCode * 31 + [self.stShareCrbBillInfoNet hash];
-  }
-  if (self.hasBClubCustomer) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bClubCustomer] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -74470,9 +74449,6 @@ static PushMsg* defaultPushMsgInstance = nil;
   }
   if (other.hasStShareCrbBillInfoNet) {
     [self mergeStShareCrbBillInfoNet:other.stShareCrbBillInfoNet];
-  }
-  if (other.hasBClubCustomer) {
-    [self setBClubCustomer:other.bClubCustomer];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -74672,10 +74648,6 @@ static PushMsg* defaultPushMsgInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStShareCrbBillInfoNet:[subBuilder buildPartial]];
-        break;
-      }
-      case 216: {
-        [self setBClubCustomer:[input readInt32]];
         break;
       }
     }
@@ -75268,22 +75240,6 @@ static PushMsg* defaultPushMsgInstance = nil;
 - (PushMsgBuilder*) clearStShareCrbBillInfoNet {
   result.hasStShareCrbBillInfoNet = NO;
   result.stShareCrbBillInfoNet = [ShareCrbBillInfoNet defaultInstance];
-  return self;
-}
-- (BOOL) hasBClubCustomer {
-  return result.hasBClubCustomer;
-}
-- (SInt32) bClubCustomer {
-  return result.bClubCustomer;
-}
-- (PushMsgBuilder*) setBClubCustomer:(SInt32) value {
-  result.hasBClubCustomer = YES;
-  result.bClubCustomer = value;
-  return self;
-}
-- (PushMsgBuilder*) clearBClubCustomer {
-  result.hasBClubCustomer = NO;
-  result.bClubCustomer = 0;
   return self;
 }
 @end

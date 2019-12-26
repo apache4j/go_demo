@@ -1024,6 +1024,8 @@ typedef enum {
   CHAT_MESSAGE_TYPEChatMessageTypeClubPush = 17,
   CHAT_MESSAGE_TYPEChatMessageTypeOfcBill = 18,
   CHAT_MESSAGE_TYPEChatMessageTypeCrbBill = 19,
+  CHAT_MESSAGE_TYPEChatMessageTypeAddFriend = 20,
+  CHAT_MESSAGE_TYPEChatMessageTypeAddCustomer = 21,
 } CHAT_MESSAGE_TYPE;
 
 BOOL CHAT_MESSAGE_TYPEIsValidValue(CHAT_MESSAGE_TYPE value);
@@ -16508,7 +16510,6 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasBChatRoom_:1;
   BOOL hasIMute_:1;
   BOOL hasIVibrate_:1;
-  BOOL hasBClubCustomer_:1;
   BOOL hasSMsg_:1;
   BOOL hasStrPicUrl_:1;
   BOOL hasStFromUser_:1;
@@ -16534,7 +16535,6 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt32 bChatRoom;
   SInt32 iMute;
   SInt32 iVibrate;
-  SInt32 bClubCustomer;
   NSString* sMsg;
   NSString* strPicUrl;
   UserBaseInfoNet* stFromUser;
@@ -16580,7 +16580,6 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasEBarrageType;
 - (BOOL) hasStShareOfcBillInfoNet;
 - (BOOL) hasStShareCrbBillInfoNet;
-- (BOOL) hasBClubCustomer;
 @property (readonly) SInt64 lMsgId;
 @property (readonly) CHAT_TYPE eTalkType;
 @property (readonly) CHAT_MESSAGE_TYPE eChatMessageType;
@@ -16607,7 +16606,6 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) BARRAGE_TYPE eBarrageType;
 @property (readonly, strong) ShareOfcBillInfoNet* stShareOfcBillInfoNet;
 @property (readonly, strong) ShareCrbBillInfoNet* stShareCrbBillInfoNet;
-@property (readonly) SInt32 bClubCustomer;
 - (NSString*)vExtrasAtIndex:(NSUInteger)index;
 
 + (PushMsg*) defaultInstance;
@@ -16799,11 +16797,6 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (PushMsgBuilder*) setStShareCrbBillInfoNetBuilder:(ShareCrbBillInfoNetBuilder*) builderForValue;
 - (PushMsgBuilder*) mergeStShareCrbBillInfoNet:(ShareCrbBillInfoNet*) value;
 - (PushMsgBuilder*) clearStShareCrbBillInfoNet;
-
-- (BOOL) hasBClubCustomer;
-- (SInt32) bClubCustomer;
-- (PushMsgBuilder*) setBClubCustomer:(SInt32) value;
-- (PushMsgBuilder*) clearBClubCustomer;
 @end
 
 @interface PicPackageInfoNet : PBGeneratedMessage {
