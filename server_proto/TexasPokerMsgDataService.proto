@@ -1,4 +1,5 @@
 import "client_proto/TexasPoker.proto";
+import "client_proto/TexasPokerCommon.proto";
 
 package texaspoker;
 
