@@ -378,7 +378,7 @@ message UploadUserInfoNet{
     optional string sPhonenumber = 7;                   //用户的手机号
 };
 
-//[玩家游戏信息]
+//[玩家好友信息]
 message UserFriendInfoNet
 {
     optional UserBaseInfoNet stUserBaseInfo=1;
@@ -387,6 +387,17 @@ message UserFriendInfoNet
     required int64 lRoomId=4;                           //所在房间ID
     optional int32 iMute=5;                             //聊天室静音选项
     optional int32 iVibrate=6;                          //聊天室静音选项
+};
+
+//[玩家好友信息（客服好友）]
+message UserCustomerFriendInfoNet
+{
+    optional UserBaseInfoNet stUserBaseInfo=1;
+    required USER_STATE eUserState=2;
+    required int64 lRoomId=3;                           //所在房间ID
+    optional int32 iMute=4;                             //聊天室静音选项
+    optional int32 iVibrate=5;                          //聊天室静音选项
+    optional ClubBaseInfo stClubBaseInfo=6;  
 };
 
 //[上传互粉好友]
