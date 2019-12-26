@@ -417,6 +417,21 @@ message SCGetFriendStatusRsp
     repeated UserFriendInfoNet vFriendsInfo = 2;
 };
 
+//[获取各种状态的好友 好友/邀请/被邀请](俱乐部也是好友的一种)
+message CSGetFriendStatusV2
+{
+    required int64 uuid = 1;
+    required USER_FRIEND_STATE eStatus = 2;//返回各种好友的列表 0 全部状态好友 1代表是正式好友 2 别人邀请我的 3 我邀请别人的
+    optional int32 bGetCustomer = 3;//是否获取客服好友，1：获取；0：不获取
+};
+
+message SCGetFriendStatusRsp
+{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    repeated UserFriendInfoNet vFriendsInfo = 2;
+    repeated UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;
+};
+
 //[加入好友邀请]
 message CSInviteAction{
     required int64 uuid = 1;  			// 自己的uuid
