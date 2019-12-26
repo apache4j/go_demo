@@ -1816,7 +1816,7 @@ message GetClubWelcomeWordsRequest{
 message GetClubWelcomeWordsResponse{
     required int32 iErrorCode = 1;                                  // 0失败 1成功
     required int64 lClubID = 2;                                     // 俱乐部id
-    optional strng words = 3;                                       // 欢迎语
+    optional string words = 3;                                       // 欢迎语
 }
 
 
