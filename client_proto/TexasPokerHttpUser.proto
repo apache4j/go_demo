@@ -425,7 +425,7 @@ message CSGetFriendStatusV2
     optional int32 bGetCustomer = 3;//是否获取客服好友，1：获取；0：不获取
 };
 
-message SCGetFriendStatusRsp
+message SCGetFriendStatusV2Rsp
 {
     required ERROR_CODE_TYPE eErrCode = 1;
     repeated UserFriendInfoNet vFriendsInfo = 2;
