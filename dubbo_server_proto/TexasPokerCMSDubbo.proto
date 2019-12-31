@@ -1634,7 +1634,27 @@ message  SetCMSCreditClubPotSettingV2Response{
     optional CMSClubInfo vCmsClubInfo=2;      
 }
 
+//设置客服
+message UpdateClubCustomerRequest{
+    required int64 lClubID = 1;
+    optional int64 vCustomerID = 2;                                  //客服id
+    optional int32 type = 3 ;                                        // 类型 0 添加 1删除
+}
 
+message UpdateClubCustomerResponse{
+    required int32 iErrorCode = 1;                                  // 0 失败  1 成功
+}
+
+//设置欢迎语
+message SetClubWelcomeRequest{
+    required int64 lClubID = 1;
+    optional string sWords = 2 ;                                    //欢迎语
+    optional int64  uuid = 3 ;                                      //操作人
+}
+
+message SetClubWelcomeResponse{
+   required int32 iErrorCode = 1;                                  // 0 失败  1 成功
+}
 
 
 
@@ -1732,7 +1752,9 @@ service CMSService {
     rpc updateUserLimtToken(UpdateUserLimtTokenCMSRequest) returns(UpdateUserLimtTokenCMSResponse);
     rpc getGameRoomInTablePlayerInfo(GetGameRoomInTablePlayerInfoRequest) returns(GetGameRoomInTablePlayerInfoResponse);
 
-
+    //客服相关
+    rpc UpdateClubCustomer(UpdateClubCustomerRequest) returns (UpdateClubCustomerResponse);
+    rpc setClubWelcome(SetClubWelcomeRequest) returns (SetClubWelcomeResponse);
 
     //新CMS协议
     rpc setCMSCreditLeagueSettingV2(SetCMSCreditLeagueSettingV2Request) returns (SetCMSCreditLeagueSettingV2Response);
