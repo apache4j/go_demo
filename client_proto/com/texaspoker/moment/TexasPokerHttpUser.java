@@ -37468,7 +37468,7 @@ public final class TexasPokerHttpUser {
    * Protobuf type {@code texaspoker.UserFriendInfoNet}
    *
    * <pre>
-   *[玩家游戏信息]
+   *[玩家好友信息]
    * </pre>
    */
   public static final class UserFriendInfoNet extends
@@ -37902,7 +37902,7 @@ public final class TexasPokerHttpUser {
      * Protobuf type {@code texaspoker.UserFriendInfoNet}
      *
      * <pre>
-     *[玩家游戏信息]
+     *[玩家好友信息]
      * </pre>
      */
     public static final class Builder extends
@@ -38432,6 +38432,1168 @@ public final class TexasPokerHttpUser {
     }
 
     // @@protoc_insertion_point(class_scope:texaspoker.UserFriendInfoNet)
+  }
+
+  public interface UserCustomerFriendInfoNetOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.UserCustomerFriendInfoNet)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfo = 1;</code>
+     */
+    boolean hasStUserBaseInfo();
+    /**
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfo = 1;</code>
+     */
+    com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet getStUserBaseInfo();
+    /**
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfo = 1;</code>
+     */
+    com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder getStUserBaseInfoOrBuilder();
+
+    /**
+     * <code>required .texaspoker.USER_STATE eUserState = 2;</code>
+     */
+    boolean hasEUserState();
+    /**
+     * <code>required .texaspoker.USER_STATE eUserState = 2;</code>
+     */
+    com.texaspoker.moment.TexasPokerHttpUser.USER_STATE getEUserState();
+
+    /**
+     * <code>required int64 lRoomId = 3;</code>
+     *
+     * <pre>
+     *所在房间ID
+     * </pre>
+     */
+    boolean hasLRoomId();
+    /**
+     * <code>required int64 lRoomId = 3;</code>
+     *
+     * <pre>
+     *所在房间ID
+     * </pre>
+     */
+    long getLRoomId();
+
+    /**
+     * <code>optional int32 iMute = 4;</code>
+     *
+     * <pre>
+     *聊天室静音选项
+     * </pre>
+     */
+    boolean hasIMute();
+    /**
+     * <code>optional int32 iMute = 4;</code>
+     *
+     * <pre>
+     *聊天室静音选项
+     * </pre>
+     */
+    int getIMute();
+
+    /**
+     * <code>optional int32 iVibrate = 5;</code>
+     *
+     * <pre>
+     *聊天室静音选项
+     * </pre>
+     */
+    boolean hasIVibrate();
+    /**
+     * <code>optional int32 iVibrate = 5;</code>
+     *
+     * <pre>
+     *聊天室静音选项
+     * </pre>
+     */
+    int getIVibrate();
+
+    /**
+     * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 6;</code>
+     */
+    boolean hasStClubBaseInfo();
+    /**
+     * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 6;</code>
+     */
+    com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo getStClubBaseInfo();
+    /**
+     * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 6;</code>
+     */
+    com.texaspoker.moment.TexasPokerCommon.ClubBaseInfoOrBuilder getStClubBaseInfoOrBuilder();
+  }
+  /**
+   * Protobuf type {@code texaspoker.UserCustomerFriendInfoNet}
+   *
+   * <pre>
+   *[玩家好友信息（客服好友）]
+   * </pre>
+   */
+  public static final class UserCustomerFriendInfoNet extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.UserCustomerFriendInfoNet)
+      UserCustomerFriendInfoNetOrBuilder {
+    // Use UserCustomerFriendInfoNet.newBuilder() to construct.
+    private UserCustomerFriendInfoNet(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private UserCustomerFriendInfoNet(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final UserCustomerFriendInfoNet defaultInstance;
+    public static UserCustomerFriendInfoNet getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public UserCustomerFriendInfoNet getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private UserCustomerFriendInfoNet(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000001) == 0x00000001)) {
+                subBuilder = stUserBaseInfo_.toBuilder();
+              }
+              stUserBaseInfo_ = input.readMessage(com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(stUserBaseInfo_);
+                stUserBaseInfo_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000001;
+              break;
+            }
+            case 16: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerHttpUser.USER_STATE value = com.texaspoker.moment.TexasPokerHttpUser.USER_STATE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(2, rawValue);
+              } else {
+                bitField0_ |= 0x00000002;
+                eUserState_ = value;
+              }
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              lRoomId_ = input.readInt64();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              iMute_ = input.readInt32();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              iVibrate_ = input.readInt32();
+              break;
+            }
+            case 50: {
+              com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000020) == 0x00000020)) {
+                subBuilder = stClubBaseInfo_.toBuilder();
+              }
+              stClubBaseInfo_ = input.readMessage(com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(stClubBaseInfo_);
+                stClubBaseInfo_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000020;
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerHttpUser.internal_static_texaspoker_UserCustomerFriendInfoNet_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerHttpUser.internal_static_texaspoker_UserCustomerFriendInfoNet_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.class, com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<UserCustomerFriendInfoNet> PARSER =
+        new com.google.protobuf.AbstractParser<UserCustomerFriendInfoNet>() {
+      public UserCustomerFriendInfoNet parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new UserCustomerFriendInfoNet(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<UserCustomerFriendInfoNet> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int STUSERBASEINFO_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet stUserBaseInfo_;
+    /**
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfo = 1;</code>
+     */
+    public boolean hasStUserBaseInfo() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfo = 1;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet getStUserBaseInfo() {
+      return stUserBaseInfo_;
+    }
+    /**
+     * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfo = 1;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder getStUserBaseInfoOrBuilder() {
+      return stUserBaseInfo_;
+    }
+
+    public static final int EUSERSTATE_FIELD_NUMBER = 2;
+    private com.texaspoker.moment.TexasPokerHttpUser.USER_STATE eUserState_;
+    /**
+     * <code>required .texaspoker.USER_STATE eUserState = 2;</code>
+     */
+    public boolean hasEUserState() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required .texaspoker.USER_STATE eUserState = 2;</code>
+     */
+    public com.texaspoker.moment.TexasPokerHttpUser.USER_STATE getEUserState() {
+      return eUserState_;
+    }
+
+    public static final int LROOMID_FIELD_NUMBER = 3;
+    private long lRoomId_;
+    /**
+     * <code>required int64 lRoomId = 3;</code>
+     *
+     * <pre>
+     *所在房间ID
+     * </pre>
+     */
+    public boolean hasLRoomId() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required int64 lRoomId = 3;</code>
+     *
+     * <pre>
+     *所在房间ID
+     * </pre>
+     */
+    public long getLRoomId() {
+      return lRoomId_;
+    }
+
+    public static final int IMUTE_FIELD_NUMBER = 4;
+    private int iMute_;
+    /**
+     * <code>optional int32 iMute = 4;</code>
+     *
+     * <pre>
+     *聊天室静音选项
+     * </pre>
+     */
+    public boolean hasIMute() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int32 iMute = 4;</code>
+     *
+     * <pre>
+     *聊天室静音选项
+     * </pre>
+     */
+    public int getIMute() {
+      return iMute_;
+    }
+
+    public static final int IVIBRATE_FIELD_NUMBER = 5;
+    private int iVibrate_;
+    /**
+     * <code>optional int32 iVibrate = 5;</code>
+     *
+     * <pre>
+     *聊天室静音选项
+     * </pre>
+     */
+    public boolean hasIVibrate() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional int32 iVibrate = 5;</code>
+     *
+     * <pre>
+     *聊天室静音选项
+     * </pre>
+     */
+    public int getIVibrate() {
+      return iVibrate_;
+    }
+
+    public static final int STCLUBBASEINFO_FIELD_NUMBER = 6;
+    private com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo stClubBaseInfo_;
+    /**
+     * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 6;</code>
+     */
+    public boolean hasStClubBaseInfo() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 6;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo getStClubBaseInfo() {
+      return stClubBaseInfo_;
+    }
+    /**
+     * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 6;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.ClubBaseInfoOrBuilder getStClubBaseInfoOrBuilder() {
+      return stClubBaseInfo_;
+    }
+
+    private void initFields() {
+      stUserBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance();
+      eUserState_ = com.texaspoker.moment.TexasPokerHttpUser.USER_STATE.USER_STATE_OFFLINE;
+      lRoomId_ = 0L;
+      iMute_ = 0;
+      iVibrate_ = 0;
+      stClubBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.getDefaultInstance();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasEUserState()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLRoomId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (hasStUserBaseInfo()) {
+        if (!getStUserBaseInfo().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      if (hasStClubBaseInfo()) {
+        if (!getStClubBaseInfo().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeMessage(1, stUserBaseInfo_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeEnum(2, eUserState_.getNumber());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, lRoomId_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt32(4, iMute_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt32(5, iVibrate_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeMessage(6, stClubBaseInfo_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, stUserBaseInfo_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(2, eUserState_.getNumber());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, lRoomId_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, iMute_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(5, iVibrate_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(6, stClubBaseInfo_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.UserCustomerFriendInfoNet}
+     *
+     * <pre>
+     *[玩家好友信息（客服好友）]
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.UserCustomerFriendInfoNet)
+        com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNetOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerHttpUser.internal_static_texaspoker_UserCustomerFriendInfoNet_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerHttpUser.internal_static_texaspoker_UserCustomerFriendInfoNet_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.class, com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getStUserBaseInfoFieldBuilder();
+          getStClubBaseInfoFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        if (stUserBaseInfoBuilder_ == null) {
+          stUserBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance();
+        } else {
+          stUserBaseInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eUserState_ = com.texaspoker.moment.TexasPokerHttpUser.USER_STATE.USER_STATE_OFFLINE;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lRoomId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        iMute_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        iVibrate_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        if (stClubBaseInfoBuilder_ == null) {
+          stClubBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.getDefaultInstance();
+        } else {
+          stClubBaseInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000020);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerHttpUser.internal_static_texaspoker_UserCustomerFriendInfoNet_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet build() {
+        com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet buildPartial() {
+        com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet result = new com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        if (stUserBaseInfoBuilder_ == null) {
+          result.stUserBaseInfo_ = stUserBaseInfo_;
+        } else {
+          result.stUserBaseInfo_ = stUserBaseInfoBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.eUserState_ = eUserState_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.lRoomId_ = lRoomId_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.iMute_ = iMute_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.iVibrate_ = iVibrate_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        if (stClubBaseInfoBuilder_ == null) {
+          result.stClubBaseInfo_ = stClubBaseInfo_;
+        } else {
+          result.stClubBaseInfo_ = stClubBaseInfoBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet other) {
+        if (other == com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.getDefaultInstance()) return this;
+        if (other.hasStUserBaseInfo()) {
+          mergeStUserBaseInfo(other.getStUserBaseInfo());
+        }
+        if (other.hasEUserState()) {
+          setEUserState(other.getEUserState());
+        }
+        if (other.hasLRoomId()) {
+          setLRoomId(other.getLRoomId());
+        }
+        if (other.hasIMute()) {
+          setIMute(other.getIMute());
+        }
+        if (other.hasIVibrate()) {
+          setIVibrate(other.getIVibrate());
+        }
+        if (other.hasStClubBaseInfo()) {
+          mergeStClubBaseInfo(other.getStClubBaseInfo());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasEUserState()) {
+          
+          return false;
+        }
+        if (!hasLRoomId()) {
+          
+          return false;
+        }
+        if (hasStUserBaseInfo()) {
+          if (!getStUserBaseInfo().isInitialized()) {
+            
+            return false;
+          }
+        }
+        if (hasStClubBaseInfo()) {
+          if (!getStClubBaseInfo().isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet stUserBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder> stUserBaseInfoBuilder_;
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfo = 1;</code>
+       */
+      public boolean hasStUserBaseInfo() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfo = 1;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet getStUserBaseInfo() {
+        if (stUserBaseInfoBuilder_ == null) {
+          return stUserBaseInfo_;
+        } else {
+          return stUserBaseInfoBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfo = 1;</code>
+       */
+      public Builder setStUserBaseInfo(com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet value) {
+        if (stUserBaseInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          stUserBaseInfo_ = value;
+          onChanged();
+        } else {
+          stUserBaseInfoBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000001;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfo = 1;</code>
+       */
+      public Builder setStUserBaseInfo(
+          com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder builderForValue) {
+        if (stUserBaseInfoBuilder_ == null) {
+          stUserBaseInfo_ = builderForValue.build();
+          onChanged();
+        } else {
+          stUserBaseInfoBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000001;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfo = 1;</code>
+       */
+      public Builder mergeStUserBaseInfo(com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet value) {
+        if (stUserBaseInfoBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) == 0x00000001) &&
+              stUserBaseInfo_ != com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance()) {
+            stUserBaseInfo_ =
+              com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.newBuilder(stUserBaseInfo_).mergeFrom(value).buildPartial();
+          } else {
+            stUserBaseInfo_ = value;
+          }
+          onChanged();
+        } else {
+          stUserBaseInfoBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000001;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfo = 1;</code>
+       */
+      public Builder clearStUserBaseInfo() {
+        if (stUserBaseInfoBuilder_ == null) {
+          stUserBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance();
+          onChanged();
+        } else {
+          stUserBaseInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfo = 1;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder getStUserBaseInfoBuilder() {
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return getStUserBaseInfoFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfo = 1;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder getStUserBaseInfoOrBuilder() {
+        if (stUserBaseInfoBuilder_ != null) {
+          return stUserBaseInfoBuilder_.getMessageOrBuilder();
+        } else {
+          return stUserBaseInfo_;
+        }
+      }
+      /**
+       * <code>optional .texaspoker.UserBaseInfoNet stUserBaseInfo = 1;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder> 
+          getStUserBaseInfoFieldBuilder() {
+        if (stUserBaseInfoBuilder_ == null) {
+          stUserBaseInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.Builder, com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNetOrBuilder>(
+                  getStUserBaseInfo(),
+                  getParentForChildren(),
+                  isClean());
+          stUserBaseInfo_ = null;
+        }
+        return stUserBaseInfoBuilder_;
+      }
+
+      private com.texaspoker.moment.TexasPokerHttpUser.USER_STATE eUserState_ = com.texaspoker.moment.TexasPokerHttpUser.USER_STATE.USER_STATE_OFFLINE;
+      /**
+       * <code>required .texaspoker.USER_STATE eUserState = 2;</code>
+       */
+      public boolean hasEUserState() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required .texaspoker.USER_STATE eUserState = 2;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.USER_STATE getEUserState() {
+        return eUserState_;
+      }
+      /**
+       * <code>required .texaspoker.USER_STATE eUserState = 2;</code>
+       */
+      public Builder setEUserState(com.texaspoker.moment.TexasPokerHttpUser.USER_STATE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000002;
+        eUserState_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.USER_STATE eUserState = 2;</code>
+       */
+      public Builder clearEUserState() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        eUserState_ = com.texaspoker.moment.TexasPokerHttpUser.USER_STATE.USER_STATE_OFFLINE;
+        onChanged();
+        return this;
+      }
+
+      private long lRoomId_ ;
+      /**
+       * <code>required int64 lRoomId = 3;</code>
+       *
+       * <pre>
+       *所在房间ID
+       * </pre>
+       */
+      public boolean hasLRoomId() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required int64 lRoomId = 3;</code>
+       *
+       * <pre>
+       *所在房间ID
+       * </pre>
+       */
+      public long getLRoomId() {
+        return lRoomId_;
+      }
+      /**
+       * <code>required int64 lRoomId = 3;</code>
+       *
+       * <pre>
+       *所在房间ID
+       * </pre>
+       */
+      public Builder setLRoomId(long value) {
+        bitField0_ |= 0x00000004;
+        lRoomId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lRoomId = 3;</code>
+       *
+       * <pre>
+       *所在房间ID
+       * </pre>
+       */
+      public Builder clearLRoomId() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lRoomId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int iMute_ ;
+      /**
+       * <code>optional int32 iMute = 4;</code>
+       *
+       * <pre>
+       *聊天室静音选项
+       * </pre>
+       */
+      public boolean hasIMute() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int32 iMute = 4;</code>
+       *
+       * <pre>
+       *聊天室静音选项
+       * </pre>
+       */
+      public int getIMute() {
+        return iMute_;
+      }
+      /**
+       * <code>optional int32 iMute = 4;</code>
+       *
+       * <pre>
+       *聊天室静音选项
+       * </pre>
+       */
+      public Builder setIMute(int value) {
+        bitField0_ |= 0x00000008;
+        iMute_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iMute = 4;</code>
+       *
+       * <pre>
+       *聊天室静音选项
+       * </pre>
+       */
+      public Builder clearIMute() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        iMute_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int iVibrate_ ;
+      /**
+       * <code>optional int32 iVibrate = 5;</code>
+       *
+       * <pre>
+       *聊天室静音选项
+       * </pre>
+       */
+      public boolean hasIVibrate() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional int32 iVibrate = 5;</code>
+       *
+       * <pre>
+       *聊天室静音选项
+       * </pre>
+       */
+      public int getIVibrate() {
+        return iVibrate_;
+      }
+      /**
+       * <code>optional int32 iVibrate = 5;</code>
+       *
+       * <pre>
+       *聊天室静音选项
+       * </pre>
+       */
+      public Builder setIVibrate(int value) {
+        bitField0_ |= 0x00000010;
+        iVibrate_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iVibrate = 5;</code>
+       *
+       * <pre>
+       *聊天室静音选项
+       * </pre>
+       */
+      public Builder clearIVibrate() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        iVibrate_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo stClubBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo, com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.ClubBaseInfoOrBuilder> stClubBaseInfoBuilder_;
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 6;</code>
+       */
+      public boolean hasStClubBaseInfo() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 6;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo getStClubBaseInfo() {
+        if (stClubBaseInfoBuilder_ == null) {
+          return stClubBaseInfo_;
+        } else {
+          return stClubBaseInfoBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 6;</code>
+       */
+      public Builder setStClubBaseInfo(com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo value) {
+        if (stClubBaseInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          stClubBaseInfo_ = value;
+          onChanged();
+        } else {
+          stClubBaseInfoBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000020;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 6;</code>
+       */
+      public Builder setStClubBaseInfo(
+          com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.Builder builderForValue) {
+        if (stClubBaseInfoBuilder_ == null) {
+          stClubBaseInfo_ = builderForValue.build();
+          onChanged();
+        } else {
+          stClubBaseInfoBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000020;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 6;</code>
+       */
+      public Builder mergeStClubBaseInfo(com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo value) {
+        if (stClubBaseInfoBuilder_ == null) {
+          if (((bitField0_ & 0x00000020) == 0x00000020) &&
+              stClubBaseInfo_ != com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.getDefaultInstance()) {
+            stClubBaseInfo_ =
+              com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.newBuilder(stClubBaseInfo_).mergeFrom(value).buildPartial();
+          } else {
+            stClubBaseInfo_ = value;
+          }
+          onChanged();
+        } else {
+          stClubBaseInfoBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000020;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 6;</code>
+       */
+      public Builder clearStClubBaseInfo() {
+        if (stClubBaseInfoBuilder_ == null) {
+          stClubBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.getDefaultInstance();
+          onChanged();
+        } else {
+          stClubBaseInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000020);
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 6;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.Builder getStClubBaseInfoBuilder() {
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return getStClubBaseInfoFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 6;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ClubBaseInfoOrBuilder getStClubBaseInfoOrBuilder() {
+        if (stClubBaseInfoBuilder_ != null) {
+          return stClubBaseInfoBuilder_.getMessageOrBuilder();
+        } else {
+          return stClubBaseInfo_;
+        }
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 6;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo, com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.ClubBaseInfoOrBuilder> 
+          getStClubBaseInfoFieldBuilder() {
+        if (stClubBaseInfoBuilder_ == null) {
+          stClubBaseInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo, com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.ClubBaseInfoOrBuilder>(
+                  getStClubBaseInfo(),
+                  getParentForChildren(),
+                  isClean());
+          stClubBaseInfo_ = null;
+        }
+        return stClubBaseInfoBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.UserCustomerFriendInfoNet)
+    }
+
+    static {
+      defaultInstance = new UserCustomerFriendInfoNet(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.UserCustomerFriendInfoNet)
   }
 
   public interface CSUploadFriendRelationOrBuilder extends
@@ -41519,6 +42681,1814 @@ public final class TexasPokerHttpUser {
     }
 
     // @@protoc_insertion_point(class_scope:texaspoker.SCGetFriendStatusRsp)
+  }
+
+  public interface CSGetFriendStatusV2OrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CSGetFriendStatusV2)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    boolean hasUuid();
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    long getUuid();
+
+    /**
+     * <code>required .texaspoker.USER_FRIEND_STATE eStatus = 2;</code>
+     *
+     * <pre>
+     *返回各种好友的列表 0 全部状态好友 1代表是正式好友 2 别人邀请我的 3 我邀请别人的
+     * </pre>
+     */
+    boolean hasEStatus();
+    /**
+     * <code>required .texaspoker.USER_FRIEND_STATE eStatus = 2;</code>
+     *
+     * <pre>
+     *返回各种好友的列表 0 全部状态好友 1代表是正式好友 2 别人邀请我的 3 我邀请别人的
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerHttpUser.USER_FRIEND_STATE getEStatus();
+
+    /**
+     * <code>optional int32 bGetCustomer = 3;</code>
+     *
+     * <pre>
+     *是否获取客服好友，1：获取；0：不获取
+     * </pre>
+     */
+    boolean hasBGetCustomer();
+    /**
+     * <code>optional int32 bGetCustomer = 3;</code>
+     *
+     * <pre>
+     *是否获取客服好友，1：获取；0：不获取
+     * </pre>
+     */
+    int getBGetCustomer();
+  }
+  /**
+   * Protobuf type {@code texaspoker.CSGetFriendStatusV2}
+   *
+   * <pre>
+   *[获取各种状态的好友 好友/邀请/被邀请](俱乐部也是好友的一种)
+   * </pre>
+   */
+  public static final class CSGetFriendStatusV2 extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.CSGetFriendStatusV2)
+      CSGetFriendStatusV2OrBuilder {
+    // Use CSGetFriendStatusV2.newBuilder() to construct.
+    private CSGetFriendStatusV2(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CSGetFriendStatusV2(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CSGetFriendStatusV2 defaultInstance;
+    public static CSGetFriendStatusV2 getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CSGetFriendStatusV2 getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CSGetFriendStatusV2(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              uuid_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerHttpUser.USER_FRIEND_STATE value = com.texaspoker.moment.TexasPokerHttpUser.USER_FRIEND_STATE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(2, rawValue);
+              } else {
+                bitField0_ |= 0x00000002;
+                eStatus_ = value;
+              }
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              bGetCustomer_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerHttpUser.internal_static_texaspoker_CSGetFriendStatusV2_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerHttpUser.internal_static_texaspoker_CSGetFriendStatusV2_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2.class, com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<CSGetFriendStatusV2> PARSER =
+        new com.google.protobuf.AbstractParser<CSGetFriendStatusV2>() {
+      public CSGetFriendStatusV2 parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new CSGetFriendStatusV2(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CSGetFriendStatusV2> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int UUID_FIELD_NUMBER = 1;
+    private long uuid_;
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public boolean hasUuid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public long getUuid() {
+      return uuid_;
+    }
+
+    public static final int ESTATUS_FIELD_NUMBER = 2;
+    private com.texaspoker.moment.TexasPokerHttpUser.USER_FRIEND_STATE eStatus_;
+    /**
+     * <code>required .texaspoker.USER_FRIEND_STATE eStatus = 2;</code>
+     *
+     * <pre>
+     *返回各种好友的列表 0 全部状态好友 1代表是正式好友 2 别人邀请我的 3 我邀请别人的
+     * </pre>
+     */
+    public boolean hasEStatus() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required .texaspoker.USER_FRIEND_STATE eStatus = 2;</code>
+     *
+     * <pre>
+     *返回各种好友的列表 0 全部状态好友 1代表是正式好友 2 别人邀请我的 3 我邀请别人的
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerHttpUser.USER_FRIEND_STATE getEStatus() {
+      return eStatus_;
+    }
+
+    public static final int BGETCUSTOMER_FIELD_NUMBER = 3;
+    private int bGetCustomer_;
+    /**
+     * <code>optional int32 bGetCustomer = 3;</code>
+     *
+     * <pre>
+     *是否获取客服好友，1：获取；0：不获取
+     * </pre>
+     */
+    public boolean hasBGetCustomer() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 bGetCustomer = 3;</code>
+     *
+     * <pre>
+     *是否获取客服好友，1：获取；0：不获取
+     * </pre>
+     */
+    public int getBGetCustomer() {
+      return bGetCustomer_;
+    }
+
+    private void initFields() {
+      uuid_ = 0L;
+      eStatus_ = com.texaspoker.moment.TexasPokerHttpUser.USER_FRIEND_STATE.USER_FRIEND_STATE_NOT_USER;
+      bGetCustomer_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasUuid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasEStatus()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeEnum(2, eStatus_.getNumber());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, bGetCustomer_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(2, eStatus_.getNumber());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, bGetCustomer_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.CSGetFriendStatusV2}
+     *
+     * <pre>
+     *[获取各种状态的好友 好友/邀请/被邀请](俱乐部也是好友的一种)
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.CSGetFriendStatusV2)
+        com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2OrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerHttpUser.internal_static_texaspoker_CSGetFriendStatusV2_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerHttpUser.internal_static_texaspoker_CSGetFriendStatusV2_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2.class, com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        uuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eStatus_ = com.texaspoker.moment.TexasPokerHttpUser.USER_FRIEND_STATE.USER_FRIEND_STATE_NOT_USER;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        bGetCustomer_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerHttpUser.internal_static_texaspoker_CSGetFriendStatusV2_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 build() {
+        com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 buildPartial() {
+        com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 result = new com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.uuid_ = uuid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.eStatus_ = eStatus_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.bGetCustomer_ = bGetCustomer_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 other) {
+        if (other == com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2.getDefaultInstance()) return this;
+        if (other.hasUuid()) {
+          setUuid(other.getUuid());
+        }
+        if (other.hasEStatus()) {
+          setEStatus(other.getEStatus());
+        }
+        if (other.hasBGetCustomer()) {
+          setBGetCustomer(other.getBGetCustomer());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasUuid()) {
+          
+          return false;
+        }
+        if (!hasEStatus()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2 parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerHttpUser.CSGetFriendStatusV2) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long uuid_ ;
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public boolean hasUuid() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public long getUuid() {
+        return uuid_;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder setUuid(long value) {
+        bitField0_ |= 0x00000001;
+        uuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder clearUuid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        uuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private com.texaspoker.moment.TexasPokerHttpUser.USER_FRIEND_STATE eStatus_ = com.texaspoker.moment.TexasPokerHttpUser.USER_FRIEND_STATE.USER_FRIEND_STATE_NOT_USER;
+      /**
+       * <code>required .texaspoker.USER_FRIEND_STATE eStatus = 2;</code>
+       *
+       * <pre>
+       *返回各种好友的列表 0 全部状态好友 1代表是正式好友 2 别人邀请我的 3 我邀请别人的
+       * </pre>
+       */
+      public boolean hasEStatus() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required .texaspoker.USER_FRIEND_STATE eStatus = 2;</code>
+       *
+       * <pre>
+       *返回各种好友的列表 0 全部状态好友 1代表是正式好友 2 别人邀请我的 3 我邀请别人的
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.USER_FRIEND_STATE getEStatus() {
+        return eStatus_;
+      }
+      /**
+       * <code>required .texaspoker.USER_FRIEND_STATE eStatus = 2;</code>
+       *
+       * <pre>
+       *返回各种好友的列表 0 全部状态好友 1代表是正式好友 2 别人邀请我的 3 我邀请别人的
+       * </pre>
+       */
+      public Builder setEStatus(com.texaspoker.moment.TexasPokerHttpUser.USER_FRIEND_STATE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000002;
+        eStatus_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.USER_FRIEND_STATE eStatus = 2;</code>
+       *
+       * <pre>
+       *返回各种好友的列表 0 全部状态好友 1代表是正式好友 2 别人邀请我的 3 我邀请别人的
+       * </pre>
+       */
+      public Builder clearEStatus() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        eStatus_ = com.texaspoker.moment.TexasPokerHttpUser.USER_FRIEND_STATE.USER_FRIEND_STATE_NOT_USER;
+        onChanged();
+        return this;
+      }
+
+      private int bGetCustomer_ ;
+      /**
+       * <code>optional int32 bGetCustomer = 3;</code>
+       *
+       * <pre>
+       *是否获取客服好友，1：获取；0：不获取
+       * </pre>
+       */
+      public boolean hasBGetCustomer() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 bGetCustomer = 3;</code>
+       *
+       * <pre>
+       *是否获取客服好友，1：获取；0：不获取
+       * </pre>
+       */
+      public int getBGetCustomer() {
+        return bGetCustomer_;
+      }
+      /**
+       * <code>optional int32 bGetCustomer = 3;</code>
+       *
+       * <pre>
+       *是否获取客服好友，1：获取；0：不获取
+       * </pre>
+       */
+      public Builder setBGetCustomer(int value) {
+        bitField0_ |= 0x00000004;
+        bGetCustomer_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 bGetCustomer = 3;</code>
+       *
+       * <pre>
+       *是否获取客服好友，1：获取；0：不获取
+       * </pre>
+       */
+      public Builder clearBGetCustomer() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        bGetCustomer_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.CSGetFriendStatusV2)
+    }
+
+    static {
+      defaultInstance = new CSGetFriendStatusV2(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.CSGetFriendStatusV2)
+  }
+
+  public interface SCGetFriendStatusV2RspOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.SCGetFriendStatusV2Rsp)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    boolean hasEErrCode();
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
+
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+     */
+    java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet> 
+        getVFriendsInfoList();
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+     */
+    com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet getVFriendsInfo(int index);
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+     */
+    int getVFriendsInfoCount();
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder> 
+        getVFriendsInfoOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+     */
+    com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder getVFriendsInfoOrBuilder(
+        int index);
+
+    /**
+     * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+     */
+    java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet> 
+        getVCustomerFriendsInfoList();
+    /**
+     * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+     */
+    com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet getVCustomerFriendsInfo(int index);
+    /**
+     * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+     */
+    int getVCustomerFriendsInfoCount();
+    /**
+     * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNetOrBuilder> 
+        getVCustomerFriendsInfoOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+     */
+    com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNetOrBuilder getVCustomerFriendsInfoOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code texaspoker.SCGetFriendStatusV2Rsp}
+   */
+  public static final class SCGetFriendStatusV2Rsp extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.SCGetFriendStatusV2Rsp)
+      SCGetFriendStatusV2RspOrBuilder {
+    // Use SCGetFriendStatusV2Rsp.newBuilder() to construct.
+    private SCGetFriendStatusV2Rsp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private SCGetFriendStatusV2Rsp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final SCGetFriendStatusV2Rsp defaultInstance;
+    public static SCGetFriendStatusV2Rsp getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public SCGetFriendStatusV2Rsp getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private SCGetFriendStatusV2Rsp(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
+              break;
+            }
+            case 18: {
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+                vFriendsInfo_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              vFriendsInfo_.add(input.readMessage(com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.PARSER, extensionRegistry));
+              break;
+            }
+            case 26: {
+              if (!((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+                vCustomerFriendsInfo_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet>();
+                mutable_bitField0_ |= 0x00000004;
+              }
+              vCustomerFriendsInfo_.add(input.readMessage(com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.PARSER, extensionRegistry));
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+          vFriendsInfo_ = java.util.Collections.unmodifiableList(vFriendsInfo_);
+        }
+        if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+          vCustomerFriendsInfo_ = java.util.Collections.unmodifiableList(vCustomerFriendsInfo_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerHttpUser.internal_static_texaspoker_SCGetFriendStatusV2Rsp_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerHttpUser.internal_static_texaspoker_SCGetFriendStatusV2Rsp_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp.class, com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<SCGetFriendStatusV2Rsp> PARSER =
+        new com.google.protobuf.AbstractParser<SCGetFriendStatusV2Rsp>() {
+      public SCGetFriendStatusV2Rsp parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new SCGetFriendStatusV2Rsp(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SCGetFriendStatusV2Rsp> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    public boolean hasEErrCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
+    }
+
+    public static final int VFRIENDSINFO_FIELD_NUMBER = 2;
+    private java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet> vFriendsInfo_;
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+     */
+    public java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet> getVFriendsInfoList() {
+      return vFriendsInfo_;
+    }
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+     */
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder> 
+        getVFriendsInfoOrBuilderList() {
+      return vFriendsInfo_;
+    }
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+     */
+    public int getVFriendsInfoCount() {
+      return vFriendsInfo_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+     */
+    public com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet getVFriendsInfo(int index) {
+      return vFriendsInfo_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+     */
+    public com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder getVFriendsInfoOrBuilder(
+        int index) {
+      return vFriendsInfo_.get(index);
+    }
+
+    public static final int VCUSTOMERFRIENDSINFO_FIELD_NUMBER = 3;
+    private java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet> vCustomerFriendsInfo_;
+    /**
+     * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+     */
+    public java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet> getVCustomerFriendsInfoList() {
+      return vCustomerFriendsInfo_;
+    }
+    /**
+     * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+     */
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNetOrBuilder> 
+        getVCustomerFriendsInfoOrBuilderList() {
+      return vCustomerFriendsInfo_;
+    }
+    /**
+     * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+     */
+    public int getVCustomerFriendsInfoCount() {
+      return vCustomerFriendsInfo_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+     */
+    public com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet getVCustomerFriendsInfo(int index) {
+      return vCustomerFriendsInfo_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+     */
+    public com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNetOrBuilder getVCustomerFriendsInfoOrBuilder(
+        int index) {
+      return vCustomerFriendsInfo_.get(index);
+    }
+
+    private void initFields() {
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      vFriendsInfo_ = java.util.Collections.emptyList();
+      vCustomerFriendsInfo_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasEErrCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      for (int i = 0; i < getVFriendsInfoCount(); i++) {
+        if (!getVFriendsInfo(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      for (int i = 0; i < getVCustomerFriendsInfoCount(); i++) {
+        if (!getVCustomerFriendsInfo(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeEnum(1, eErrCode_.getNumber());
+      }
+      for (int i = 0; i < vFriendsInfo_.size(); i++) {
+        output.writeMessage(2, vFriendsInfo_.get(i));
+      }
+      for (int i = 0; i < vCustomerFriendsInfo_.size(); i++) {
+        output.writeMessage(3, vCustomerFriendsInfo_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, eErrCode_.getNumber());
+      }
+      for (int i = 0; i < vFriendsInfo_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, vFriendsInfo_.get(i));
+      }
+      for (int i = 0; i < vCustomerFriendsInfo_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, vCustomerFriendsInfo_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.SCGetFriendStatusV2Rsp}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.SCGetFriendStatusV2Rsp)
+        com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2RspOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerHttpUser.internal_static_texaspoker_SCGetFriendStatusV2Rsp_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerHttpUser.internal_static_texaspoker_SCGetFriendStatusV2Rsp_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp.class, com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getVFriendsInfoFieldBuilder();
+          getVCustomerFriendsInfoFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        if (vFriendsInfoBuilder_ == null) {
+          vFriendsInfo_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+        } else {
+          vFriendsInfoBuilder_.clear();
+        }
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          vCustomerFriendsInfo_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+        } else {
+          vCustomerFriendsInfoBuilder_.clear();
+        }
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerHttpUser.internal_static_texaspoker_SCGetFriendStatusV2Rsp_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp build() {
+        com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp buildPartial() {
+        com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp result = new com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.eErrCode_ = eErrCode_;
+        if (vFriendsInfoBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) == 0x00000002)) {
+            vFriendsInfo_ = java.util.Collections.unmodifiableList(vFriendsInfo_);
+            bitField0_ = (bitField0_ & ~0x00000002);
+          }
+          result.vFriendsInfo_ = vFriendsInfo_;
+        } else {
+          result.vFriendsInfo_ = vFriendsInfoBuilder_.build();
+        }
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) == 0x00000004)) {
+            vCustomerFriendsInfo_ = java.util.Collections.unmodifiableList(vCustomerFriendsInfo_);
+            bitField0_ = (bitField0_ & ~0x00000004);
+          }
+          result.vCustomerFriendsInfo_ = vCustomerFriendsInfo_;
+        } else {
+          result.vCustomerFriendsInfo_ = vCustomerFriendsInfoBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp other) {
+        if (other == com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp.getDefaultInstance()) return this;
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
+        }
+        if (vFriendsInfoBuilder_ == null) {
+          if (!other.vFriendsInfo_.isEmpty()) {
+            if (vFriendsInfo_.isEmpty()) {
+              vFriendsInfo_ = other.vFriendsInfo_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+            } else {
+              ensureVFriendsInfoIsMutable();
+              vFriendsInfo_.addAll(other.vFriendsInfo_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vFriendsInfo_.isEmpty()) {
+            if (vFriendsInfoBuilder_.isEmpty()) {
+              vFriendsInfoBuilder_.dispose();
+              vFriendsInfoBuilder_ = null;
+              vFriendsInfo_ = other.vFriendsInfo_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+              vFriendsInfoBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVFriendsInfoFieldBuilder() : null;
+            } else {
+              vFriendsInfoBuilder_.addAllMessages(other.vFriendsInfo_);
+            }
+          }
+        }
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          if (!other.vCustomerFriendsInfo_.isEmpty()) {
+            if (vCustomerFriendsInfo_.isEmpty()) {
+              vCustomerFriendsInfo_ = other.vCustomerFriendsInfo_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+            } else {
+              ensureVCustomerFriendsInfoIsMutable();
+              vCustomerFriendsInfo_.addAll(other.vCustomerFriendsInfo_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vCustomerFriendsInfo_.isEmpty()) {
+            if (vCustomerFriendsInfoBuilder_.isEmpty()) {
+              vCustomerFriendsInfoBuilder_.dispose();
+              vCustomerFriendsInfoBuilder_ = null;
+              vCustomerFriendsInfo_ = other.vCustomerFriendsInfo_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+              vCustomerFriendsInfoBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVCustomerFriendsInfoFieldBuilder() : null;
+            } else {
+              vCustomerFriendsInfoBuilder_.addAllMessages(other.vCustomerFriendsInfo_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasEErrCode()) {
+          
+          return false;
+        }
+        for (int i = 0; i < getVFriendsInfoCount(); i++) {
+          if (!getVFriendsInfo(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        for (int i = 0; i < getVCustomerFriendsInfoCount(); i++) {
+          if (!getVCustomerFriendsInfo(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerHttpUser.SCGetFriendStatusV2Rsp) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public boolean hasEErrCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        eErrCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public Builder clearEErrCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet> vFriendsInfo_ =
+        java.util.Collections.emptyList();
+      private void ensureVFriendsInfoIsMutable() {
+        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
+          vFriendsInfo_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet>(vFriendsInfo_);
+          bitField0_ |= 0x00000002;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder> vFriendsInfoBuilder_;
+
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet> getVFriendsInfoList() {
+        if (vFriendsInfoBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(vFriendsInfo_);
+        } else {
+          return vFriendsInfoBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public int getVFriendsInfoCount() {
+        if (vFriendsInfoBuilder_ == null) {
+          return vFriendsInfo_.size();
+        } else {
+          return vFriendsInfoBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet getVFriendsInfo(int index) {
+        if (vFriendsInfoBuilder_ == null) {
+          return vFriendsInfo_.get(index);
+        } else {
+          return vFriendsInfoBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public Builder setVFriendsInfo(
+          int index, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet value) {
+        if (vFriendsInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVFriendsInfoIsMutable();
+          vFriendsInfo_.set(index, value);
+          onChanged();
+        } else {
+          vFriendsInfoBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public Builder setVFriendsInfo(
+          int index, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder builderForValue) {
+        if (vFriendsInfoBuilder_ == null) {
+          ensureVFriendsInfoIsMutable();
+          vFriendsInfo_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          vFriendsInfoBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public Builder addVFriendsInfo(com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet value) {
+        if (vFriendsInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVFriendsInfoIsMutable();
+          vFriendsInfo_.add(value);
+          onChanged();
+        } else {
+          vFriendsInfoBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public Builder addVFriendsInfo(
+          int index, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet value) {
+        if (vFriendsInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVFriendsInfoIsMutable();
+          vFriendsInfo_.add(index, value);
+          onChanged();
+        } else {
+          vFriendsInfoBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public Builder addVFriendsInfo(
+          com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder builderForValue) {
+        if (vFriendsInfoBuilder_ == null) {
+          ensureVFriendsInfoIsMutable();
+          vFriendsInfo_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vFriendsInfoBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public Builder addVFriendsInfo(
+          int index, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder builderForValue) {
+        if (vFriendsInfoBuilder_ == null) {
+          ensureVFriendsInfoIsMutable();
+          vFriendsInfo_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vFriendsInfoBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public Builder addAllVFriendsInfo(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet> values) {
+        if (vFriendsInfoBuilder_ == null) {
+          ensureVFriendsInfoIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vFriendsInfo_);
+          onChanged();
+        } else {
+          vFriendsInfoBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public Builder clearVFriendsInfo() {
+        if (vFriendsInfoBuilder_ == null) {
+          vFriendsInfo_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+          onChanged();
+        } else {
+          vFriendsInfoBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public Builder removeVFriendsInfo(int index) {
+        if (vFriendsInfoBuilder_ == null) {
+          ensureVFriendsInfoIsMutable();
+          vFriendsInfo_.remove(index);
+          onChanged();
+        } else {
+          vFriendsInfoBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder getVFriendsInfoBuilder(
+          int index) {
+        return getVFriendsInfoFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder getVFriendsInfoOrBuilder(
+          int index) {
+        if (vFriendsInfoBuilder_ == null) {
+          return vFriendsInfo_.get(index);  } else {
+          return vFriendsInfoBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder> 
+           getVFriendsInfoOrBuilderList() {
+        if (vFriendsInfoBuilder_ != null) {
+          return vFriendsInfoBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vFriendsInfo_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder addVFriendsInfoBuilder() {
+        return getVFriendsInfoFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder addVFriendsInfoBuilder(
+          int index) {
+        return getVFriendsInfoFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vFriendsInfo = 2;</code>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder> 
+           getVFriendsInfoBuilderList() {
+        return getVFriendsInfoFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder> 
+          getVFriendsInfoFieldBuilder() {
+        if (vFriendsInfoBuilder_ == null) {
+          vFriendsInfoBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder>(
+                  vFriendsInfo_,
+                  ((bitField0_ & 0x00000002) == 0x00000002),
+                  getParentForChildren(),
+                  isClean());
+          vFriendsInfo_ = null;
+        }
+        return vFriendsInfoBuilder_;
+      }
+
+      private java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet> vCustomerFriendsInfo_ =
+        java.util.Collections.emptyList();
+      private void ensureVCustomerFriendsInfoIsMutable() {
+        if (!((bitField0_ & 0x00000004) == 0x00000004)) {
+          vCustomerFriendsInfo_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet>(vCustomerFriendsInfo_);
+          bitField0_ |= 0x00000004;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet, com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.Builder, com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNetOrBuilder> vCustomerFriendsInfoBuilder_;
+
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet> getVCustomerFriendsInfoList() {
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(vCustomerFriendsInfo_);
+        } else {
+          return vCustomerFriendsInfoBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public int getVCustomerFriendsInfoCount() {
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          return vCustomerFriendsInfo_.size();
+        } else {
+          return vCustomerFriendsInfoBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet getVCustomerFriendsInfo(int index) {
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          return vCustomerFriendsInfo_.get(index);
+        } else {
+          return vCustomerFriendsInfoBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public Builder setVCustomerFriendsInfo(
+          int index, com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet value) {
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCustomerFriendsInfoIsMutable();
+          vCustomerFriendsInfo_.set(index, value);
+          onChanged();
+        } else {
+          vCustomerFriendsInfoBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public Builder setVCustomerFriendsInfo(
+          int index, com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.Builder builderForValue) {
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          ensureVCustomerFriendsInfoIsMutable();
+          vCustomerFriendsInfo_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          vCustomerFriendsInfoBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public Builder addVCustomerFriendsInfo(com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet value) {
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCustomerFriendsInfoIsMutable();
+          vCustomerFriendsInfo_.add(value);
+          onChanged();
+        } else {
+          vCustomerFriendsInfoBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public Builder addVCustomerFriendsInfo(
+          int index, com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet value) {
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVCustomerFriendsInfoIsMutable();
+          vCustomerFriendsInfo_.add(index, value);
+          onChanged();
+        } else {
+          vCustomerFriendsInfoBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public Builder addVCustomerFriendsInfo(
+          com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.Builder builderForValue) {
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          ensureVCustomerFriendsInfoIsMutable();
+          vCustomerFriendsInfo_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vCustomerFriendsInfoBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public Builder addVCustomerFriendsInfo(
+          int index, com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.Builder builderForValue) {
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          ensureVCustomerFriendsInfoIsMutable();
+          vCustomerFriendsInfo_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vCustomerFriendsInfoBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public Builder addAllVCustomerFriendsInfo(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet> values) {
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          ensureVCustomerFriendsInfoIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vCustomerFriendsInfo_);
+          onChanged();
+        } else {
+          vCustomerFriendsInfoBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public Builder clearVCustomerFriendsInfo() {
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          vCustomerFriendsInfo_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          onChanged();
+        } else {
+          vCustomerFriendsInfoBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public Builder removeVCustomerFriendsInfo(int index) {
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          ensureVCustomerFriendsInfoIsMutable();
+          vCustomerFriendsInfo_.remove(index);
+          onChanged();
+        } else {
+          vCustomerFriendsInfoBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.Builder getVCustomerFriendsInfoBuilder(
+          int index) {
+        return getVCustomerFriendsInfoFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNetOrBuilder getVCustomerFriendsInfoOrBuilder(
+          int index) {
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          return vCustomerFriendsInfo_.get(index);  } else {
+          return vCustomerFriendsInfoBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNetOrBuilder> 
+           getVCustomerFriendsInfoOrBuilderList() {
+        if (vCustomerFriendsInfoBuilder_ != null) {
+          return vCustomerFriendsInfoBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vCustomerFriendsInfo_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.Builder addVCustomerFriendsInfoBuilder() {
+        return getVCustomerFriendsInfoFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.Builder addVCustomerFriendsInfoBuilder(
+          int index) {
+        return getVCustomerFriendsInfoFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;</code>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.Builder> 
+           getVCustomerFriendsInfoBuilderList() {
+        return getVCustomerFriendsInfoFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet, com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.Builder, com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNetOrBuilder> 
+          getVCustomerFriendsInfoFieldBuilder() {
+        if (vCustomerFriendsInfoBuilder_ == null) {
+          vCustomerFriendsInfoBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet, com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNet.Builder, com.texaspoker.moment.TexasPokerHttpUser.UserCustomerFriendInfoNetOrBuilder>(
+                  vCustomerFriendsInfo_,
+                  ((bitField0_ & 0x00000004) == 0x00000004),
+                  getParentForChildren(),
+                  isClean());
+          vCustomerFriendsInfo_ = null;
+        }
+        return vCustomerFriendsInfoBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.SCGetFriendStatusV2Rsp)
+    }
+
+    static {
+      defaultInstance = new SCGetFriendStatusV2Rsp(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.SCGetFriendStatusV2Rsp)
   }
 
   public interface CSInviteActionOrBuilder extends
@@ -46321,6 +49291,48 @@ public final class TexasPokerHttpUser {
      * </pre>
      */
     long getLCreateTime();
+
+    /**
+     * <code>optional int32 bClubCustomer = 7;</code>
+     *
+     * <pre>
+     *是否是俱乐部客服消息
+     * </pre>
+     */
+    boolean hasBClubCustomer();
+    /**
+     * <code>optional int32 bClubCustomer = 7;</code>
+     *
+     * <pre>
+     *是否是俱乐部客服消息
+     * </pre>
+     */
+    int getBClubCustomer();
+
+    /**
+     * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 8;</code>
+     *
+     * <pre>
+     *相关俱乐部信息
+     * </pre>
+     */
+    boolean hasStClubBaseInfo();
+    /**
+     * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 8;</code>
+     *
+     * <pre>
+     *相关俱乐部信息
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo getStClubBaseInfo();
+    /**
+     * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 8;</code>
+     *
+     * <pre>
+     *相关俱乐部信息
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerCommon.ClubBaseInfoOrBuilder getStClubBaseInfoOrBuilder();
   }
   /**
    * Protobuf type {@code texaspoker.FriendPushMsg}
@@ -46429,6 +49441,24 @@ public final class TexasPokerHttpUser {
             case 48: {
               bitField0_ |= 0x00000020;
               lCreateTime_ = input.readInt64();
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000040;
+              bClubCustomer_ = input.readInt32();
+              break;
+            }
+            case 66: {
+              com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000080) == 0x00000080)) {
+                subBuilder = stClubBaseInfo_.toBuilder();
+              }
+              stClubBaseInfo_ = input.readMessage(com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(stClubBaseInfo_);
+                stClubBaseInfo_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000080;
               break;
             }
           }
@@ -46660,6 +49690,62 @@ public final class TexasPokerHttpUser {
       return lCreateTime_;
     }
 
+    public static final int BCLUBCUSTOMER_FIELD_NUMBER = 7;
+    private int bClubCustomer_;
+    /**
+     * <code>optional int32 bClubCustomer = 7;</code>
+     *
+     * <pre>
+     *是否是俱乐部客服消息
+     * </pre>
+     */
+    public boolean hasBClubCustomer() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional int32 bClubCustomer = 7;</code>
+     *
+     * <pre>
+     *是否是俱乐部客服消息
+     * </pre>
+     */
+    public int getBClubCustomer() {
+      return bClubCustomer_;
+    }
+
+    public static final int STCLUBBASEINFO_FIELD_NUMBER = 8;
+    private com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo stClubBaseInfo_;
+    /**
+     * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 8;</code>
+     *
+     * <pre>
+     *相关俱乐部信息
+     * </pre>
+     */
+    public boolean hasStClubBaseInfo() {
+      return ((bitField0_ & 0x00000080) == 0x00000080);
+    }
+    /**
+     * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 8;</code>
+     *
+     * <pre>
+     *相关俱乐部信息
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo getStClubBaseInfo() {
+      return stClubBaseInfo_;
+    }
+    /**
+     * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 8;</code>
+     *
+     * <pre>
+     *相关俱乐部信息
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.ClubBaseInfoOrBuilder getStClubBaseInfoOrBuilder() {
+      return stClubBaseInfo_;
+    }
+
     private void initFields() {
       lMsgID_ = 0L;
       eFriendMessageType_ = com.texaspoker.moment.TexasPokerHttpUser.FRIEND_MESSAGE_TYPE.FRIEND_MESSAGE_INVITED;
@@ -46667,6 +49753,8 @@ public final class TexasPokerHttpUser {
       stToUser_ = com.texaspoker.moment.TexasPokerCommon.UserBaseInfoNet.getDefaultInstance();
       sMsg_ = "";
       lCreateTime_ = 0L;
+      bClubCustomer_ = 0;
+      stClubBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -46702,6 +49790,12 @@ public final class TexasPokerHttpUser {
         memoizedIsInitialized = 0;
         return false;
       }
+      if (hasStClubBaseInfo()) {
+        if (!getStClubBaseInfo().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -46726,6 +49820,12 @@ public final class TexasPokerHttpUser {
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         output.writeInt64(6, lCreateTime_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeInt32(7, bClubCustomer_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        output.writeMessage(8, stClubBaseInfo_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -46759,6 +49859,14 @@ public final class TexasPokerHttpUser {
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(6, lCreateTime_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(7, bClubCustomer_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(8, stClubBaseInfo_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -46875,6 +49983,7 @@ public final class TexasPokerHttpUser {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
           getStFromUserFieldBuilder();
           getStToUserFieldBuilder();
+          getStClubBaseInfoFieldBuilder();
         }
       }
       private static Builder create() {
@@ -46903,6 +50012,14 @@ public final class TexasPokerHttpUser {
         bitField0_ = (bitField0_ & ~0x00000010);
         lCreateTime_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000020);
+        bClubCustomer_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000040);
+        if (stClubBaseInfoBuilder_ == null) {
+          stClubBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.getDefaultInstance();
+        } else {
+          stClubBaseInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000080);
         return this;
       }
 
@@ -46963,6 +50080,18 @@ public final class TexasPokerHttpUser {
           to_bitField0_ |= 0x00000020;
         }
         result.lCreateTime_ = lCreateTime_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.bClubCustomer_ = bClubCustomer_;
+        if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+          to_bitField0_ |= 0x00000080;
+        }
+        if (stClubBaseInfoBuilder_ == null) {
+          result.stClubBaseInfo_ = stClubBaseInfo_;
+        } else {
+          result.stClubBaseInfo_ = stClubBaseInfoBuilder_.build();
+        }
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -46999,6 +50128,12 @@ public final class TexasPokerHttpUser {
         if (other.hasLCreateTime()) {
           setLCreateTime(other.getLCreateTime());
         }
+        if (other.hasBClubCustomer()) {
+          setBClubCustomer(other.getBClubCustomer());
+        }
+        if (other.hasStClubBaseInfo()) {
+          mergeStClubBaseInfo(other.getStClubBaseInfo());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -47031,6 +50166,12 @@ public final class TexasPokerHttpUser {
         if (!getStToUser().isInitialized()) {
           
           return false;
+        }
+        if (hasStClubBaseInfo()) {
+          if (!getStClubBaseInfo().isInitialized()) {
+            
+            return false;
+          }
         }
         return true;
       }
@@ -47603,6 +50744,206 @@ public final class TexasPokerHttpUser {
         lCreateTime_ = 0L;
         onChanged();
         return this;
+      }
+
+      private int bClubCustomer_ ;
+      /**
+       * <code>optional int32 bClubCustomer = 7;</code>
+       *
+       * <pre>
+       *是否是俱乐部客服消息
+       * </pre>
+       */
+      public boolean hasBClubCustomer() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional int32 bClubCustomer = 7;</code>
+       *
+       * <pre>
+       *是否是俱乐部客服消息
+       * </pre>
+       */
+      public int getBClubCustomer() {
+        return bClubCustomer_;
+      }
+      /**
+       * <code>optional int32 bClubCustomer = 7;</code>
+       *
+       * <pre>
+       *是否是俱乐部客服消息
+       * </pre>
+       */
+      public Builder setBClubCustomer(int value) {
+        bitField0_ |= 0x00000040;
+        bClubCustomer_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 bClubCustomer = 7;</code>
+       *
+       * <pre>
+       *是否是俱乐部客服消息
+       * </pre>
+       */
+      public Builder clearBClubCustomer() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        bClubCustomer_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo stClubBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo, com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.ClubBaseInfoOrBuilder> stClubBaseInfoBuilder_;
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 8;</code>
+       *
+       * <pre>
+       *相关俱乐部信息
+       * </pre>
+       */
+      public boolean hasStClubBaseInfo() {
+        return ((bitField0_ & 0x00000080) == 0x00000080);
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 8;</code>
+       *
+       * <pre>
+       *相关俱乐部信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo getStClubBaseInfo() {
+        if (stClubBaseInfoBuilder_ == null) {
+          return stClubBaseInfo_;
+        } else {
+          return stClubBaseInfoBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 8;</code>
+       *
+       * <pre>
+       *相关俱乐部信息
+       * </pre>
+       */
+      public Builder setStClubBaseInfo(com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo value) {
+        if (stClubBaseInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          stClubBaseInfo_ = value;
+          onChanged();
+        } else {
+          stClubBaseInfoBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000080;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 8;</code>
+       *
+       * <pre>
+       *相关俱乐部信息
+       * </pre>
+       */
+      public Builder setStClubBaseInfo(
+          com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.Builder builderForValue) {
+        if (stClubBaseInfoBuilder_ == null) {
+          stClubBaseInfo_ = builderForValue.build();
+          onChanged();
+        } else {
+          stClubBaseInfoBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000080;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 8;</code>
+       *
+       * <pre>
+       *相关俱乐部信息
+       * </pre>
+       */
+      public Builder mergeStClubBaseInfo(com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo value) {
+        if (stClubBaseInfoBuilder_ == null) {
+          if (((bitField0_ & 0x00000080) == 0x00000080) &&
+              stClubBaseInfo_ != com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.getDefaultInstance()) {
+            stClubBaseInfo_ =
+              com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.newBuilder(stClubBaseInfo_).mergeFrom(value).buildPartial();
+          } else {
+            stClubBaseInfo_ = value;
+          }
+          onChanged();
+        } else {
+          stClubBaseInfoBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000080;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 8;</code>
+       *
+       * <pre>
+       *相关俱乐部信息
+       * </pre>
+       */
+      public Builder clearStClubBaseInfo() {
+        if (stClubBaseInfoBuilder_ == null) {
+          stClubBaseInfo_ = com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.getDefaultInstance();
+          onChanged();
+        } else {
+          stClubBaseInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000080);
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 8;</code>
+       *
+       * <pre>
+       *相关俱乐部信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.Builder getStClubBaseInfoBuilder() {
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return getStClubBaseInfoFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 8;</code>
+       *
+       * <pre>
+       *相关俱乐部信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ClubBaseInfoOrBuilder getStClubBaseInfoOrBuilder() {
+        if (stClubBaseInfoBuilder_ != null) {
+          return stClubBaseInfoBuilder_.getMessageOrBuilder();
+        } else {
+          return stClubBaseInfo_;
+        }
+      }
+      /**
+       * <code>optional .texaspoker.ClubBaseInfo stClubBaseInfo = 8;</code>
+       *
+       * <pre>
+       *相关俱乐部信息
+       * </pre>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo, com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.ClubBaseInfoOrBuilder> 
+          getStClubBaseInfoFieldBuilder() {
+        if (stClubBaseInfoBuilder_ == null) {
+          stClubBaseInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo, com.texaspoker.moment.TexasPokerCommon.ClubBaseInfo.Builder, com.texaspoker.moment.TexasPokerCommon.ClubBaseInfoOrBuilder>(
+                  getStClubBaseInfo(),
+                  getParentForChildren(),
+                  isClean());
+          stClubBaseInfo_ = null;
+        }
+        return stClubBaseInfoBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:texaspoker.FriendPushMsg)
@@ -66715,6 +70056,11 @@ public final class TexasPokerHttpUser {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_UserFriendInfoNet_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_UserCustomerFriendInfoNet_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_UserCustomerFriendInfoNet_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_CSUploadFriendRelation_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -66734,6 +70080,16 @@ public final class TexasPokerHttpUser {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_SCGetFriendStatusRsp_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_CSGetFriendStatusV2_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_CSGetFriendStatusV2_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_SCGetFriendStatusV2Rsp_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_SCGetFriendStatusV2Rsp_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_CSInviteAction_descriptor;
   private static
@@ -67042,131 +70398,146 @@ public final class TexasPokerHttpUser {
       "foNet\022*\n\neUserState\030\002 \002(\0162\026.texaspoker.U" +
       "SER_STATE\0223\n\014eFriendState\030\003 \002(\0162\035.texasp" +
       "oker.USER_FRIEND_STATE\022\017\n\007lRoomId\030\004 \002(\003\022" +
-      "\r\n\005iMute\030\005 \001(\005\022\020\n\010iVibrate\030\006 \001(\005\"\231\001\n\026CSU" +
-      "ploadFriendRelation\022\014\n\004uuid\030\001 \002(\003\022<\n\013eUp" +
-      "loadType\030\002 \002(\0162\'.texaspoker.UPLOAD_FRIEN" +
-      "D_RELATION_TYPE\0223\n\014vFriendsInfo\030\003 \003(\0132\035." +
-      "texaspoker.UploadUserInfoNet\"\275\001\n\031SCUploa" +
-      "dFriendRelationRsp\022-\n\010eErrCode\030\001 \002(\0162\033.t",
-      "exaspoker.ERROR_CODE_TYPE\022<\n\013eUploadType" +
-      "\030\002 \002(\0162\'.texaspoker.UPLOAD_FRIEND_RELATI" +
-      "ON_TYPE\0223\n\014vFriendsInfo\030\003 \003(\0132\035.texaspok" +
-      "er.UserFriendInfoNet\"Q\n\021CSGetFriendStatu" +
-      "s\022\014\n\004uuid\030\001 \002(\003\022.\n\007eStatus\030\002 \002(\0162\035.texas" +
-      "poker.USER_FRIEND_STATE\"z\n\024SCGetFriendSt" +
-      "atusRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.E" +
-      "RROR_CODE_TYPE\0223\n\014vFriendsInfo\030\002 \003(\0132\035.t" +
-      "exaspoker.UserFriendInfoNet\"i\n\016CSInviteA" +
-      "ction\022\014\n\004uuid\030\001 \002(\003\022\022\n\nfrienduuid\030\002 \002(\003\022",
-      "&\n\tePartyAct\030\003 \002(\0162\023.texaspoker.MSG_ACT\022" +
-      "\r\n\005sHint\030\004 \001(\t\"\272\001\n\021SCInviteActionRsp\022-\n\010" +
-      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
-      "YPE\0223\n\014stInviteUser\030\002 \001(\0132\035.texaspoker.U" +
-      "serFriendInfoNet\022-\n\006bState\030\003 \001(\0162\035.texas" +
-      "poker.USER_FRIEND_STATE\022\022\n\nstrMessage\030\004 " +
-      "\001(\t\"2\n\016CSRemoveFriend\022\014\n\004uuid\030\001 \002(\003\022\022\n\nf" +
-      "riendUuid\030\002 \002(\003\"V\n\021SCRemoveFriendRsp\022-\n\010" +
-      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
-      "YPE\022\022\n\nfriendUuid\030\002 \001(\003\"v\n\016CSSearchFrien",
-      "d\022\014\n\004uuid\030\001 \002(\003\022,\n\013eSearchType\030\002 \002(\0162\027.t" +
-      "exaspoker.SEARCH_TYPE\022\023\n\013sSearchWord\030\003 \001" +
-      "(\t\022\023\n\013lSearchUuid\030\004 \001(\003\"z\n\021SCSearchFrien" +
-      "dRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
-      "R_CODE_TYPE\0226\n\017vUserFriendIfos\030\002 \003(\0132\035.t" +
-      "exaspoker.UserFriendInfoNet\"\337\001\n\rFriendPu" +
-      "shMsg\022\016\n\006lMsgID\030\001 \002(\003\022;\n\022eFriendMessageT" +
-      "ype\030\002 \002(\0162\037.texaspoker.FRIEND_MESSAGE_TY" +
-      "PE\022/\n\nstFromUser\030\003 \002(\0132\033.texaspoker.User" +
-      "BaseInfoNet\022-\n\010stToUser\030\004 \002(\0132\033.texaspok",
-      "er.UserBaseInfoNet\022\014\n\004sMsg\030\005 \002(\t\022\023\n\013lCre" +
-      "ateTime\030\006 \001(\003\"=\n\021SCSystemFriendMsg\022(\n\005vM" +
-      "sgs\030\001 \003(\0132\031.texaspoker.FriendPushMsg\"5\n\024" +
-      "CSSystemFriendMsgRsp\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vM" +
-      "sgIds\030\002 \003(\003\"0\n\rCSBuyNickname\022\014\n\004uuid\030\001 \002" +
-      "(\003\022\021\n\tsNickname\030\002 \002(\t\"c\n\020SCBuyNicknameRs" +
-      "p\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
-      "ODE_TYPE\022\021\n\tsNickname\030\002 \001(\t\022\r\n\005lCoin\030\003 \001" +
-      "(\003\"%\n\025CSCheckNicknameStatus\022\014\n\004uuid\030\001 \002(" +
-      "\003\"p\n\030SCCheckNicknameStatusRsp\022-\n\010eErrCod",
-      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\021\n\t" +
-      "bModifyed\030\002 \001(\005\022\022\n\nlSpendCoin\030\003 \001(\003\"t\n\024C" +
-      "SRemarkUserNickName\022\014\n\004uuid\030\001 \002(\003\022\022\n\nrem" +
-      "arkUuid\030\002 \002(\003\022\025\n\rsRemarContent\030\003 \002(\t\022\023\n\013" +
-      "lGameRoomID\030\004 \001(\003\022\016\n\006sAlias\030\005 \001(\t\"\230\001\n\027SC" +
-      "RemarkUserNickNameRsp\022-\n\010eErrCode\030\001 \002(\0162" +
-      "\033.texaspoker.ERROR_CODE_TYPE\022\022\n\nremarkUu" +
-      "id\030\002 \001(\003\022\025\n\rsRemarContent\030\003 \001(\t\022\023\n\013lGame" +
-      "RoomID\030\004 \001(\003\022\016\n\006sAlias\030\005 \001(\t\":\n\031CSGetUse" +
-      "rBaseInfoByShowID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007sShow",
-      "ID\030\002 \002(\t\"\240\001\n\034SCGetUserBaseInfoByShowIDRs" +
-      "p\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
-      "ODE_TYPE\022\017\n\007sShowID\030\002 \002(\t\022\020\n\010strCover\030\003 " +
-      "\002(\t\022\017\n\007strNick\030\004 \001(\t\022\017\n\007iGender\030\005 \001(\005\022\014\n" +
-      "\004uuid\030\006 \002(\003\"+\n\013MyAliasData\022\014\n\004uuid\030\001 \002(\003" +
-      "\022\016\n\006sAlias\030\002 \002(\t\"#\n\023CSGetAllMyAliasData\022" +
-      "\014\n\004uuid\030\001 \002(\003\"v\n\026SCGetAllMyAliasDataRsp\022" +
-      "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
-      "E_TYPE\022-\n\014vMyAliasData\030\002 \003(\0132\027.texaspoke" +
-      "r.MyAliasData\"<\n\032CSSetFourColorDeckSetti",
-      "ngs\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iEnabled\030\002 \002(\005\"n\n\035S" +
-      "CSetFourColorDeckSettingsRsp\022-\n\010eErrCode" +
-      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\014\n\004u" +
-      "uid\030\002 \002(\003\022\020\n\010iEnabled\030\003 \002(\005\"1\n\017CSSetGami" +
-      "ngMute\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iEnabled\030\002 \002(\005\"c" +
-      "\n\022SCSetGamingMuteRsp\022-\n\010eErrCode\030\001 \002(\0162\033" +
+      "\r\n\005iMute\030\005 \001(\005\022\020\n\010iVibrate\030\006 \001(\005\"\340\001\n\031Use" +
+      "rCustomerFriendInfoNet\0223\n\016stUserBaseInfo" +
+      "\030\001 \001(\0132\033.texaspoker.UserBaseInfoNet\022*\n\ne" +
+      "UserState\030\002 \002(\0162\026.texaspoker.USER_STATE\022" +
+      "\017\n\007lRoomId\030\003 \002(\003\022\r\n\005iMute\030\004 \001(\005\022\020\n\010iVibr" +
+      "ate\030\005 \001(\005\0220\n\016stClubBaseInfo\030\006 \001(\0132\030.texa",
+      "spoker.ClubBaseInfo\"\231\001\n\026CSUploadFriendRe" +
+      "lation\022\014\n\004uuid\030\001 \002(\003\022<\n\013eUploadType\030\002 \002(" +
+      "\0162\'.texaspoker.UPLOAD_FRIEND_RELATION_TY" +
+      "PE\0223\n\014vFriendsInfo\030\003 \003(\0132\035.texaspoker.Up" +
+      "loadUserInfoNet\"\275\001\n\031SCUploadFriendRelati" +
+      "onRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
+      "OR_CODE_TYPE\022<\n\013eUploadType\030\002 \002(\0162\'.texa" +
+      "spoker.UPLOAD_FRIEND_RELATION_TYPE\0223\n\014vF" +
+      "riendsInfo\030\003 \003(\0132\035.texaspoker.UserFriend" +
+      "InfoNet\"Q\n\021CSGetFriendStatus\022\014\n\004uuid\030\001 \002",
+      "(\003\022.\n\007eStatus\030\002 \002(\0162\035.texaspoker.USER_FR" +
+      "IEND_STATE\"z\n\024SCGetFriendStatusRsp\022-\n\010eE" +
+      "rrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
+      "E\0223\n\014vFriendsInfo\030\002 \003(\0132\035.texaspoker.Use" +
+      "rFriendInfoNet\"i\n\023CSGetFriendStatusV2\022\014\n" +
+      "\004uuid\030\001 \002(\003\022.\n\007eStatus\030\002 \002(\0162\035.texaspoke" +
+      "r.USER_FRIEND_STATE\022\024\n\014bGetCustomer\030\003 \001(" +
+      "\005\"\301\001\n\026SCGetFriendStatusV2Rsp\022-\n\010eErrCode" +
+      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0223\n\014v" +
+      "FriendsInfo\030\002 \003(\0132\035.texaspoker.UserFrien",
+      "dInfoNet\022C\n\024vCustomerFriendsInfo\030\003 \003(\0132%" +
+      ".texaspoker.UserCustomerFriendInfoNet\"i\n" +
+      "\016CSInviteAction\022\014\n\004uuid\030\001 \002(\003\022\022\n\nfriendu" +
+      "uid\030\002 \002(\003\022&\n\tePartyAct\030\003 \002(\0162\023.texaspoke" +
+      "r.MSG_ACT\022\r\n\005sHint\030\004 \001(\t\"\272\001\n\021SCInviteAct" +
+      "ionRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
+      "ROR_CODE_TYPE\0223\n\014stInviteUser\030\002 \001(\0132\035.te" +
+      "xaspoker.UserFriendInfoNet\022-\n\006bState\030\003 \001" +
+      "(\0162\035.texaspoker.USER_FRIEND_STATE\022\022\n\nstr" +
+      "Message\030\004 \001(\t\"2\n\016CSRemoveFriend\022\014\n\004uuid\030",
+      "\001 \002(\003\022\022\n\nfriendUuid\030\002 \002(\003\"V\n\021SCRemoveFri" +
+      "endRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
+      "ROR_CODE_TYPE\022\022\n\nfriendUuid\030\002 \001(\003\"v\n\016CSS" +
+      "earchFriend\022\014\n\004uuid\030\001 \002(\003\022,\n\013eSearchType" +
+      "\030\002 \002(\0162\027.texaspoker.SEARCH_TYPE\022\023\n\013sSear" +
+      "chWord\030\003 \001(\t\022\023\n\013lSearchUuid\030\004 \001(\003\"z\n\021SCS" +
+      "earchFriendRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texas" +
+      "poker.ERROR_CODE_TYPE\0226\n\017vUserFriendIfos" +
+      "\030\002 \003(\0132\035.texaspoker.UserFriendInfoNet\"\250\002" +
+      "\n\rFriendPushMsg\022\016\n\006lMsgID\030\001 \002(\003\022;\n\022eFrie",
+      "ndMessageType\030\002 \002(\0162\037.texaspoker.FRIEND_" +
+      "MESSAGE_TYPE\022/\n\nstFromUser\030\003 \002(\0132\033.texas" +
+      "poker.UserBaseInfoNet\022-\n\010stToUser\030\004 \002(\0132" +
+      "\033.texaspoker.UserBaseInfoNet\022\014\n\004sMsg\030\005 \002" +
+      "(\t\022\023\n\013lCreateTime\030\006 \001(\003\022\025\n\rbClubCustomer" +
+      "\030\007 \001(\005\0220\n\016stClubBaseInfo\030\010 \001(\0132\030.texaspo" +
+      "ker.ClubBaseInfo\"=\n\021SCSystemFriendMsg\022(\n" +
+      "\005vMsgs\030\001 \003(\0132\031.texaspoker.FriendPushMsg\"" +
+      "5\n\024CSSystemFriendMsgRsp\022\014\n\004uuid\030\001 \002(\003\022\017\n" +
+      "\007vMsgIds\030\002 \003(\003\"0\n\rCSBuyNickname\022\014\n\004uuid\030",
+      "\001 \002(\003\022\021\n\tsNickname\030\002 \002(\t\"c\n\020SCBuyNicknam" +
+      "eRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
+      "R_CODE_TYPE\022\021\n\tsNickname\030\002 \001(\t\022\r\n\005lCoin\030" +
+      "\003 \001(\003\"%\n\025CSCheckNicknameStatus\022\014\n\004uuid\030\001" +
+      " \002(\003\"p\n\030SCCheckNicknameStatusRsp\022-\n\010eErr" +
+      "Code\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022" +
+      "\021\n\tbModifyed\030\002 \001(\005\022\022\n\nlSpendCoin\030\003 \001(\003\"t" +
+      "\n\024CSRemarkUserNickName\022\014\n\004uuid\030\001 \002(\003\022\022\n\n" +
+      "remarkUuid\030\002 \002(\003\022\025\n\rsRemarContent\030\003 \002(\t\022" +
+      "\023\n\013lGameRoomID\030\004 \001(\003\022\016\n\006sAlias\030\005 \001(\t\"\230\001\n",
+      "\027SCRemarkUserNickNameRsp\022-\n\010eErrCode\030\001 \002" +
+      "(\0162\033.texaspoker.ERROR_CODE_TYPE\022\022\n\nremar" +
+      "kUuid\030\002 \001(\003\022\025\n\rsRemarContent\030\003 \001(\t\022\023\n\013lG" +
+      "ameRoomID\030\004 \001(\003\022\016\n\006sAlias\030\005 \001(\t\":\n\031CSGet" +
+      "UserBaseInfoByShowID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007sS" +
+      "howID\030\002 \002(\t\"\240\001\n\034SCGetUserBaseInfoByShowI" +
+      "DRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
+      "R_CODE_TYPE\022\017\n\007sShowID\030\002 \002(\t\022\020\n\010strCover" +
+      "\030\003 \002(\t\022\017\n\007strNick\030\004 \001(\t\022\017\n\007iGender\030\005 \001(\005" +
+      "\022\014\n\004uuid\030\006 \002(\003\"+\n\013MyAliasData\022\014\n\004uuid\030\001 ",
+      "\002(\003\022\016\n\006sAlias\030\002 \002(\t\"#\n\023CSGetAllMyAliasDa" +
+      "ta\022\014\n\004uuid\030\001 \002(\003\"v\n\026SCGetAllMyAliasDataR" +
+      "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
+      "CODE_TYPE\022-\n\014vMyAliasData\030\002 \003(\0132\027.texasp" +
+      "oker.MyAliasData\"<\n\032CSSetFourColorDeckSe" +
+      "ttings\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iEnabled\030\002 \002(\005\"n" +
+      "\n\035SCSetFourColorDeckSettingsRsp\022-\n\010eErrC" +
+      "ode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\014" +
+      "\n\004uuid\030\002 \002(\003\022\020\n\010iEnabled\030\003 \002(\005\"1\n\017CSSetG" +
+      "amingMute\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iEnabled\030\002 \002(",
+      "\005\"c\n\022SCSetGamingMuteRsp\022-\n\010eErrCode\030\001 \002(" +
+      "\0162\033.texaspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002" +
+      " \002(\003\022\020\n\010iEnabled\030\003 \002(\005\"3\n\021CSSetChattingM" +
+      "ute\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iEnabled\030\002 \002(\005\"e\n\024S" +
+      "CSetChattingMuteRsp\022-\n\010eErrCode\030\001 \002(\0162\033." +
+      "texaspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003" +
+      "\022\020\n\010iEnabled\030\003 \002(\005\"5\n\023CSSetRaiseAssistan" +
+      "t\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iEnabled\030\002 \002(\005\"g\n\026SCS" +
+      "etRaiseAssistantRsp\022-\n\010eErrCode\030\001 \002(\0162\033." +
+      "texaspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003",
+      "\022\020\n\010iEnabled\030\003 \002(\005\"\231\001\n\023CSSetRaiseShortcu" +
+      "ts\022\014\n\004uuid\030\001 \002(\003\022A\n\026vRaiseShortcutsOptio" +
+      "ns\030\002 \003(\0132!.texaspoker.RaiseShortcutsOpti" +
+      "ons\0221\n\reGameRoomType\030\003 \002(\0162\032.texaspoker." +
+      "GAME_ROOM_TYPE\"}\n\025RaiseShortcutsOptions\022" +
+      "\023\n\013bFixedRatio\030\001 \002(\005\022\024\n\014iOptionIndex\030\002 \002" +
+      "(\005\022\020\n\010iRatioUp\030\003 \001(\005\022\022\n\niRatioDown\030\004 \001(\005" +
+      "\022\023\n\013iCustomized\030\005 \001(\003\"\313\001\n\026SCSetRaiseShor" +
+      "tcutsRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker." +
+      "ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003\022A\n\026vRaiseS",
+      "hortcutsOptions\030\003 \003(\0132!.texaspoker.Raise" +
+      "ShortcutsOptions\0221\n\reGameRoomType\030\004 \002(\0162" +
+      "\032.texaspoker.GAME_ROOM_TYPE\"1\n\017CSSetTabl" +
+      "eTheme\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iOrdinal\030\002 \002(\005\"c" +
+      "\n\022SCSetTableThemeRsp\022-\n\010eErrCode\030\001 \002(\0162\033" +
       ".texaspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(" +
-      "\003\022\020\n\010iEnabled\030\003 \002(\005\"3\n\021CSSetChattingMute" +
-      "\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iEnabled\030\002 \002(\005\"e\n\024SCSe" +
-      "tChattingMuteRsp\022-\n\010eErrCode\030\001 \002(\0162\033.tex",
-      "aspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003\022\020\n" +
-      "\010iEnabled\030\003 \002(\005\"5\n\023CSSetRaiseAssistant\022\014" +
-      "\n\004uuid\030\001 \002(\003\022\020\n\010iEnabled\030\002 \002(\005\"g\n\026SCSetR" +
-      "aiseAssistantRsp\022-\n\010eErrCode\030\001 \002(\0162\033.tex" +
-      "aspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003\022\020\n" +
-      "\010iEnabled\030\003 \002(\005\"\231\001\n\023CSSetRaiseShortcuts\022" +
-      "\014\n\004uuid\030\001 \002(\003\022A\n\026vRaiseShortcutsOptions\030" +
-      "\002 \003(\0132!.texaspoker.RaiseShortcutsOptions" +
-      "\0221\n\reGameRoomType\030\003 \002(\0162\032.texaspoker.GAM" +
-      "E_ROOM_TYPE\"}\n\025RaiseShortcutsOptions\022\023\n\013",
-      "bFixedRatio\030\001 \002(\005\022\024\n\014iOptionIndex\030\002 \002(\005\022" +
-      "\020\n\010iRatioUp\030\003 \001(\005\022\022\n\niRatioDown\030\004 \001(\005\022\023\n" +
-      "\013iCustomized\030\005 \001(\003\"\313\001\n\026SCSetRaiseShortcu" +
-      "tsRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
-      "OR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003\022A\n\026vRaiseShor" +
-      "tcutsOptions\030\003 \003(\0132!.texaspoker.RaiseSho" +
-      "rtcutsOptions\0221\n\reGameRoomType\030\004 \002(\0162\032.t" +
-      "exaspoker.GAME_ROOM_TYPE\"1\n\017CSSetTableTh" +
-      "eme\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iOrdinal\030\002 \002(\005\"c\n\022S" +
-      "CSetTableThemeRsp\022-\n\010eErrCode\030\001 \002(\0162\033.te",
-      "xaspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003\022\020" +
-      "\n\010iOrdinal\030\003 \002(\005*R\n\013SEARCH_TYPE\022\030\n\024NICKN" +
-      "AME_SEARCH_TYPE\020\001\022\024\n\020UUID_SEARCH_TYPE\020\002\022" +
-      "\023\n\017ALL_SEARCH_TYPE\020\003*\205\001\n\033UPLOAD_FRIEND_R" +
-      "ELATION_TYPE\022\037\n\033UPLOAD_FRIEND_RELATION_S" +
-      "INA\020\001\022 \n\034UPLOAD_FRIEND_RELATION_PHONE\020\002\022" +
-      "#\n\037UPLOAD_FRIEND_RELATION_FACEBOOK\020\003*L\n\007" +
-      "MSG_ACT\022\025\n\021ACT_ACCEPT_INVITE\020\001\022\023\n\017ACT_DE" +
-      "NY_INVITE\020\002\022\025\n\021ACT_LAUNCH_INVITE\020\003*\356\001\n\021U" +
-      "SER_FRIEND_STATE\022\036\n\032USER_FRIEND_STATE_NO",
-      "T_USER\020\000\022 \n\034USER_FRIEND_STATE_NOT_FRIEND" +
-      "\020\001\022\037\n\033USER_FRIEND_STATE_RECOMMAND\020\002\022\034\n\030U" +
-      "SER_FRIEND_STATE_FRIEND\020\003\022\035\n\031USER_FRIEND" +
-      "_STATE_INVITED\020\004\022\036\n\032USER_FRIEND_STATE_IN" +
-      "VITING\020\005\022\031\n\025USER_FRIEND_STATE_ALL\020\006*O\n\022U" +
-      "PLOAD_ACTION_TYPE\022\032\n\026UPLOAD_ACTION_TYPE_" +
-      "ADD\020\001\022\035\n\031UPLOAD_ACTION_TYPE_DELETE\020\002*m\n\021" +
-      "UNIT_OF_DAYS_TYPE\022\033\n\027UNIT_OF_DAYS_TYPE_D" +
-      "AILY\020\001\022\034\n\030UNIT_OF_DAYS_TYPE_WEEKLY\020\002\022\035\n\031" +
-      "UNIT_OF_DAYS_TYPE_MONTHLY\020\003*g\n\nUSER_STAT",
-      "E\022\026\n\022USER_STATE_OFFLINE\020\001\022\025\n\021USER_STATE_" +
-      "ONLINE\020\002\022\025\n\021USER_STATE_GAMING\020\003\022\023\n\017USER_" +
-      "STATE_ROOM\020\004*\272\001\n\023FRIEND_MESSAGE_TYPE\022\032\n\026" +
-      "FRIEND_MESSAGE_INVITED\020\001\022 \n\034FRIEND_MESSA" +
-      "GE_ACCEPT_FRIEND\020\002\022\036\n\032FRIEND_MESSAGE_DEN" +
-      "Y_FRIEND\020\003\022 \n\034FRIEND_MESSAGE_DELETE_FRIE" +
-      "ND\020\004\022#\n\037FRIEND_MESSAGE_RECOMMAND_FRIEND\020" +
-      "\005B+\n\025com.texaspoker.momentB\022TexasPokerHt" +
-      "tpUser"
+      "\003\022\020\n\010iOrdinal\030\003 \002(\005*R\n\013SEARCH_TYPE\022\030\n\024NI" +
+      "CKNAME_SEARCH_TYPE\020\001\022\024\n\020UUID_SEARCH_TYPE" +
+      "\020\002\022\023\n\017ALL_SEARCH_TYPE\020\003*\205\001\n\033UPLOAD_FRIEN" +
+      "D_RELATION_TYPE\022\037\n\033UPLOAD_FRIEND_RELATIO",
+      "N_SINA\020\001\022 \n\034UPLOAD_FRIEND_RELATION_PHONE" +
+      "\020\002\022#\n\037UPLOAD_FRIEND_RELATION_FACEBOOK\020\003*" +
+      "L\n\007MSG_ACT\022\025\n\021ACT_ACCEPT_INVITE\020\001\022\023\n\017ACT" +
+      "_DENY_INVITE\020\002\022\025\n\021ACT_LAUNCH_INVITE\020\003*\356\001" +
+      "\n\021USER_FRIEND_STATE\022\036\n\032USER_FRIEND_STATE" +
+      "_NOT_USER\020\000\022 \n\034USER_FRIEND_STATE_NOT_FRI" +
+      "END\020\001\022\037\n\033USER_FRIEND_STATE_RECOMMAND\020\002\022\034" +
+      "\n\030USER_FRIEND_STATE_FRIEND\020\003\022\035\n\031USER_FRI" +
+      "END_STATE_INVITED\020\004\022\036\n\032USER_FRIEND_STATE" +
+      "_INVITING\020\005\022\031\n\025USER_FRIEND_STATE_ALL\020\006*O",
+      "\n\022UPLOAD_ACTION_TYPE\022\032\n\026UPLOAD_ACTION_TY" +
+      "PE_ADD\020\001\022\035\n\031UPLOAD_ACTION_TYPE_DELETE\020\002*" +
+      "m\n\021UNIT_OF_DAYS_TYPE\022\033\n\027UNIT_OF_DAYS_TYP" +
+      "E_DAILY\020\001\022\034\n\030UNIT_OF_DAYS_TYPE_WEEKLY\020\002\022" +
+      "\035\n\031UNIT_OF_DAYS_TYPE_MONTHLY\020\003*g\n\nUSER_S" +
+      "TATE\022\026\n\022USER_STATE_OFFLINE\020\001\022\025\n\021USER_STA" +
+      "TE_ONLINE\020\002\022\025\n\021USER_STATE_GAMING\020\003\022\023\n\017US" +
+      "ER_STATE_ROOM\020\004*\272\001\n\023FRIEND_MESSAGE_TYPE\022" +
+      "\032\n\026FRIEND_MESSAGE_INVITED\020\001\022 \n\034FRIEND_ME" +
+      "SSAGE_ACCEPT_FRIEND\020\002\022\036\n\032FRIEND_MESSAGE_",
+      "DENY_FRIEND\020\003\022 \n\034FRIEND_MESSAGE_DELETE_F" +
+      "RIEND\020\004\022#\n\037FRIEND_MESSAGE_RECOMMAND_FRIE" +
+      "ND\020\005B+\n\025com.texaspoker.momentB\022TexasPoke" +
+      "rHttpUser"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -67421,224 +70792,242 @@ public final class TexasPokerHttpUser {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_UserFriendInfoNet_descriptor,
         new java.lang.String[] { "StUserBaseInfo", "EUserState", "EFriendState", "LRoomId", "IMute", "IVibrate", });
-    internal_static_texaspoker_CSUploadFriendRelation_descriptor =
+    internal_static_texaspoker_UserCustomerFriendInfoNet_descriptor =
       getDescriptor().getMessageTypes().get(40);
+    internal_static_texaspoker_UserCustomerFriendInfoNet_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_UserCustomerFriendInfoNet_descriptor,
+        new java.lang.String[] { "StUserBaseInfo", "EUserState", "LRoomId", "IMute", "IVibrate", "StClubBaseInfo", });
+    internal_static_texaspoker_CSUploadFriendRelation_descriptor =
+      getDescriptor().getMessageTypes().get(41);
     internal_static_texaspoker_CSUploadFriendRelation_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSUploadFriendRelation_descriptor,
         new java.lang.String[] { "Uuid", "EUploadType", "VFriendsInfo", });
     internal_static_texaspoker_SCUploadFriendRelationRsp_descriptor =
-      getDescriptor().getMessageTypes().get(41);
+      getDescriptor().getMessageTypes().get(42);
     internal_static_texaspoker_SCUploadFriendRelationRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCUploadFriendRelationRsp_descriptor,
         new java.lang.String[] { "EErrCode", "EUploadType", "VFriendsInfo", });
     internal_static_texaspoker_CSGetFriendStatus_descriptor =
-      getDescriptor().getMessageTypes().get(42);
+      getDescriptor().getMessageTypes().get(43);
     internal_static_texaspoker_CSGetFriendStatus_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetFriendStatus_descriptor,
         new java.lang.String[] { "Uuid", "EStatus", });
     internal_static_texaspoker_SCGetFriendStatusRsp_descriptor =
-      getDescriptor().getMessageTypes().get(43);
+      getDescriptor().getMessageTypes().get(44);
     internal_static_texaspoker_SCGetFriendStatusRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetFriendStatusRsp_descriptor,
         new java.lang.String[] { "EErrCode", "VFriendsInfo", });
+    internal_static_texaspoker_CSGetFriendStatusV2_descriptor =
+      getDescriptor().getMessageTypes().get(45);
+    internal_static_texaspoker_CSGetFriendStatusV2_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_CSGetFriendStatusV2_descriptor,
+        new java.lang.String[] { "Uuid", "EStatus", "BGetCustomer", });
+    internal_static_texaspoker_SCGetFriendStatusV2Rsp_descriptor =
+      getDescriptor().getMessageTypes().get(46);
+    internal_static_texaspoker_SCGetFriendStatusV2Rsp_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_SCGetFriendStatusV2Rsp_descriptor,
+        new java.lang.String[] { "EErrCode", "VFriendsInfo", "VCustomerFriendsInfo", });
     internal_static_texaspoker_CSInviteAction_descriptor =
-      getDescriptor().getMessageTypes().get(44);
+      getDescriptor().getMessageTypes().get(47);
     internal_static_texaspoker_CSInviteAction_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSInviteAction_descriptor,
         new java.lang.String[] { "Uuid", "Frienduuid", "EPartyAct", "SHint", });
     internal_static_texaspoker_SCInviteActionRsp_descriptor =
-      getDescriptor().getMessageTypes().get(45);
+      getDescriptor().getMessageTypes().get(48);
     internal_static_texaspoker_SCInviteActionRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCInviteActionRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StInviteUser", "BState", "StrMessage", });
     internal_static_texaspoker_CSRemoveFriend_descriptor =
-      getDescriptor().getMessageTypes().get(46);
+      getDescriptor().getMessageTypes().get(49);
     internal_static_texaspoker_CSRemoveFriend_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSRemoveFriend_descriptor,
         new java.lang.String[] { "Uuid", "FriendUuid", });
     internal_static_texaspoker_SCRemoveFriendRsp_descriptor =
-      getDescriptor().getMessageTypes().get(47);
+      getDescriptor().getMessageTypes().get(50);
     internal_static_texaspoker_SCRemoveFriendRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCRemoveFriendRsp_descriptor,
         new java.lang.String[] { "EErrCode", "FriendUuid", });
     internal_static_texaspoker_CSSearchFriend_descriptor =
-      getDescriptor().getMessageTypes().get(48);
+      getDescriptor().getMessageTypes().get(51);
     internal_static_texaspoker_CSSearchFriend_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSSearchFriend_descriptor,
         new java.lang.String[] { "Uuid", "ESearchType", "SSearchWord", "LSearchUuid", });
     internal_static_texaspoker_SCSearchFriendRsp_descriptor =
-      getDescriptor().getMessageTypes().get(49);
+      getDescriptor().getMessageTypes().get(52);
     internal_static_texaspoker_SCSearchFriendRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSearchFriendRsp_descriptor,
         new java.lang.String[] { "EErrCode", "VUserFriendIfos", });
     internal_static_texaspoker_FriendPushMsg_descriptor =
-      getDescriptor().getMessageTypes().get(50);
+      getDescriptor().getMessageTypes().get(53);
     internal_static_texaspoker_FriendPushMsg_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_FriendPushMsg_descriptor,
-        new java.lang.String[] { "LMsgID", "EFriendMessageType", "StFromUser", "StToUser", "SMsg", "LCreateTime", });
+        new java.lang.String[] { "LMsgID", "EFriendMessageType", "StFromUser", "StToUser", "SMsg", "LCreateTime", "BClubCustomer", "StClubBaseInfo", });
     internal_static_texaspoker_SCSystemFriendMsg_descriptor =
-      getDescriptor().getMessageTypes().get(51);
+      getDescriptor().getMessageTypes().get(54);
     internal_static_texaspoker_SCSystemFriendMsg_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSystemFriendMsg_descriptor,
         new java.lang.String[] { "VMsgs", });
     internal_static_texaspoker_CSSystemFriendMsgRsp_descriptor =
-      getDescriptor().getMessageTypes().get(52);
+      getDescriptor().getMessageTypes().get(55);
     internal_static_texaspoker_CSSystemFriendMsgRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSSystemFriendMsgRsp_descriptor,
         new java.lang.String[] { "Uuid", "VMsgIds", });
     internal_static_texaspoker_CSBuyNickname_descriptor =
-      getDescriptor().getMessageTypes().get(53);
+      getDescriptor().getMessageTypes().get(56);
     internal_static_texaspoker_CSBuyNickname_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSBuyNickname_descriptor,
         new java.lang.String[] { "Uuid", "SNickname", });
     internal_static_texaspoker_SCBuyNicknameRsp_descriptor =
-      getDescriptor().getMessageTypes().get(54);
+      getDescriptor().getMessageTypes().get(57);
     internal_static_texaspoker_SCBuyNicknameRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCBuyNicknameRsp_descriptor,
         new java.lang.String[] { "EErrCode", "SNickname", "LCoin", });
     internal_static_texaspoker_CSCheckNicknameStatus_descriptor =
-      getDescriptor().getMessageTypes().get(55);
+      getDescriptor().getMessageTypes().get(58);
     internal_static_texaspoker_CSCheckNicknameStatus_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSCheckNicknameStatus_descriptor,
         new java.lang.String[] { "Uuid", });
     internal_static_texaspoker_SCCheckNicknameStatusRsp_descriptor =
-      getDescriptor().getMessageTypes().get(56);
+      getDescriptor().getMessageTypes().get(59);
     internal_static_texaspoker_SCCheckNicknameStatusRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCCheckNicknameStatusRsp_descriptor,
         new java.lang.String[] { "EErrCode", "BModifyed", "LSpendCoin", });
     internal_static_texaspoker_CSRemarkUserNickName_descriptor =
-      getDescriptor().getMessageTypes().get(57);
+      getDescriptor().getMessageTypes().get(60);
     internal_static_texaspoker_CSRemarkUserNickName_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSRemarkUserNickName_descriptor,
         new java.lang.String[] { "Uuid", "RemarkUuid", "SRemarContent", "LGameRoomID", "SAlias", });
     internal_static_texaspoker_SCRemarkUserNickNameRsp_descriptor =
-      getDescriptor().getMessageTypes().get(58);
+      getDescriptor().getMessageTypes().get(61);
     internal_static_texaspoker_SCRemarkUserNickNameRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCRemarkUserNickNameRsp_descriptor,
         new java.lang.String[] { "EErrCode", "RemarkUuid", "SRemarContent", "LGameRoomID", "SAlias", });
     internal_static_texaspoker_CSGetUserBaseInfoByShowID_descriptor =
-      getDescriptor().getMessageTypes().get(59);
+      getDescriptor().getMessageTypes().get(62);
     internal_static_texaspoker_CSGetUserBaseInfoByShowID_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetUserBaseInfoByShowID_descriptor,
         new java.lang.String[] { "Uuid", "SShowID", });
     internal_static_texaspoker_SCGetUserBaseInfoByShowIDRsp_descriptor =
-      getDescriptor().getMessageTypes().get(60);
+      getDescriptor().getMessageTypes().get(63);
     internal_static_texaspoker_SCGetUserBaseInfoByShowIDRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetUserBaseInfoByShowIDRsp_descriptor,
         new java.lang.String[] { "EErrCode", "SShowID", "StrCover", "StrNick", "IGender", "Uuid", });
     internal_static_texaspoker_MyAliasData_descriptor =
-      getDescriptor().getMessageTypes().get(61);
+      getDescriptor().getMessageTypes().get(64);
     internal_static_texaspoker_MyAliasData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_MyAliasData_descriptor,
         new java.lang.String[] { "Uuid", "SAlias", });
     internal_static_texaspoker_CSGetAllMyAliasData_descriptor =
-      getDescriptor().getMessageTypes().get(62);
+      getDescriptor().getMessageTypes().get(65);
     internal_static_texaspoker_CSGetAllMyAliasData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetAllMyAliasData_descriptor,
         new java.lang.String[] { "Uuid", });
     internal_static_texaspoker_SCGetAllMyAliasDataRsp_descriptor =
-      getDescriptor().getMessageTypes().get(63);
+      getDescriptor().getMessageTypes().get(66);
     internal_static_texaspoker_SCGetAllMyAliasDataRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetAllMyAliasDataRsp_descriptor,
         new java.lang.String[] { "EErrCode", "VMyAliasData", });
     internal_static_texaspoker_CSSetFourColorDeckSettings_descriptor =
-      getDescriptor().getMessageTypes().get(64);
+      getDescriptor().getMessageTypes().get(67);
     internal_static_texaspoker_CSSetFourColorDeckSettings_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSSetFourColorDeckSettings_descriptor,
         new java.lang.String[] { "Uuid", "IEnabled", });
     internal_static_texaspoker_SCSetFourColorDeckSettingsRsp_descriptor =
-      getDescriptor().getMessageTypes().get(65);
+      getDescriptor().getMessageTypes().get(68);
     internal_static_texaspoker_SCSetFourColorDeckSettingsRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSetFourColorDeckSettingsRsp_descriptor,
         new java.lang.String[] { "EErrCode", "Uuid", "IEnabled", });
     internal_static_texaspoker_CSSetGamingMute_descriptor =
-      getDescriptor().getMessageTypes().get(66);
+      getDescriptor().getMessageTypes().get(69);
     internal_static_texaspoker_CSSetGamingMute_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSSetGamingMute_descriptor,
         new java.lang.String[] { "Uuid", "IEnabled", });
     internal_static_texaspoker_SCSetGamingMuteRsp_descriptor =
-      getDescriptor().getMessageTypes().get(67);
+      getDescriptor().getMessageTypes().get(70);
     internal_static_texaspoker_SCSetGamingMuteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSetGamingMuteRsp_descriptor,
         new java.lang.String[] { "EErrCode", "Uuid", "IEnabled", });
     internal_static_texaspoker_CSSetChattingMute_descriptor =
-      getDescriptor().getMessageTypes().get(68);
+      getDescriptor().getMessageTypes().get(71);
     internal_static_texaspoker_CSSetChattingMute_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSSetChattingMute_descriptor,
         new java.lang.String[] { "Uuid", "IEnabled", });
     internal_static_texaspoker_SCSetChattingMuteRsp_descriptor =
-      getDescriptor().getMessageTypes().get(69);
+      getDescriptor().getMessageTypes().get(72);
     internal_static_texaspoker_SCSetChattingMuteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSetChattingMuteRsp_descriptor,
         new java.lang.String[] { "EErrCode", "Uuid", "IEnabled", });
     internal_static_texaspoker_CSSetRaiseAssistant_descriptor =
-      getDescriptor().getMessageTypes().get(70);
+      getDescriptor().getMessageTypes().get(73);
     internal_static_texaspoker_CSSetRaiseAssistant_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSSetRaiseAssistant_descriptor,
         new java.lang.String[] { "Uuid", "IEnabled", });
     internal_static_texaspoker_SCSetRaiseAssistantRsp_descriptor =
-      getDescriptor().getMessageTypes().get(71);
+      getDescriptor().getMessageTypes().get(74);
     internal_static_texaspoker_SCSetRaiseAssistantRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSetRaiseAssistantRsp_descriptor,
         new java.lang.String[] { "EErrCode", "Uuid", "IEnabled", });
     internal_static_texaspoker_CSSetRaiseShortcuts_descriptor =
-      getDescriptor().getMessageTypes().get(72);
+      getDescriptor().getMessageTypes().get(75);
     internal_static_texaspoker_CSSetRaiseShortcuts_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSSetRaiseShortcuts_descriptor,
         new java.lang.String[] { "Uuid", "VRaiseShortcutsOptions", "EGameRoomType", });
     internal_static_texaspoker_RaiseShortcutsOptions_descriptor =
-      getDescriptor().getMessageTypes().get(73);
+      getDescriptor().getMessageTypes().get(76);
     internal_static_texaspoker_RaiseShortcutsOptions_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_RaiseShortcutsOptions_descriptor,
         new java.lang.String[] { "BFixedRatio", "IOptionIndex", "IRatioUp", "IRatioDown", "ICustomized", });
     internal_static_texaspoker_SCSetRaiseShortcutsRsp_descriptor =
-      getDescriptor().getMessageTypes().get(74);
+      getDescriptor().getMessageTypes().get(77);
     internal_static_texaspoker_SCSetRaiseShortcutsRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSetRaiseShortcutsRsp_descriptor,
         new java.lang.String[] { "EErrCode", "Uuid", "VRaiseShortcutsOptions", "EGameRoomType", });
     internal_static_texaspoker_CSSetTableTheme_descriptor =
-      getDescriptor().getMessageTypes().get(75);
+      getDescriptor().getMessageTypes().get(78);
     internal_static_texaspoker_CSSetTableTheme_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSSetTableTheme_descriptor,
         new java.lang.String[] { "Uuid", "IOrdinal", });
     internal_static_texaspoker_SCSetTableThemeRsp_descriptor =
-      getDescriptor().getMessageTypes().get(76);
+      getDescriptor().getMessageTypes().get(79);
     internal_static_texaspoker_SCSetTableThemeRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSetTableThemeRsp_descriptor,

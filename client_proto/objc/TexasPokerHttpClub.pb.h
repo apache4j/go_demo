@@ -164,6 +164,8 @@
 @class CSGetDefaultSettingBuilder;
 @class CSGetFriendStatus;
 @class CSGetFriendStatusBuilder;
+@class CSGetFriendStatusV2;
+@class CSGetFriendStatusV2Builder;
 @class CSGetFrontPageInfo;
 @class CSGetFrontPageInfoBuilder;
 @class CSGetFrontPageInfoV2;
@@ -798,6 +800,8 @@
 @class SCGetDefaultSettingRspBuilder;
 @class SCGetFriendStatusRsp;
 @class SCGetFriendStatusRspBuilder;
+@class SCGetFriendStatusV2Rsp;
+@class SCGetFriendStatusV2RspBuilder;
 @class SCGetFrontPageInfoRsp;
 @class SCGetFrontPageInfoRspBuilder;
 @class SCGetFrontPageInfoV2Rsp;
@@ -1170,6 +1174,8 @@
 @class UserClubCreditCoinBuilder;
 @class UserCrbBillInfoNet;
 @class UserCrbBillInfoNetBuilder;
+@class UserCustomerFriendInfoNet;
+@class UserCustomerFriendInfoNetBuilder;
 @class UserFriendInfoNet;
 @class UserFriendInfoNetBuilder;
 @class UserGameInfoNet;

@@ -117,6 +117,8 @@ BOOL CHAT_MESSAGE_TYPEIsValidValue(CHAT_MESSAGE_TYPE value) {
     case CHAT_MESSAGE_TYPEChatMessageTypeClubPush:
     case CHAT_MESSAGE_TYPEChatMessageTypeOfcBill:
     case CHAT_MESSAGE_TYPEChatMessageTypeCrbBill:
+    case CHAT_MESSAGE_TYPEChatMessageTypeAddFriend:
+    case CHAT_MESSAGE_TYPEChatMessageTypeAddCustomer:
       return YES;
     default:
       return NO;
@@ -83560,6 +83562,7 @@ static SCSendMsgToAllRsp* defaultSCSendMsgToAllRspInstance = nil;
 @property (strong) NSString* sMsg;
 @property SInt64 lCreateTime;
 @property SInt64 lFund;
+@property SInt32 bClubCustomer;
 @end
 
 @implementation ClubPushMsg
@@ -83620,6 +83623,13 @@ static SCSendMsgToAllRsp* defaultSCSendMsgToAllRspInstance = nil;
   hasLFund_ = !!value_;
 }
 @synthesize lFund;
+- (BOOL) hasBClubCustomer {
+  return !!hasBClubCustomer_;
+}
+- (void) setHasBClubCustomer:(BOOL) value_ {
+  hasBClubCustomer_ = !!value_;
+}
+@synthesize bClubCustomer;
 - (id) init {
   if ((self = [super init])) {
     self.lMsgId = 0L;
@@ -83630,6 +83640,7 @@ static SCSendMsgToAllRsp* defaultSCSendMsgToAllRspInstance = nil;
     self.sMsg = @"";
     self.lCreateTime = 0L;
     self.lFund = 0L;
+    self.bClubCustomer = 0;
   }
   return self;
 }
@@ -83697,6 +83708,9 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
   if (self.hasLFund) {
     [output writeInt64:8 value:self.lFund];
   }
+  if (self.hasBClubCustomer) {
+    [output writeInt32:9 value:self.bClubCustomer];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -83729,6 +83743,9 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
   }
   if (self.hasLFund) {
     size_ += computeInt64Size(8, self.lFund);
+  }
+  if (self.hasBClubCustomer) {
+    size_ += computeInt32Size(9, self.bClubCustomer);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -83798,6 +83815,9 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
   if (self.hasLFund) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lFund", [NSNumber numberWithLongLong:self.lFund]];
   }
+  if (self.hasBClubCustomer) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bClubCustomer", [NSNumber numberWithInteger:self.bClubCustomer]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -83825,6 +83845,8 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
       (!self.hasLCreateTime || self.lCreateTime == otherMessage.lCreateTime) &&
       self.hasLFund == otherMessage.hasLFund &&
       (!self.hasLFund || self.lFund == otherMessage.lFund) &&
+      self.hasBClubCustomer == otherMessage.hasBClubCustomer &&
+      (!self.hasBClubCustomer || self.bClubCustomer == otherMessage.bClubCustomer) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -83852,6 +83874,9 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
   }
   if (self.hasLFund) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lFund] hash];
+  }
+  if (self.hasBClubCustomer) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bClubCustomer] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -83919,6 +83944,9 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
   }
   if (other.hasLFund) {
     [self setLFund:other.lFund];
+  }
+  if (other.hasBClubCustomer) {
+    [self setBClubCustomer:other.bClubCustomer];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -83991,6 +84019,10 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
       }
       case 64: {
         [self setLFund:[input readInt64]];
+        break;
+      }
+      case 72: {
+        [self setBClubCustomer:[input readInt32]];
         break;
       }
     }
@@ -84164,6 +84196,22 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
 - (ClubPushMsgBuilder*) clearLFund {
   result.hasLFund = NO;
   result.lFund = 0L;
+  return self;
+}
+- (BOOL) hasBClubCustomer {
+  return result.hasBClubCustomer;
+}
+- (SInt32) bClubCustomer {
+  return result.bClubCustomer;
+}
+- (ClubPushMsgBuilder*) setBClubCustomer:(SInt32) value {
+  result.hasBClubCustomer = YES;
+  result.bClubCustomer = value;
+  return self;
+}
+- (ClubPushMsgBuilder*) clearBClubCustomer {
+  result.hasBClubCustomer = NO;
+  result.bClubCustomer = 0;
   return self;
 }
 @end

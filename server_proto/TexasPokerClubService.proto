@@ -1797,6 +1797,7 @@ message SetClubWelcomeResponse{
 }
 
 
+
 message CheckClubCustomerInfoRequest{
     required int64 uuid = 1;
 }
@@ -1804,6 +1805,18 @@ message CheckClubCustomerInfoRequest{
 message CheckClubCustomerInfoResponse{
      required int32 iErrorCode = 1;                                  // 0不是客服 1是客服
      optional int64 lClubID =2 ;                                     // 客服所在俱乐部
+}
+
+
+//客服欢迎语
+message GetClubWelcomeWordsRequest{
+    required int64 lClubID = 1;
+}
+
+message GetClubWelcomeWordsResponse{
+    required int32 iErrorCode = 1;                                  // 0失败 1成功
+    required int64 lClubID = 2;                                     // 俱乐部id
+    optional string words = 3;                                       // 欢迎语
 }
 
 
@@ -1958,6 +1971,7 @@ service ClubService {
     rpc updateClubCustomer(UpdateClubCustomerRequest) returns(UpdateClubCustomerResponse);
     rpc setClubWelcome(SetClubWelcomeRequest) returns(SetClubWelcomeResponse);
     rpc checkClubCustomerInfo(CheckClubCustomerInfoRequest) returns(CheckClubCustomerInfoResponse);
+    rpc getClubWelcomeWords(GetClubWelcomeWordsRequest) returns(GetClubWelcomeWordsResponse);
 
 
     //新cms

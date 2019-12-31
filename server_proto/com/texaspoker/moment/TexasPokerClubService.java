@@ -178544,6 +178544,1179 @@ public final class TexasPokerClubService {
     // @@protoc_insertion_point(class_scope:texaspoker.CheckClubCustomerInfoResponse)
   }
 
+  public interface GetClubWelcomeWordsRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetClubWelcomeWordsRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 lClubID = 1;</code>
+     */
+    boolean hasLClubID();
+    /**
+     * <code>required int64 lClubID = 1;</code>
+     */
+    long getLClubID();
+  }
+  /**
+   * Protobuf type {@code texaspoker.GetClubWelcomeWordsRequest}
+   *
+   * <pre>
+   *客服欢迎语
+   * </pre>
+   */
+  public static final class GetClubWelcomeWordsRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.GetClubWelcomeWordsRequest)
+      GetClubWelcomeWordsRequestOrBuilder {
+    // Use GetClubWelcomeWordsRequest.newBuilder() to construct.
+    private GetClubWelcomeWordsRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private GetClubWelcomeWordsRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final GetClubWelcomeWordsRequest defaultInstance;
+    public static GetClubWelcomeWordsRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public GetClubWelcomeWordsRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private GetClubWelcomeWordsRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              lClubID_ = input.readInt64();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerClubService.internal_static_texaspoker_GetClubWelcomeWordsRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerClubService.internal_static_texaspoker_GetClubWelcomeWordsRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest.class, com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<GetClubWelcomeWordsRequest> PARSER =
+        new com.google.protobuf.AbstractParser<GetClubWelcomeWordsRequest>() {
+      public GetClubWelcomeWordsRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new GetClubWelcomeWordsRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetClubWelcomeWordsRequest> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int LCLUBID_FIELD_NUMBER = 1;
+    private long lClubID_;
+    /**
+     * <code>required int64 lClubID = 1;</code>
+     */
+    public boolean hasLClubID() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 lClubID = 1;</code>
+     */
+    public long getLClubID() {
+      return lClubID_;
+    }
+
+    private void initFields() {
+      lClubID_ = 0L;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasLClubID()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, lClubID_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, lClubID_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.GetClubWelcomeWordsRequest}
+     *
+     * <pre>
+     *客服欢迎语
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetClubWelcomeWordsRequest)
+        com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerClubService.internal_static_texaspoker_GetClubWelcomeWordsRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerClubService.internal_static_texaspoker_GetClubWelcomeWordsRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest.class, com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        lClubID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerClubService.internal_static_texaspoker_GetClubWelcomeWordsRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest build() {
+        com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest result = new com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.lClubID_ = lClubID_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest.getDefaultInstance()) return this;
+        if (other.hasLClubID()) {
+          setLClubID(other.getLClubID());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasLClubID()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long lClubID_ ;
+      /**
+       * <code>required int64 lClubID = 1;</code>
+       */
+      public boolean hasLClubID() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 lClubID = 1;</code>
+       */
+      public long getLClubID() {
+        return lClubID_;
+      }
+      /**
+       * <code>required int64 lClubID = 1;</code>
+       */
+      public Builder setLClubID(long value) {
+        bitField0_ |= 0x00000001;
+        lClubID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lClubID = 1;</code>
+       */
+      public Builder clearLClubID() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lClubID_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetClubWelcomeWordsRequest)
+    }
+
+    static {
+      defaultInstance = new GetClubWelcomeWordsRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.GetClubWelcomeWordsRequest)
+  }
+
+  public interface GetClubWelcomeWordsResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetClubWelcomeWordsResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     * 0失败 1成功
+     * </pre>
+     */
+    boolean hasIErrorCode();
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     * 0失败 1成功
+     * </pre>
+     */
+    int getIErrorCode();
+
+    /**
+     * <code>required int64 lClubID = 2;</code>
+     *
+     * <pre>
+     * 俱乐部id
+     * </pre>
+     */
+    boolean hasLClubID();
+    /**
+     * <code>required int64 lClubID = 2;</code>
+     *
+     * <pre>
+     * 俱乐部id
+     * </pre>
+     */
+    long getLClubID();
+
+    /**
+     * <code>optional string words = 3;</code>
+     *
+     * <pre>
+     * 欢迎语
+     * </pre>
+     */
+    boolean hasWords();
+    /**
+     * <code>optional string words = 3;</code>
+     *
+     * <pre>
+     * 欢迎语
+     * </pre>
+     */
+    java.lang.String getWords();
+    /**
+     * <code>optional string words = 3;</code>
+     *
+     * <pre>
+     * 欢迎语
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getWordsBytes();
+  }
+  /**
+   * Protobuf type {@code texaspoker.GetClubWelcomeWordsResponse}
+   */
+  public static final class GetClubWelcomeWordsResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.GetClubWelcomeWordsResponse)
+      GetClubWelcomeWordsResponseOrBuilder {
+    // Use GetClubWelcomeWordsResponse.newBuilder() to construct.
+    private GetClubWelcomeWordsResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private GetClubWelcomeWordsResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final GetClubWelcomeWordsResponse defaultInstance;
+    public static GetClubWelcomeWordsResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public GetClubWelcomeWordsResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private GetClubWelcomeWordsResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              iErrorCode_ = input.readInt32();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              lClubID_ = input.readInt64();
+              break;
+            }
+            case 26: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000004;
+              words_ = bs;
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerClubService.internal_static_texaspoker_GetClubWelcomeWordsResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerClubService.internal_static_texaspoker_GetClubWelcomeWordsResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse.class, com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<GetClubWelcomeWordsResponse> PARSER =
+        new com.google.protobuf.AbstractParser<GetClubWelcomeWordsResponse>() {
+      public GetClubWelcomeWordsResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new GetClubWelcomeWordsResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetClubWelcomeWordsResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int IERRORCODE_FIELD_NUMBER = 1;
+    private int iErrorCode_;
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     * 0失败 1成功
+     * </pre>
+     */
+    public boolean hasIErrorCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     * 0失败 1成功
+     * </pre>
+     */
+    public int getIErrorCode() {
+      return iErrorCode_;
+    }
+
+    public static final int LCLUBID_FIELD_NUMBER = 2;
+    private long lClubID_;
+    /**
+     * <code>required int64 lClubID = 2;</code>
+     *
+     * <pre>
+     * 俱乐部id
+     * </pre>
+     */
+    public boolean hasLClubID() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int64 lClubID = 2;</code>
+     *
+     * <pre>
+     * 俱乐部id
+     * </pre>
+     */
+    public long getLClubID() {
+      return lClubID_;
+    }
+
+    public static final int WORDS_FIELD_NUMBER = 3;
+    private java.lang.Object words_;
+    /**
+     * <code>optional string words = 3;</code>
+     *
+     * <pre>
+     * 欢迎语
+     * </pre>
+     */
+    public boolean hasWords() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional string words = 3;</code>
+     *
+     * <pre>
+     * 欢迎语
+     * </pre>
+     */
+    public java.lang.String getWords() {
+      java.lang.Object ref = words_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          words_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string words = 3;</code>
+     *
+     * <pre>
+     * 欢迎语
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getWordsBytes() {
+      java.lang.Object ref = words_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        words_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private void initFields() {
+      iErrorCode_ = 0;
+      lClubID_ = 0L;
+      words_ = "";
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasIErrorCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLClubID()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, iErrorCode_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, lClubID_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(3, getWordsBytes());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, iErrorCode_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, lClubID_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, getWordsBytes());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.GetClubWelcomeWordsResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetClubWelcomeWordsResponse)
+        com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerClubService.internal_static_texaspoker_GetClubWelcomeWordsResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerClubService.internal_static_texaspoker_GetClubWelcomeWordsResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse.class, com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        iErrorCode_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lClubID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        words_ = "";
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerClubService.internal_static_texaspoker_GetClubWelcomeWordsResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse build() {
+        com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse result = new com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.iErrorCode_ = iErrorCode_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.lClubID_ = lClubID_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.words_ = words_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse.getDefaultInstance()) return this;
+        if (other.hasIErrorCode()) {
+          setIErrorCode(other.getIErrorCode());
+        }
+        if (other.hasLClubID()) {
+          setLClubID(other.getLClubID());
+        }
+        if (other.hasWords()) {
+          bitField0_ |= 0x00000004;
+          words_ = other.words_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasIErrorCode()) {
+          
+          return false;
+        }
+        if (!hasLClubID()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int iErrorCode_ ;
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       * 0失败 1成功
+       * </pre>
+       */
+      public boolean hasIErrorCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       * 0失败 1成功
+       * </pre>
+       */
+      public int getIErrorCode() {
+        return iErrorCode_;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       * 0失败 1成功
+       * </pre>
+       */
+      public Builder setIErrorCode(int value) {
+        bitField0_ |= 0x00000001;
+        iErrorCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       * 0失败 1成功
+       * </pre>
+       */
+      public Builder clearIErrorCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iErrorCode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private long lClubID_ ;
+      /**
+       * <code>required int64 lClubID = 2;</code>
+       *
+       * <pre>
+       * 俱乐部id
+       * </pre>
+       */
+      public boolean hasLClubID() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int64 lClubID = 2;</code>
+       *
+       * <pre>
+       * 俱乐部id
+       * </pre>
+       */
+      public long getLClubID() {
+        return lClubID_;
+      }
+      /**
+       * <code>required int64 lClubID = 2;</code>
+       *
+       * <pre>
+       * 俱乐部id
+       * </pre>
+       */
+      public Builder setLClubID(long value) {
+        bitField0_ |= 0x00000002;
+        lClubID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lClubID = 2;</code>
+       *
+       * <pre>
+       * 俱乐部id
+       * </pre>
+       */
+      public Builder clearLClubID() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lClubID_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object words_ = "";
+      /**
+       * <code>optional string words = 3;</code>
+       *
+       * <pre>
+       * 欢迎语
+       * </pre>
+       */
+      public boolean hasWords() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional string words = 3;</code>
+       *
+       * <pre>
+       * 欢迎语
+       * </pre>
+       */
+      public java.lang.String getWords() {
+        java.lang.Object ref = words_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            words_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string words = 3;</code>
+       *
+       * <pre>
+       * 欢迎语
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getWordsBytes() {
+        java.lang.Object ref = words_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          words_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string words = 3;</code>
+       *
+       * <pre>
+       * 欢迎语
+       * </pre>
+       */
+      public Builder setWords(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        words_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string words = 3;</code>
+       *
+       * <pre>
+       * 欢迎语
+       * </pre>
+       */
+      public Builder clearWords() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        words_ = getDefaultInstance().getWords();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string words = 3;</code>
+       *
+       * <pre>
+       * 欢迎语
+       * </pre>
+       */
+      public Builder setWordsBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        words_ = value;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetClubWelcomeWordsResponse)
+    }
+
+    static {
+      defaultInstance = new GetClubWelcomeWordsResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.GetClubWelcomeWordsResponse)
+  }
+
   /**
    * Protobuf service {@code texaspoker.ClubService}
    */
@@ -179523,6 +180696,14 @@ public final class TexasPokerClubService {
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerClubService.CheckClubCustomerInfoRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.CheckClubCustomerInfoResponse> done);
+
+      /**
+       * <code>rpc getClubWelcomeWords(.texaspoker.GetClubWelcomeWordsRequest) returns (.texaspoker.GetClubWelcomeWordsResponse);</code>
+       */
+      public abstract void getClubWelcomeWords(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse> done);
 
       /**
        * <code>rpc setCreditLeagueSettingV2(.texaspoker.SetCreditLeagueSettingV2Request) returns (.texaspoker.SetCreditLeagueSettingV2Response);</code>
@@ -180594,6 +181775,14 @@ public final class TexasPokerClubService {
         }
 
         @java.lang.Override
+        public  void getClubWelcomeWords(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse> done) {
+          impl.getClubWelcomeWords(controller, request, done);
+        }
+
+        @java.lang.Override
         public  void setCreditLeagueSettingV2(
             com.google.protobuf.RpcController controller,
             com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Request request,
@@ -180970,34 +182159,36 @@ public final class TexasPokerClubService {
             case 116:
               return impl.checkClubCustomerInfo(controller, (com.texaspoker.moment.TexasPokerClubService.CheckClubCustomerInfoRequest)request);
             case 117:
-              return impl.setCreditLeagueSettingV2(controller, (com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Request)request);
+              return impl.getClubWelcomeWords(controller, (com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest)request);
             case 118:
-              return impl.setCreditLeaguePotSettingV2(controller, (com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Request)request);
+              return impl.setCreditLeagueSettingV2(controller, (com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Request)request);
             case 119:
-              return impl.setCreditClubSettingV2(controller, (com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Request)request);
+              return impl.setCreditLeaguePotSettingV2(controller, (com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Request)request);
             case 120:
-              return impl.setCreditClubPotSettingV2(controller, (com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Request)request);
+              return impl.setCreditClubSettingV2(controller, (com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Request)request);
             case 121:
-              return impl.getClubInfoDebug(controller, (com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugRequest)request);
+              return impl.setCreditClubPotSettingV2(controller, (com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Request)request);
             case 122:
-              return impl.setClubInfoDebug(controller, (com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugRequest)request);
+              return impl.getClubInfoDebug(controller, (com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugRequest)request);
             case 123:
-              return impl.removeClubInfoMemoryDebug(controller, (com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugRequest)request);
+              return impl.setClubInfoDebug(controller, (com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugRequest)request);
             case 124:
-              return impl.removeLeagueInfoMemoryDebug(controller, (com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugRequest)request);
+              return impl.removeClubInfoMemoryDebug(controller, (com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugRequest)request);
             case 125:
-              return impl.removeCreditClubInfoMemoryDebug(controller, (com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugRequest)request);
+              return impl.removeLeagueInfoMemoryDebug(controller, (com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugRequest)request);
             case 126:
-              return impl.removeCreditLeagueInfoMemoryDebug(controller, (com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugRequest)request);
+              return impl.removeCreditClubInfoMemoryDebug(controller, (com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugRequest)request);
             case 127:
-              return impl.debugGetCreditLeagueInfo(controller, (com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoRequest)request);
+              return impl.removeCreditLeagueInfoMemoryDebug(controller, (com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugRequest)request);
             case 128:
-              return impl.systemUpdateUserCredit(controller, (com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditRequest)request);
+              return impl.debugGetCreditLeagueInfo(controller, (com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoRequest)request);
             case 129:
-              return impl.systemUpdateLeagueCredit(controller, (com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditRequest)request);
+              return impl.systemUpdateUserCredit(controller, (com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditRequest)request);
             case 130:
-              return impl.systemUpdateClubCredit(controller, (com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditRequest)request);
+              return impl.systemUpdateLeagueCredit(controller, (com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditRequest)request);
             case 131:
+              return impl.systemUpdateClubCredit(controller, (com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditRequest)request);
+            case 132:
               return impl.setDebugAction(controller, (com.texaspoker.moment.TexasPokerClubService.SetDebugActionRequest)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
@@ -181248,34 +182439,36 @@ public final class TexasPokerClubService {
             case 116:
               return com.texaspoker.moment.TexasPokerClubService.CheckClubCustomerInfoRequest.getDefaultInstance();
             case 117:
-              return com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Request.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest.getDefaultInstance();
             case 118:
-              return com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Request.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Request.getDefaultInstance();
             case 119:
-              return com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Request.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Request.getDefaultInstance();
             case 120:
-              return com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Request.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Request.getDefaultInstance();
             case 121:
-              return com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Request.getDefaultInstance();
             case 122:
-              return com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugRequest.getDefaultInstance();
             case 123:
-              return com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugRequest.getDefaultInstance();
             case 124:
-              return com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugRequest.getDefaultInstance();
             case 125:
-              return com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugRequest.getDefaultInstance();
             case 126:
-              return com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugRequest.getDefaultInstance();
             case 127:
-              return com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugRequest.getDefaultInstance();
             case 128:
-              return com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoRequest.getDefaultInstance();
             case 129:
-              return com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditRequest.getDefaultInstance();
             case 130:
-              return com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditRequest.getDefaultInstance();
             case 131:
+              return com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditRequest.getDefaultInstance();
+            case 132:
               return com.texaspoker.moment.TexasPokerClubService.SetDebugActionRequest.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
@@ -181526,34 +182719,36 @@ public final class TexasPokerClubService {
             case 116:
               return com.texaspoker.moment.TexasPokerClubService.CheckClubCustomerInfoResponse.getDefaultInstance();
             case 117:
-              return com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Response.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse.getDefaultInstance();
             case 118:
-              return com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Response.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Response.getDefaultInstance();
             case 119:
-              return com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Response.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Response.getDefaultInstance();
             case 120:
-              return com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Response.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Response.getDefaultInstance();
             case 121:
-              return com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Response.getDefaultInstance();
             case 122:
-              return com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugResponse.getDefaultInstance();
             case 123:
-              return com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugResponse.getDefaultInstance();
             case 124:
-              return com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugResponse.getDefaultInstance();
             case 125:
-              return com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugResponse.getDefaultInstance();
             case 126:
-              return com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugResponse.getDefaultInstance();
             case 127:
-              return com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugResponse.getDefaultInstance();
             case 128:
-              return com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoResponse.getDefaultInstance();
             case 129:
-              return com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditResponse.getDefaultInstance();
             case 130:
-              return com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditResponse.getDefaultInstance();
             case 131:
+              return com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditResponse.getDefaultInstance();
+            case 132:
               return com.texaspoker.moment.TexasPokerClubService.SetDebugActionResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
@@ -182536,6 +183731,14 @@ public final class TexasPokerClubService {
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.CheckClubCustomerInfoResponse> done);
 
     /**
+     * <code>rpc getClubWelcomeWords(.texaspoker.GetClubWelcomeWordsRequest) returns (.texaspoker.GetClubWelcomeWordsResponse);</code>
+     */
+    public abstract void getClubWelcomeWords(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse> done);
+
+    /**
      * <code>rpc setCreditLeagueSettingV2(.texaspoker.SetCreditLeagueSettingV2Request) returns (.texaspoker.SetCreditLeagueSettingV2Response);</code>
      *
      * <pre>
@@ -183271,76 +184474,81 @@ public final class TexasPokerClubService {
               done));
           return;
         case 117:
+          this.getClubWelcomeWords(controller, (com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse>specializeCallback(
+              done));
+          return;
+        case 118:
           this.setCreditLeagueSettingV2(controller, (com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Request)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Response>specializeCallback(
               done));
           return;
-        case 118:
+        case 119:
           this.setCreditLeaguePotSettingV2(controller, (com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Request)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Response>specializeCallback(
               done));
           return;
-        case 119:
+        case 120:
           this.setCreditClubSettingV2(controller, (com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Request)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Response>specializeCallback(
               done));
           return;
-        case 120:
+        case 121:
           this.setCreditClubPotSettingV2(controller, (com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Request)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Response>specializeCallback(
               done));
           return;
-        case 121:
+        case 122:
           this.getClubInfoDebug(controller, (com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugResponse>specializeCallback(
               done));
           return;
-        case 122:
+        case 123:
           this.setClubInfoDebug(controller, (com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugResponse>specializeCallback(
               done));
           return;
-        case 123:
+        case 124:
           this.removeClubInfoMemoryDebug(controller, (com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugResponse>specializeCallback(
               done));
           return;
-        case 124:
+        case 125:
           this.removeLeagueInfoMemoryDebug(controller, (com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugResponse>specializeCallback(
               done));
           return;
-        case 125:
+        case 126:
           this.removeCreditClubInfoMemoryDebug(controller, (com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugResponse>specializeCallback(
               done));
           return;
-        case 126:
+        case 127:
           this.removeCreditLeagueInfoMemoryDebug(controller, (com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugResponse>specializeCallback(
               done));
           return;
-        case 127:
+        case 128:
           this.debugGetCreditLeagueInfo(controller, (com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoResponse>specializeCallback(
               done));
           return;
-        case 128:
+        case 129:
           this.systemUpdateUserCredit(controller, (com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditResponse>specializeCallback(
               done));
           return;
-        case 129:
+        case 130:
           this.systemUpdateLeagueCredit(controller, (com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditResponse>specializeCallback(
               done));
           return;
-        case 130:
+        case 131:
           this.systemUpdateClubCredit(controller, (com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditResponse>specializeCallback(
               done));
           return;
-        case 131:
+        case 132:
           this.setDebugAction(controller, (com.texaspoker.moment.TexasPokerClubService.SetDebugActionRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerClubService.SetDebugActionResponse>specializeCallback(
               done));
@@ -183594,34 +184802,36 @@ public final class TexasPokerClubService {
         case 116:
           return com.texaspoker.moment.TexasPokerClubService.CheckClubCustomerInfoRequest.getDefaultInstance();
         case 117:
-          return com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Request.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest.getDefaultInstance();
         case 118:
-          return com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Request.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Request.getDefaultInstance();
         case 119:
-          return com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Request.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Request.getDefaultInstance();
         case 120:
-          return com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Request.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Request.getDefaultInstance();
         case 121:
-          return com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Request.getDefaultInstance();
         case 122:
-          return com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugRequest.getDefaultInstance();
         case 123:
-          return com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugRequest.getDefaultInstance();
         case 124:
-          return com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugRequest.getDefaultInstance();
         case 125:
-          return com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugRequest.getDefaultInstance();
         case 126:
-          return com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugRequest.getDefaultInstance();
         case 127:
-          return com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugRequest.getDefaultInstance();
         case 128:
-          return com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoRequest.getDefaultInstance();
         case 129:
-          return com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditRequest.getDefaultInstance();
         case 130:
-          return com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditRequest.getDefaultInstance();
         case 131:
+          return com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditRequest.getDefaultInstance();
+        case 132:
           return com.texaspoker.moment.TexasPokerClubService.SetDebugActionRequest.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
@@ -183872,34 +185082,36 @@ public final class TexasPokerClubService {
         case 116:
           return com.texaspoker.moment.TexasPokerClubService.CheckClubCustomerInfoResponse.getDefaultInstance();
         case 117:
-          return com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Response.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse.getDefaultInstance();
         case 118:
-          return com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Response.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Response.getDefaultInstance();
         case 119:
-          return com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Response.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Response.getDefaultInstance();
         case 120:
-          return com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Response.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Response.getDefaultInstance();
         case 121:
-          return com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Response.getDefaultInstance();
         case 122:
-          return com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugResponse.getDefaultInstance();
         case 123:
-          return com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugResponse.getDefaultInstance();
         case 124:
-          return com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugResponse.getDefaultInstance();
         case 125:
-          return com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugResponse.getDefaultInstance();
         case 126:
-          return com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugResponse.getDefaultInstance();
         case 127:
-          return com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugResponse.getDefaultInstance();
         case 128:
-          return com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoResponse.getDefaultInstance();
         case 129:
-          return com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditResponse.getDefaultInstance();
         case 130:
-          return com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditResponse.getDefaultInstance();
         case 131:
+          return com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditResponse.getDefaultInstance();
+        case 132:
           return com.texaspoker.moment.TexasPokerClubService.SetDebugActionResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
@@ -185677,12 +186889,27 @@ public final class TexasPokerClubService {
             com.texaspoker.moment.TexasPokerClubService.CheckClubCustomerInfoResponse.getDefaultInstance()));
       }
 
+      public  void getClubWelcomeWords(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(117),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse.class,
+            com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse.getDefaultInstance()));
+      }
+
       public  void setCreditLeagueSettingV2(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Request request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Response> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(117),
+          getDescriptor().getMethods().get(118),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Response.getDefaultInstance(),
@@ -185697,7 +186924,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Request request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Response> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(118),
+          getDescriptor().getMethods().get(119),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Response.getDefaultInstance(),
@@ -185712,7 +186939,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Request request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Response> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(119),
+          getDescriptor().getMethods().get(120),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Response.getDefaultInstance(),
@@ -185727,7 +186954,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Request request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Response> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(120),
+          getDescriptor().getMethods().get(121),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Response.getDefaultInstance(),
@@ -185742,7 +186969,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(121),
+          getDescriptor().getMethods().get(122),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugResponse.getDefaultInstance(),
@@ -185757,7 +186984,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(122),
+          getDescriptor().getMethods().get(123),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugResponse.getDefaultInstance(),
@@ -185772,7 +186999,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(123),
+          getDescriptor().getMethods().get(124),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugResponse.getDefaultInstance(),
@@ -185787,7 +187014,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(124),
+          getDescriptor().getMethods().get(125),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugResponse.getDefaultInstance(),
@@ -185802,7 +187029,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(125),
+          getDescriptor().getMethods().get(126),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugResponse.getDefaultInstance(),
@@ -185817,7 +187044,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(126),
+          getDescriptor().getMethods().get(127),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugResponse.getDefaultInstance(),
@@ -185832,7 +187059,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(127),
+          getDescriptor().getMethods().get(128),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoResponse.getDefaultInstance(),
@@ -185847,7 +187074,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(128),
+          getDescriptor().getMethods().get(129),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditResponse.getDefaultInstance(),
@@ -185862,7 +187089,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(129),
+          getDescriptor().getMethods().get(130),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditResponse.getDefaultInstance(),
@@ -185877,7 +187104,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(130),
+          getDescriptor().getMethods().get(131),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditResponse.getDefaultInstance(),
@@ -185892,7 +187119,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SetDebugActionRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerClubService.SetDebugActionResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(131),
+          getDescriptor().getMethods().get(132),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SetDebugActionResponse.getDefaultInstance(),
@@ -186492,6 +187719,11 @@ public final class TexasPokerClubService {
       public com.texaspoker.moment.TexasPokerClubService.CheckClubCustomerInfoResponse checkClubCustomerInfo(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerClubService.CheckClubCustomerInfoRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse getClubWelcomeWords(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest request)
           throws com.google.protobuf.ServiceException;
 
       public com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Response setCreditLeagueSettingV2(
@@ -187981,12 +189213,24 @@ public final class TexasPokerClubService {
       }
 
 
+      public com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse getClubWelcomeWords(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(117),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerClubService.GetClubWelcomeWordsResponse.getDefaultInstance());
+      }
+
+
       public com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Response setCreditLeagueSettingV2(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Request request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Response) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(117),
+          getDescriptor().getMethods().get(118),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SetCreditLeagueSettingV2Response.getDefaultInstance());
@@ -187998,7 +189242,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Request request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Response) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(118),
+          getDescriptor().getMethods().get(119),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SetCreditLeaguePotSettingV2Response.getDefaultInstance());
@@ -188010,7 +189254,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Request request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Response) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(119),
+          getDescriptor().getMethods().get(120),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SetCreditClubSettingV2Response.getDefaultInstance());
@@ -188022,7 +189266,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Request request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Response) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(120),
+          getDescriptor().getMethods().get(121),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SetCreditClubPotSettingV2Response.getDefaultInstance());
@@ -188034,7 +189278,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(121),
+          getDescriptor().getMethods().get(122),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.GetClubInfoDebugResponse.getDefaultInstance());
@@ -188046,7 +189290,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(122),
+          getDescriptor().getMethods().get(123),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SetClubInfoDebugResponse.getDefaultInstance());
@@ -188058,7 +189302,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(123),
+          getDescriptor().getMethods().get(124),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.RemoveClubInfoMemoryDebugResponse.getDefaultInstance());
@@ -188070,7 +189314,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(124),
+          getDescriptor().getMethods().get(125),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.RemoveLeagueInfoMemoryDebugResponse.getDefaultInstance());
@@ -188082,7 +189326,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(125),
+          getDescriptor().getMethods().get(126),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.RemoveCreditClubInfoMemoryDebugResponse.getDefaultInstance());
@@ -188094,7 +189338,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(126),
+          getDescriptor().getMethods().get(127),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.RemoveCreditLeagueInfoMemoryDebugResponse.getDefaultInstance());
@@ -188106,7 +189350,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(127),
+          getDescriptor().getMethods().get(128),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.DebugGetCreditLeagueInfoResponse.getDefaultInstance());
@@ -188118,7 +189362,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(128),
+          getDescriptor().getMethods().get(129),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SystemUpdateUserCreditResponse.getDefaultInstance());
@@ -188130,7 +189374,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(129),
+          getDescriptor().getMethods().get(130),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SystemUpdateLeagueCreditResponse.getDefaultInstance());
@@ -188142,7 +189386,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(130),
+          getDescriptor().getMethods().get(131),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SystemUpdateClubCreditResponse.getDefaultInstance());
@@ -188154,7 +189398,7 @@ public final class TexasPokerClubService {
           com.texaspoker.moment.TexasPokerClubService.SetDebugActionRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerClubService.SetDebugActionResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(131),
+          getDescriptor().getMethods().get(132),
           controller,
           request,
           com.texaspoker.moment.TexasPokerClubService.SetDebugActionResponse.getDefaultInstance());
@@ -189495,6 +190739,16 @@ public final class TexasPokerClubService {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_CheckClubCustomerInfoResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_GetClubWelcomeWordsRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_GetClubWelcomeWordsRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_GetClubWelcomeWordsResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_GetClubWelcomeWordsResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -190134,339 +191388,345 @@ public final class TexasPokerClubService {
       "\022\022\n\niErrorCode\030\001 \002(\005\",\n\034CheckClubCustome" +
       "rInfoRequest\022\014\n\004uuid\030\001 \002(\003\"D\n\035CheckClubC" +
       "ustomerInfoResponse\022\022\n\niErrorCode\030\001 \002(\005\022",
-      "\017\n\007lClubID\030\002 \001(\0032\247g\n\013ClubService\022N\n\013getC" +
-      "lubInfo\022\036.texaspoker.GetClubInfoRequest\032" +
-      "\037.texaspoker.GetClubInfoResponse\022Z\n\017getC" +
-      "lubBaseInfo\022\".texaspoker.GetClubBaseInfo" +
-      "Request\032#.texaspoker.GetClubBaseInfoResp" +
-      "onse\022H\n\016removeClubInfo\022\032.texaspoker.Club" +
-      "InfoClubID\032\032.texaspoker.ClubInfoClubID\022N" +
-      "\n\013addClubFund\022\036.texaspoker.AddClubFundRe" +
-      "quest\032\037.texaspoker.AddClubFundResponse\022Q" +
-      "\n\014addClubScore\022\037.texaspoker.AddClubScore",
-      "Request\032 .texaspoker.AddClubScoreRespons" +
-      "e\022T\n\raddClubMember\022 .texaspoker.AddClubM" +
-      "emberRequest\032!.texaspoker.AddClubMemberR" +
-      "esponse\022]\n\020deleteClubMember\022#.texaspoker" +
-      ".DeleteClubMemberRequest\032$.texaspoker.De" +
-      "leteClubMemberResponse\022Z\n\017setClubBaseInf" +
-      "o\022\".texaspoker.SetClubBaseInfoRequest\032#." +
-      "texaspoker.SetClubBaseInfoResponse\022]\n\020Se" +
-      "tClubUserLevel\022#.texaspoker.SetClubUserL" +
-      "evelRequest\032$.texaspoker.SetClubUserLeve",
-      "lResponse\022W\n\016uploadClubIcon\022!.texaspoker" +
-      ".UploadClubIconRequest\032\".texaspoker.Uplo" +
-      "adClubIconResponse\022Z\n\017uploadClubCover\022\"." +
-      "texaspoker.UploadClubCoverRequest\032#.texa" +
-      "spoker.UploadClubCoverResponse\022Z\n\017delete" +
-      "ClubCover\022\".texaspoker.DeleteClubCoverRe" +
-      "quest\032#.texaspoker.DeleteClubCoverRespon" +
-      "se\022K\n\naddClubMax\022\035.texaspoker.AddClubMax" +
-      "Request\032\036.texaspoker.AddClubMaxResponse\022" +
-      "W\n\016setClubSetting\022!.texaspoker.SetClubSe",
-      "ttingRequest\032\".texaspoker.SetClubSetting" +
-      "Response\022W\n\016getClubSetting\022!.texaspoker." +
-      "GetClubSettingRequest\032\".texaspoker.GetCl" +
-      "ubSettingResponse\022K\n\020addClubGameRooms\022\033." +
-      "texaspoker.ClubGameRequest\032\032.texaspoker." +
-      "ClubInfoClubID\022]\n\020getClubGameRooms\022#.tex" +
-      "aspoker.GetClubGameRoomsRequest\032$.texasp" +
-      "oker.GetClubGameRoomsResponse\022N\n\023removeC" +
-      "lubGameRooms\022\033.texaspoker.ClubGameReques" +
-      "t\032\032.texaspoker.ClubInfoClubID\022`\n\021addClub",
-      "Invitation\022$.texaspoker.AddClubInvitatio" +
-      "nRequest\032%.texaspoker.AddClubInvitationR" +
-      "esponse\022i\n\024removeClubInvitation\022\'.texasp" +
-      "oker.RemoveClubInvitationRequest\032(.texas" +
-      "poker.RemoveClubInvitationResponse\022`\n\021ge" +
-      "tClubInvitation\022$.texaspoker.GetClubInvi" +
-      "tationRequest\032%.texaspoker.GetClubInvita" +
-      "tionResponse\022]\n\020clubInviteAction\022#.texas" +
-      "poker.ClubInviteActionRequest\032$.texaspok" +
-      "er.ClubInviteActionResponse\022o\n\026setClubMe",
-      "mberLoginTime\022).texaspoker.SetClubMember" +
-      "LoginTimeRequest\032*.texaspoker.SetClubMem" +
-      "berLoginTimeResponse\022f\n\023getClubManagerUu" +
-      "ids\022&.texaspoker.GetClubManagerUuidsRequ" +
-      "est\032\'.texaspoker.GetClubManagerUuidsResp" +
-      "onse\022c\n\022getClubCreatorUuid\022%.texaspoker." +
-      "GetClubCreatorUuidRequest\032&.texaspoker.G" +
-      "etClubCreatorUuidResponse\022N\n\013checkInClub" +
-      "\022\036.texaspoker.CheckInClubRequest\032\037.texas" +
-      "poker.CheckInClubResponse\022\\\n\017getClubidBy",
-      "Uuid\022#.texaspoker.GetClubIdsByUuidReques" +
-      "t\032$.texaspoker.GetClubIdsByUuidResponse\022" +
-      "c\n\022getClubUserByLevel\022%.texaspoker.GetCl" +
-      "ubUserByLevelRequest\032&.texaspoker.GetClu" +
-      "bUserByLevelResponse\022W\n\016updateClubUser\022!" +
-      ".texaspoker.UpdateClubUserRequest\032\".texa" +
-      "spoker.UpdateClubUserResponse\022K\n\naddNewC" +
-      "lub\022\035.texaspoker.AddNewClubRequest\032\036.tex" +
-      "aspoker.AddNewClubResponse\022c\n\022checkClubU" +
-      "serLevel\022%.texaspoker.CheckClubUserLevel",
-      "Request\032&.texaspoker.CheckClubUserLevelR" +
-      "esponse\022x\n\031checkFullByClubidAndLevel\022,.t" +
-      "exaspoker.CheckFullByClubidAndLevelReque" +
-      "st\032-.texaspoker.CheckFullByClubidAndLeve" +
-      "lResponse\022N\n\013setClubName\022\036.texaspoker.Se" +
-      "tClubNameRequest\032\037.texaspoker.SetClubNam" +
-      "eResponse\022N\n\013setClubDesc\022\036.texaspoker.Se" +
-      "tClubDescRequest\032\037.texaspoker.SetClubDes" +
-      "cResponse\022Z\n\017setClubLocation\022\".texaspoke" +
-      "r.SetClubLocationRequest\032#.texaspoker.Se",
-      "tClubLocationResponse\022T\n\rsetClubIsOpen\022 " +
-      ".texaspoker.SetClubIsOpenRequest\032!.texas" +
-      "poker.SetClubIsOpenResponse\022i\n\024updateClu" +
-      "bExperience\022\'.texaspoker.UpdateClubExper" +
-      "ienceRequest\032(.texaspoker.UpdateClubExpe" +
-      "rienceResponse\022Z\n\017updateClubLevel\022\".texa" +
-      "spoker.UpdateClubLevelRequest\032#.texaspok" +
-      "er.UpdateClubLevelResponse\022l\n\025updateClub" +
-      "MemberLimit\022(.texaspoker.UpdateClubMembe" +
-      "rLimitRequest\032).texaspoker.UpdateClubMem",
-      "berLimitResponse\022c\n\022updateClubBuyLevel\022%" +
-      ".texaspoker.UpdateClubBuyLevelRequest\032&." +
-      "texaspoker.UpdateClubBuyLevelResponse\022~\n" +
-      "\033UpdateClubLevelOnlyInMemory\022..texaspoke" +
-      "r.UpdateClubLevelOnlyInMemoryRequest\032/.t" +
-      "exaspoker.UpdateClubLevelOnlyInMemoryRes" +
-      "ponse\022]\n\020updateClubStatus\022#.texaspoker.U" +
-      "pdateClubStatusRequest\032$.texaspoker.Upda" +
-      "teClubStatusResponse\022W\n\016addClubDiamond\022!" +
-      ".texaspoker.AddClubDiamondRequest\032\".texa",
-      "spoker.AddClubDiamondResponse\022T\n\rsetLeag" +
-      "ueInfo\022 .texaspoker.SetLeagueInfoRequest" +
-      "\032!.texaspoker.SetLeagueInfoResponse\022T\n\rg" +
-      "etLeagueInfo\022 .texaspoker.GetLeagueInfoR" +
-      "equest\032!.texaspoker.GetLeagueInfoRespons" +
-      "e\022Z\n\017addLeagueMember\022\".texaspoker.AddLea" +
-      "gueMemberRequest\032#.texaspoker.AddLeagueM" +
-      "emberResponse\022c\n\022deleteLeagueMember\022%.te" +
-      "xaspoker.DeleteLeagueMemberRequest\032&.tex" +
-      "aspoker.DeleteLeagueMemberResponse\022`\n\021se",
-      "tLeagueBaseInfo\022$.texaspoker.SetLeagueBa" +
-      "seInfoRequest\032%.texaspoker.SetLeagueBase" +
-      "InfoResponse\022`\n\021getLeagueBaseInfo\022$.texa" +
-      "spoker.GetLeagueBaseInfoRequest\032%.texasp" +
-      "oker.GetLeagueBaseInfoResponse\022Q\n\014addLea" +
-      "gueMax\022\037.texaspoker.AddLeagueMaxRequest\032" +
-      " .texaspoker.AddLeagueMaxResponse\022]\n\020set" +
-      "LeagueSetting\022#.texaspoker.SetLeagueSett" +
-      "ingRequest\032$.texaspoker.SetLeagueSetting" +
-      "Response\022c\n\022leagueInviteAction\022%.texaspo",
-      "ker.LeagueInviteActionRequest\032&.texaspok" +
-      "er.LeagueInviteActionResponse\022]\n\020removeL" +
-      "eagueInfo\022#.texaspoker.RemoveLeagueInfoR" +
-      "equest\032$.texaspoker.RemoveLeagueInfoResp" +
-      "onse\022o\n\026checkLeagueClubManager\022).texaspo" +
-      "ker.CheckLeagueClubManagerRequest\032*.texa" +
-      "spoker.CheckLeagueClubManagerResponse\022i\n" +
-      "\024syncClubInfoToLeague\022\'.texaspoker.SyncC" +
-      "lubInfoToLeagueRequest\032(.texaspoker.Sync" +
-      "ClubInfoToLeagueResponse\022l\n\025checkLeagueU",
-      "serMember\022(.texaspoker.CheckLeagueUserMe" +
-      "mberRequest\032).texaspoker.CheckLeagueUser" +
-      "MemberResponse\022u\n\030getManageClubIdsInleag" +
-      "ue\022+.texaspoker.GetManageClubIdsInleague" +
-      "Request\032,.texaspoker.GetManageClubIdsInl" +
-      "eagueResponse\022c\n\022updateLeagueStatus\022%.te" +
-      "xaspoker.UpdateLeagueStatusRequest\032&.tex" +
-      "aspoker.UpdateLeagueStatusResponse\022i\n\024ch" +
-      "eckLeagueGameLimit\022\'.texaspoker.CheckLea" +
-      "gueGameLimitRequest\032(.texaspoker.CheckLe",
-      "agueGameLimitResponse\022c\n\022setLeagueGameLi" +
-      "mit\022%.texaspoker.SetLeagueGameLimitReque" +
-      "st\032&.texaspoker.SetLeagueGameLimitRespon" +
-      "se\022l\n\025getLeagueClubManagers\022(.texaspoker" +
-      ".GetLeagueClubManagersRequest\032).texaspok" +
-      "er.GetLeagueClubManagersResponse\022o\n\026upda" +
-      "teUserCreditInGame\022).texaspoker.UpdateUs" +
-      "erCreditInGameRequest\032*.texaspoker.Updat" +
-      "eUserCreditInGameResponse\022Q\n\014updateCredi" +
-      "t\022\037.texaspoker.UpdateCreditRequest\032 .tex",
-      "aspoker.UpdateCreditResponse\022W\n\016lockUser" +
-      "Credit\022!.texaspoker.LockUserCreditReques" +
-      "t\032\".texaspoker.LockUserCreditResponse\022]\n" +
-      "\020unLockUserCredit\022#.texaspoker.UnLockUse" +
-      "rCreditRequest\032$.texaspoker.UnLockUserCr" +
-      "editResponse\022K\n\ndrawCredit\022\035.texaspoker." +
-      "DrawCreditRequest\032\036.texaspoker.DrawCredi" +
-      "tResponse\022l\n\025getClubUserCreditInfo\022(.tex" +
-      "aspoker.GetClubUserCreditInfoRequest\032).t" +
-      "exaspoker.GetClubUserCreditInfoResponse\022",
-      "f\n\023checkClubUserCredit\022&.texaspoker.Chec" +
-      "kClubUserCreditRequest\032\'.texaspoker.Chec" +
-      "kClubUserCreditResponse\022c\n\022isCreditClubF" +
-      "rozen\022%.texaspoker.IsCreditClubFrozenReq" +
-      "uest\032&.texaspoker.IsCreditClubFrozenResp" +
-      "onse\022o\n\026isLimitCreditClubBuyIn\022).texaspo" +
-      "ker.IsLimitCreditClubBuyInRequest\032*.texa" +
-      "spoker.IsLimitCreditClubBuyInResponse\022o\n" +
-      "\026updateCreditClubFrozen\022).texaspoker.Upd" +
-      "ateCreditClubFrozenRequest\032*.texaspoker.",
-      "UpdateCreditClubFrozenResponse\022N\n\013crbDis" +
-      "patch\022\036.texaspoker.CrbDispatchRequest\032\037." +
-      "texaspoker.CrbDispatchResponse\022`\n\021insura" +
-      "nceDispatch\022$.texaspoker.InsuranceDispat" +
-      "chRequest\032%.texaspoker.InsuranceDispatch" +
-      "Response\022`\n\021setLeagueDispatch\022$.texaspok" +
-      "er.SetLeagueDispatchRequest\032%.texaspoker" +
-      ".SetLeagueDispatchResponse\022Z\n\017setClubDra" +
-      "wRate\022\".texaspoker.SetClubDrawRateReques" +
-      "t\032#.texaspoker.SetClubDrawRateResponse\022`",
-      "\n\021setLeagueInsHands\022$.texaspoker.SetLeag" +
-      "ueInsHandsRequest\032%.texaspoker.SetLeague" +
-      "InsHandsResponse\022]\n\020setCrbProportion\022#.t" +
-      "exaspoker.SetCrbProportionRequest\032$.texa" +
-      "spoker.SetCrbProportionResponse\022`\n\021setBu" +
-      "yInThreshold\022$.texaspoker.SetBuyInThresh" +
-      "oldRequest\032%.texaspoker.SetBuyInThreshol" +
-      "dResponse\022]\n\020setLoseThreshold\022#.texaspok" +
-      "er.SetLoseThresholdRequest\032$.texaspoker." +
-      "SetLoseThresholdResponse\022y\n\036upddateCredi",
-      "tClubFrozenRequest\022*.texaspoker.UpddateC" +
-      "reditClubFrozenRequest\032+.texaspoker.Updd" +
-      "ateCreditClubFrozenResponse\022`\n\021getCredit" +
-      "ClubData\022$.texaspoker.GetCreditClubDataR" +
-      "equest\032%.texaspoker.GetCreditClubDataRes" +
-      "ponse\022`\n\021setLeagueIsCredit\022$.texaspoker." +
-      "SetLeagueIsCreditRequest\032%.texaspoker.Se" +
-      "tLeagueIsCreditResponse\022o\n\026setInsuranceP" +
-      "roportion\022).texaspoker.SetInsurancePropo" +
-      "rtionRequest\032*.texaspoker.SetInsurancePr",
-      "oportionResponse\022W\n\016overCreditRoom\022!.tex" +
-      "aspoker.OverCreditRoomRequest\032\".texaspok" +
-      "er.OverCreditRoomResponse\022Q\n\014setAgentUse" +
-      "r\022\037.texaspoker.setAgentUserRequest\032 .tex" +
-      "aspoker.setAgentUserResponse\022W\n\016setUpAge" +
-      "ntUser\022!.texaspoker.setUpAgentUserReques" +
-      "t\032\".texaspoker.setUpAgentUserResponse\022Z\n" +
-      "\017deleteAgentUser\022\".texaspoker.deleteAgen" +
-      "tUserRequest\032#.texaspoker.deleteAgentUse" +
-      "rResponse\022f\n\023getCreditLeagueInfo\022&.texas",
-      "poker.getCreditLeagueInfoRequest\032\'.texas" +
-      "poker.getCreditLeagueInfoResponse\022T\n\rset" +
-      "AgentRatio\022 .texaspoker.SetAgentRatioReq" +
-      "uest\032!.texaspoker.SetAgentRatioResponse\022" +
-      "l\n\025setCreditLeagueCharge\022(.texaspoker.Se" +
+      "\017\n\007lClubID\030\002 \001(\003\"-\n\032GetClubWelcomeWordsR" +
+      "equest\022\017\n\007lClubID\030\001 \002(\003\"Q\n\033GetClubWelcom" +
+      "eWordsResponse\022\022\n\niErrorCode\030\001 \002(\005\022\017\n\007lC" +
+      "lubID\030\002 \002(\003\022\r\n\005words\030\003 \001(\t2\217h\n\013ClubServi" +
+      "ce\022N\n\013getClubInfo\022\036.texaspoker.GetClubIn" +
+      "foRequest\032\037.texaspoker.GetClubInfoRespon" +
+      "se\022Z\n\017getClubBaseInfo\022\".texaspoker.GetCl" +
+      "ubBaseInfoRequest\032#.texaspoker.GetClubBa" +
+      "seInfoResponse\022H\n\016removeClubInfo\022\032.texas" +
+      "poker.ClubInfoClubID\032\032.texaspoker.ClubIn",
+      "foClubID\022N\n\013addClubFund\022\036.texaspoker.Add" +
+      "ClubFundRequest\032\037.texaspoker.AddClubFund" +
+      "Response\022Q\n\014addClubScore\022\037.texaspoker.Ad" +
+      "dClubScoreRequest\032 .texaspoker.AddClubSc" +
+      "oreResponse\022T\n\raddClubMember\022 .texaspoke" +
+      "r.AddClubMemberRequest\032!.texaspoker.AddC" +
+      "lubMemberResponse\022]\n\020deleteClubMember\022#." +
+      "texaspoker.DeleteClubMemberRequest\032$.tex" +
+      "aspoker.DeleteClubMemberResponse\022Z\n\017setC" +
+      "lubBaseInfo\022\".texaspoker.SetClubBaseInfo",
+      "Request\032#.texaspoker.SetClubBaseInfoResp" +
+      "onse\022]\n\020SetClubUserLevel\022#.texaspoker.Se" +
+      "tClubUserLevelRequest\032$.texaspoker.SetCl" +
+      "ubUserLevelResponse\022W\n\016uploadClubIcon\022!." +
+      "texaspoker.UploadClubIconRequest\032\".texas" +
+      "poker.UploadClubIconResponse\022Z\n\017uploadCl" +
+      "ubCover\022\".texaspoker.UploadClubCoverRequ" +
+      "est\032#.texaspoker.UploadClubCoverResponse" +
+      "\022Z\n\017deleteClubCover\022\".texaspoker.DeleteC" +
+      "lubCoverRequest\032#.texaspoker.DeleteClubC",
+      "overResponse\022K\n\naddClubMax\022\035.texaspoker." +
+      "AddClubMaxRequest\032\036.texaspoker.AddClubMa" +
+      "xResponse\022W\n\016setClubSetting\022!.texaspoker" +
+      ".SetClubSettingRequest\032\".texaspoker.SetC" +
+      "lubSettingResponse\022W\n\016getClubSetting\022!.t" +
+      "exaspoker.GetClubSettingRequest\032\".texasp" +
+      "oker.GetClubSettingResponse\022K\n\020addClubGa" +
+      "meRooms\022\033.texaspoker.ClubGameRequest\032\032.t" +
+      "exaspoker.ClubInfoClubID\022]\n\020getClubGameR" +
+      "ooms\022#.texaspoker.GetClubGameRoomsReques",
+      "t\032$.texaspoker.GetClubGameRoomsResponse\022" +
+      "N\n\023removeClubGameRooms\022\033.texaspoker.Club" +
+      "GameRequest\032\032.texaspoker.ClubInfoClubID\022" +
+      "`\n\021addClubInvitation\022$.texaspoker.AddClu" +
+      "bInvitationRequest\032%.texaspoker.AddClubI" +
+      "nvitationResponse\022i\n\024removeClubInvitatio" +
+      "n\022\'.texaspoker.RemoveClubInvitationReque" +
+      "st\032(.texaspoker.RemoveClubInvitationResp" +
+      "onse\022`\n\021getClubInvitation\022$.texaspoker.G" +
+      "etClubInvitationRequest\032%.texaspoker.Get",
+      "ClubInvitationResponse\022]\n\020clubInviteActi" +
+      "on\022#.texaspoker.ClubInviteActionRequest\032" +
+      "$.texaspoker.ClubInviteActionResponse\022o\n" +
+      "\026setClubMemberLoginTime\022).texaspoker.Set" +
+      "ClubMemberLoginTimeRequest\032*.texaspoker." +
+      "SetClubMemberLoginTimeResponse\022f\n\023getClu" +
+      "bManagerUuids\022&.texaspoker.GetClubManage" +
+      "rUuidsRequest\032\'.texaspoker.GetClubManage" +
+      "rUuidsResponse\022c\n\022getClubCreatorUuid\022%.t" +
+      "exaspoker.GetClubCreatorUuidRequest\032&.te",
+      "xaspoker.GetClubCreatorUuidResponse\022N\n\013c" +
+      "heckInClub\022\036.texaspoker.CheckInClubReque" +
+      "st\032\037.texaspoker.CheckInClubResponse\022\\\n\017g" +
+      "etClubidByUuid\022#.texaspoker.GetClubIdsBy" +
+      "UuidRequest\032$.texaspoker.GetClubIdsByUui" +
+      "dResponse\022c\n\022getClubUserByLevel\022%.texasp" +
+      "oker.GetClubUserByLevelRequest\032&.texaspo" +
+      "ker.GetClubUserByLevelResponse\022W\n\016update" +
+      "ClubUser\022!.texaspoker.UpdateClubUserRequ" +
+      "est\032\".texaspoker.UpdateClubUserResponse\022",
+      "K\n\naddNewClub\022\035.texaspoker.AddNewClubReq" +
+      "uest\032\036.texaspoker.AddNewClubResponse\022c\n\022" +
+      "checkClubUserLevel\022%.texaspoker.CheckClu" +
+      "bUserLevelRequest\032&.texaspoker.CheckClub" +
+      "UserLevelResponse\022x\n\031checkFullByClubidAn" +
+      "dLevel\022,.texaspoker.CheckFullByClubidAnd" +
+      "LevelRequest\032-.texaspoker.CheckFullByClu" +
+      "bidAndLevelResponse\022N\n\013setClubName\022\036.tex" +
+      "aspoker.SetClubNameRequest\032\037.texaspoker." +
+      "SetClubNameResponse\022N\n\013setClubDesc\022\036.tex",
+      "aspoker.SetClubDescRequest\032\037.texaspoker." +
+      "SetClubDescResponse\022Z\n\017setClubLocation\022\"" +
+      ".texaspoker.SetClubLocationRequest\032#.tex" +
+      "aspoker.SetClubLocationResponse\022T\n\rsetCl" +
+      "ubIsOpen\022 .texaspoker.SetClubIsOpenReque" +
+      "st\032!.texaspoker.SetClubIsOpenResponse\022i\n" +
+      "\024updateClubExperience\022\'.texaspoker.Updat" +
+      "eClubExperienceRequest\032(.texaspoker.Upda" +
+      "teClubExperienceResponse\022Z\n\017updateClubLe" +
+      "vel\022\".texaspoker.UpdateClubLevelRequest\032",
+      "#.texaspoker.UpdateClubLevelResponse\022l\n\025" +
+      "updateClubMemberLimit\022(.texaspoker.Updat" +
+      "eClubMemberLimitRequest\032).texaspoker.Upd" +
+      "ateClubMemberLimitResponse\022c\n\022updateClub" +
+      "BuyLevel\022%.texaspoker.UpdateClubBuyLevel" +
+      "Request\032&.texaspoker.UpdateClubBuyLevelR" +
+      "esponse\022~\n\033UpdateClubLevelOnlyInMemory\022." +
+      ".texaspoker.UpdateClubLevelOnlyInMemoryR" +
+      "equest\032/.texaspoker.UpdateClubLevelOnlyI" +
+      "nMemoryResponse\022]\n\020updateClubStatus\022#.te",
+      "xaspoker.UpdateClubStatusRequest\032$.texas" +
+      "poker.UpdateClubStatusResponse\022W\n\016addClu" +
+      "bDiamond\022!.texaspoker.AddClubDiamondRequ" +
+      "est\032\".texaspoker.AddClubDiamondResponse\022" +
+      "T\n\rsetLeagueInfo\022 .texaspoker.SetLeagueI" +
+      "nfoRequest\032!.texaspoker.SetLeagueInfoRes" +
+      "ponse\022T\n\rgetLeagueInfo\022 .texaspoker.GetL" +
+      "eagueInfoRequest\032!.texaspoker.GetLeagueI" +
+      "nfoResponse\022Z\n\017addLeagueMember\022\".texaspo" +
+      "ker.AddLeagueMemberRequest\032#.texaspoker.",
+      "AddLeagueMemberResponse\022c\n\022deleteLeagueM" +
+      "ember\022%.texaspoker.DeleteLeagueMemberReq" +
+      "uest\032&.texaspoker.DeleteLeagueMemberResp" +
+      "onse\022`\n\021setLeagueBaseInfo\022$.texaspoker.S" +
+      "etLeagueBaseInfoRequest\032%.texaspoker.Set" +
+      "LeagueBaseInfoResponse\022`\n\021getLeagueBaseI" +
+      "nfo\022$.texaspoker.GetLeagueBaseInfoReques" +
+      "t\032%.texaspoker.GetLeagueBaseInfoResponse" +
+      "\022Q\n\014addLeagueMax\022\037.texaspoker.AddLeagueM" +
+      "axRequest\032 .texaspoker.AddLeagueMaxRespo",
+      "nse\022]\n\020setLeagueSetting\022#.texaspoker.Set" +
+      "LeagueSettingRequest\032$.texaspoker.SetLea" +
+      "gueSettingResponse\022c\n\022leagueInviteAction" +
+      "\022%.texaspoker.LeagueInviteActionRequest\032" +
+      "&.texaspoker.LeagueInviteActionResponse\022" +
+      "]\n\020removeLeagueInfo\022#.texaspoker.RemoveL" +
+      "eagueInfoRequest\032$.texaspoker.RemoveLeag" +
+      "ueInfoResponse\022o\n\026checkLeagueClubManager" +
+      "\022).texaspoker.CheckLeagueClubManagerRequ" +
+      "est\032*.texaspoker.CheckLeagueClubManagerR",
+      "esponse\022i\n\024syncClubInfoToLeague\022\'.texasp" +
+      "oker.SyncClubInfoToLeagueRequest\032(.texas" +
+      "poker.SyncClubInfoToLeagueResponse\022l\n\025ch" +
+      "eckLeagueUserMember\022(.texaspoker.CheckLe" +
+      "agueUserMemberRequest\032).texaspoker.Check" +
+      "LeagueUserMemberResponse\022u\n\030getManageClu" +
+      "bIdsInleague\022+.texaspoker.GetManageClubI" +
+      "dsInleagueRequest\032,.texaspoker.GetManage" +
+      "ClubIdsInleagueResponse\022c\n\022updateLeagueS" +
+      "tatus\022%.texaspoker.UpdateLeagueStatusReq",
+      "uest\032&.texaspoker.UpdateLeagueStatusResp" +
+      "onse\022i\n\024checkLeagueGameLimit\022\'.texaspoke" +
+      "r.CheckLeagueGameLimitRequest\032(.texaspok" +
+      "er.CheckLeagueGameLimitResponse\022c\n\022setLe" +
+      "agueGameLimit\022%.texaspoker.SetLeagueGame" +
+      "LimitRequest\032&.texaspoker.SetLeagueGameL" +
+      "imitResponse\022l\n\025getLeagueClubManagers\022(." +
+      "texaspoker.GetLeagueClubManagersRequest\032" +
+      ").texaspoker.GetLeagueClubManagersRespon" +
+      "se\022o\n\026updateUserCreditInGame\022).texaspoke",
+      "r.UpdateUserCreditInGameRequest\032*.texasp" +
+      "oker.UpdateUserCreditInGameResponse\022Q\n\014u" +
+      "pdateCredit\022\037.texaspoker.UpdateCreditReq" +
+      "uest\032 .texaspoker.UpdateCreditResponse\022W" +
+      "\n\016lockUserCredit\022!.texaspoker.LockUserCr" +
+      "editRequest\032\".texaspoker.LockUserCreditR" +
+      "esponse\022]\n\020unLockUserCredit\022#.texaspoker" +
+      ".UnLockUserCreditRequest\032$.texaspoker.Un" +
+      "LockUserCreditResponse\022K\n\ndrawCredit\022\035.t" +
+      "exaspoker.DrawCreditRequest\032\036.texaspoker",
+      ".DrawCreditResponse\022l\n\025getClubUserCredit" +
+      "Info\022(.texaspoker.GetClubUserCreditInfoR" +
+      "equest\032).texaspoker.GetClubUserCreditInf" +
+      "oResponse\022f\n\023checkClubUserCredit\022&.texas" +
+      "poker.CheckClubUserCreditRequest\032\'.texas" +
+      "poker.CheckClubUserCreditResponse\022c\n\022isC" +
+      "reditClubFrozen\022%.texaspoker.IsCreditClu" +
+      "bFrozenRequest\032&.texaspoker.IsCreditClub" +
+      "FrozenResponse\022o\n\026isLimitCreditClubBuyIn" +
+      "\022).texaspoker.IsLimitCreditClubBuyInRequ",
+      "est\032*.texaspoker.IsLimitCreditClubBuyInR" +
+      "esponse\022o\n\026updateCreditClubFrozen\022).texa" +
+      "spoker.UpdateCreditClubFrozenRequest\032*.t" +
+      "exaspoker.UpdateCreditClubFrozenResponse" +
+      "\022N\n\013crbDispatch\022\036.texaspoker.CrbDispatch" +
+      "Request\032\037.texaspoker.CrbDispatchResponse" +
+      "\022`\n\021insuranceDispatch\022$.texaspoker.Insur" +
+      "anceDispatchRequest\032%.texaspoker.Insuran" +
+      "ceDispatchResponse\022`\n\021setLeagueDispatch\022" +
+      "$.texaspoker.SetLeagueDispatchRequest\032%.",
+      "texaspoker.SetLeagueDispatchResponse\022Z\n\017" +
+      "setClubDrawRate\022\".texaspoker.SetClubDraw" +
+      "RateRequest\032#.texaspoker.SetClubDrawRate" +
+      "Response\022`\n\021setLeagueInsHands\022$.texaspok" +
+      "er.SetLeagueInsHandsRequest\032%.texaspoker" +
+      ".SetLeagueInsHandsResponse\022]\n\020setCrbProp" +
+      "ortion\022#.texaspoker.SetCrbProportionRequ" +
+      "est\032$.texaspoker.SetCrbProportionRespons" +
+      "e\022`\n\021setBuyInThreshold\022$.texaspoker.SetB" +
+      "uyInThresholdRequest\032%.texaspoker.SetBuy",
+      "InThresholdResponse\022]\n\020setLoseThreshold\022" +
+      "#.texaspoker.SetLoseThresholdRequest\032$.t" +
+      "exaspoker.SetLoseThresholdResponse\022y\n\036up" +
+      "ddateCreditClubFrozenRequest\022*.texaspoke" +
+      "r.UpddateCreditClubFrozenRequest\032+.texas" +
+      "poker.UpddateCreditClubFrozenResponse\022`\n" +
+      "\021getCreditClubData\022$.texaspoker.GetCredi" +
+      "tClubDataRequest\032%.texaspoker.GetCreditC" +
+      "lubDataResponse\022`\n\021setLeagueIsCredit\022$.t" +
+      "exaspoker.SetLeagueIsCreditRequest\032%.tex",
+      "aspoker.SetLeagueIsCreditResponse\022o\n\026set" +
+      "InsuranceProportion\022).texaspoker.SetInsu" +
+      "ranceProportionRequest\032*.texaspoker.SetI" +
+      "nsuranceProportionResponse\022W\n\016overCredit" +
+      "Room\022!.texaspoker.OverCreditRoomRequest\032" +
+      "\".texaspoker.OverCreditRoomResponse\022Q\n\014s" +
+      "etAgentUser\022\037.texaspoker.setAgentUserReq" +
+      "uest\032 .texaspoker.setAgentUserResponse\022W" +
+      "\n\016setUpAgentUser\022!.texaspoker.setUpAgent" +
+      "UserRequest\032\".texaspoker.setUpAgentUserR",
+      "esponse\022Z\n\017deleteAgentUser\022\".texaspoker." +
+      "deleteAgentUserRequest\032#.texaspoker.dele" +
+      "teAgentUserResponse\022f\n\023getCreditLeagueIn" +
+      "fo\022&.texaspoker.getCreditLeagueInfoReque" +
+      "st\032\'.texaspoker.getCreditLeagueInfoRespo" +
+      "nse\022T\n\rsetAgentRatio\022 .texaspoker.SetAge" +
+      "ntRatioRequest\032!.texaspoker.SetAgentRati" +
+      "oResponse\022l\n\025setCreditLeagueCharge\022(.tex" +
+      "aspoker.SetCreditLeagueChargeRequest\032).t" +
+      "exaspoker.SetCreditLeagueChargeResponse\022",
+      "l\n\025getCreditLeagueCharge\022(.texaspoker.Ge" +
       "tCreditLeagueChargeRequest\032).texaspoker." +
-      "SetCreditLeagueChargeResponse\022l\n\025getCred" +
-      "itLeagueCharge\022(.texaspoker.GetCreditLea" +
-      "gueChargeRequest\032).texaspoker.GetCreditL" +
-      "eagueChargeResponse\022u\n\030removeCreditLeagu",
-      "eCharge\022+.texaspoker.RemoveCreditLeagueC" +
-      "hargeRequest\032,.texaspoker.RemoveCreditLe" +
-      "agueChargeResponse\022d\n\027getClubAgentInfoRe" +
-      "quest\022#.texaspoker.GetClubAgentInfoReque" +
-      "st\032$.texaspoker.GetClubAgentInfoResponse" +
-      "\022l\n\025systemInsuranceCharge\022(.texaspoker.S" +
-      "ystemInsuranceChargeRequest\032).texaspoker" +
-      ".SystemInsuranceChargeResponse\022o\n\026update" +
-      "CreditUserFrozen\022).texaspoker.UpdateCred" +
-      "itUserFrozenRequest\032*.texaspoker.UpdateC",
-      "reditUserFrozenResponse\022i\n\024setLeaguePotD" +
-      "ispatch\022\'.texaspoker.SetLeaguePotDispatc" +
-      "hRequest\032(.texaspoker.SetLeaguePotDispat" +
-      "chResponse\022g\n\030setLeagueDrawTypeRequest\022$" +
-      ".texaspoker.SetLeagueDrawTypeRequest\032%.t" +
-      "exaspoker.SetLeagueDrawTypeResponse\022T\n\rp" +
-      "otDrawCredit\022 .texaspoker.PotDrawCreditR" +
-      "equest\032!.texaspoker.PotDrawCreditRespons" +
-      "e\022u\n\030updateLeaguePositionUser\022+.texaspok" +
-      "er.updateLeaguePositionUserRequest\032,.tex",
-      "aspoker.updateLeaguePositionUserResponse" +
-      "\022{\n\032setLeaguePotDispatchByClub\022-.texaspo" +
-      "ker.SetLeaguePotDispatchByClubRequest\032.." +
-      "texaspoker.SetLeaguePotDispatchByClubRes" +
-      "ponse\022l\n\025setCreditClubBossUser\022(.texaspo" +
-      "ker.SetCreditClubBossUserRequest\032).texas" +
-      "poker.SetCreditClubBossUserResponse\022c\n\022s" +
-      "etRetainLimitLose\022%.texaspoker.SetRetain" +
-      "LimitLoseRequest\032&.texaspoker.SetRetainL" +
-      "imitLoseResponse\022r\n\027getCreditLeagueUserI",
-      "nfo\022*.texaspoker.GetCreditLeagueUserInfo" +
-      "Request\032+.texaspoker.GetCreditLeagueUser" +
-      "InfoResponse\022x\n\031updateUserCreditInGameAc" +
-      "k\022,.texaspoker.UpdateUserCreditInGameAck" +
-      "Request\032-.texaspoker.UpdateUserCreditInG" +
-      "ameAckResponse\022`\n\021flopLottoDispatch\022$.te" +
-      "xaspoker.FlopLottoDispatchRequest\032%.texa" +
-      "spoker.FlopLottoDispatchResponse\022Q\n\014setL" +
-      "ottoOver\022\037.texaspoker.SetLottoOverReques" +
-      "t\032 .texaspoker.SetLottoOverResponse\022f\n\023s",
-      "etCommonProportion\022&.texaspoker.SetCommo" +
-      "nProportionRequest\032\'.texaspoker.SetCommo" +
-      "nProportionResponse\022f\n\023setCowBoyProporti" +
-      "on\022&.texaspoker.SetCowBoyProportionReque" +
-      "st\032\'.texaspoker.SetCowBoyProportionRespo" +
-      "nse\022W\n\016cowBoyDispatch\022!.texaspoker.CowBo" +
-      "yDispatchRequest\032\".texaspoker.CowBoyDisp" +
-      "atchResponse\022c\n\022isCreditUserFrozen\022%.tex" +
-      "aspoker.IsCreditUserFrozenRequest\032&.texa" +
-      "spoker.IsCreditUserFrozenResponse\022T\n\rdra",
-      "wOfcCredit\022 .texaspoker.DrawOfcCreditReq" +
-      "uest\032!.texaspoker.DrawOfcCreditResponse\022" +
-      "Q\n\014bullDispatch\022\037.texaspoker.BullDispatc" +
-      "hRequest\032 .texaspoker.BullDispatchRespon" +
-      "se\022l\n\025setClubGameVoiceLimit\022(.texaspoker" +
-      ".SetClubGameVoiceLimitRequest\032).texaspok" +
-      "er.SetClubGameVoiceLimitResponse\022i\n\024setC" +
-      "lubCustomerLimit\022\'.texaspoker.SetClubCus" +
-      "tomerLimitRequest\032(.texaspoker.SetClubCu" +
-      "stomerLimitResponse\022c\n\022updateClubCustome",
-      "r\022%.texaspoker.UpdateClubCustomerRequest" +
-      "\032&.texaspoker.UpdateClubCustomerResponse" +
-      "\022W\n\016setClubWelcome\022!.texaspoker.SetClubW" +
-      "elcomeRequest\032\".texaspoker.SetClubWelcom" +
-      "eResponse\022l\n\025checkClubCustomerInfo\022(.tex" +
-      "aspoker.CheckClubCustomerInfoRequest\032).t" +
-      "exaspoker.CheckClubCustomerInfoResponse\022" +
-      "u\n\030setCreditLeagueSettingV2\022+.texaspoker" +
-      ".SetCreditLeagueSettingV2Request\032,.texas" +
-      "poker.SetCreditLeagueSettingV2Response\022~",
-      "\n\033setCreditLeaguePotSettingV2\022..texaspok" +
-      "er.SetCreditLeaguePotSettingV2Request\032/." +
-      "texaspoker.SetCreditLeaguePotSettingV2Re" +
-      "sponse\022o\n\026setCreditClubSettingV2\022).texas" +
-      "poker.SetCreditClubSettingV2Request\032*.te" +
-      "xaspoker.SetCreditClubSettingV2Response\022" +
-      "x\n\031setCreditClubPotSettingV2\022,.texaspoke" +
-      "r.SetCreditClubPotSettingV2Request\032-.tex" +
-      "aspoker.SetCreditClubPotSettingV2Respons" +
-      "e\022]\n\020getClubInfoDebug\022#.texaspoker.GetCl",
-      "ubInfoDebugRequest\032$.texaspoker.GetClubI" +
-      "nfoDebugResponse\022]\n\020setClubInfoDebug\022#.t" +
-      "exaspoker.SetClubInfoDebugRequest\032$.texa" +
-      "spoker.SetClubInfoDebugResponse\022x\n\031remov" +
-      "eClubInfoMemoryDebug\022,.texaspoker.Remove" +
-      "ClubInfoMemoryDebugRequest\032-.texaspoker." +
-      "RemoveClubInfoMemoryDebugResponse\022~\n\033rem" +
-      "oveLeagueInfoMemoryDebug\022..texaspoker.Re" +
-      "moveLeagueInfoMemoryDebugRequest\032/.texas" +
-      "poker.RemoveLeagueInfoMemoryDebugRespons",
-      "e\022\212\001\n\037removeCreditClubInfoMemoryDebug\0222." +
-      "texaspoker.RemoveCreditClubInfoMemoryDeb" +
-      "ugRequest\0323.texaspoker.RemoveCreditClubI" +
-      "nfoMemoryDebugResponse\022\220\001\n!removeCreditL" +
-      "eagueInfoMemoryDebug\0224.texaspoker.Remove" +
-      "CreditLeagueInfoMemoryDebugRequest\0325.tex" +
-      "aspoker.RemoveCreditLeagueInfoMemoryDebu" +
-      "gResponse\022u\n\030debugGetCreditLeagueInfo\022+." +
-      "texaspoker.DebugGetCreditLeagueInfoReque" +
-      "st\032,.texaspoker.DebugGetCreditLeagueInfo",
-      "Response\022o\n\026systemUpdateUserCredit\022).tex" +
-      "aspoker.SystemUpdateUserCreditRequest\032*." +
-      "texaspoker.SystemUpdateUserCreditRespons" +
-      "e\022u\n\030systemUpdateLeagueCredit\022+.texaspok" +
-      "er.SystemUpdateLeagueCreditRequest\032,.tex" +
-      "aspoker.SystemUpdateLeagueCreditResponse" +
-      "\022o\n\026systemUpdateClubCredit\022).texaspoker." +
-      "SystemUpdateClubCreditRequest\032*.texaspok" +
-      "er.SystemUpdateClubCreditResponse\022W\n\016set" +
-      "DebugAction\022!.texaspoker.SetDebugActionR",
-      "equest\032\".texaspoker.SetDebugActionRespon" +
-      "seB1\n\025com.texaspoker.momentB\025TexasPokerC" +
-      "lubService\210\001\001"
+      "GetCreditLeagueChargeResponse\022u\n\030removeC" +
+      "reditLeagueCharge\022+.texaspoker.RemoveCre" +
+      "ditLeagueChargeRequest\032,.texaspoker.Remo" +
+      "veCreditLeagueChargeResponse\022d\n\027getClubA" +
+      "gentInfoRequest\022#.texaspoker.GetClubAgen" +
+      "tInfoRequest\032$.texaspoker.GetClubAgentIn" +
+      "foResponse\022l\n\025systemInsuranceCharge\022(.te" +
+      "xaspoker.SystemInsuranceChargeRequest\032).",
+      "texaspoker.SystemInsuranceChargeResponse" +
+      "\022o\n\026updateCreditUserFrozen\022).texaspoker." +
+      "UpdateCreditUserFrozenRequest\032*.texaspok" +
+      "er.UpdateCreditUserFrozenResponse\022i\n\024set" +
+      "LeaguePotDispatch\022\'.texaspoker.SetLeague" +
+      "PotDispatchRequest\032(.texaspoker.SetLeagu" +
+      "ePotDispatchResponse\022g\n\030setLeagueDrawTyp" +
+      "eRequest\022$.texaspoker.SetLeagueDrawTypeR" +
+      "equest\032%.texaspoker.SetLeagueDrawTypeRes" +
+      "ponse\022T\n\rpotDrawCredit\022 .texaspoker.PotD",
+      "rawCreditRequest\032!.texaspoker.PotDrawCre" +
+      "ditResponse\022u\n\030updateLeaguePositionUser\022" +
+      "+.texaspoker.updateLeaguePositionUserReq" +
+      "uest\032,.texaspoker.updateLeaguePositionUs" +
+      "erResponse\022{\n\032setLeaguePotDispatchByClub" +
+      "\022-.texaspoker.SetLeaguePotDispatchByClub" +
+      "Request\032..texaspoker.SetLeaguePotDispatc" +
+      "hByClubResponse\022l\n\025setCreditClubBossUser" +
+      "\022(.texaspoker.SetCreditClubBossUserReque" +
+      "st\032).texaspoker.SetCreditClubBossUserRes",
+      "ponse\022c\n\022setRetainLimitLose\022%.texaspoker" +
+      ".SetRetainLimitLoseRequest\032&.texaspoker." +
+      "SetRetainLimitLoseResponse\022r\n\027getCreditL" +
+      "eagueUserInfo\022*.texaspoker.GetCreditLeag" +
+      "ueUserInfoRequest\032+.texaspoker.GetCredit" +
+      "LeagueUserInfoResponse\022x\n\031updateUserCred" +
+      "itInGameAck\022,.texaspoker.UpdateUserCredi" +
+      "tInGameAckRequest\032-.texaspoker.UpdateUse" +
+      "rCreditInGameAckResponse\022`\n\021flopLottoDis" +
+      "patch\022$.texaspoker.FlopLottoDispatchRequ",
+      "est\032%.texaspoker.FlopLottoDispatchRespon" +
+      "se\022Q\n\014setLottoOver\022\037.texaspoker.SetLotto" +
+      "OverRequest\032 .texaspoker.SetLottoOverRes" +
+      "ponse\022f\n\023setCommonProportion\022&.texaspoke" +
+      "r.SetCommonProportionRequest\032\'.texaspoke" +
+      "r.SetCommonProportionResponse\022f\n\023setCowB" +
+      "oyProportion\022&.texaspoker.SetCowBoyPropo" +
+      "rtionRequest\032\'.texaspoker.SetCowBoyPropo" +
+      "rtionResponse\022W\n\016cowBoyDispatch\022!.texasp" +
+      "oker.CowBoyDispatchRequest\032\".texaspoker.",
+      "CowBoyDispatchResponse\022c\n\022isCreditUserFr" +
+      "ozen\022%.texaspoker.IsCreditUserFrozenRequ" +
+      "est\032&.texaspoker.IsCreditUserFrozenRespo" +
+      "nse\022T\n\rdrawOfcCredit\022 .texaspoker.DrawOf" +
+      "cCreditRequest\032!.texaspoker.DrawOfcCredi" +
+      "tResponse\022Q\n\014bullDispatch\022\037.texaspoker.B" +
+      "ullDispatchRequest\032 .texaspoker.BullDisp" +
+      "atchResponse\022l\n\025setClubGameVoiceLimit\022(." +
+      "texaspoker.SetClubGameVoiceLimitRequest\032" +
+      ").texaspoker.SetClubGameVoiceLimitRespon",
+      "se\022i\n\024setClubCustomerLimit\022\'.texaspoker." +
+      "SetClubCustomerLimitRequest\032(.texaspoker" +
+      ".SetClubCustomerLimitResponse\022c\n\022updateC" +
+      "lubCustomer\022%.texaspoker.UpdateClubCusto" +
+      "merRequest\032&.texaspoker.UpdateClubCustom" +
+      "erResponse\022W\n\016setClubWelcome\022!.texaspoke" +
+      "r.SetClubWelcomeRequest\032\".texaspoker.Set" +
+      "ClubWelcomeResponse\022l\n\025checkClubCustomer" +
+      "Info\022(.texaspoker.CheckClubCustomerInfoR" +
+      "equest\032).texaspoker.CheckClubCustomerInf",
+      "oResponse\022f\n\023getClubWelcomeWords\022&.texas" +
+      "poker.GetClubWelcomeWordsRequest\032\'.texas" +
+      "poker.GetClubWelcomeWordsResponse\022u\n\030set" +
+      "CreditLeagueSettingV2\022+.texaspoker.SetCr" +
+      "editLeagueSettingV2Request\032,.texaspoker." +
+      "SetCreditLeagueSettingV2Response\022~\n\033setC" +
+      "reditLeaguePotSettingV2\022..texaspoker.Set" +
+      "CreditLeaguePotSettingV2Request\032/.texasp" +
+      "oker.SetCreditLeaguePotSettingV2Response" +
+      "\022o\n\026setCreditClubSettingV2\022).texaspoker.",
+      "SetCreditClubSettingV2Request\032*.texaspok" +
+      "er.SetCreditClubSettingV2Response\022x\n\031set" +
+      "CreditClubPotSettingV2\022,.texaspoker.SetC" +
+      "reditClubPotSettingV2Request\032-.texaspoke" +
+      "r.SetCreditClubPotSettingV2Response\022]\n\020g" +
+      "etClubInfoDebug\022#.texaspoker.GetClubInfo" +
+      "DebugRequest\032$.texaspoker.GetClubInfoDeb" +
+      "ugResponse\022]\n\020setClubInfoDebug\022#.texaspo" +
+      "ker.SetClubInfoDebugRequest\032$.texaspoker" +
+      ".SetClubInfoDebugResponse\022x\n\031removeClubI",
+      "nfoMemoryDebug\022,.texaspoker.RemoveClubIn" +
+      "foMemoryDebugRequest\032-.texaspoker.Remove" +
+      "ClubInfoMemoryDebugResponse\022~\n\033removeLea" +
+      "gueInfoMemoryDebug\022..texaspoker.RemoveLe" +
+      "agueInfoMemoryDebugRequest\032/.texaspoker." +
+      "RemoveLeagueInfoMemoryDebugResponse\022\212\001\n\037" +
+      "removeCreditClubInfoMemoryDebug\0222.texasp" +
+      "oker.RemoveCreditClubInfoMemoryDebugRequ" +
+      "est\0323.texaspoker.RemoveCreditClubInfoMem" +
+      "oryDebugResponse\022\220\001\n!removeCreditLeagueI",
+      "nfoMemoryDebug\0224.texaspoker.RemoveCredit" +
+      "LeagueInfoMemoryDebugRequest\0325.texaspoke" +
+      "r.RemoveCreditLeagueInfoMemoryDebugRespo" +
+      "nse\022u\n\030debugGetCreditLeagueInfo\022+.texasp" +
+      "oker.DebugGetCreditLeagueInfoRequest\032,.t" +
+      "exaspoker.DebugGetCreditLeagueInfoRespon" +
+      "se\022o\n\026systemUpdateUserCredit\022).texaspoke" +
+      "r.SystemUpdateUserCreditRequest\032*.texasp" +
+      "oker.SystemUpdateUserCreditResponse\022u\n\030s" +
+      "ystemUpdateLeagueCredit\022+.texaspoker.Sys",
+      "temUpdateLeagueCreditRequest\032,.texaspoke" +
+      "r.SystemUpdateLeagueCreditResponse\022o\n\026sy" +
+      "stemUpdateClubCredit\022).texaspoker.System" +
+      "UpdateClubCreditRequest\032*.texaspoker.Sys" +
+      "temUpdateClubCreditResponse\022W\n\016setDebugA" +
+      "ction\022!.texaspoker.SetDebugActionRequest" +
+      "\032\".texaspoker.SetDebugActionResponseB1\n\025" +
+      "com.texaspoker.momentB\025TexasPokerClubSer" +
+      "vice\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -192079,6 +193339,18 @@ public final class TexasPokerClubService {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CheckClubCustomerInfoResponse_descriptor,
         new java.lang.String[] { "IErrorCode", "LClubID", });
+    internal_static_texaspoker_GetClubWelcomeWordsRequest_descriptor =
+      getDescriptor().getMessageTypes().get(266);
+    internal_static_texaspoker_GetClubWelcomeWordsRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_GetClubWelcomeWordsRequest_descriptor,
+        new java.lang.String[] { "LClubID", });
+    internal_static_texaspoker_GetClubWelcomeWordsResponse_descriptor =
+      getDescriptor().getMessageTypes().get(267);
+    internal_static_texaspoker_GetClubWelcomeWordsResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_GetClubWelcomeWordsResponse_descriptor,
+        new java.lang.String[] { "IErrorCode", "LClubID", "Words", });
     com.texaspoker.moment.TexasPokerHttpClub.getDescriptor();
     com.texaspoker.moment.TexasPokerHttpLeague.getDescriptor();
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();

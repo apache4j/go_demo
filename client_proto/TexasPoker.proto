@@ -90,7 +90,9 @@ enum CHAT_MESSAGE_TYPE{
     CHAT_MESSAGE_TYPE_CLUB_PUSH = 17;                // 牌局内展示的俱乐部推送消息
     CHAT_MESSAGE_TYPE_OFC_BILL = 18;                 // OFC 账单
     CHAT_MESSAGE_TYPE_CRB_BILL = 19;                 // CRB 账单
-};
+    CHAT_MESSAGE_TYPE_ADD_FRIEND = 20;               // 加好友提示
+    CHAT_MESSAGE_TYPE_ADD_CUSTOMER = 21;             // 加俱乐部客服提示
+}
 
 //[好友动作系统消息类型]
 enum CLUB_MESSAGE_TYPE{
@@ -1860,8 +1862,8 @@ message PushMsg
     optional UserBaseInfoNet stToUser=6;                            //to 单聊，启用这个字段
     optional ChatRoomBaseInfo stChatRoomBaseInfo= 7;                //to 群聊，启用这个字段，聊天室群聊
     optional int64 lGameRoomID= 8;                                  //to 群聊，启用这个字段，牌局群聊
-    optional ClubBaseInfo stCluBasebInfo=9;                                 //to 俱乐部聊
-    optional string sMsg=10;                                         //聊天内容 如果聊天内容是CHAT_MESSAGE_TYPE_TEXT或CHAT_MESSAGE_TYPE_BARRAGE,则启用这个字段
+    optional ClubBaseInfo stCluBasebInfo=9;                         //to 俱乐部聊
+    optional string sMsg=10;                                        //聊天内容 如果聊天内容是CHAT_MESSAGE_TYPE_TEXT或CHAT_MESSAGE_TYPE_BARRAGE,则启用这个字段
     optional bytes vVoiceDatas=11;                                  //声音数据 如果聊天内容是CHAT_MESSAGE_TYPE_VOICE，则启用这个字段
     optional ShareBillInfoNet stShareBillInfo=12;                   //账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_BILL
     optional PokerProcessInfo stPokerProcessBaseInfo = 13;          //牌谱数据 如果聊天内容是CHAT_MESSAGE_TYPE_POKER_PROCESS
@@ -2068,12 +2070,13 @@ message ClubPushMsg
 {
     required int64 lMsgID=1;                                //消息ID
     required CLUB_MESSAGE_TYPE eClubMessageType = 2;        //俱乐部相关系统消息类型
-    optional UserBaseInfoNet stFromUser=3;                  //from 用户
+    optional UserBaseInfoNet stFromUser=3;                  //from 用户(客服号)
     optional UserBaseInfoNet stToUser=4;                    //to 用户
     optional ClubBaseInfo stClubBaseInfo=5;                 //相关俱乐部信息
     required string sMsg=6;                                 //这里面放置好友备注
     optional int64 lCreateTime=7;                           //创建的时间，从1970年开始的毫秒
     optional int64 lFund=8;                                 //被分配的基金数量
+    optional int32 bClubCustomer=9;                         //是否是俱乐部客服消息
 };
 
 //下发俱乐部相关消息
@@ -2099,7 +2102,6 @@ message UserPushMsg
     optional int64 lCreditInGame=6;                         //游戏中联盟币数量，带小数
     optional int64 lCreditFrozen=7;                         //冻结联盟币数量，带小数
     optional UserBaseInfoNet stToUser=8;                    //当前用户信息，可刷新钻石和德扑币余额
-
 };
 
 //下发玩家相关消息

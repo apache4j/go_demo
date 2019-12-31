@@ -110,6 +110,8 @@
 @class CSGetDefaultSettingBuilder;
 @class CSGetFriendStatus;
 @class CSGetFriendStatusBuilder;
+@class CSGetFriendStatusV2;
+@class CSGetFriendStatusV2Builder;
 @class CSGetFrontPageInfo;
 @class CSGetFrontPageInfoBuilder;
 @class CSGetFrontPageInfoV2;
@@ -606,6 +608,8 @@
 @class SCGetDefaultSettingRspBuilder;
 @class SCGetFriendStatusRsp;
 @class SCGetFriendStatusRspBuilder;
+@class SCGetFriendStatusV2Rsp;
+@class SCGetFriendStatusV2RspBuilder;
 @class SCGetFrontPageInfoRsp;
 @class SCGetFrontPageInfoRspBuilder;
 @class SCGetFrontPageInfoV2Rsp;
@@ -912,6 +916,8 @@
 @class UserClubCreditCoinBuilder;
 @class UserCrbBillInfoNet;
 @class UserCrbBillInfoNetBuilder;
+@class UserCustomerFriendInfoNet;
+@class UserCustomerFriendInfoNetBuilder;
 @class UserFriendInfoNet;
 @class UserFriendInfoNetBuilder;
 @class UserGameInfoNet;
@@ -1024,6 +1030,8 @@ typedef enum {
   CHAT_MESSAGE_TYPEChatMessageTypeClubPush = 17,
   CHAT_MESSAGE_TYPEChatMessageTypeOfcBill = 18,
   CHAT_MESSAGE_TYPEChatMessageTypeCrbBill = 19,
+  CHAT_MESSAGE_TYPEChatMessageTypeAddFriend = 20,
+  CHAT_MESSAGE_TYPEChatMessageTypeAddCustomer = 21,
 } CHAT_MESSAGE_TYPE;
 
 BOOL CHAT_MESSAGE_TYPEIsValidValue(CHAT_MESSAGE_TYPE value);
@@ -18482,6 +18490,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasLMsgId_:1;
   BOOL hasLCreateTime_:1;
   BOOL hasLFund_:1;
+  BOOL hasBClubCustomer_:1;
   BOOL hasSMsg_:1;
   BOOL hasStFromUser_:1;
   BOOL hasStToUser_:1;
@@ -18490,6 +18499,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt64 lMsgId;
   SInt64 lCreateTime;
   SInt64 lFund;
+  SInt32 bClubCustomer;
   NSString* sMsg;
   UserBaseInfoNet* stFromUser;
   UserBaseInfoNet* stToUser;
@@ -18504,6 +18514,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasSMsg;
 - (BOOL) hasLCreateTime;
 - (BOOL) hasLFund;
+- (BOOL) hasBClubCustomer;
 @property (readonly) SInt64 lMsgId;
 @property (readonly) CLUB_MESSAGE_TYPE eClubMessageType;
 @property (readonly, strong) UserBaseInfoNet* stFromUser;
@@ -18512,6 +18523,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) NSString* sMsg;
 @property (readonly) SInt64 lCreateTime;
 @property (readonly) SInt64 lFund;
+@property (readonly) SInt32 bClubCustomer;
 
 + (ClubPushMsg*) defaultInstance;
 - (ClubPushMsg*) defaultInstance;
@@ -18593,6 +18605,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) lFund;
 - (ClubPushMsgBuilder*) setLFund:(SInt64) value;
 - (ClubPushMsgBuilder*) clearLFund;
+
+- (BOOL) hasBClubCustomer;
+- (SInt32) bClubCustomer;
+- (ClubPushMsgBuilder*) setBClubCustomer:(SInt32) value;
+- (ClubPushMsgBuilder*) clearBClubCustomer;
 @end
 
 @interface SCSystemClubMsg : PBGeneratedMessage {

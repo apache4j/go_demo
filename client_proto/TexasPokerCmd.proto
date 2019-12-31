@@ -477,6 +477,9 @@ enum TEXAS_CMD{
     Cmd_CSVeriftyVoiceprint = 483;                      //开启声纹验证
 
     Cmd_SCUserStacksMsg = 484;                          //下发玩家货币信息
+    Cmd_CSGetSingleChatMsg = 485;                       //拉取个人聊天信息
+
+    Cmd_CSGetFriendStatusV2 = 486;                      //获取好友列表，增加俱乐部客服好友
 
 
 
@@ -487,7 +490,7 @@ enum TEXAS_CMD{
     Cmd_SCLoginRsp = 1005;			                    //房间返回包
     Cmd_SCGetGameInfoRsp = 1007;			            //版本更新
     Cmd_SCUploadFriendRelationRsp = 1008;          		//游戏开始的握手
-    Cmd_SCGetFriendStatusRsp = 1009;			        //创建游戏房间回包
+    Cmd_SCGetFriendStatusRsp = 1009;			        //获取好友列表
     Cmd_SCInviteActionRsp = 1010;			            //开始玩游戏回包
     Cmd_SCHelloRsp = 1011;                              //hello包回包，用于网络状态的检测
     Cmd_SCUpdateRsp = 1012;
@@ -944,6 +947,8 @@ enum TEXAS_CMD{
     Cmd_SCVeriftyVoiceprint = 10483;                    //开启声纹验证
 
     Cmd_CSUserStacksMsg = 10484;                        //下发玩家货币信息
+    Cmd_SCGetSingleChatMsgRsp = 10485;                  //拉取个人聊天信息
+    Cmd_SCGetFriendStatusV2Rsp = 10486;
 
 
     //小游戏

@@ -28,6 +28,8 @@
 @class CSGetAllMyAliasDataBuilder;
 @class CSGetFriendStatus;
 @class CSGetFriendStatusBuilder;
+@class CSGetFriendStatusV2;
+@class CSGetFriendStatusV2Builder;
 @class CSGetItemPackage;
 @class CSGetItemPackageBuilder;
 @class CSGetLoginReward;
@@ -180,6 +182,8 @@
 @class SCGetAllMyAliasDataRspBuilder;
 @class SCGetFriendStatusRsp;
 @class SCGetFriendStatusRspBuilder;
+@class SCGetFriendStatusV2Rsp;
+@class SCGetFriendStatusV2RspBuilder;
 @class SCGetItemPackageRsp;
 @class SCGetItemPackageRspBuilder;
 @class SCGetLoginRewardRsp;
@@ -258,6 +262,8 @@
 @class UploadUserInfoNetBuilder;
 @class UserBaseInfoNet;
 @class UserBaseInfoNetBuilder;
+@class UserCustomerFriendInfoNet;
+@class UserCustomerFriendInfoNetBuilder;
 @class UserFriendInfoNet;
 @class UserFriendInfoNetBuilder;
 @class UserInfoNetV4;

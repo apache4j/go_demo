@@ -27,6 +27,8 @@
 @class CSGetAllMyAliasDataBuilder;
 @class CSGetFriendStatus;
 @class CSGetFriendStatusBuilder;
+@class CSGetFriendStatusV2;
+@class CSGetFriendStatusV2Builder;
 @class CSGetItemPackage;
 @class CSGetItemPackageBuilder;
 @class CSGetLoginReward;
@@ -167,6 +169,8 @@
 @class SCGetAllMyAliasDataRspBuilder;
 @class SCGetFriendStatusRsp;
 @class SCGetFriendStatusRspBuilder;
+@class SCGetFriendStatusV2Rsp;
+@class SCGetFriendStatusV2RspBuilder;
 @class SCGetItemPackageRsp;
 @class SCGetItemPackageRspBuilder;
 @class SCGetLoginRewardRsp;
@@ -235,6 +239,8 @@
 @class UploadUserInfoNetBuilder;
 @class UserBaseInfoNet;
 @class UserBaseInfoNetBuilder;
+@class UserCustomerFriendInfoNet;
+@class UserCustomerFriendInfoNetBuilder;
 @class UserFriendInfoNet;
 @class UserFriendInfoNetBuilder;
 @class UserInfoNetV4;
@@ -3467,6 +3473,104 @@ BOOL FRIEND_MESSAGE_TYPEIsValidValue(FRIEND_MESSAGE_TYPE value);
 - (UserFriendInfoNetBuilder*) clearIVibrate;
 @end
 
+@interface UserCustomerFriendInfoNet : PBGeneratedMessage {
+@private
+  BOOL hasLRoomId_:1;
+  BOOL hasIMute_:1;
+  BOOL hasIVibrate_:1;
+  BOOL hasStUserBaseInfo_:1;
+  BOOL hasStClubBaseInfo_:1;
+  BOOL hasEUserState_:1;
+  SInt64 lRoomId;
+  SInt32 iMute;
+  SInt32 iVibrate;
+  UserBaseInfoNet* stUserBaseInfo;
+  ClubBaseInfo* stClubBaseInfo;
+  USER_STATE eUserState;
+}
+- (BOOL) hasStUserBaseInfo;
+- (BOOL) hasEUserState;
+- (BOOL) hasLRoomId;
+- (BOOL) hasIMute;
+- (BOOL) hasIVibrate;
+- (BOOL) hasStClubBaseInfo;
+@property (readonly, strong) UserBaseInfoNet* stUserBaseInfo;
+@property (readonly) USER_STATE eUserState;
+@property (readonly) SInt64 lRoomId;
+@property (readonly) SInt32 iMute;
+@property (readonly) SInt32 iVibrate;
+@property (readonly, strong) ClubBaseInfo* stClubBaseInfo;
+
++ (UserCustomerFriendInfoNet*) defaultInstance;
+- (UserCustomerFriendInfoNet*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (UserCustomerFriendInfoNetBuilder*) builder;
++ (UserCustomerFriendInfoNetBuilder*) builder;
++ (UserCustomerFriendInfoNetBuilder*) builderWithPrototype:(UserCustomerFriendInfoNet*) prototype;
+- (UserCustomerFriendInfoNetBuilder*) toBuilder;
+
++ (UserCustomerFriendInfoNet*) parseFromData:(NSData*) data;
++ (UserCustomerFriendInfoNet*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (UserCustomerFriendInfoNet*) parseFromInputStream:(NSInputStream*) input;
++ (UserCustomerFriendInfoNet*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (UserCustomerFriendInfoNet*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (UserCustomerFriendInfoNet*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface UserCustomerFriendInfoNetBuilder : PBGeneratedMessageBuilder {
+@private
+  UserCustomerFriendInfoNet* result;
+}
+
+- (UserCustomerFriendInfoNet*) defaultInstance;
+
+- (UserCustomerFriendInfoNetBuilder*) clear;
+- (UserCustomerFriendInfoNetBuilder*) clone;
+
+- (UserCustomerFriendInfoNet*) build;
+- (UserCustomerFriendInfoNet*) buildPartial;
+
+- (UserCustomerFriendInfoNetBuilder*) mergeFrom:(UserCustomerFriendInfoNet*) other;
+- (UserCustomerFriendInfoNetBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (UserCustomerFriendInfoNetBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasStUserBaseInfo;
+- (UserBaseInfoNet*) stUserBaseInfo;
+- (UserCustomerFriendInfoNetBuilder*) setStUserBaseInfo:(UserBaseInfoNet*) value;
+- (UserCustomerFriendInfoNetBuilder*) setStUserBaseInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue;
+- (UserCustomerFriendInfoNetBuilder*) mergeStUserBaseInfo:(UserBaseInfoNet*) value;
+- (UserCustomerFriendInfoNetBuilder*) clearStUserBaseInfo;
+
+- (BOOL) hasEUserState;
+- (USER_STATE) eUserState;
+- (UserCustomerFriendInfoNetBuilder*) setEUserState:(USER_STATE) value;
+- (UserCustomerFriendInfoNetBuilder*) clearEUserState;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (UserCustomerFriendInfoNetBuilder*) setLRoomId:(SInt64) value;
+- (UserCustomerFriendInfoNetBuilder*) clearLRoomId;
+
+- (BOOL) hasIMute;
+- (SInt32) iMute;
+- (UserCustomerFriendInfoNetBuilder*) setIMute:(SInt32) value;
+- (UserCustomerFriendInfoNetBuilder*) clearIMute;
+
+- (BOOL) hasIVibrate;
+- (SInt32) iVibrate;
+- (UserCustomerFriendInfoNetBuilder*) setIVibrate:(SInt32) value;
+- (UserCustomerFriendInfoNetBuilder*) clearIVibrate;
+
+- (BOOL) hasStClubBaseInfo;
+- (ClubBaseInfo*) stClubBaseInfo;
+- (UserCustomerFriendInfoNetBuilder*) setStClubBaseInfo:(ClubBaseInfo*) value;
+- (UserCustomerFriendInfoNetBuilder*) setStClubBaseInfoBuilder:(ClubBaseInfoBuilder*) builderForValue;
+- (UserCustomerFriendInfoNetBuilder*) mergeStClubBaseInfo:(ClubBaseInfo*) value;
+- (UserCustomerFriendInfoNetBuilder*) clearStClubBaseInfo;
+@end
+
 @interface CSUploadFriendRelation : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
@@ -3715,6 +3819,140 @@ BOOL FRIEND_MESSAGE_TYPEIsValidValue(FRIEND_MESSAGE_TYPE value);
 - (SCGetFriendStatusRspBuilder *)addVFriendsInfo:(UserFriendInfoNet*)value;
 - (SCGetFriendStatusRspBuilder *)setVFriendsInfoArray:(NSArray *)array;
 - (SCGetFriendStatusRspBuilder *)clearVFriendsInfo;
+@end
+
+@interface CSGetFriendStatusV2 : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasBGetCustomer_:1;
+  BOOL hasEStatus_:1;
+  SInt64 uuid;
+  SInt32 bGetCustomer;
+  USER_FRIEND_STATE eStatus;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasEStatus;
+- (BOOL) hasBGetCustomer;
+@property (readonly) SInt64 uuid;
+@property (readonly) USER_FRIEND_STATE eStatus;
+@property (readonly) SInt32 bGetCustomer;
+
++ (CSGetFriendStatusV2*) defaultInstance;
+- (CSGetFriendStatusV2*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetFriendStatusV2Builder*) builder;
++ (CSGetFriendStatusV2Builder*) builder;
++ (CSGetFriendStatusV2Builder*) builderWithPrototype:(CSGetFriendStatusV2*) prototype;
+- (CSGetFriendStatusV2Builder*) toBuilder;
+
++ (CSGetFriendStatusV2*) parseFromData:(NSData*) data;
++ (CSGetFriendStatusV2*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetFriendStatusV2*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetFriendStatusV2*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetFriendStatusV2*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetFriendStatusV2*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetFriendStatusV2Builder : PBGeneratedMessageBuilder {
+@private
+  CSGetFriendStatusV2* result;
+}
+
+- (CSGetFriendStatusV2*) defaultInstance;
+
+- (CSGetFriendStatusV2Builder*) clear;
+- (CSGetFriendStatusV2Builder*) clone;
+
+- (CSGetFriendStatusV2*) build;
+- (CSGetFriendStatusV2*) buildPartial;
+
+- (CSGetFriendStatusV2Builder*) mergeFrom:(CSGetFriendStatusV2*) other;
+- (CSGetFriendStatusV2Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetFriendStatusV2Builder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSGetFriendStatusV2Builder*) setUuid:(SInt64) value;
+- (CSGetFriendStatusV2Builder*) clearUuid;
+
+- (BOOL) hasEStatus;
+- (USER_FRIEND_STATE) eStatus;
+- (CSGetFriendStatusV2Builder*) setEStatus:(USER_FRIEND_STATE) value;
+- (CSGetFriendStatusV2Builder*) clearEStatus;
+
+- (BOOL) hasBGetCustomer;
+- (SInt32) bGetCustomer;
+- (CSGetFriendStatusV2Builder*) setBGetCustomer:(SInt32) value;
+- (CSGetFriendStatusV2Builder*) clearBGetCustomer;
+@end
+
+@interface SCGetFriendStatusV2Rsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+  NSMutableArray * vFriendsInfoArray;
+  NSMutableArray * vCustomerFriendsInfoArray;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly, strong) NSArray * vFriendsInfo;
+@property (readonly, strong) NSArray * vCustomerFriendsInfo;
+- (UserFriendInfoNet*)vFriendsInfoAtIndex:(NSUInteger)index;
+- (UserCustomerFriendInfoNet*)vCustomerFriendsInfoAtIndex:(NSUInteger)index;
+
++ (SCGetFriendStatusV2Rsp*) defaultInstance;
+- (SCGetFriendStatusV2Rsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetFriendStatusV2RspBuilder*) builder;
++ (SCGetFriendStatusV2RspBuilder*) builder;
++ (SCGetFriendStatusV2RspBuilder*) builderWithPrototype:(SCGetFriendStatusV2Rsp*) prototype;
+- (SCGetFriendStatusV2RspBuilder*) toBuilder;
+
++ (SCGetFriendStatusV2Rsp*) parseFromData:(NSData*) data;
++ (SCGetFriendStatusV2Rsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetFriendStatusV2Rsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetFriendStatusV2Rsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetFriendStatusV2Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetFriendStatusV2Rsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetFriendStatusV2RspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetFriendStatusV2Rsp* result;
+}
+
+- (SCGetFriendStatusV2Rsp*) defaultInstance;
+
+- (SCGetFriendStatusV2RspBuilder*) clear;
+- (SCGetFriendStatusV2RspBuilder*) clone;
+
+- (SCGetFriendStatusV2Rsp*) build;
+- (SCGetFriendStatusV2Rsp*) buildPartial;
+
+- (SCGetFriendStatusV2RspBuilder*) mergeFrom:(SCGetFriendStatusV2Rsp*) other;
+- (SCGetFriendStatusV2RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetFriendStatusV2RspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetFriendStatusV2RspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetFriendStatusV2RspBuilder*) clearEErrCode;
+
+- (NSMutableArray *)vFriendsInfo;
+- (UserFriendInfoNet*)vFriendsInfoAtIndex:(NSUInteger)index;
+- (SCGetFriendStatusV2RspBuilder *)addVFriendsInfo:(UserFriendInfoNet*)value;
+- (SCGetFriendStatusV2RspBuilder *)setVFriendsInfoArray:(NSArray *)array;
+- (SCGetFriendStatusV2RspBuilder *)clearVFriendsInfo;
+
+- (NSMutableArray *)vCustomerFriendsInfo;
+- (UserCustomerFriendInfoNet*)vCustomerFriendsInfoAtIndex:(NSUInteger)index;
+- (SCGetFriendStatusV2RspBuilder *)addVCustomerFriendsInfo:(UserCustomerFriendInfoNet*)value;
+- (SCGetFriendStatusV2RspBuilder *)setVCustomerFriendsInfoArray:(NSArray *)array;
+- (SCGetFriendStatusV2RspBuilder *)clearVCustomerFriendsInfo;
 @end
 
 @interface CSInviteAction : PBGeneratedMessage {
@@ -4125,15 +4363,19 @@ BOOL FRIEND_MESSAGE_TYPEIsValidValue(FRIEND_MESSAGE_TYPE value);
 @private
   BOOL hasLMsgId_:1;
   BOOL hasLCreateTime_:1;
+  BOOL hasBClubCustomer_:1;
   BOOL hasSMsg_:1;
   BOOL hasStFromUser_:1;
   BOOL hasStToUser_:1;
+  BOOL hasStClubBaseInfo_:1;
   BOOL hasEFriendMessageType_:1;
   SInt64 lMsgId;
   SInt64 lCreateTime;
+  SInt32 bClubCustomer;
   NSString* sMsg;
   UserBaseInfoNet* stFromUser;
   UserBaseInfoNet* stToUser;
+  ClubBaseInfo* stClubBaseInfo;
   FRIEND_MESSAGE_TYPE eFriendMessageType;
 }
 - (BOOL) hasLMsgId;
@@ -4142,12 +4384,16 @@ BOOL FRIEND_MESSAGE_TYPEIsValidValue(FRIEND_MESSAGE_TYPE value);
 - (BOOL) hasStToUser;
 - (BOOL) hasSMsg;
 - (BOOL) hasLCreateTime;
+- (BOOL) hasBClubCustomer;
+- (BOOL) hasStClubBaseInfo;
 @property (readonly) SInt64 lMsgId;
 @property (readonly) FRIEND_MESSAGE_TYPE eFriendMessageType;
 @property (readonly, strong) UserBaseInfoNet* stFromUser;
 @property (readonly, strong) UserBaseInfoNet* stToUser;
 @property (readonly, strong) NSString* sMsg;
 @property (readonly) SInt64 lCreateTime;
+@property (readonly) SInt32 bClubCustomer;
+@property (readonly, strong) ClubBaseInfo* stClubBaseInfo;
 
 + (FriendPushMsg*) defaultInstance;
 - (FriendPushMsg*) defaultInstance;
@@ -4217,6 +4463,18 @@ BOOL FRIEND_MESSAGE_TYPEIsValidValue(FRIEND_MESSAGE_TYPE value);
 - (SInt64) lCreateTime;
 - (FriendPushMsgBuilder*) setLCreateTime:(SInt64) value;
 - (FriendPushMsgBuilder*) clearLCreateTime;
+
+- (BOOL) hasBClubCustomer;
+- (SInt32) bClubCustomer;
+- (FriendPushMsgBuilder*) setBClubCustomer:(SInt32) value;
+- (FriendPushMsgBuilder*) clearBClubCustomer;
+
+- (BOOL) hasStClubBaseInfo;
+- (ClubBaseInfo*) stClubBaseInfo;
+- (FriendPushMsgBuilder*) setStClubBaseInfo:(ClubBaseInfo*) value;
+- (FriendPushMsgBuilder*) setStClubBaseInfoBuilder:(ClubBaseInfoBuilder*) builderForValue;
+- (FriendPushMsgBuilder*) mergeStClubBaseInfo:(ClubBaseInfo*) value;
+- (FriendPushMsgBuilder*) clearStClubBaseInfo;
 @end
 
 @interface SCSystemFriendMsg : PBGeneratedMessage {

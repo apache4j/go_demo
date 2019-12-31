@@ -36,6 +36,8 @@
 @class CSGetBillInfosV3Builder;
 @class CSGetFriendStatus;
 @class CSGetFriendStatusBuilder;
+@class CSGetFriendStatusV2;
+@class CSGetFriendStatusV2Builder;
 @class CSGetItemPackage;
 @class CSGetItemPackageBuilder;
 @class CSGetLoginReward;
@@ -188,6 +190,8 @@
 @class SCGetBillInfosV3RspBuilder;
 @class SCGetFriendStatusRsp;
 @class SCGetFriendStatusRspBuilder;
+@class SCGetFriendStatusV2Rsp;
+@class SCGetFriendStatusV2RspBuilder;
 @class SCGetItemPackageRsp;
 @class SCGetItemPackageRspBuilder;
 @class SCGetLoginRewardRsp;
@@ -264,6 +268,8 @@
 @class UserBaseInfoNetBuilder;
 @class UserBillInfoNet;
 @class UserBillInfoNetBuilder;
+@class UserCustomerFriendInfoNet;
+@class UserCustomerFriendInfoNetBuilder;
 @class UserFriendInfoNet;
 @class UserFriendInfoNetBuilder;
 @class UserInfoNetV4;
