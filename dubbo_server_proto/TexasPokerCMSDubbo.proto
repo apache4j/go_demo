@@ -1644,7 +1644,7 @@ message UpdateClubCustomerRequest{
 }
 
 message UpdateClubCustomerResponse{
-    required int32 iErrorCode = 1;                                  // 0 失败  1 成功
+    required int32 iErrorCode = 1;                                  //  1 成功 0 失败
 }
 
 //设置欢迎语
@@ -1655,7 +1655,7 @@ message SetClubWelcomeRequest{
 }
 
 message SetClubWelcomeResponse{
-   required int32 iErrorCode = 1;                                  // 0 失败  1 成功
+   required int32 iErrorCode = 1;                                  //  1 成功 0 失败
 }
 
 
