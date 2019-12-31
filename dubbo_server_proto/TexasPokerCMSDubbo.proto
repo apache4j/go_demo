@@ -1639,6 +1639,8 @@ message UpdateClubCustomerRequest{
     required int64 lClubID = 1;
     optional int64 vCustomerID = 2;                                  //客服id
     optional int32 type = 3 ;                                        // 类型 0 添加 1删除
+    optional int64 uuid = 4 ;                                      //操作人
+
 }
 
 message UpdateClubCustomerResponse{
