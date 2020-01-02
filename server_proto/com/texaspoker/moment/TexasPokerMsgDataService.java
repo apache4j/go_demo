@@ -16,7 +16,7 @@ public final class TexasPokerMsgDataService {
      * <code>required int64 uuid = 1;</code>
      *
      * <pre>
-     *消息发送者
+     *消息接受者
      * </pre>
      */
     boolean hasUuid();
@@ -24,7 +24,7 @@ public final class TexasPokerMsgDataService {
      * <code>required int64 uuid = 1;</code>
      *
      * <pre>
-     *消息发送者
+     *消息接受者
      * </pre>
      */
     long getUuid();
@@ -158,7 +158,7 @@ public final class TexasPokerMsgDataService {
      * <code>required int64 uuid = 1;</code>
      *
      * <pre>
-     *消息发送者
+     *消息接受者
      * </pre>
      */
     public boolean hasUuid() {
@@ -168,7 +168,7 @@ public final class TexasPokerMsgDataService {
      * <code>required int64 uuid = 1;</code>
      *
      * <pre>
-     *消息发送者
+     *消息接受者
      * </pre>
      */
     public long getUuid() {
@@ -469,7 +469,7 @@ public final class TexasPokerMsgDataService {
        * <code>required int64 uuid = 1;</code>
        *
        * <pre>
-       *消息发送者
+       *消息接受者
        * </pre>
        */
       public boolean hasUuid() {
@@ -479,7 +479,7 @@ public final class TexasPokerMsgDataService {
        * <code>required int64 uuid = 1;</code>
        *
        * <pre>
-       *消息发送者
+       *消息接受者
        * </pre>
        */
       public long getUuid() {
@@ -489,7 +489,7 @@ public final class TexasPokerMsgDataService {
        * <code>required int64 uuid = 1;</code>
        *
        * <pre>
-       *消息发送者
+       *消息接受者
        * </pre>
        */
       public Builder setUuid(long value) {
@@ -502,7 +502,7 @@ public final class TexasPokerMsgDataService {
        * <code>required int64 uuid = 1;</code>
        *
        * <pre>
-       *消息发送者
+       *消息接受者
        * </pre>
        */
       public Builder clearUuid() {

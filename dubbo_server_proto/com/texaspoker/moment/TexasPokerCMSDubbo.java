@@ -156534,7 +156534,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     *  1 成功 0 失败
      * </pre>
      */
     boolean hasIErrorCode();
@@ -156542,7 +156542,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     *  1 成功 0 失败
      * </pre>
      */
     int getIErrorCode();
@@ -156650,7 +156650,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     *  1 成功 0 失败
      * </pre>
      */
     public boolean hasIErrorCode() {
@@ -156660,7 +156660,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     *  1 成功 0 失败
      * </pre>
      */
     public int getIErrorCode() {
@@ -156909,7 +156909,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       *  1 成功 0 失败
        * </pre>
        */
       public boolean hasIErrorCode() {
@@ -156919,7 +156919,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       *  1 成功 0 失败
        * </pre>
        */
       public int getIErrorCode() {
@@ -156929,7 +156929,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       *  1 成功 0 失败
        * </pre>
        */
       public Builder setIErrorCode(int value) {
@@ -156942,7 +156942,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       *  1 成功 0 失败
        * </pre>
        */
       public Builder clearIErrorCode() {
@@ -157699,7 +157699,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     *  1 成功 0 失败
      * </pre>
      */
     boolean hasIErrorCode();
@@ -157707,7 +157707,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     *  1 成功 0 失败
      * </pre>
      */
     int getIErrorCode();
@@ -157815,7 +157815,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     *  1 成功 0 失败
      * </pre>
      */
     public boolean hasIErrorCode() {
@@ -157825,7 +157825,7 @@ public final class TexasPokerCMSDubbo {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     * 0 失败  1 成功
+     *  1 成功 0 失败
      * </pre>
      */
     public int getIErrorCode() {
@@ -158074,7 +158074,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       *  1 成功 0 失败
        * </pre>
        */
       public boolean hasIErrorCode() {
@@ -158084,7 +158084,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       *  1 成功 0 失败
        * </pre>
        */
       public int getIErrorCode() {
@@ -158094,7 +158094,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       *  1 成功 0 失败
        * </pre>
        */
       public Builder setIErrorCode(int value) {
@@ -158107,7 +158107,7 @@ public final class TexasPokerCMSDubbo {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       * 0 失败  1 成功
+       *  1 成功 0 失败
        * </pre>
        */
       public Builder clearIErrorCode() {

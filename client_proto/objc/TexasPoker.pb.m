@@ -73559,6 +73559,7 @@ static SCReturnGameRsp* defaultSCReturnGameRspInstance = nil;
 @property BARRAGE_TYPE eBarrageType;
 @property (strong) ShareOfcBillInfoNet* stShareOfcBillInfoNet;
 @property (strong) ShareCrbBillInfoNet* stShareCrbBillInfoNet;
+@property SInt32 bClubWelcome;
 @end
 
 @implementation PushMsg
@@ -73740,6 +73741,13 @@ static SCReturnGameRsp* defaultSCReturnGameRspInstance = nil;
   hasStShareCrbBillInfoNet_ = !!value_;
 }
 @synthesize stShareCrbBillInfoNet;
+- (BOOL) hasBClubWelcome {
+  return !!hasBClubWelcome_;
+}
+- (void) setHasBClubWelcome:(BOOL) value_ {
+  hasBClubWelcome_ = !!value_;
+}
+@synthesize bClubWelcome;
 - (id) init {
   if ((self = [super init])) {
     self.lMsgId = 0L;
@@ -73767,6 +73775,7 @@ static SCReturnGameRsp* defaultSCReturnGameRspInstance = nil;
     self.eBarrageType = BARRAGE_TYPEBarrageTypeLow;
     self.stShareOfcBillInfoNet = [ShareOfcBillInfoNet defaultInstance];
     self.stShareCrbBillInfoNet = [ShareCrbBillInfoNet defaultInstance];
+    self.bClubWelcome = 0;
   }
   return self;
 }
@@ -73939,6 +73948,9 @@ static PushMsg* defaultPushMsgInstance = nil;
   if (self.hasStShareCrbBillInfoNet) {
     [output writeMessage:26 value:self.stShareCrbBillInfoNet];
   }
+  if (self.hasBClubWelcome) {
+    [output writeInt32:27 value:self.bClubWelcome];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -74031,6 +74043,9 @@ static PushMsg* defaultPushMsgInstance = nil;
   }
   if (self.hasStShareCrbBillInfoNet) {
     size_ += computeMessageSize(26, self.stShareCrbBillInfoNet);
+  }
+  if (self.hasBClubWelcome) {
+    size_ += computeInt32Size(27, self.bClubWelcome);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -74181,6 +74196,9 @@ static PushMsg* defaultPushMsgInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasBClubWelcome) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bClubWelcome", [NSNumber numberWithInteger:self.bClubWelcome]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -74243,6 +74261,8 @@ static PushMsg* defaultPushMsgInstance = nil;
       (!self.hasStShareOfcBillInfoNet || [self.stShareOfcBillInfoNet isEqual:otherMessage.stShareOfcBillInfoNet]) &&
       self.hasStShareCrbBillInfoNet == otherMessage.hasStShareCrbBillInfoNet &&
       (!self.hasStShareCrbBillInfoNet || [self.stShareCrbBillInfoNet isEqual:otherMessage.stShareCrbBillInfoNet]) &&
+      self.hasBClubWelcome == otherMessage.hasBClubWelcome &&
+      (!self.hasBClubWelcome || self.bClubWelcome == otherMessage.bClubWelcome) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -74324,6 +74344,9 @@ static PushMsg* defaultPushMsgInstance = nil;
   }
   if (self.hasStShareCrbBillInfoNet) {
     hashCode = hashCode * 31 + [self.stShareCrbBillInfoNet hash];
+  }
+  if (self.hasBClubWelcome) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bClubWelcome] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -74449,6 +74472,9 @@ static PushMsg* defaultPushMsgInstance = nil;
   }
   if (other.hasStShareCrbBillInfoNet) {
     [self mergeStShareCrbBillInfoNet:other.stShareCrbBillInfoNet];
+  }
+  if (other.hasBClubWelcome) {
+    [self setBClubWelcome:other.bClubWelcome];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -74648,6 +74674,10 @@ static PushMsg* defaultPushMsgInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStShareCrbBillInfoNet:[subBuilder buildPartial]];
+        break;
+      }
+      case 216: {
+        [self setBClubWelcome:[input readInt32]];
         break;
       }
     }
@@ -75240,6 +75270,22 @@ static PushMsg* defaultPushMsgInstance = nil;
 - (PushMsgBuilder*) clearStShareCrbBillInfoNet {
   result.hasStShareCrbBillInfoNet = NO;
   result.stShareCrbBillInfoNet = [ShareCrbBillInfoNet defaultInstance];
+  return self;
+}
+- (BOOL) hasBClubWelcome {
+  return result.hasBClubWelcome;
+}
+- (SInt32) bClubWelcome {
+  return result.bClubWelcome;
+}
+- (PushMsgBuilder*) setBClubWelcome:(SInt32) value {
+  result.hasBClubWelcome = YES;
+  result.bClubWelcome = value;
+  return self;
+}
+- (PushMsgBuilder*) clearBClubWelcome {
+  result.hasBClubWelcome = NO;
+  result.bClubWelcome = 0;
   return self;
 }
 @end
