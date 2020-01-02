@@ -1880,6 +1880,8 @@ message PushMsg
     optional BARRAGE_TYPE eBarrageType = 24;                        //弹幕样式类型
     optional ShareOfcBillInfoNet stShareOfcBillInfoNet = 25;        //OFC 账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_OFC_BILL
     optional ShareCrbBillInfoNet stShareCrbBillInfoNet = 26;        //CRB 账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_CRB_BILL
+    optional int32 bClubWelcome=27;                                 //是否是俱乐部客服定制语录，0不是，1客服欢迎语
+
 };
 
 //图片结构体

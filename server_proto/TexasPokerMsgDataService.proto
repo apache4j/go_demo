@@ -9,7 +9,7 @@ option java_outer_classname = "TexasPokerMsgDataService";
 
 // 写入要存的消息ID
 message	WriteMsgDataRequest{
-	required int64 uuid = 1;                             //消息发送者
+	required int64 uuid = 1;                             //消息接受者
 	required int64 lMsgId = 2;                           //消息ID
 }
 
