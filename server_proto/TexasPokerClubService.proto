@@ -1746,6 +1746,7 @@ message SetClubGameVoiceLimitRequest{
 
 message SetClubGameVoiceLimitResponse{
     required int32 iErrorCode = 1;                                   // 0 失败  1 成功
+    optional int32 bOpen = 2;                                        //当前俱乐部开启状态
 }
 
 
@@ -1772,6 +1773,7 @@ message SetClubCustomerLimitRequest{
 
 message SetClubCustomerLimitResponse{
     required int32 iErrorCode = 1;                                   // 0 失败  1 成功
+    optional int32 bOpen = 2;                                        //当前俱乐部开启状态
 }
 
 //设置客服
