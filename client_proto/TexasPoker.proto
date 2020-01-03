@@ -2072,13 +2072,14 @@ message ClubPushMsg
 {
     required int64 lMsgID=1;                                //消息ID
     required CLUB_MESSAGE_TYPE eClubMessageType = 2;        //俱乐部相关系统消息类型
-    optional UserBaseInfoNet stFromUser=3;                  //from 用户(客服号)
+    optional UserBaseInfoNet stFromUser=3;                  //from 用户
     optional UserBaseInfoNet stToUser=4;                    //to 用户
     optional ClubBaseInfo stClubBaseInfo=5;                 //相关俱乐部信息
     required string sMsg=6;                                 //这里面放置好友备注
     optional int64 lCreateTime=7;                           //创建的时间，从1970年开始的毫秒
     optional int64 lFund=8;                                 //被分配的基金数量
     optional int32 bClubCustomer=9;                         //是否是俱乐部客服消息
+    optional UserBaseInfoNet stClubCustomerUser=10;         //俱乐部客服的用户信息
 };
 
 //下发俱乐部相关消息
