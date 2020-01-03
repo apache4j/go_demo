@@ -4363,19 +4363,15 @@ BOOL FRIEND_MESSAGE_TYPEIsValidValue(FRIEND_MESSAGE_TYPE value);
 @private
   BOOL hasLMsgId_:1;
   BOOL hasLCreateTime_:1;
-  BOOL hasBClubCustomer_:1;
   BOOL hasSMsg_:1;
   BOOL hasStFromUser_:1;
   BOOL hasStToUser_:1;
-  BOOL hasStClubBaseInfo_:1;
   BOOL hasEFriendMessageType_:1;
   SInt64 lMsgId;
   SInt64 lCreateTime;
-  SInt32 bClubCustomer;
   NSString* sMsg;
   UserBaseInfoNet* stFromUser;
   UserBaseInfoNet* stToUser;
-  ClubBaseInfo* stClubBaseInfo;
   FRIEND_MESSAGE_TYPE eFriendMessageType;
 }
 - (BOOL) hasLMsgId;
@@ -4384,16 +4380,12 @@ BOOL FRIEND_MESSAGE_TYPEIsValidValue(FRIEND_MESSAGE_TYPE value);
 - (BOOL) hasStToUser;
 - (BOOL) hasSMsg;
 - (BOOL) hasLCreateTime;
-- (BOOL) hasBClubCustomer;
-- (BOOL) hasStClubBaseInfo;
 @property (readonly) SInt64 lMsgId;
 @property (readonly) FRIEND_MESSAGE_TYPE eFriendMessageType;
 @property (readonly, strong) UserBaseInfoNet* stFromUser;
 @property (readonly, strong) UserBaseInfoNet* stToUser;
 @property (readonly, strong) NSString* sMsg;
 @property (readonly) SInt64 lCreateTime;
-@property (readonly) SInt32 bClubCustomer;
-@property (readonly, strong) ClubBaseInfo* stClubBaseInfo;
 
 + (FriendPushMsg*) defaultInstance;
 - (FriendPushMsg*) defaultInstance;
@@ -4463,18 +4455,6 @@ BOOL FRIEND_MESSAGE_TYPEIsValidValue(FRIEND_MESSAGE_TYPE value);
 - (SInt64) lCreateTime;
 - (FriendPushMsgBuilder*) setLCreateTime:(SInt64) value;
 - (FriendPushMsgBuilder*) clearLCreateTime;
-
-- (BOOL) hasBClubCustomer;
-- (SInt32) bClubCustomer;
-- (FriendPushMsgBuilder*) setBClubCustomer:(SInt32) value;
-- (FriendPushMsgBuilder*) clearBClubCustomer;
-
-- (BOOL) hasStClubBaseInfo;
-- (ClubBaseInfo*) stClubBaseInfo;
-- (FriendPushMsgBuilder*) setStClubBaseInfo:(ClubBaseInfo*) value;
-- (FriendPushMsgBuilder*) setStClubBaseInfoBuilder:(ClubBaseInfoBuilder*) builderForValue;
-- (FriendPushMsgBuilder*) mergeStClubBaseInfo:(ClubBaseInfo*) value;
-- (FriendPushMsgBuilder*) clearStClubBaseInfo;
 @end
 
 @interface SCSystemFriendMsg : PBGeneratedMessage {

@@ -18504,6 +18504,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasStFromUser_:1;
   BOOL hasStToUser_:1;
   BOOL hasStClubBaseInfo_:1;
+  BOOL hasStClubCustomerUser_:1;
   BOOL hasEClubMessageType_:1;
   SInt64 lMsgId;
   SInt64 lCreateTime;
@@ -18513,6 +18514,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   UserBaseInfoNet* stFromUser;
   UserBaseInfoNet* stToUser;
   ClubBaseInfo* stClubBaseInfo;
+  UserBaseInfoNet* stClubCustomerUser;
   CLUB_MESSAGE_TYPE eClubMessageType;
 }
 - (BOOL) hasLMsgId;
@@ -18524,6 +18526,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasLCreateTime;
 - (BOOL) hasLFund;
 - (BOOL) hasBClubCustomer;
+- (BOOL) hasStClubCustomerUser;
 @property (readonly) SInt64 lMsgId;
 @property (readonly) CLUB_MESSAGE_TYPE eClubMessageType;
 @property (readonly, strong) UserBaseInfoNet* stFromUser;
@@ -18533,6 +18536,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt64 lCreateTime;
 @property (readonly) SInt64 lFund;
 @property (readonly) SInt32 bClubCustomer;
+@property (readonly, strong) UserBaseInfoNet* stClubCustomerUser;
 
 + (ClubPushMsg*) defaultInstance;
 - (ClubPushMsg*) defaultInstance;
@@ -18619,6 +18623,13 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) bClubCustomer;
 - (ClubPushMsgBuilder*) setBClubCustomer:(SInt32) value;
 - (ClubPushMsgBuilder*) clearBClubCustomer;
+
+- (BOOL) hasStClubCustomerUser;
+- (UserBaseInfoNet*) stClubCustomerUser;
+- (ClubPushMsgBuilder*) setStClubCustomerUser:(UserBaseInfoNet*) value;
+- (ClubPushMsgBuilder*) setStClubCustomerUserBuilder:(UserBaseInfoNetBuilder*) builderForValue;
+- (ClubPushMsgBuilder*) mergeStClubCustomerUser:(UserBaseInfoNet*) value;
+- (ClubPushMsgBuilder*) clearStClubCustomerUser;
 @end
 
 @interface SCSystemClubMsg : PBGeneratedMessage {

@@ -83609,6 +83609,7 @@ static SCSendMsgToAllRsp* defaultSCSendMsgToAllRspInstance = nil;
 @property SInt64 lCreateTime;
 @property SInt64 lFund;
 @property SInt32 bClubCustomer;
+@property (strong) UserBaseInfoNet* stClubCustomerUser;
 @end
 
 @implementation ClubPushMsg
@@ -83676,6 +83677,13 @@ static SCSendMsgToAllRsp* defaultSCSendMsgToAllRspInstance = nil;
   hasBClubCustomer_ = !!value_;
 }
 @synthesize bClubCustomer;
+- (BOOL) hasStClubCustomerUser {
+  return !!hasStClubCustomerUser_;
+}
+- (void) setHasStClubCustomerUser:(BOOL) value_ {
+  hasStClubCustomerUser_ = !!value_;
+}
+@synthesize stClubCustomerUser;
 - (id) init {
   if ((self = [super init])) {
     self.lMsgId = 0L;
@@ -83687,6 +83695,7 @@ static SCSendMsgToAllRsp* defaultSCSendMsgToAllRspInstance = nil;
     self.lCreateTime = 0L;
     self.lFund = 0L;
     self.bClubCustomer = 0;
+    self.stClubCustomerUser = [UserBaseInfoNet defaultInstance];
   }
   return self;
 }
@@ -83727,6 +83736,11 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
       return NO;
     }
   }
+  if (self.hasStClubCustomerUser) {
+    if (!self.stClubCustomerUser.isInitialized) {
+      return NO;
+    }
+  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -83756,6 +83770,9 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
   }
   if (self.hasBClubCustomer) {
     [output writeInt32:9 value:self.bClubCustomer];
+  }
+  if (self.hasStClubCustomerUser) {
+    [output writeMessage:10 value:self.stClubCustomerUser];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -83792,6 +83809,9 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
   }
   if (self.hasBClubCustomer) {
     size_ += computeInt32Size(9, self.bClubCustomer);
+  }
+  if (self.hasStClubCustomerUser) {
+    size_ += computeMessageSize(10, self.stClubCustomerUser);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -83864,6 +83884,12 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
   if (self.hasBClubCustomer) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bClubCustomer", [NSNumber numberWithInteger:self.bClubCustomer]];
   }
+  if (self.hasStClubCustomerUser) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stClubCustomerUser"];
+    [self.stClubCustomerUser writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -83893,6 +83919,8 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
       (!self.hasLFund || self.lFund == otherMessage.lFund) &&
       self.hasBClubCustomer == otherMessage.hasBClubCustomer &&
       (!self.hasBClubCustomer || self.bClubCustomer == otherMessage.bClubCustomer) &&
+      self.hasStClubCustomerUser == otherMessage.hasStClubCustomerUser &&
+      (!self.hasStClubCustomerUser || [self.stClubCustomerUser isEqual:otherMessage.stClubCustomerUser]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -83923,6 +83951,9 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
   }
   if (self.hasBClubCustomer) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bClubCustomer] hash];
+  }
+  if (self.hasStClubCustomerUser) {
+    hashCode = hashCode * 31 + [self.stClubCustomerUser hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -83993,6 +84024,9 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
   }
   if (other.hasBClubCustomer) {
     [self setBClubCustomer:other.bClubCustomer];
+  }
+  if (other.hasStClubCustomerUser) {
+    [self mergeStClubCustomerUser:other.stClubCustomerUser];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -84069,6 +84103,15 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
       }
       case 72: {
         [self setBClubCustomer:[input readInt32]];
+        break;
+      }
+      case 82: {
+        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
+        if (self.hasStClubCustomerUser) {
+          [subBuilder mergeFrom:self.stClubCustomerUser];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStClubCustomerUser:[subBuilder buildPartial]];
         break;
       }
     }
@@ -84258,6 +84301,36 @@ static ClubPushMsg* defaultClubPushMsgInstance = nil;
 - (ClubPushMsgBuilder*) clearBClubCustomer {
   result.hasBClubCustomer = NO;
   result.bClubCustomer = 0;
+  return self;
+}
+- (BOOL) hasStClubCustomerUser {
+  return result.hasStClubCustomerUser;
+}
+- (UserBaseInfoNet*) stClubCustomerUser {
+  return result.stClubCustomerUser;
+}
+- (ClubPushMsgBuilder*) setStClubCustomerUser:(UserBaseInfoNet*) value {
+  result.hasStClubCustomerUser = YES;
+  result.stClubCustomerUser = value;
+  return self;
+}
+- (ClubPushMsgBuilder*) setStClubCustomerUserBuilder:(UserBaseInfoNetBuilder*) builderForValue {
+  return [self setStClubCustomerUser:[builderForValue build]];
+}
+- (ClubPushMsgBuilder*) mergeStClubCustomerUser:(UserBaseInfoNet*) value {
+  if (result.hasStClubCustomerUser &&
+      result.stClubCustomerUser != [UserBaseInfoNet defaultInstance]) {
+    result.stClubCustomerUser =
+      [[[UserBaseInfoNet builderWithPrototype:result.stClubCustomerUser] mergeFrom:value] buildPartial];
+  } else {
+    result.stClubCustomerUser = value;
+  }
+  result.hasStClubCustomerUser = YES;
+  return self;
+}
+- (ClubPushMsgBuilder*) clearStClubCustomerUser {
+  result.hasStClubCustomerUser = NO;
+  result.stClubCustomerUser = [UserBaseInfoNet defaultInstance];
   return self;
 }
 @end

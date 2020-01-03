@@ -18952,8 +18952,6 @@ static SCSearchFriendRsp* defaultSCSearchFriendRspInstance = nil;
 @property (strong) UserBaseInfoNet* stToUser;
 @property (strong) NSString* sMsg;
 @property SInt64 lCreateTime;
-@property SInt32 bClubCustomer;
-@property (strong) ClubBaseInfo* stClubBaseInfo;
 @end
 
 @implementation FriendPushMsg
@@ -19000,20 +18998,6 @@ static SCSearchFriendRsp* defaultSCSearchFriendRspInstance = nil;
   hasLCreateTime_ = !!value_;
 }
 @synthesize lCreateTime;
-- (BOOL) hasBClubCustomer {
-  return !!hasBClubCustomer_;
-}
-- (void) setHasBClubCustomer:(BOOL) value_ {
-  hasBClubCustomer_ = !!value_;
-}
-@synthesize bClubCustomer;
-- (BOOL) hasStClubBaseInfo {
-  return !!hasStClubBaseInfo_;
-}
-- (void) setHasStClubBaseInfo:(BOOL) value_ {
-  hasStClubBaseInfo_ = !!value_;
-}
-@synthesize stClubBaseInfo;
 - (id) init {
   if ((self = [super init])) {
     self.lMsgId = 0L;
@@ -19022,8 +19006,6 @@ static SCSearchFriendRsp* defaultSCSearchFriendRspInstance = nil;
     self.stToUser = [UserBaseInfoNet defaultInstance];
     self.sMsg = @"";
     self.lCreateTime = 0L;
-    self.bClubCustomer = 0;
-    self.stClubBaseInfo = [ClubBaseInfo defaultInstance];
   }
   return self;
 }
@@ -19061,11 +19043,6 @@ static FriendPushMsg* defaultFriendPushMsgInstance = nil;
   if (!self.stToUser.isInitialized) {
     return NO;
   }
-  if (self.hasStClubBaseInfo) {
-    if (!self.stClubBaseInfo.isInitialized) {
-      return NO;
-    }
-  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -19086,12 +19063,6 @@ static FriendPushMsg* defaultFriendPushMsgInstance = nil;
   }
   if (self.hasLCreateTime) {
     [output writeInt64:6 value:self.lCreateTime];
-  }
-  if (self.hasBClubCustomer) {
-    [output writeInt32:7 value:self.bClubCustomer];
-  }
-  if (self.hasStClubBaseInfo) {
-    [output writeMessage:8 value:self.stClubBaseInfo];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -19119,12 +19090,6 @@ static FriendPushMsg* defaultFriendPushMsgInstance = nil;
   }
   if (self.hasLCreateTime) {
     size_ += computeInt64Size(6, self.lCreateTime);
-  }
-  if (self.hasBClubCustomer) {
-    size_ += computeInt32Size(7, self.bClubCustomer);
-  }
-  if (self.hasStClubBaseInfo) {
-    size_ += computeMessageSize(8, self.stClubBaseInfo);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -19185,15 +19150,6 @@ static FriendPushMsg* defaultFriendPushMsgInstance = nil;
   if (self.hasLCreateTime) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lCreateTime", [NSNumber numberWithLongLong:self.lCreateTime]];
   }
-  if (self.hasBClubCustomer) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"bClubCustomer", [NSNumber numberWithInteger:self.bClubCustomer]];
-  }
-  if (self.hasStClubBaseInfo) {
-    [output appendFormat:@"%@%@ {\n", indent, @"stClubBaseInfo"];
-    [self.stClubBaseInfo writeDescriptionTo:output
-                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
-    [output appendFormat:@"%@}\n", indent];
-  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -19217,10 +19173,6 @@ static FriendPushMsg* defaultFriendPushMsgInstance = nil;
       (!self.hasSMsg || [self.sMsg isEqual:otherMessage.sMsg]) &&
       self.hasLCreateTime == otherMessage.hasLCreateTime &&
       (!self.hasLCreateTime || self.lCreateTime == otherMessage.lCreateTime) &&
-      self.hasBClubCustomer == otherMessage.hasBClubCustomer &&
-      (!self.hasBClubCustomer || self.bClubCustomer == otherMessage.bClubCustomer) &&
-      self.hasStClubBaseInfo == otherMessage.hasStClubBaseInfo &&
-      (!self.hasStClubBaseInfo || [self.stClubBaseInfo isEqual:otherMessage.stClubBaseInfo]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -19242,12 +19194,6 @@ static FriendPushMsg* defaultFriendPushMsgInstance = nil;
   }
   if (self.hasLCreateTime) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreateTime] hash];
-  }
-  if (self.hasBClubCustomer) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bClubCustomer] hash];
-  }
-  if (self.hasStClubBaseInfo) {
-    hashCode = hashCode * 31 + [self.stClubBaseInfo hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -19310,12 +19256,6 @@ static FriendPushMsg* defaultFriendPushMsgInstance = nil;
   if (other.hasLCreateTime) {
     [self setLCreateTime:other.lCreateTime];
   }
-  if (other.hasBClubCustomer) {
-    [self setBClubCustomer:other.bClubCustomer];
-  }
-  if (other.hasStClubBaseInfo) {
-    [self mergeStClubBaseInfo:other.stClubBaseInfo];
-  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -19374,19 +19314,6 @@ static FriendPushMsg* defaultFriendPushMsgInstance = nil;
       }
       case 48: {
         [self setLCreateTime:[input readInt64]];
-        break;
-      }
-      case 56: {
-        [self setBClubCustomer:[input readInt32]];
-        break;
-      }
-      case 66: {
-        ClubBaseInfoBuilder* subBuilder = [ClubBaseInfo builder];
-        if (self.hasStClubBaseInfo) {
-          [subBuilder mergeFrom:self.stClubBaseInfo];
-        }
-        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
-        [self setStClubBaseInfo:[subBuilder buildPartial]];
         break;
       }
     }
@@ -19514,52 +19441,6 @@ static FriendPushMsg* defaultFriendPushMsgInstance = nil;
 - (FriendPushMsgBuilder*) clearLCreateTime {
   result.hasLCreateTime = NO;
   result.lCreateTime = 0L;
-  return self;
-}
-- (BOOL) hasBClubCustomer {
-  return result.hasBClubCustomer;
-}
-- (SInt32) bClubCustomer {
-  return result.bClubCustomer;
-}
-- (FriendPushMsgBuilder*) setBClubCustomer:(SInt32) value {
-  result.hasBClubCustomer = YES;
-  result.bClubCustomer = value;
-  return self;
-}
-- (FriendPushMsgBuilder*) clearBClubCustomer {
-  result.hasBClubCustomer = NO;
-  result.bClubCustomer = 0;
-  return self;
-}
-- (BOOL) hasStClubBaseInfo {
-  return result.hasStClubBaseInfo;
-}
-- (ClubBaseInfo*) stClubBaseInfo {
-  return result.stClubBaseInfo;
-}
-- (FriendPushMsgBuilder*) setStClubBaseInfo:(ClubBaseInfo*) value {
-  result.hasStClubBaseInfo = YES;
-  result.stClubBaseInfo = value;
-  return self;
-}
-- (FriendPushMsgBuilder*) setStClubBaseInfoBuilder:(ClubBaseInfoBuilder*) builderForValue {
-  return [self setStClubBaseInfo:[builderForValue build]];
-}
-- (FriendPushMsgBuilder*) mergeStClubBaseInfo:(ClubBaseInfo*) value {
-  if (result.hasStClubBaseInfo &&
-      result.stClubBaseInfo != [ClubBaseInfo defaultInstance]) {
-    result.stClubBaseInfo =
-      [[[ClubBaseInfo builderWithPrototype:result.stClubBaseInfo] mergeFrom:value] buildPartial];
-  } else {
-    result.stClubBaseInfo = value;
-  }
-  result.hasStClubBaseInfo = YES;
-  return self;
-}
-- (FriendPushMsgBuilder*) clearStClubBaseInfo {
-  result.hasStClubBaseInfo = NO;
-  result.stClubBaseInfo = [ClubBaseInfo defaultInstance];
   return self;
 }
 @end
