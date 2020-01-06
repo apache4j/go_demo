@@ -3805,11 +3805,14 @@ BOOL FRIEND_MESSAGE_TYPEIsValidValue(FRIEND_MESSAGE_TYPE value);
   BOOL hasEErrCode_:1;
   ERROR_CODE_TYPE eErrCode;
   NSMutableArray * vFriendsInfoArray;
+  NSMutableArray * vClubCustomerFriendsInfoArray;
 }
 - (BOOL) hasEErrCode;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) NSArray * vFriendsInfo;
+@property (readonly, strong) NSArray * vClubCustomerFriendsInfo;
 - (UserFriendInfoNet*)vFriendsInfoAtIndex:(NSUInteger)index;
+- (UserFriendInfoNet*)vClubCustomerFriendsInfoAtIndex:(NSUInteger)index;
 
 + (SCGetFriendStatusV2Rsp*) defaultInstance;
 - (SCGetFriendStatusV2Rsp*) defaultInstance;
@@ -3856,6 +3859,12 @@ BOOL FRIEND_MESSAGE_TYPEIsValidValue(FRIEND_MESSAGE_TYPE value);
 - (SCGetFriendStatusV2RspBuilder *)addVFriendsInfo:(UserFriendInfoNet*)value;
 - (SCGetFriendStatusV2RspBuilder *)setVFriendsInfoArray:(NSArray *)array;
 - (SCGetFriendStatusV2RspBuilder *)clearVFriendsInfo;
+
+- (NSMutableArray *)vClubCustomerFriendsInfo;
+- (UserFriendInfoNet*)vClubCustomerFriendsInfoAtIndex:(NSUInteger)index;
+- (SCGetFriendStatusV2RspBuilder *)addVClubCustomerFriendsInfo:(UserFriendInfoNet*)value;
+- (SCGetFriendStatusV2RspBuilder *)setVClubCustomerFriendsInfoArray:(NSArray *)array;
+- (SCGetFriendStatusV2RspBuilder *)clearVClubCustomerFriendsInfo;
 @end
 
 @interface CSInviteAction : PBGeneratedMessage {

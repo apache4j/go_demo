@@ -42425,6 +42425,30 @@ public final class TexasPokerHttpUser {
      */
     com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder getVFriendsInfoOrBuilder(
         int index);
+
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+     */
+    java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet> 
+        getVClubCustomerFriendsInfoList();
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+     */
+    com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet getVClubCustomerFriendsInfo(int index);
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+     */
+    int getVClubCustomerFriendsInfoCount();
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder> 
+        getVClubCustomerFriendsInfoOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+     */
+    com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder getVClubCustomerFriendsInfoOrBuilder(
+        int index);
   }
   /**
    * Protobuf type {@code texaspoker.SCGetFriendStatusV2Rsp}
@@ -42497,6 +42521,14 @@ public final class TexasPokerHttpUser {
               vFriendsInfo_.add(input.readMessage(com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.PARSER, extensionRegistry));
               break;
             }
+            case 26: {
+              if (!((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+                vClubCustomerFriendsInfo_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet>();
+                mutable_bitField0_ |= 0x00000004;
+              }
+              vClubCustomerFriendsInfo_.add(input.readMessage(com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.PARSER, extensionRegistry));
+              break;
+            }
           }
         }
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
@@ -42507,6 +42539,9 @@ public final class TexasPokerHttpUser {
       } finally {
         if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
           vFriendsInfo_ = java.util.Collections.unmodifiableList(vFriendsInfo_);
+        }
+        if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+          vClubCustomerFriendsInfo_ = java.util.Collections.unmodifiableList(vClubCustomerFriendsInfo_);
         }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
@@ -42590,9 +42625,45 @@ public final class TexasPokerHttpUser {
       return vFriendsInfo_.get(index);
     }
 
+    public static final int VCLUBCUSTOMERFRIENDSINFO_FIELD_NUMBER = 3;
+    private java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet> vClubCustomerFriendsInfo_;
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+     */
+    public java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet> getVClubCustomerFriendsInfoList() {
+      return vClubCustomerFriendsInfo_;
+    }
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+     */
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder> 
+        getVClubCustomerFriendsInfoOrBuilderList() {
+      return vClubCustomerFriendsInfo_;
+    }
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+     */
+    public int getVClubCustomerFriendsInfoCount() {
+      return vClubCustomerFriendsInfo_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+     */
+    public com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet getVClubCustomerFriendsInfo(int index) {
+      return vClubCustomerFriendsInfo_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+     */
+    public com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder getVClubCustomerFriendsInfoOrBuilder(
+        int index) {
+      return vClubCustomerFriendsInfo_.get(index);
+    }
+
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       vFriendsInfo_ = java.util.Collections.emptyList();
+      vClubCustomerFriendsInfo_ = java.util.Collections.emptyList();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -42610,6 +42681,12 @@ public final class TexasPokerHttpUser {
           return false;
         }
       }
+      for (int i = 0; i < getVClubCustomerFriendsInfoCount(); i++) {
+        if (!getVClubCustomerFriendsInfo(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -42622,6 +42699,9 @@ public final class TexasPokerHttpUser {
       }
       for (int i = 0; i < vFriendsInfo_.size(); i++) {
         output.writeMessage(2, vFriendsInfo_.get(i));
+      }
+      for (int i = 0; i < vClubCustomerFriendsInfo_.size(); i++) {
+        output.writeMessage(3, vClubCustomerFriendsInfo_.get(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -42639,6 +42719,10 @@ public final class TexasPokerHttpUser {
       for (int i = 0; i < vFriendsInfo_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, vFriendsInfo_.get(i));
+      }
+      for (int i = 0; i < vClubCustomerFriendsInfo_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, vClubCustomerFriendsInfo_.get(i));
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -42750,6 +42834,7 @@ public final class TexasPokerHttpUser {
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
           getVFriendsInfoFieldBuilder();
+          getVClubCustomerFriendsInfoFieldBuilder();
         }
       }
       private static Builder create() {
@@ -42765,6 +42850,12 @@ public final class TexasPokerHttpUser {
           bitField0_ = (bitField0_ & ~0x00000002);
         } else {
           vFriendsInfoBuilder_.clear();
+        }
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          vClubCustomerFriendsInfo_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+        } else {
+          vClubCustomerFriendsInfoBuilder_.clear();
         }
         return this;
       }
@@ -42806,6 +42897,15 @@ public final class TexasPokerHttpUser {
           result.vFriendsInfo_ = vFriendsInfo_;
         } else {
           result.vFriendsInfo_ = vFriendsInfoBuilder_.build();
+        }
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) == 0x00000004)) {
+            vClubCustomerFriendsInfo_ = java.util.Collections.unmodifiableList(vClubCustomerFriendsInfo_);
+            bitField0_ = (bitField0_ & ~0x00000004);
+          }
+          result.vClubCustomerFriendsInfo_ = vClubCustomerFriendsInfo_;
+        } else {
+          result.vClubCustomerFriendsInfo_ = vClubCustomerFriendsInfoBuilder_.build();
         }
         result.bitField0_ = to_bitField0_;
         onBuilt();
@@ -42852,6 +42952,32 @@ public final class TexasPokerHttpUser {
             }
           }
         }
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          if (!other.vClubCustomerFriendsInfo_.isEmpty()) {
+            if (vClubCustomerFriendsInfo_.isEmpty()) {
+              vClubCustomerFriendsInfo_ = other.vClubCustomerFriendsInfo_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+            } else {
+              ensureVClubCustomerFriendsInfoIsMutable();
+              vClubCustomerFriendsInfo_.addAll(other.vClubCustomerFriendsInfo_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vClubCustomerFriendsInfo_.isEmpty()) {
+            if (vClubCustomerFriendsInfoBuilder_.isEmpty()) {
+              vClubCustomerFriendsInfoBuilder_.dispose();
+              vClubCustomerFriendsInfoBuilder_ = null;
+              vClubCustomerFriendsInfo_ = other.vClubCustomerFriendsInfo_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+              vClubCustomerFriendsInfoBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVClubCustomerFriendsInfoFieldBuilder() : null;
+            } else {
+              vClubCustomerFriendsInfoBuilder_.addAllMessages(other.vClubCustomerFriendsInfo_);
+            }
+          }
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -42863,6 +42989,12 @@ public final class TexasPokerHttpUser {
         }
         for (int i = 0; i < getVFriendsInfoCount(); i++) {
           if (!getVFriendsInfo(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        for (int i = 0; i < getVClubCustomerFriendsInfoCount(); i++) {
+          if (!getVClubCustomerFriendsInfo(i).isInitialized()) {
             
             return false;
           }
@@ -43162,6 +43294,246 @@ public final class TexasPokerHttpUser {
           vFriendsInfo_ = null;
         }
         return vFriendsInfoBuilder_;
+      }
+
+      private java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet> vClubCustomerFriendsInfo_ =
+        java.util.Collections.emptyList();
+      private void ensureVClubCustomerFriendsInfoIsMutable() {
+        if (!((bitField0_ & 0x00000004) == 0x00000004)) {
+          vClubCustomerFriendsInfo_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet>(vClubCustomerFriendsInfo_);
+          bitField0_ |= 0x00000004;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder> vClubCustomerFriendsInfoBuilder_;
+
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet> getVClubCustomerFriendsInfoList() {
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(vClubCustomerFriendsInfo_);
+        } else {
+          return vClubCustomerFriendsInfoBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public int getVClubCustomerFriendsInfoCount() {
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          return vClubCustomerFriendsInfo_.size();
+        } else {
+          return vClubCustomerFriendsInfoBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet getVClubCustomerFriendsInfo(int index) {
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          return vClubCustomerFriendsInfo_.get(index);
+        } else {
+          return vClubCustomerFriendsInfoBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public Builder setVClubCustomerFriendsInfo(
+          int index, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet value) {
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVClubCustomerFriendsInfoIsMutable();
+          vClubCustomerFriendsInfo_.set(index, value);
+          onChanged();
+        } else {
+          vClubCustomerFriendsInfoBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public Builder setVClubCustomerFriendsInfo(
+          int index, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder builderForValue) {
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          ensureVClubCustomerFriendsInfoIsMutable();
+          vClubCustomerFriendsInfo_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          vClubCustomerFriendsInfoBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public Builder addVClubCustomerFriendsInfo(com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet value) {
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVClubCustomerFriendsInfoIsMutable();
+          vClubCustomerFriendsInfo_.add(value);
+          onChanged();
+        } else {
+          vClubCustomerFriendsInfoBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public Builder addVClubCustomerFriendsInfo(
+          int index, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet value) {
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVClubCustomerFriendsInfoIsMutable();
+          vClubCustomerFriendsInfo_.add(index, value);
+          onChanged();
+        } else {
+          vClubCustomerFriendsInfoBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public Builder addVClubCustomerFriendsInfo(
+          com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder builderForValue) {
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          ensureVClubCustomerFriendsInfoIsMutable();
+          vClubCustomerFriendsInfo_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vClubCustomerFriendsInfoBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public Builder addVClubCustomerFriendsInfo(
+          int index, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder builderForValue) {
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          ensureVClubCustomerFriendsInfoIsMutable();
+          vClubCustomerFriendsInfo_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vClubCustomerFriendsInfoBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public Builder addAllVClubCustomerFriendsInfo(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet> values) {
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          ensureVClubCustomerFriendsInfoIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vClubCustomerFriendsInfo_);
+          onChanged();
+        } else {
+          vClubCustomerFriendsInfoBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public Builder clearVClubCustomerFriendsInfo() {
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          vClubCustomerFriendsInfo_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          onChanged();
+        } else {
+          vClubCustomerFriendsInfoBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public Builder removeVClubCustomerFriendsInfo(int index) {
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          ensureVClubCustomerFriendsInfoIsMutable();
+          vClubCustomerFriendsInfo_.remove(index);
+          onChanged();
+        } else {
+          vClubCustomerFriendsInfoBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder getVClubCustomerFriendsInfoBuilder(
+          int index) {
+        return getVClubCustomerFriendsInfoFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder getVClubCustomerFriendsInfoOrBuilder(
+          int index) {
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          return vClubCustomerFriendsInfo_.get(index);  } else {
+          return vClubCustomerFriendsInfoBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder> 
+           getVClubCustomerFriendsInfoOrBuilderList() {
+        if (vClubCustomerFriendsInfoBuilder_ != null) {
+          return vClubCustomerFriendsInfoBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vClubCustomerFriendsInfo_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder addVClubCustomerFriendsInfoBuilder() {
+        return getVClubCustomerFriendsInfoFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder addVClubCustomerFriendsInfoBuilder(
+          int index) {
+        return getVClubCustomerFriendsInfoFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.UserFriendInfoNet vClubCustomerFriendsInfo = 3;</code>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder> 
+           getVClubCustomerFriendsInfoBuilderList() {
+        return getVClubCustomerFriendsInfoFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder> 
+          getVClubCustomerFriendsInfoFieldBuilder() {
+        if (vClubCustomerFriendsInfoBuilder_ == null) {
+          vClubCustomerFriendsInfoBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNet.Builder, com.texaspoker.moment.TexasPokerHttpUser.UserFriendInfoNetOrBuilder>(
+                  vClubCustomerFriendsInfo_,
+                  ((bitField0_ & 0x00000004) == 0x00000004),
+                  getParentForChildren(),
+                  isClean());
+          vClubCustomerFriendsInfo_ = null;
+        }
+        return vClubCustomerFriendsInfoBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:texaspoker.SCGetFriendStatusV2Rsp)
@@ -68724,121 +69096,122 @@ public final class TexasPokerHttpUser {
       "\030\002 \003(\0132\035.texaspoker.UserFriendInfoNet\"i\n",
       "\023CSGetFriendStatusV2\022\014\n\004uuid\030\001 \002(\003\022.\n\007eS" +
       "tatus\030\002 \002(\0162\035.texaspoker.USER_FRIEND_STA" +
-      "TE\022\024\n\014bGetCustomer\030\003 \001(\005\"|\n\026SCGetFriendS" +
-      "tatusV2Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
-      "r.ERROR_CODE_TYPE\0223\n\014vFriendsInfo\030\002 \003(\0132" +
-      "\035.texaspoker.UserFriendInfoNet\"i\n\016CSInvi" +
-      "teAction\022\014\n\004uuid\030\001 \002(\003\022\022\n\nfrienduuid\030\002 \002" +
-      "(\003\022&\n\tePartyAct\030\003 \002(\0162\023.texaspoker.MSG_A" +
-      "CT\022\r\n\005sHint\030\004 \001(\t\"\272\001\n\021SCInviteActionRsp\022" +
-      "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD",
-      "E_TYPE\0223\n\014stInviteUser\030\002 \001(\0132\035.texaspoke" +
-      "r.UserFriendInfoNet\022-\n\006bState\030\003 \001(\0162\035.te" +
-      "xaspoker.USER_FRIEND_STATE\022\022\n\nstrMessage" +
-      "\030\004 \001(\t\"2\n\016CSRemoveFriend\022\014\n\004uuid\030\001 \002(\003\022\022" +
-      "\n\nfriendUuid\030\002 \002(\003\"V\n\021SCRemoveFriendRsp\022" +
-      "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
-      "E_TYPE\022\022\n\nfriendUuid\030\002 \001(\003\"v\n\016CSSearchFr" +
-      "iend\022\014\n\004uuid\030\001 \002(\003\022,\n\013eSearchType\030\002 \002(\0162" +
-      "\027.texaspoker.SEARCH_TYPE\022\023\n\013sSearchWord\030" +
-      "\003 \001(\t\022\023\n\013lSearchUuid\030\004 \001(\003\"z\n\021SCSearchFr",
-      "iendRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.E" +
-      "RROR_CODE_TYPE\0226\n\017vUserFriendIfos\030\002 \003(\0132" +
-      "\035.texaspoker.UserFriendInfoNet\"\337\001\n\rFrien" +
-      "dPushMsg\022\016\n\006lMsgID\030\001 \002(\003\022;\n\022eFriendMessa" +
-      "geType\030\002 \002(\0162\037.texaspoker.FRIEND_MESSAGE" +
-      "_TYPE\022/\n\nstFromUser\030\003 \002(\0132\033.texaspoker.U" +
-      "serBaseInfoNet\022-\n\010stToUser\030\004 \002(\0132\033.texas" +
-      "poker.UserBaseInfoNet\022\014\n\004sMsg\030\005 \002(\t\022\023\n\013l" +
-      "CreateTime\030\006 \001(\003\"=\n\021SCSystemFriendMsg\022(\n" +
-      "\005vMsgs\030\001 \003(\0132\031.texaspoker.FriendPushMsg\"",
-      "5\n\024CSSystemFriendMsgRsp\022\014\n\004uuid\030\001 \002(\003\022\017\n" +
-      "\007vMsgIds\030\002 \003(\003\"0\n\rCSBuyNickname\022\014\n\004uuid\030" +
-      "\001 \002(\003\022\021\n\tsNickname\030\002 \002(\t\"c\n\020SCBuyNicknam" +
-      "eRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
-      "R_CODE_TYPE\022\021\n\tsNickname\030\002 \001(\t\022\r\n\005lCoin\030" +
-      "\003 \001(\003\"%\n\025CSCheckNicknameStatus\022\014\n\004uuid\030\001" +
-      " \002(\003\"p\n\030SCCheckNicknameStatusRsp\022-\n\010eErr" +
-      "Code\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022" +
-      "\021\n\tbModifyed\030\002 \001(\005\022\022\n\nlSpendCoin\030\003 \001(\003\"t" +
-      "\n\024CSRemarkUserNickName\022\014\n\004uuid\030\001 \002(\003\022\022\n\n",
-      "remarkUuid\030\002 \002(\003\022\025\n\rsRemarContent\030\003 \002(\t\022" +
-      "\023\n\013lGameRoomID\030\004 \001(\003\022\016\n\006sAlias\030\005 \001(\t\"\230\001\n" +
-      "\027SCRemarkUserNickNameRsp\022-\n\010eErrCode\030\001 \002" +
-      "(\0162\033.texaspoker.ERROR_CODE_TYPE\022\022\n\nremar" +
-      "kUuid\030\002 \001(\003\022\025\n\rsRemarContent\030\003 \001(\t\022\023\n\013lG" +
-      "ameRoomID\030\004 \001(\003\022\016\n\006sAlias\030\005 \001(\t\":\n\031CSGet" +
-      "UserBaseInfoByShowID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007sS" +
-      "howID\030\002 \002(\t\"\240\001\n\034SCGetUserBaseInfoByShowI" +
-      "DRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
-      "R_CODE_TYPE\022\017\n\007sShowID\030\002 \002(\t\022\020\n\010strCover",
-      "\030\003 \002(\t\022\017\n\007strNick\030\004 \001(\t\022\017\n\007iGender\030\005 \001(\005" +
-      "\022\014\n\004uuid\030\006 \002(\003\"+\n\013MyAliasData\022\014\n\004uuid\030\001 " +
-      "\002(\003\022\016\n\006sAlias\030\002 \002(\t\"#\n\023CSGetAllMyAliasDa" +
-      "ta\022\014\n\004uuid\030\001 \002(\003\"v\n\026SCGetAllMyAliasDataR" +
-      "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
-      "CODE_TYPE\022-\n\014vMyAliasData\030\002 \003(\0132\027.texasp" +
-      "oker.MyAliasData\"<\n\032CSSetFourColorDeckSe" +
-      "ttings\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iEnabled\030\002 \002(\005\"n" +
-      "\n\035SCSetFourColorDeckSettingsRsp\022-\n\010eErrC" +
-      "ode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\014",
-      "\n\004uuid\030\002 \002(\003\022\020\n\010iEnabled\030\003 \002(\005\"1\n\017CSSetG" +
-      "amingMute\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iEnabled\030\002 \002(" +
-      "\005\"c\n\022SCSetGamingMuteRsp\022-\n\010eErrCode\030\001 \002(" +
-      "\0162\033.texaspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002" +
-      " \002(\003\022\020\n\010iEnabled\030\003 \002(\005\"3\n\021CSSetChattingM" +
-      "ute\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iEnabled\030\002 \002(\005\"e\n\024S" +
-      "CSetChattingMuteRsp\022-\n\010eErrCode\030\001 \002(\0162\033." +
-      "texaspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003" +
-      "\022\020\n\010iEnabled\030\003 \002(\005\"5\n\023CSSetRaiseAssistan" +
-      "t\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iEnabled\030\002 \002(\005\"g\n\026SCS",
-      "etRaiseAssistantRsp\022-\n\010eErrCode\030\001 \002(\0162\033." +
-      "texaspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003" +
-      "\022\020\n\010iEnabled\030\003 \002(\005\"\231\001\n\023CSSetRaiseShortcu" +
-      "ts\022\014\n\004uuid\030\001 \002(\003\022A\n\026vRaiseShortcutsOptio" +
-      "ns\030\002 \003(\0132!.texaspoker.RaiseShortcutsOpti" +
-      "ons\0221\n\reGameRoomType\030\003 \002(\0162\032.texaspoker." +
-      "GAME_ROOM_TYPE\"}\n\025RaiseShortcutsOptions\022" +
-      "\023\n\013bFixedRatio\030\001 \002(\005\022\024\n\014iOptionIndex\030\002 \002" +
-      "(\005\022\020\n\010iRatioUp\030\003 \001(\005\022\022\n\niRatioDown\030\004 \001(\005" +
-      "\022\023\n\013iCustomized\030\005 \001(\003\"\313\001\n\026SCSetRaiseShor",
-      "tcutsRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker." +
-      "ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003\022A\n\026vRaiseS" +
-      "hortcutsOptions\030\003 \003(\0132!.texaspoker.Raise" +
-      "ShortcutsOptions\0221\n\reGameRoomType\030\004 \002(\0162" +
-      "\032.texaspoker.GAME_ROOM_TYPE\"1\n\017CSSetTabl" +
-      "eTheme\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iOrdinal\030\002 \002(\005\"c" +
-      "\n\022SCSetTableThemeRsp\022-\n\010eErrCode\030\001 \002(\0162\033" +
-      ".texaspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(" +
-      "\003\022\020\n\010iOrdinal\030\003 \002(\005*R\n\013SEARCH_TYPE\022\030\n\024NI" +
-      "CKNAME_SEARCH_TYPE\020\001\022\024\n\020UUID_SEARCH_TYPE",
-      "\020\002\022\023\n\017ALL_SEARCH_TYPE\020\003*\205\001\n\033UPLOAD_FRIEN" +
-      "D_RELATION_TYPE\022\037\n\033UPLOAD_FRIEND_RELATIO" +
-      "N_SINA\020\001\022 \n\034UPLOAD_FRIEND_RELATION_PHONE" +
-      "\020\002\022#\n\037UPLOAD_FRIEND_RELATION_FACEBOOK\020\003*" +
-      "L\n\007MSG_ACT\022\025\n\021ACT_ACCEPT_INVITE\020\001\022\023\n\017ACT" +
-      "_DENY_INVITE\020\002\022\025\n\021ACT_LAUNCH_INVITE\020\003*\221\002" +
-      "\n\021USER_FRIEND_STATE\022\036\n\032USER_FRIEND_STATE" +
-      "_NOT_USER\020\000\022 \n\034USER_FRIEND_STATE_NOT_FRI" +
-      "END\020\001\022\037\n\033USER_FRIEND_STATE_RECOMMAND\020\002\022\034" +
-      "\n\030USER_FRIEND_STATE_FRIEND\020\003\022\035\n\031USER_FRI",
-      "END_STATE_INVITED\020\004\022\036\n\032USER_FRIEND_STATE" +
-      "_INVITING\020\005\022\031\n\025USER_FRIEND_STATE_ALL\020\006\022!" +
-      "\n\035USER_FRIEND_STATE_CLUB_MEMBER\020\007*O\n\022UPL" +
-      "OAD_ACTION_TYPE\022\032\n\026UPLOAD_ACTION_TYPE_AD" +
-      "D\020\001\022\035\n\031UPLOAD_ACTION_TYPE_DELETE\020\002*m\n\021UN" +
-      "IT_OF_DAYS_TYPE\022\033\n\027UNIT_OF_DAYS_TYPE_DAI" +
-      "LY\020\001\022\034\n\030UNIT_OF_DAYS_TYPE_WEEKLY\020\002\022\035\n\031UN" +
-      "IT_OF_DAYS_TYPE_MONTHLY\020\003*g\n\nUSER_STATE\022" +
-      "\026\n\022USER_STATE_OFFLINE\020\001\022\025\n\021USER_STATE_ON" +
-      "LINE\020\002\022\025\n\021USER_STATE_GAMING\020\003\022\023\n\017USER_ST",
-      "ATE_ROOM\020\004*\272\001\n\023FRIEND_MESSAGE_TYPE\022\032\n\026FR" +
-      "IEND_MESSAGE_INVITED\020\001\022 \n\034FRIEND_MESSAGE" +
-      "_ACCEPT_FRIEND\020\002\022\036\n\032FRIEND_MESSAGE_DENY_" +
-      "FRIEND\020\003\022 \n\034FRIEND_MESSAGE_DELETE_FRIEND" +
-      "\020\004\022#\n\037FRIEND_MESSAGE_RECOMMAND_FRIEND\020\005B" +
-      "+\n\025com.texaspoker.momentB\022TexasPokerHttp" +
-      "User"
+      "TE\022\024\n\014bGetCustomer\030\003 \001(\005\"\275\001\n\026SCGetFriend" +
+      "StatusV2Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspok" +
+      "er.ERROR_CODE_TYPE\0223\n\014vFriendsInfo\030\002 \003(\013" +
+      "2\035.texaspoker.UserFriendInfoNet\022?\n\030vClub" +
+      "CustomerFriendsInfo\030\003 \003(\0132\035.texaspoker.U" +
+      "serFriendInfoNet\"i\n\016CSInviteAction\022\014\n\004uu" +
+      "id\030\001 \002(\003\022\022\n\nfrienduuid\030\002 \002(\003\022&\n\tePartyAc" +
+      "t\030\003 \002(\0162\023.texaspoker.MSG_ACT\022\r\n\005sHint\030\004 ",
+      "\001(\t\"\272\001\n\021SCInviteActionRsp\022-\n\010eErrCode\030\001 " +
+      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\0223\n\014stIn" +
+      "viteUser\030\002 \001(\0132\035.texaspoker.UserFriendIn" +
+      "foNet\022-\n\006bState\030\003 \001(\0162\035.texaspoker.USER_" +
+      "FRIEND_STATE\022\022\n\nstrMessage\030\004 \001(\t\"2\n\016CSRe" +
+      "moveFriend\022\014\n\004uuid\030\001 \002(\003\022\022\n\nfriendUuid\030\002" +
+      " \002(\003\"V\n\021SCRemoveFriendRsp\022-\n\010eErrCode\030\001 " +
+      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\022\n\nfrie" +
+      "ndUuid\030\002 \001(\003\"v\n\016CSSearchFriend\022\014\n\004uuid\030\001" +
+      " \002(\003\022,\n\013eSearchType\030\002 \002(\0162\027.texaspoker.S",
+      "EARCH_TYPE\022\023\n\013sSearchWord\030\003 \001(\t\022\023\n\013lSear" +
+      "chUuid\030\004 \001(\003\"z\n\021SCSearchFriendRsp\022-\n\010eEr" +
+      "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
+      "\0226\n\017vUserFriendIfos\030\002 \003(\0132\035.texaspoker.U" +
+      "serFriendInfoNet\"\337\001\n\rFriendPushMsg\022\016\n\006lM" +
+      "sgID\030\001 \002(\003\022;\n\022eFriendMessageType\030\002 \002(\0162\037" +
+      ".texaspoker.FRIEND_MESSAGE_TYPE\022/\n\nstFro" +
+      "mUser\030\003 \002(\0132\033.texaspoker.UserBaseInfoNet" +
+      "\022-\n\010stToUser\030\004 \002(\0132\033.texaspoker.UserBase" +
+      "InfoNet\022\014\n\004sMsg\030\005 \002(\t\022\023\n\013lCreateTime\030\006 \001",
+      "(\003\"=\n\021SCSystemFriendMsg\022(\n\005vMsgs\030\001 \003(\0132\031" +
+      ".texaspoker.FriendPushMsg\"5\n\024CSSystemFri" +
+      "endMsgRsp\022\014\n\004uuid\030\001 \002(\003\022\017\n\007vMsgIds\030\002 \003(\003" +
+      "\"0\n\rCSBuyNickname\022\014\n\004uuid\030\001 \002(\003\022\021\n\tsNick" +
+      "name\030\002 \002(\t\"c\n\020SCBuyNicknameRsp\022-\n\010eErrCo" +
+      "de\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\021\n" +
+      "\tsNickname\030\002 \001(\t\022\r\n\005lCoin\030\003 \001(\003\"%\n\025CSChe" +
+      "ckNicknameStatus\022\014\n\004uuid\030\001 \002(\003\"p\n\030SCChec" +
+      "kNicknameStatusRsp\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
+      "exaspoker.ERROR_CODE_TYPE\022\021\n\tbModifyed\030\002",
+      " \001(\005\022\022\n\nlSpendCoin\030\003 \001(\003\"t\n\024CSRemarkUser" +
+      "NickName\022\014\n\004uuid\030\001 \002(\003\022\022\n\nremarkUuid\030\002 \002" +
+      "(\003\022\025\n\rsRemarContent\030\003 \002(\t\022\023\n\013lGameRoomID" +
+      "\030\004 \001(\003\022\016\n\006sAlias\030\005 \001(\t\"\230\001\n\027SCRemarkUserN" +
+      "ickNameRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
+      "r.ERROR_CODE_TYPE\022\022\n\nremarkUuid\030\002 \001(\003\022\025\n" +
+      "\rsRemarContent\030\003 \001(\t\022\023\n\013lGameRoomID\030\004 \001(" +
+      "\003\022\016\n\006sAlias\030\005 \001(\t\":\n\031CSGetUserBaseInfoBy" +
+      "ShowID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007sShowID\030\002 \002(\t\"\240\001" +
+      "\n\034SCGetUserBaseInfoByShowIDRsp\022-\n\010eErrCo",
+      "de\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n" +
+      "\007sShowID\030\002 \002(\t\022\020\n\010strCover\030\003 \002(\t\022\017\n\007strN" +
+      "ick\030\004 \001(\t\022\017\n\007iGender\030\005 \001(\005\022\014\n\004uuid\030\006 \002(\003" +
+      "\"+\n\013MyAliasData\022\014\n\004uuid\030\001 \002(\003\022\016\n\006sAlias\030" +
+      "\002 \002(\t\"#\n\023CSGetAllMyAliasData\022\014\n\004uuid\030\001 \002" +
+      "(\003\"v\n\026SCGetAllMyAliasDataRsp\022-\n\010eErrCode" +
+      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022-\n\014v" +
+      "MyAliasData\030\002 \003(\0132\027.texaspoker.MyAliasDa" +
+      "ta\"<\n\032CSSetFourColorDeckSettings\022\014\n\004uuid" +
+      "\030\001 \002(\003\022\020\n\010iEnabled\030\002 \002(\005\"n\n\035SCSetFourCol",
+      "orDeckSettingsRsp\022-\n\010eErrCode\030\001 \002(\0162\033.te" +
+      "xaspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003\022\020" +
+      "\n\010iEnabled\030\003 \002(\005\"1\n\017CSSetGamingMute\022\014\n\004u" +
+      "uid\030\001 \002(\003\022\020\n\010iEnabled\030\002 \002(\005\"c\n\022SCSetGami" +
+      "ngMuteRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
+      ".ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003\022\020\n\010iEnabl" +
+      "ed\030\003 \002(\005\"3\n\021CSSetChattingMute\022\014\n\004uuid\030\001 " +
+      "\002(\003\022\020\n\010iEnabled\030\002 \002(\005\"e\n\024SCSetChattingMu" +
+      "teRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
+      "OR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003\022\020\n\010iEnabled\030\003",
+      " \002(\005\"5\n\023CSSetRaiseAssistant\022\014\n\004uuid\030\001 \002(" +
+      "\003\022\020\n\010iEnabled\030\002 \002(\005\"g\n\026SCSetRaiseAssista" +
+      "ntRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
+      "OR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003\022\020\n\010iEnabled\030\003" +
+      " \002(\005\"\231\001\n\023CSSetRaiseShortcuts\022\014\n\004uuid\030\001 \002" +
+      "(\003\022A\n\026vRaiseShortcutsOptions\030\002 \003(\0132!.tex" +
+      "aspoker.RaiseShortcutsOptions\0221\n\reGameRo" +
+      "omType\030\003 \002(\0162\032.texaspoker.GAME_ROOM_TYPE" +
+      "\"}\n\025RaiseShortcutsOptions\022\023\n\013bFixedRatio" +
+      "\030\001 \002(\005\022\024\n\014iOptionIndex\030\002 \002(\005\022\020\n\010iRatioUp",
+      "\030\003 \001(\005\022\022\n\niRatioDown\030\004 \001(\005\022\023\n\013iCustomize" +
+      "d\030\005 \001(\003\"\313\001\n\026SCSetRaiseShortcutsRsp\022-\n\010eE" +
+      "rrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
+      "E\022\014\n\004uuid\030\002 \002(\003\022A\n\026vRaiseShortcutsOption" +
+      "s\030\003 \003(\0132!.texaspoker.RaiseShortcutsOptio" +
+      "ns\0221\n\reGameRoomType\030\004 \002(\0162\032.texaspoker.G" +
+      "AME_ROOM_TYPE\"1\n\017CSSetTableTheme\022\014\n\004uuid" +
+      "\030\001 \002(\003\022\020\n\010iOrdinal\030\002 \002(\005\"c\n\022SCSetTableTh" +
+      "emeRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
+      "ROR_CODE_TYPE\022\014\n\004uuid\030\002 \002(\003\022\020\n\010iOrdinal\030",
+      "\003 \002(\005*R\n\013SEARCH_TYPE\022\030\n\024NICKNAME_SEARCH_" +
+      "TYPE\020\001\022\024\n\020UUID_SEARCH_TYPE\020\002\022\023\n\017ALL_SEAR" +
+      "CH_TYPE\020\003*\205\001\n\033UPLOAD_FRIEND_RELATION_TYP" +
+      "E\022\037\n\033UPLOAD_FRIEND_RELATION_SINA\020\001\022 \n\034UP" +
+      "LOAD_FRIEND_RELATION_PHONE\020\002\022#\n\037UPLOAD_F" +
+      "RIEND_RELATION_FACEBOOK\020\003*L\n\007MSG_ACT\022\025\n\021" +
+      "ACT_ACCEPT_INVITE\020\001\022\023\n\017ACT_DENY_INVITE\020\002" +
+      "\022\025\n\021ACT_LAUNCH_INVITE\020\003*\221\002\n\021USER_FRIEND_" +
+      "STATE\022\036\n\032USER_FRIEND_STATE_NOT_USER\020\000\022 \n" +
+      "\034USER_FRIEND_STATE_NOT_FRIEND\020\001\022\037\n\033USER_",
+      "FRIEND_STATE_RECOMMAND\020\002\022\034\n\030USER_FRIEND_" +
+      "STATE_FRIEND\020\003\022\035\n\031USER_FRIEND_STATE_INVI" +
+      "TED\020\004\022\036\n\032USER_FRIEND_STATE_INVITING\020\005\022\031\n" +
+      "\025USER_FRIEND_STATE_ALL\020\006\022!\n\035USER_FRIEND_" +
+      "STATE_CLUB_MEMBER\020\007*O\n\022UPLOAD_ACTION_TYP" +
+      "E\022\032\n\026UPLOAD_ACTION_TYPE_ADD\020\001\022\035\n\031UPLOAD_" +
+      "ACTION_TYPE_DELETE\020\002*m\n\021UNIT_OF_DAYS_TYP" +
+      "E\022\033\n\027UNIT_OF_DAYS_TYPE_DAILY\020\001\022\034\n\030UNIT_O" +
+      "F_DAYS_TYPE_WEEKLY\020\002\022\035\n\031UNIT_OF_DAYS_TYP" +
+      "E_MONTHLY\020\003*g\n\nUSER_STATE\022\026\n\022USER_STATE_",
+      "OFFLINE\020\001\022\025\n\021USER_STATE_ONLINE\020\002\022\025\n\021USER" +
+      "_STATE_GAMING\020\003\022\023\n\017USER_STATE_ROOM\020\004*\272\001\n" +
+      "\023FRIEND_MESSAGE_TYPE\022\032\n\026FRIEND_MESSAGE_I" +
+      "NVITED\020\001\022 \n\034FRIEND_MESSAGE_ACCEPT_FRIEND" +
+      "\020\002\022\036\n\032FRIEND_MESSAGE_DENY_FRIEND\020\003\022 \n\034FR" +
+      "IEND_MESSAGE_DELETE_FRIEND\020\004\022#\n\037FRIEND_M" +
+      "ESSAGE_RECOMMAND_FRIEND\020\005B+\n\025com.texaspo" +
+      "ker.momentB\022TexasPokerHttpUser"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -69128,7 +69501,7 @@ public final class TexasPokerHttpUser {
     internal_static_texaspoker_SCGetFriendStatusV2Rsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetFriendStatusV2Rsp_descriptor,
-        new java.lang.String[] { "EErrCode", "VFriendsInfo", });
+        new java.lang.String[] { "EErrCode", "VFriendsInfo", "VClubCustomerFriendsInfo", });
     internal_static_texaspoker_CSInviteAction_descriptor =
       getDescriptor().getMessageTypes().get(46);
     internal_static_texaspoker_CSInviteAction_fieldAccessorTable = new

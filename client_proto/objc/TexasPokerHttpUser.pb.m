@@ -16325,6 +16325,7 @@ static CSGetFriendStatusV2* defaultCSGetFriendStatusV2Instance = nil;
 @interface SCGetFriendStatusV2Rsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property (strong) NSMutableArray * vFriendsInfoArray;
+@property (strong) NSMutableArray * vClubCustomerFriendsInfoArray;
 @end
 
 @implementation SCGetFriendStatusV2Rsp
@@ -16338,6 +16339,8 @@ static CSGetFriendStatusV2* defaultCSGetFriendStatusV2Instance = nil;
 @synthesize eErrCode;
 @synthesize vFriendsInfoArray;
 @dynamic vFriendsInfo;
+@synthesize vClubCustomerFriendsInfoArray;
+@dynamic vClubCustomerFriendsInfo;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -16362,6 +16365,12 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
 - (UserFriendInfoNet*)vFriendsInfoAtIndex:(NSUInteger)index {
   return [vFriendsInfoArray objectAtIndex:index];
 }
+- (NSArray *)vClubCustomerFriendsInfo {
+  return vClubCustomerFriendsInfoArray;
+}
+- (UserFriendInfoNet*)vClubCustomerFriendsInfoAtIndex:(NSUInteger)index {
+  return [vClubCustomerFriendsInfoArray objectAtIndex:index];
+}
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
     return NO;
@@ -16374,6 +16383,14 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
     }
   }];
   if (!isInitvFriendsInfo) return isInitvFriendsInfo;
+  __block BOOL isInitvClubCustomerFriendsInfo = YES;
+   [self.vClubCustomerFriendsInfo enumerateObjectsUsingBlock:^(UserFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvClubCustomerFriendsInfo = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvClubCustomerFriendsInfo) return isInitvClubCustomerFriendsInfo;
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -16382,6 +16399,9 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
   }
   [self.vFriendsInfoArray enumerateObjectsUsingBlock:^(UserFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:2 value:element];
+  }];
+  [self.vClubCustomerFriendsInfoArray enumerateObjectsUsingBlock:^(UserFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:3 value:element];
   }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -16397,6 +16417,9 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
   }
   [self.vFriendsInfoArray enumerateObjectsUsingBlock:^(UserFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(2, element);
+  }];
+  [self.vClubCustomerFriendsInfoArray enumerateObjectsUsingBlock:^(UserFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(3, element);
   }];
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -16442,6 +16465,12 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
+  [self.vClubCustomerFriendsInfoArray enumerateObjectsUsingBlock:^(UserFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vClubCustomerFriendsInfo"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -16456,6 +16485,7 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       [self.vFriendsInfoArray isEqualToArray:otherMessage.vFriendsInfoArray] &&
+      [self.vClubCustomerFriendsInfoArray isEqualToArray:otherMessage.vClubCustomerFriendsInfoArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -16464,6 +16494,9 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
     hashCode = hashCode * 31 + self.eErrCode;
   }
   [self.vFriendsInfoArray enumerateObjectsUsingBlock:^(UserFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  [self.vClubCustomerFriendsInfoArray enumerateObjectsUsingBlock:^(UserFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -16519,6 +16552,13 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
       [result.vFriendsInfoArray addObjectsFromArray:other.vFriendsInfoArray];
     }
   }
+  if (other.vClubCustomerFriendsInfoArray.count > 0) {
+    if (result.vClubCustomerFriendsInfoArray == nil) {
+      result.vClubCustomerFriendsInfoArray = [[NSMutableArray alloc] initWithArray:other.vClubCustomerFriendsInfoArray];
+    } else {
+      [result.vClubCustomerFriendsInfoArray addObjectsFromArray:other.vClubCustomerFriendsInfoArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -16553,6 +16593,12 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
         UserFriendInfoNetBuilder* subBuilder = [UserFriendInfoNet builder];
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self addVFriendsInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 26: {
+        UserFriendInfoNetBuilder* subBuilder = [UserFriendInfoNet builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVClubCustomerFriendsInfo:[subBuilder buildPartial]];
         break;
       }
     }
@@ -16593,6 +16639,27 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
 }
 - (SCGetFriendStatusV2RspBuilder *)clearVFriendsInfo {
   result.vFriendsInfoArray = nil;
+  return self;
+}
+- (NSMutableArray *)vClubCustomerFriendsInfo {
+  return result.vClubCustomerFriendsInfoArray;
+}
+- (UserFriendInfoNet*)vClubCustomerFriendsInfoAtIndex:(NSUInteger)index {
+  return [result vClubCustomerFriendsInfoAtIndex:index];
+}
+- (SCGetFriendStatusV2RspBuilder *)addVClubCustomerFriendsInfo:(UserFriendInfoNet*)value {
+  if (result.vClubCustomerFriendsInfoArray == nil) {
+    result.vClubCustomerFriendsInfoArray = [[NSMutableArray alloc]init];
+  }
+  [result.vClubCustomerFriendsInfoArray addObject:value];
+  return self;
+}
+- (SCGetFriendStatusV2RspBuilder *)setVClubCustomerFriendsInfoArray:(NSArray *)array {
+  result.vClubCustomerFriendsInfoArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (SCGetFriendStatusV2RspBuilder *)clearVClubCustomerFriendsInfo {
+  result.vClubCustomerFriendsInfoArray = nil;
   return self;
 }
 @end
