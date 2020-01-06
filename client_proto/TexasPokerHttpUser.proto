@@ -53,6 +53,7 @@ enum USER_FRIEND_STATE
     USER_FRIEND_STATE_INVITED = 4; 		//邀请我的用户
     USER_FRIEND_STATE_INVITING= 5;		//我邀请的用户
     USER_FRIEND_STATE_ALL= 6;           //所有的好友状态
+    USER_FRIEND_STATE_CLUB_MEMBER= 7;   //俱乐部客服好友
 };
 
 message SCUploadSGScoreRsp{
@@ -387,17 +388,7 @@ message UserFriendInfoNet
     required int64 lRoomId=4;                           //所在房间ID
     optional int32 iMute=5;                             //聊天室静音选项
     optional int32 iVibrate=6;                          //聊天室静音选项
-};
-
-//[玩家好友信息（客服好友）]
-message UserCustomerFriendInfoNet
-{
-    optional UserBaseInfoNet stUserBaseInfo=1;
-    required USER_STATE eUserState=2;
-    required int64 lRoomId=3;                           //所在房间ID
-    optional int32 iMute=4;                             //聊天室静音选项
-    optional int32 iVibrate=5;                          //聊天室静音选项
-    optional ClubBaseInfo stClubBaseInfo=6;  
+    optional ClubBaseInfo stClubBaseInfo=7;  
 };
 
 //[上传互粉好友]
@@ -440,7 +431,6 @@ message SCGetFriendStatusV2Rsp
 {
     required ERROR_CODE_TYPE eErrCode = 1;
     repeated UserFriendInfoNet vFriendsInfo = 2;
-    repeated UserCustomerFriendInfoNet vCustomerFriendsInfo = 3;
 };
 
 //[加入好友邀请]
