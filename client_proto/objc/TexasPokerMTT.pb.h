@@ -1018,8 +1018,6 @@
 @class UserClubCreditCoinBuilder;
 @class UserCrbBillInfoNet;
 @class UserCrbBillInfoNetBuilder;
-@class UserCustomerFriendInfoNet;
-@class UserCustomerFriendInfoNetBuilder;
 @class UserFriendInfoNet;
 @class UserFriendInfoNetBuilder;
 @class UserGameInfoNet;

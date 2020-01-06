@@ -262,8 +262,6 @@
 @class UploadUserInfoNetBuilder;
 @class UserBaseInfoNet;
 @class UserBaseInfoNetBuilder;
-@class UserCustomerFriendInfoNet;
-@class UserCustomerFriendInfoNetBuilder;
 @class UserFriendInfoNet;
 @class UserFriendInfoNetBuilder;
 @class UserInfoNetV4;

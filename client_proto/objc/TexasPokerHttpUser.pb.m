@@ -60,6 +60,7 @@ BOOL USER_FRIEND_STATEIsValidValue(USER_FRIEND_STATE value) {
     case USER_FRIEND_STATEUserFriendStateInvited:
     case USER_FRIEND_STATEUserFriendStateInviting:
     case USER_FRIEND_STATEUserFriendStateAll:
+    case USER_FRIEND_STATEUserFriendStateClubMember:
       return YES;
     default:
       return NO;
@@ -14291,6 +14292,7 @@ static UploadUserInfoNet* defaultUploadUserInfoNetInstance = nil;
 @property SInt64 lRoomId;
 @property SInt32 iMute;
 @property SInt32 iVibrate;
+@property (strong) ClubBaseInfo* stClubBaseInfo;
 @end
 
 @implementation UserFriendInfoNet
@@ -14337,6 +14339,13 @@ static UploadUserInfoNet* defaultUploadUserInfoNetInstance = nil;
   hasIVibrate_ = !!value_;
 }
 @synthesize iVibrate;
+- (BOOL) hasStClubBaseInfo {
+  return !!hasStClubBaseInfo_;
+}
+- (void) setHasStClubBaseInfo:(BOOL) value_ {
+  hasStClubBaseInfo_ = !!value_;
+}
+@synthesize stClubBaseInfo;
 - (id) init {
   if ((self = [super init])) {
     self.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
@@ -14345,6 +14354,7 @@ static UploadUserInfoNet* defaultUploadUserInfoNetInstance = nil;
     self.lRoomId = 0L;
     self.iMute = 0;
     self.iVibrate = 0;
+    self.stClubBaseInfo = [ClubBaseInfo defaultInstance];
   }
   return self;
 }
@@ -14375,6 +14385,11 @@ static UserFriendInfoNet* defaultUserFriendInfoNetInstance = nil;
       return NO;
     }
   }
+  if (self.hasStClubBaseInfo) {
+    if (!self.stClubBaseInfo.isInitialized) {
+      return NO;
+    }
+  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -14395,6 +14410,9 @@ static UserFriendInfoNet* defaultUserFriendInfoNetInstance = nil;
   }
   if (self.hasIVibrate) {
     [output writeInt32:6 value:self.iVibrate];
+  }
+  if (self.hasStClubBaseInfo) {
+    [output writeMessage:7 value:self.stClubBaseInfo];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -14422,6 +14440,9 @@ static UserFriendInfoNet* defaultUserFriendInfoNetInstance = nil;
   }
   if (self.hasIVibrate) {
     size_ += computeInt32Size(6, self.iVibrate);
+  }
+  if (self.hasStClubBaseInfo) {
+    size_ += computeMessageSize(7, self.stClubBaseInfo);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -14479,6 +14500,12 @@ static UserFriendInfoNet* defaultUserFriendInfoNetInstance = nil;
   if (self.hasIVibrate) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iVibrate", [NSNumber numberWithInteger:self.iVibrate]];
   }
+  if (self.hasStClubBaseInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stClubBaseInfo"];
+    [self.stClubBaseInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -14502,6 +14529,8 @@ static UserFriendInfoNet* defaultUserFriendInfoNetInstance = nil;
       (!self.hasIMute || self.iMute == otherMessage.iMute) &&
       self.hasIVibrate == otherMessage.hasIVibrate &&
       (!self.hasIVibrate || self.iVibrate == otherMessage.iVibrate) &&
+      self.hasStClubBaseInfo == otherMessage.hasStClubBaseInfo &&
+      (!self.hasStClubBaseInfo || [self.stClubBaseInfo isEqual:otherMessage.stClubBaseInfo]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -14523,6 +14552,9 @@ static UserFriendInfoNet* defaultUserFriendInfoNetInstance = nil;
   }
   if (self.hasIVibrate) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iVibrate] hash];
+  }
+  if (self.hasStClubBaseInfo) {
+    hashCode = hashCode * 31 + [self.stClubBaseInfo hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -14585,6 +14617,9 @@ static UserFriendInfoNet* defaultUserFriendInfoNetInstance = nil;
   if (other.hasIVibrate) {
     [self setIVibrate:other.iVibrate];
   }
+  if (other.hasStClubBaseInfo) {
+    [self mergeStClubBaseInfo:other.stClubBaseInfo];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -14643,6 +14678,15 @@ static UserFriendInfoNet* defaultUserFriendInfoNetInstance = nil;
       }
       case 48: {
         [self setIVibrate:[input readInt32]];
+        break;
+      }
+      case 58: {
+        ClubBaseInfoBuilder* subBuilder = [ClubBaseInfo builder];
+        if (self.hasStClubBaseInfo) {
+          [subBuilder mergeFrom:self.stClubBaseInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStClubBaseInfo:[subBuilder buildPartial]];
         break;
       }
     }
@@ -14758,486 +14802,21 @@ static UserFriendInfoNet* defaultUserFriendInfoNetInstance = nil;
   result.iVibrate = 0;
   return self;
 }
-@end
-
-@interface UserCustomerFriendInfoNet ()
-@property (strong) UserBaseInfoNet* stUserBaseInfo;
-@property USER_STATE eUserState;
-@property SInt64 lRoomId;
-@property SInt32 iMute;
-@property SInt32 iVibrate;
-@property (strong) ClubBaseInfo* stClubBaseInfo;
-@end
-
-@implementation UserCustomerFriendInfoNet
-
-- (BOOL) hasStUserBaseInfo {
-  return !!hasStUserBaseInfo_;
-}
-- (void) setHasStUserBaseInfo:(BOOL) value_ {
-  hasStUserBaseInfo_ = !!value_;
-}
-@synthesize stUserBaseInfo;
-- (BOOL) hasEUserState {
-  return !!hasEUserState_;
-}
-- (void) setHasEUserState:(BOOL) value_ {
-  hasEUserState_ = !!value_;
-}
-@synthesize eUserState;
-- (BOOL) hasLRoomId {
-  return !!hasLRoomId_;
-}
-- (void) setHasLRoomId:(BOOL) value_ {
-  hasLRoomId_ = !!value_;
-}
-@synthesize lRoomId;
-- (BOOL) hasIMute {
-  return !!hasIMute_;
-}
-- (void) setHasIMute:(BOOL) value_ {
-  hasIMute_ = !!value_;
-}
-@synthesize iMute;
-- (BOOL) hasIVibrate {
-  return !!hasIVibrate_;
-}
-- (void) setHasIVibrate:(BOOL) value_ {
-  hasIVibrate_ = !!value_;
-}
-@synthesize iVibrate;
-- (BOOL) hasStClubBaseInfo {
-  return !!hasStClubBaseInfo_;
-}
-- (void) setHasStClubBaseInfo:(BOOL) value_ {
-  hasStClubBaseInfo_ = !!value_;
-}
-@synthesize stClubBaseInfo;
-- (id) init {
-  if ((self = [super init])) {
-    self.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
-    self.eUserState = USER_STATEUserStateOffline;
-    self.lRoomId = 0L;
-    self.iMute = 0;
-    self.iVibrate = 0;
-    self.stClubBaseInfo = [ClubBaseInfo defaultInstance];
-  }
-  return self;
-}
-static UserCustomerFriendInfoNet* defaultUserCustomerFriendInfoNetInstance = nil;
-+ (void) initialize {
-  if (self == [UserCustomerFriendInfoNet class]) {
-    defaultUserCustomerFriendInfoNetInstance = [[UserCustomerFriendInfoNet alloc] init];
-  }
-}
-+ (UserCustomerFriendInfoNet*) defaultInstance {
-  return defaultUserCustomerFriendInfoNetInstance;
-}
-- (UserCustomerFriendInfoNet*) defaultInstance {
-  return defaultUserCustomerFriendInfoNetInstance;
-}
-- (BOOL) isInitialized {
-  if (!self.hasEUserState) {
-    return NO;
-  }
-  if (!self.hasLRoomId) {
-    return NO;
-  }
-  if (self.hasStUserBaseInfo) {
-    if (!self.stUserBaseInfo.isInitialized) {
-      return NO;
-    }
-  }
-  if (self.hasStClubBaseInfo) {
-    if (!self.stClubBaseInfo.isInitialized) {
-      return NO;
-    }
-  }
-  return YES;
-}
-- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
-  if (self.hasStUserBaseInfo) {
-    [output writeMessage:1 value:self.stUserBaseInfo];
-  }
-  if (self.hasEUserState) {
-    [output writeEnum:2 value:self.eUserState];
-  }
-  if (self.hasLRoomId) {
-    [output writeInt64:3 value:self.lRoomId];
-  }
-  if (self.hasIMute) {
-    [output writeInt32:4 value:self.iMute];
-  }
-  if (self.hasIVibrate) {
-    [output writeInt32:5 value:self.iVibrate];
-  }
-  if (self.hasStClubBaseInfo) {
-    [output writeMessage:6 value:self.stClubBaseInfo];
-  }
-  [self.unknownFields writeToCodedOutputStream:output];
-}
-- (SInt32) serializedSize {
-  __block SInt32 size_ = memoizedSerializedSize;
-  if (size_ != -1) {
-    return size_;
-  }
-
-  size_ = 0;
-  if (self.hasStUserBaseInfo) {
-    size_ += computeMessageSize(1, self.stUserBaseInfo);
-  }
-  if (self.hasEUserState) {
-    size_ += computeEnumSize(2, self.eUserState);
-  }
-  if (self.hasLRoomId) {
-    size_ += computeInt64Size(3, self.lRoomId);
-  }
-  if (self.hasIMute) {
-    size_ += computeInt32Size(4, self.iMute);
-  }
-  if (self.hasIVibrate) {
-    size_ += computeInt32Size(5, self.iVibrate);
-  }
-  if (self.hasStClubBaseInfo) {
-    size_ += computeMessageSize(6, self.stClubBaseInfo);
-  }
-  size_ += self.unknownFields.serializedSize;
-  memoizedSerializedSize = size_;
-  return size_;
-}
-+ (UserCustomerFriendInfoNet*) parseFromData:(NSData*) data {
-  return (UserCustomerFriendInfoNet*)[[[UserCustomerFriendInfoNet builder] mergeFromData:data] build];
-}
-+ (UserCustomerFriendInfoNet*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (UserCustomerFriendInfoNet*)[[[UserCustomerFriendInfoNet builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
-}
-+ (UserCustomerFriendInfoNet*) parseFromInputStream:(NSInputStream*) input {
-  return (UserCustomerFriendInfoNet*)[[[UserCustomerFriendInfoNet builder] mergeFromInputStream:input] build];
-}
-+ (UserCustomerFriendInfoNet*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (UserCustomerFriendInfoNet*)[[[UserCustomerFriendInfoNet builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
-}
-+ (UserCustomerFriendInfoNet*) parseFromCodedInputStream:(PBCodedInputStream*) input {
-  return (UserCustomerFriendInfoNet*)[[[UserCustomerFriendInfoNet builder] mergeFromCodedInputStream:input] build];
-}
-+ (UserCustomerFriendInfoNet*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  return (UserCustomerFriendInfoNet*)[[[UserCustomerFriendInfoNet builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
-}
-+ (UserCustomerFriendInfoNetBuilder*) builder {
-  return [[UserCustomerFriendInfoNetBuilder alloc] init];
-}
-+ (UserCustomerFriendInfoNetBuilder*) builderWithPrototype:(UserCustomerFriendInfoNet*) prototype {
-  return [[UserCustomerFriendInfoNet builder] mergeFrom:prototype];
-}
-- (UserCustomerFriendInfoNetBuilder*) builder {
-  return [UserCustomerFriendInfoNet builder];
-}
-- (UserCustomerFriendInfoNetBuilder*) toBuilder {
-  return [UserCustomerFriendInfoNet builderWithPrototype:self];
-}
-- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
-  if (self.hasStUserBaseInfo) {
-    [output appendFormat:@"%@%@ {\n", indent, @"stUserBaseInfo"];
-    [self.stUserBaseInfo writeDescriptionTo:output
-                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
-    [output appendFormat:@"%@}\n", indent];
-  }
-  if (self.hasEUserState) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eUserState", self.eUserState];
-  }
-  if (self.hasLRoomId) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
-  }
-  if (self.hasIMute) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"iMute", [NSNumber numberWithInteger:self.iMute]];
-  }
-  if (self.hasIVibrate) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"iVibrate", [NSNumber numberWithInteger:self.iVibrate]];
-  }
-  if (self.hasStClubBaseInfo) {
-    [output appendFormat:@"%@%@ {\n", indent, @"stClubBaseInfo"];
-    [self.stClubBaseInfo writeDescriptionTo:output
-                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
-    [output appendFormat:@"%@}\n", indent];
-  }
-  [self.unknownFields writeDescriptionTo:output withIndent:indent];
-}
-- (BOOL) isEqual:(id)other {
-  if (other == self) {
-    return YES;
-  }
-  if (![other isKindOfClass:[UserCustomerFriendInfoNet class]]) {
-    return NO;
-  }
-  UserCustomerFriendInfoNet *otherMessage = other;
-  return
-      self.hasStUserBaseInfo == otherMessage.hasStUserBaseInfo &&
-      (!self.hasStUserBaseInfo || [self.stUserBaseInfo isEqual:otherMessage.stUserBaseInfo]) &&
-      self.hasEUserState == otherMessage.hasEUserState &&
-      (!self.hasEUserState || self.eUserState == otherMessage.eUserState) &&
-      self.hasLRoomId == otherMessage.hasLRoomId &&
-      (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
-      self.hasIMute == otherMessage.hasIMute &&
-      (!self.hasIMute || self.iMute == otherMessage.iMute) &&
-      self.hasIVibrate == otherMessage.hasIVibrate &&
-      (!self.hasIVibrate || self.iVibrate == otherMessage.iVibrate) &&
-      self.hasStClubBaseInfo == otherMessage.hasStClubBaseInfo &&
-      (!self.hasStClubBaseInfo || [self.stClubBaseInfo isEqual:otherMessage.stClubBaseInfo]) &&
-      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
-}
-- (NSUInteger) hash {
-  __block NSUInteger hashCode = 7;
-  if (self.hasStUserBaseInfo) {
-    hashCode = hashCode * 31 + [self.stUserBaseInfo hash];
-  }
-  if (self.hasEUserState) {
-    hashCode = hashCode * 31 + self.eUserState;
-  }
-  if (self.hasLRoomId) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
-  }
-  if (self.hasIMute) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iMute] hash];
-  }
-  if (self.hasIVibrate) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iVibrate] hash];
-  }
-  if (self.hasStClubBaseInfo) {
-    hashCode = hashCode * 31 + [self.stClubBaseInfo hash];
-  }
-  hashCode = hashCode * 31 + [self.unknownFields hash];
-  return hashCode;
-}
-@end
-
-@interface UserCustomerFriendInfoNetBuilder()
-@property (strong) UserCustomerFriendInfoNet* result;
-@end
-
-@implementation UserCustomerFriendInfoNetBuilder
-@synthesize result;
-- (id) init {
-  if ((self = [super init])) {
-    self.result = [[UserCustomerFriendInfoNet alloc] init];
-  }
-  return self;
-}
-- (PBGeneratedMessage*) internalGetResult {
-  return result;
-}
-- (UserCustomerFriendInfoNetBuilder*) clear {
-  self.result = [[UserCustomerFriendInfoNet alloc] init];
-  return self;
-}
-- (UserCustomerFriendInfoNetBuilder*) clone {
-  return [UserCustomerFriendInfoNet builderWithPrototype:result];
-}
-- (UserCustomerFriendInfoNet*) defaultInstance {
-  return [UserCustomerFriendInfoNet defaultInstance];
-}
-- (UserCustomerFriendInfoNet*) build {
-  [self checkInitialized];
-  return [self buildPartial];
-}
-- (UserCustomerFriendInfoNet*) buildPartial {
-  UserCustomerFriendInfoNet* returnMe = result;
-  self.result = nil;
-  return returnMe;
-}
-- (UserCustomerFriendInfoNetBuilder*) mergeFrom:(UserCustomerFriendInfoNet*) other {
-  if (other == [UserCustomerFriendInfoNet defaultInstance]) {
-    return self;
-  }
-  if (other.hasStUserBaseInfo) {
-    [self mergeStUserBaseInfo:other.stUserBaseInfo];
-  }
-  if (other.hasEUserState) {
-    [self setEUserState:other.eUserState];
-  }
-  if (other.hasLRoomId) {
-    [self setLRoomId:other.lRoomId];
-  }
-  if (other.hasIMute) {
-    [self setIMute:other.iMute];
-  }
-  if (other.hasIVibrate) {
-    [self setIVibrate:other.iVibrate];
-  }
-  if (other.hasStClubBaseInfo) {
-    [self mergeStClubBaseInfo:other.stClubBaseInfo];
-  }
-  [self mergeUnknownFields:other.unknownFields];
-  return self;
-}
-- (UserCustomerFriendInfoNetBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
-  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
-}
-- (UserCustomerFriendInfoNetBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
-  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
-  while (YES) {
-    SInt32 tag = [input readTag];
-    switch (tag) {
-      case 0:
-        [self setUnknownFields:[unknownFields build]];
-        return self;
-      default: {
-        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
-          [self setUnknownFields:[unknownFields build]];
-          return self;
-        }
-        break;
-      }
-      case 10: {
-        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
-        if (self.hasStUserBaseInfo) {
-          [subBuilder mergeFrom:self.stUserBaseInfo];
-        }
-        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
-        [self setStUserBaseInfo:[subBuilder buildPartial]];
-        break;
-      }
-      case 16: {
-        USER_STATE value = (USER_STATE)[input readEnum];
-        if (USER_STATEIsValidValue(value)) {
-          [self setEUserState:value];
-        } else {
-          [unknownFields mergeVarintField:2 value:value];
-        }
-        break;
-      }
-      case 24: {
-        [self setLRoomId:[input readInt64]];
-        break;
-      }
-      case 32: {
-        [self setIMute:[input readInt32]];
-        break;
-      }
-      case 40: {
-        [self setIVibrate:[input readInt32]];
-        break;
-      }
-      case 50: {
-        ClubBaseInfoBuilder* subBuilder = [ClubBaseInfo builder];
-        if (self.hasStClubBaseInfo) {
-          [subBuilder mergeFrom:self.stClubBaseInfo];
-        }
-        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
-        [self setStClubBaseInfo:[subBuilder buildPartial]];
-        break;
-      }
-    }
-  }
-}
-- (BOOL) hasStUserBaseInfo {
-  return result.hasStUserBaseInfo;
-}
-- (UserBaseInfoNet*) stUserBaseInfo {
-  return result.stUserBaseInfo;
-}
-- (UserCustomerFriendInfoNetBuilder*) setStUserBaseInfo:(UserBaseInfoNet*) value {
-  result.hasStUserBaseInfo = YES;
-  result.stUserBaseInfo = value;
-  return self;
-}
-- (UserCustomerFriendInfoNetBuilder*) setStUserBaseInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue {
-  return [self setStUserBaseInfo:[builderForValue build]];
-}
-- (UserCustomerFriendInfoNetBuilder*) mergeStUserBaseInfo:(UserBaseInfoNet*) value {
-  if (result.hasStUserBaseInfo &&
-      result.stUserBaseInfo != [UserBaseInfoNet defaultInstance]) {
-    result.stUserBaseInfo =
-      [[[UserBaseInfoNet builderWithPrototype:result.stUserBaseInfo] mergeFrom:value] buildPartial];
-  } else {
-    result.stUserBaseInfo = value;
-  }
-  result.hasStUserBaseInfo = YES;
-  return self;
-}
-- (UserCustomerFriendInfoNetBuilder*) clearStUserBaseInfo {
-  result.hasStUserBaseInfo = NO;
-  result.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
-  return self;
-}
-- (BOOL) hasEUserState {
-  return result.hasEUserState;
-}
-- (USER_STATE) eUserState {
-  return result.eUserState;
-}
-- (UserCustomerFriendInfoNetBuilder*) setEUserState:(USER_STATE) value {
-  result.hasEUserState = YES;
-  result.eUserState = value;
-  return self;
-}
-- (UserCustomerFriendInfoNetBuilder*) clearEUserState {
-  result.hasEUserState = NO;
-  result.eUserState = USER_STATEUserStateOffline;
-  return self;
-}
-- (BOOL) hasLRoomId {
-  return result.hasLRoomId;
-}
-- (SInt64) lRoomId {
-  return result.lRoomId;
-}
-- (UserCustomerFriendInfoNetBuilder*) setLRoomId:(SInt64) value {
-  result.hasLRoomId = YES;
-  result.lRoomId = value;
-  return self;
-}
-- (UserCustomerFriendInfoNetBuilder*) clearLRoomId {
-  result.hasLRoomId = NO;
-  result.lRoomId = 0L;
-  return self;
-}
-- (BOOL) hasIMute {
-  return result.hasIMute;
-}
-- (SInt32) iMute {
-  return result.iMute;
-}
-- (UserCustomerFriendInfoNetBuilder*) setIMute:(SInt32) value {
-  result.hasIMute = YES;
-  result.iMute = value;
-  return self;
-}
-- (UserCustomerFriendInfoNetBuilder*) clearIMute {
-  result.hasIMute = NO;
-  result.iMute = 0;
-  return self;
-}
-- (BOOL) hasIVibrate {
-  return result.hasIVibrate;
-}
-- (SInt32) iVibrate {
-  return result.iVibrate;
-}
-- (UserCustomerFriendInfoNetBuilder*) setIVibrate:(SInt32) value {
-  result.hasIVibrate = YES;
-  result.iVibrate = value;
-  return self;
-}
-- (UserCustomerFriendInfoNetBuilder*) clearIVibrate {
-  result.hasIVibrate = NO;
-  result.iVibrate = 0;
-  return self;
-}
 - (BOOL) hasStClubBaseInfo {
   return result.hasStClubBaseInfo;
 }
 - (ClubBaseInfo*) stClubBaseInfo {
   return result.stClubBaseInfo;
 }
-- (UserCustomerFriendInfoNetBuilder*) setStClubBaseInfo:(ClubBaseInfo*) value {
+- (UserFriendInfoNetBuilder*) setStClubBaseInfo:(ClubBaseInfo*) value {
   result.hasStClubBaseInfo = YES;
   result.stClubBaseInfo = value;
   return self;
 }
-- (UserCustomerFriendInfoNetBuilder*) setStClubBaseInfoBuilder:(ClubBaseInfoBuilder*) builderForValue {
+- (UserFriendInfoNetBuilder*) setStClubBaseInfoBuilder:(ClubBaseInfoBuilder*) builderForValue {
   return [self setStClubBaseInfo:[builderForValue build]];
 }
-- (UserCustomerFriendInfoNetBuilder*) mergeStClubBaseInfo:(ClubBaseInfo*) value {
+- (UserFriendInfoNetBuilder*) mergeStClubBaseInfo:(ClubBaseInfo*) value {
   if (result.hasStClubBaseInfo &&
       result.stClubBaseInfo != [ClubBaseInfo defaultInstance]) {
     result.stClubBaseInfo =
@@ -15248,7 +14827,7 @@ static UserCustomerFriendInfoNet* defaultUserCustomerFriendInfoNetInstance = nil
   result.hasStClubBaseInfo = YES;
   return self;
 }
-- (UserCustomerFriendInfoNetBuilder*) clearStClubBaseInfo {
+- (UserFriendInfoNetBuilder*) clearStClubBaseInfo {
   result.hasStClubBaseInfo = NO;
   result.stClubBaseInfo = [ClubBaseInfo defaultInstance];
   return self;
@@ -16746,7 +16325,6 @@ static CSGetFriendStatusV2* defaultCSGetFriendStatusV2Instance = nil;
 @interface SCGetFriendStatusV2Rsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property (strong) NSMutableArray * vFriendsInfoArray;
-@property (strong) NSMutableArray * vCustomerFriendsInfoArray;
 @end
 
 @implementation SCGetFriendStatusV2Rsp
@@ -16760,8 +16338,6 @@ static CSGetFriendStatusV2* defaultCSGetFriendStatusV2Instance = nil;
 @synthesize eErrCode;
 @synthesize vFriendsInfoArray;
 @dynamic vFriendsInfo;
-@synthesize vCustomerFriendsInfoArray;
-@dynamic vCustomerFriendsInfo;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -16786,12 +16362,6 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
 - (UserFriendInfoNet*)vFriendsInfoAtIndex:(NSUInteger)index {
   return [vFriendsInfoArray objectAtIndex:index];
 }
-- (NSArray *)vCustomerFriendsInfo {
-  return vCustomerFriendsInfoArray;
-}
-- (UserCustomerFriendInfoNet*)vCustomerFriendsInfoAtIndex:(NSUInteger)index {
-  return [vCustomerFriendsInfoArray objectAtIndex:index];
-}
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
     return NO;
@@ -16804,14 +16374,6 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
     }
   }];
   if (!isInitvFriendsInfo) return isInitvFriendsInfo;
-  __block BOOL isInitvCustomerFriendsInfo = YES;
-   [self.vCustomerFriendsInfo enumerateObjectsUsingBlock:^(UserCustomerFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
-    if (!element.isInitialized) {
-      isInitvCustomerFriendsInfo = NO;
-      *stop = YES;
-    }
-  }];
-  if (!isInitvCustomerFriendsInfo) return isInitvCustomerFriendsInfo;
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -16820,9 +16382,6 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
   }
   [self.vFriendsInfoArray enumerateObjectsUsingBlock:^(UserFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:2 value:element];
-  }];
-  [self.vCustomerFriendsInfoArray enumerateObjectsUsingBlock:^(UserCustomerFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
-    [output writeMessage:3 value:element];
   }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -16838,9 +16397,6 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
   }
   [self.vFriendsInfoArray enumerateObjectsUsingBlock:^(UserFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(2, element);
-  }];
-  [self.vCustomerFriendsInfoArray enumerateObjectsUsingBlock:^(UserCustomerFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
-    size_ += computeMessageSize(3, element);
   }];
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -16886,12 +16442,6 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
-  [self.vCustomerFriendsInfoArray enumerateObjectsUsingBlock:^(UserCustomerFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
-    [output appendFormat:@"%@%@ {\n", indent, @"vCustomerFriendsInfo"];
-    [element writeDescriptionTo:output
-                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
-    [output appendFormat:@"%@}\n", indent];
-  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -16906,7 +16456,6 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       [self.vFriendsInfoArray isEqualToArray:otherMessage.vFriendsInfoArray] &&
-      [self.vCustomerFriendsInfoArray isEqualToArray:otherMessage.vCustomerFriendsInfoArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -16915,9 +16464,6 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
     hashCode = hashCode * 31 + self.eErrCode;
   }
   [self.vFriendsInfoArray enumerateObjectsUsingBlock:^(UserFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
-    hashCode = hashCode * 31 + [element hash];
-  }];
-  [self.vCustomerFriendsInfoArray enumerateObjectsUsingBlock:^(UserCustomerFriendInfoNet *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -16973,13 +16519,6 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
       [result.vFriendsInfoArray addObjectsFromArray:other.vFriendsInfoArray];
     }
   }
-  if (other.vCustomerFriendsInfoArray.count > 0) {
-    if (result.vCustomerFriendsInfoArray == nil) {
-      result.vCustomerFriendsInfoArray = [[NSMutableArray alloc] initWithArray:other.vCustomerFriendsInfoArray];
-    } else {
-      [result.vCustomerFriendsInfoArray addObjectsFromArray:other.vCustomerFriendsInfoArray];
-    }
-  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -17014,12 +16553,6 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
         UserFriendInfoNetBuilder* subBuilder = [UserFriendInfoNet builder];
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self addVFriendsInfo:[subBuilder buildPartial]];
-        break;
-      }
-      case 26: {
-        UserCustomerFriendInfoNetBuilder* subBuilder = [UserCustomerFriendInfoNet builder];
-        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
-        [self addVCustomerFriendsInfo:[subBuilder buildPartial]];
         break;
       }
     }
@@ -17060,27 +16593,6 @@ static SCGetFriendStatusV2Rsp* defaultSCGetFriendStatusV2RspInstance = nil;
 }
 - (SCGetFriendStatusV2RspBuilder *)clearVFriendsInfo {
   result.vFriendsInfoArray = nil;
-  return self;
-}
-- (NSMutableArray *)vCustomerFriendsInfo {
-  return result.vCustomerFriendsInfoArray;
-}
-- (UserCustomerFriendInfoNet*)vCustomerFriendsInfoAtIndex:(NSUInteger)index {
-  return [result vCustomerFriendsInfoAtIndex:index];
-}
-- (SCGetFriendStatusV2RspBuilder *)addVCustomerFriendsInfo:(UserCustomerFriendInfoNet*)value {
-  if (result.vCustomerFriendsInfoArray == nil) {
-    result.vCustomerFriendsInfoArray = [[NSMutableArray alloc]init];
-  }
-  [result.vCustomerFriendsInfoArray addObject:value];
-  return self;
-}
-- (SCGetFriendStatusV2RspBuilder *)setVCustomerFriendsInfoArray:(NSArray *)array {
-  result.vCustomerFriendsInfoArray = [[NSMutableArray alloc]initWithArray:array];
-  return self;
-}
-- (SCGetFriendStatusV2RspBuilder *)clearVCustomerFriendsInfo {
-  result.vCustomerFriendsInfoArray = nil;
   return self;
 }
 @end

@@ -268,8 +268,6 @@
 @class UserBaseInfoNetBuilder;
 @class UserBillInfoNet;
 @class UserBillInfoNetBuilder;
-@class UserCustomerFriendInfoNet;
-@class UserCustomerFriendInfoNetBuilder;
 @class UserFriendInfoNet;
 @class UserFriendInfoNetBuilder;
 @class UserInfoNetV4;
