@@ -431,6 +431,7 @@ message SCGetFriendStatusV2Rsp
 {
     required ERROR_CODE_TYPE eErrCode = 1;
     repeated UserFriendInfoNet vFriendsInfo = 2;
+    repeated UserFriendInfoNet vClubCustomerFriendsInfo = 3;
 };
 
 //[加入好友邀请]
