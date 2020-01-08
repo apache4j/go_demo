@@ -16511,8 +16511,6 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasLGameRoomId_:1;
   BOOL hasLCreateTime_:1;
   BOOL hasLDuration_:1;
-  BOOL hasLFromClubId_:1;
-  BOOL hasLToClubId_:1;
   BOOL hasBChatRoom_:1;
   BOOL hasIMute_:1;
   BOOL hasIVibrate_:1;
@@ -16539,8 +16537,6 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt64 lGameRoomId;
   SInt64 lCreateTime;
   SInt64 lDuration;
-  SInt64 lFromClubId;
-  SInt64 lToClubId;
   SInt32 bChatRoom;
   SInt32 iMute;
   SInt32 iVibrate;
@@ -16591,8 +16587,6 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasStShareOfcBillInfoNet;
 - (BOOL) hasStShareCrbBillInfoNet;
 - (BOOL) hasBClubWelcome;
-- (BOOL) hasLFromClubId;
-- (BOOL) hasLToClubId;
 @property (readonly) SInt64 lMsgId;
 @property (readonly) CHAT_TYPE eTalkType;
 @property (readonly) CHAT_MESSAGE_TYPE eChatMessageType;
@@ -16620,8 +16614,6 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) ShareOfcBillInfoNet* stShareOfcBillInfoNet;
 @property (readonly, strong) ShareCrbBillInfoNet* stShareCrbBillInfoNet;
 @property (readonly) SInt32 bClubWelcome;
-@property (readonly) SInt64 lFromClubId;
-@property (readonly) SInt64 lToClubId;
 - (NSString*)vExtrasAtIndex:(NSUInteger)index;
 
 + (PushMsg*) defaultInstance;
@@ -16818,16 +16810,6 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) bClubWelcome;
 - (PushMsgBuilder*) setBClubWelcome:(SInt32) value;
 - (PushMsgBuilder*) clearBClubWelcome;
-
-- (BOOL) hasLFromClubId;
-- (SInt64) lFromClubId;
-- (PushMsgBuilder*) setLFromClubId:(SInt64) value;
-- (PushMsgBuilder*) clearLFromClubId;
-
-- (BOOL) hasLToClubId;
-- (SInt64) lToClubId;
-- (PushMsgBuilder*) setLToClubId:(SInt64) value;
-- (PushMsgBuilder*) clearLToClubId;
 @end
 
 @interface PicPackageInfoNet : PBGeneratedMessage {
