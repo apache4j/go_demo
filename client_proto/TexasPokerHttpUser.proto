@@ -54,6 +54,7 @@ enum USER_FRIEND_STATE
     USER_FRIEND_STATE_INVITING= 5;		//我邀请的用户
     USER_FRIEND_STATE_ALL= 6;           //所有的好友状态
     USER_FRIEND_STATE_CLUB_MEMBER= 7;   //俱乐部客服好友
+    USER_FRIEND_STATE_CUSTOMER_CLUB_MEMBER= 8;   //和客服同一个俱乐部的所有玩家
 };
 
 message SCUploadSGScoreRsp{
