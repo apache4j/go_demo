@@ -1881,7 +1881,8 @@ message PushMsg
     optional ShareOfcBillInfoNet stShareOfcBillInfoNet = 25;        //OFC 账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_OFC_BILL
     optional ShareCrbBillInfoNet stShareCrbBillInfoNet = 26;        //CRB 账单数据 如果聊天内容是CHAT_MESSAGE_TYPE_CRB_BILL
     optional int32 bClubWelcome=27;                                 //是否是俱乐部客服定制语录，0不是，1客服欢迎语
-
+    optional int64 lFromClubId=28;                                  //个人聊天时，存stFromUser来自的俱乐部ID
+    optional int64 lToClubId=29;                                    //个人聊天时，存stToUser来自的俱乐部ID
 };
 
 //图片结构体
