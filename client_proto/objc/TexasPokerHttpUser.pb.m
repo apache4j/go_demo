@@ -61,6 +61,7 @@ BOOL USER_FRIEND_STATEIsValidValue(USER_FRIEND_STATE value) {
     case USER_FRIEND_STATEUserFriendStateInviting:
     case USER_FRIEND_STATEUserFriendStateAll:
     case USER_FRIEND_STATEUserFriendStateClubMember:
+    case USER_FRIEND_STATEUserFriendStateCustomerClubMember:
       return YES;
     default:
       return NO;

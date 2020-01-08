@@ -298,6 +298,7 @@ typedef enum {
   USER_FRIEND_STATEUserFriendStateInviting = 5,
   USER_FRIEND_STATEUserFriendStateAll = 6,
   USER_FRIEND_STATEUserFriendStateClubMember = 7,
+  USER_FRIEND_STATEUserFriendStateCustomerClubMember = 8,
 } USER_FRIEND_STATE;
 
 BOOL USER_FRIEND_STATEIsValidValue(USER_FRIEND_STATE value);
