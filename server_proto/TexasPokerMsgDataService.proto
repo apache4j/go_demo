@@ -12,7 +12,6 @@ message	WriteMsgDataRequest{
 	required int64 uuid = 1;                             //消息接受者
 	required int64 lMsgId = 2;                           //消息ID
 }
-
 message	WriteMsgDataResponse{
 	required int32 iErrorCode = 1;                       //成功码 0成功 1失败
 }
@@ -33,11 +32,25 @@ message GetSingleMsgByPageResponse{
 	optional ClubBaseInfo stClubBaseInfo = 6;            //相关俱乐部信息
 }
 
+
+// 清空玩家之间的消息
+message	ClearSingleMsgRequest{
+	required int64 uuid = 1;                             //消息接受者
+	required int64 lMsgUuid = 2;                         //聊天对象uuid
+}
+message	ClearSingleMsgResponse{
+	required int32 iErrorCode = 1;                       //成功码 0成功 1失败
+}
+
+
 service MsgDataService {
 	// 写入要存的消息ID
 	rpc writeMsgData(WriteMsgDataRequest) returns (WriteMsgDataResponse);
 	// 分页拉取消息列表
 	rpc getSingleMsgByPage(GetSingleMsgByPageRequest) returns (GetSingleMsgByPageResponse);
+	// 清空玩家消息
+	rpc clearSingleMsg(ClearSingleMsgRequest) returns (ClearSingleMsgResponse);
+
 }
 
 

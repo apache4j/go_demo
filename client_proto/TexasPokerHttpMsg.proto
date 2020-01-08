@@ -23,3 +23,16 @@ message SCGetSingleChatMsgRsp{
     optional int32 bCustomer = 5;                        //聊天对象是不是客服
     optional ClubBaseInfo stClubBaseInfo = 6;            //相关俱乐部信息
 }
+
+
+// 清空个人聊天内容
+message CSClearSingleChatMsg{
+    required int64 uuid = 1;                             //命令请求者uuid
+    required int64 lMsgUuid = 2;                         //聊天对象uuid
+}
+
+message SCClearSingleChatMsgRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
+
+
