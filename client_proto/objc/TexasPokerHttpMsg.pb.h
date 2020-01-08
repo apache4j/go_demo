@@ -46,6 +46,8 @@
 @class CSCancelGameBuilder;
 @class CSCheckNicknameStatus;
 @class CSCheckNicknameStatusBuilder;
+@class CSClearSingleChatMsg;
+@class CSClearSingleChatMsgBuilder;
 @class CSCreateChatRoom;
 @class CSCreateChatRoomBuilder;
 @class CSCreateGameRoom;
@@ -544,6 +546,8 @@
 @class SCCancelGameRspBuilder;
 @class SCCheckNicknameStatusRsp;
 @class SCCheckNicknameStatusRspBuilder;
+@class SCClearSingleChatMsgRsp;
+@class SCClearSingleChatMsgRspBuilder;
 @class SCCreateChatRoomRsp;
 @class SCCreateChatRoomRspBuilder;
 @class SCCreateGameRoomH5Rsp;
@@ -1125,6 +1129,113 @@
 - (SCGetSingleChatMsgRspBuilder*) setStClubBaseInfoBuilder:(ClubBaseInfoBuilder*) builderForValue;
 - (SCGetSingleChatMsgRspBuilder*) mergeStClubBaseInfo:(ClubBaseInfo*) value;
 - (SCGetSingleChatMsgRspBuilder*) clearStClubBaseInfo;
+@end
+
+@interface CSClearSingleChatMsg : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLMsgUuid_:1;
+  SInt64 uuid;
+  SInt64 lMsgUuid;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLMsgUuid;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lMsgUuid;
+
++ (CSClearSingleChatMsg*) defaultInstance;
+- (CSClearSingleChatMsg*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSClearSingleChatMsgBuilder*) builder;
++ (CSClearSingleChatMsgBuilder*) builder;
++ (CSClearSingleChatMsgBuilder*) builderWithPrototype:(CSClearSingleChatMsg*) prototype;
+- (CSClearSingleChatMsgBuilder*) toBuilder;
+
++ (CSClearSingleChatMsg*) parseFromData:(NSData*) data;
++ (CSClearSingleChatMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSClearSingleChatMsg*) parseFromInputStream:(NSInputStream*) input;
++ (CSClearSingleChatMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSClearSingleChatMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSClearSingleChatMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSClearSingleChatMsgBuilder : PBGeneratedMessageBuilder {
+@private
+  CSClearSingleChatMsg* result;
+}
+
+- (CSClearSingleChatMsg*) defaultInstance;
+
+- (CSClearSingleChatMsgBuilder*) clear;
+- (CSClearSingleChatMsgBuilder*) clone;
+
+- (CSClearSingleChatMsg*) build;
+- (CSClearSingleChatMsg*) buildPartial;
+
+- (CSClearSingleChatMsgBuilder*) mergeFrom:(CSClearSingleChatMsg*) other;
+- (CSClearSingleChatMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSClearSingleChatMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSClearSingleChatMsgBuilder*) setUuid:(SInt64) value;
+- (CSClearSingleChatMsgBuilder*) clearUuid;
+
+- (BOOL) hasLMsgUuid;
+- (SInt64) lMsgUuid;
+- (CSClearSingleChatMsgBuilder*) setLMsgUuid:(SInt64) value;
+- (CSClearSingleChatMsgBuilder*) clearLMsgUuid;
+@end
+
+@interface SCClearSingleChatMsgRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCClearSingleChatMsgRsp*) defaultInstance;
+- (SCClearSingleChatMsgRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCClearSingleChatMsgRspBuilder*) builder;
++ (SCClearSingleChatMsgRspBuilder*) builder;
++ (SCClearSingleChatMsgRspBuilder*) builderWithPrototype:(SCClearSingleChatMsgRsp*) prototype;
+- (SCClearSingleChatMsgRspBuilder*) toBuilder;
+
++ (SCClearSingleChatMsgRsp*) parseFromData:(NSData*) data;
++ (SCClearSingleChatMsgRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCClearSingleChatMsgRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCClearSingleChatMsgRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCClearSingleChatMsgRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCClearSingleChatMsgRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCClearSingleChatMsgRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCClearSingleChatMsgRsp* result;
+}
+
+- (SCClearSingleChatMsgRsp*) defaultInstance;
+
+- (SCClearSingleChatMsgRspBuilder*) clear;
+- (SCClearSingleChatMsgRspBuilder*) clone;
+
+- (SCClearSingleChatMsgRsp*) build;
+- (SCClearSingleChatMsgRsp*) buildPartial;
+
+- (SCClearSingleChatMsgRspBuilder*) mergeFrom:(SCClearSingleChatMsgRsp*) other;
+- (SCClearSingleChatMsgRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCClearSingleChatMsgRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCClearSingleChatMsgRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCClearSingleChatMsgRspBuilder*) clearEErrCode;
 @end
 
 

@@ -852,5 +852,465 @@ static SCGetSingleChatMsgRsp* defaultSCGetSingleChatMsgRspInstance = nil;
 }
 @end
 
+@interface CSClearSingleChatMsg ()
+@property SInt64 uuid;
+@property SInt64 lMsgUuid;
+@end
+
+@implementation CSClearSingleChatMsg
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLMsgUuid {
+  return !!hasLMsgUuid_;
+}
+- (void) setHasLMsgUuid:(BOOL) value_ {
+  hasLMsgUuid_ = !!value_;
+}
+@synthesize lMsgUuid;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lMsgUuid = 0L;
+  }
+  return self;
+}
+static CSClearSingleChatMsg* defaultCSClearSingleChatMsgInstance = nil;
++ (void) initialize {
+  if (self == [CSClearSingleChatMsg class]) {
+    defaultCSClearSingleChatMsgInstance = [[CSClearSingleChatMsg alloc] init];
+  }
+}
++ (CSClearSingleChatMsg*) defaultInstance {
+  return defaultCSClearSingleChatMsgInstance;
+}
+- (CSClearSingleChatMsg*) defaultInstance {
+  return defaultCSClearSingleChatMsgInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasLMsgUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLMsgUuid) {
+    [output writeInt64:2 value:self.lMsgUuid];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLMsgUuid) {
+    size_ += computeInt64Size(2, self.lMsgUuid);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSClearSingleChatMsg*) parseFromData:(NSData*) data {
+  return (CSClearSingleChatMsg*)[[[CSClearSingleChatMsg builder] mergeFromData:data] build];
+}
++ (CSClearSingleChatMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSClearSingleChatMsg*)[[[CSClearSingleChatMsg builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSClearSingleChatMsg*) parseFromInputStream:(NSInputStream*) input {
+  return (CSClearSingleChatMsg*)[[[CSClearSingleChatMsg builder] mergeFromInputStream:input] build];
+}
++ (CSClearSingleChatMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSClearSingleChatMsg*)[[[CSClearSingleChatMsg builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSClearSingleChatMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSClearSingleChatMsg*)[[[CSClearSingleChatMsg builder] mergeFromCodedInputStream:input] build];
+}
++ (CSClearSingleChatMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSClearSingleChatMsg*)[[[CSClearSingleChatMsg builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSClearSingleChatMsgBuilder*) builder {
+  return [[CSClearSingleChatMsgBuilder alloc] init];
+}
++ (CSClearSingleChatMsgBuilder*) builderWithPrototype:(CSClearSingleChatMsg*) prototype {
+  return [[CSClearSingleChatMsg builder] mergeFrom:prototype];
+}
+- (CSClearSingleChatMsgBuilder*) builder {
+  return [CSClearSingleChatMsg builder];
+}
+- (CSClearSingleChatMsgBuilder*) toBuilder {
+  return [CSClearSingleChatMsg builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLMsgUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMsgUuid", [NSNumber numberWithLongLong:self.lMsgUuid]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSClearSingleChatMsg class]]) {
+    return NO;
+  }
+  CSClearSingleChatMsg *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLMsgUuid == otherMessage.hasLMsgUuid &&
+      (!self.hasLMsgUuid || self.lMsgUuid == otherMessage.lMsgUuid) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLMsgUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMsgUuid] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSClearSingleChatMsgBuilder()
+@property (strong) CSClearSingleChatMsg* result;
+@end
+
+@implementation CSClearSingleChatMsgBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSClearSingleChatMsg alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSClearSingleChatMsgBuilder*) clear {
+  self.result = [[CSClearSingleChatMsg alloc] init];
+  return self;
+}
+- (CSClearSingleChatMsgBuilder*) clone {
+  return [CSClearSingleChatMsg builderWithPrototype:result];
+}
+- (CSClearSingleChatMsg*) defaultInstance {
+  return [CSClearSingleChatMsg defaultInstance];
+}
+- (CSClearSingleChatMsg*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSClearSingleChatMsg*) buildPartial {
+  CSClearSingleChatMsg* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSClearSingleChatMsgBuilder*) mergeFrom:(CSClearSingleChatMsg*) other {
+  if (other == [CSClearSingleChatMsg defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLMsgUuid) {
+    [self setLMsgUuid:other.lMsgUuid];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSClearSingleChatMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSClearSingleChatMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLMsgUuid:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSClearSingleChatMsgBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSClearSingleChatMsgBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLMsgUuid {
+  return result.hasLMsgUuid;
+}
+- (SInt64) lMsgUuid {
+  return result.lMsgUuid;
+}
+- (CSClearSingleChatMsgBuilder*) setLMsgUuid:(SInt64) value {
+  result.hasLMsgUuid = YES;
+  result.lMsgUuid = value;
+  return self;
+}
+- (CSClearSingleChatMsgBuilder*) clearLMsgUuid {
+  result.hasLMsgUuid = NO;
+  result.lMsgUuid = 0L;
+  return self;
+}
+@end
+
+@interface SCClearSingleChatMsgRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@end
+
+@implementation SCClearSingleChatMsgRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  }
+  return self;
+}
+static SCClearSingleChatMsgRsp* defaultSCClearSingleChatMsgRspInstance = nil;
++ (void) initialize {
+  if (self == [SCClearSingleChatMsgRsp class]) {
+    defaultSCClearSingleChatMsgRspInstance = [[SCClearSingleChatMsgRsp alloc] init];
+  }
+}
++ (SCClearSingleChatMsgRsp*) defaultInstance {
+  return defaultSCClearSingleChatMsgRspInstance;
+}
+- (SCClearSingleChatMsgRsp*) defaultInstance {
+  return defaultSCClearSingleChatMsgRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCClearSingleChatMsgRsp*) parseFromData:(NSData*) data {
+  return (SCClearSingleChatMsgRsp*)[[[SCClearSingleChatMsgRsp builder] mergeFromData:data] build];
+}
++ (SCClearSingleChatMsgRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCClearSingleChatMsgRsp*)[[[SCClearSingleChatMsgRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCClearSingleChatMsgRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCClearSingleChatMsgRsp*)[[[SCClearSingleChatMsgRsp builder] mergeFromInputStream:input] build];
+}
++ (SCClearSingleChatMsgRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCClearSingleChatMsgRsp*)[[[SCClearSingleChatMsgRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCClearSingleChatMsgRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCClearSingleChatMsgRsp*)[[[SCClearSingleChatMsgRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCClearSingleChatMsgRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCClearSingleChatMsgRsp*)[[[SCClearSingleChatMsgRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCClearSingleChatMsgRspBuilder*) builder {
+  return [[SCClearSingleChatMsgRspBuilder alloc] init];
+}
++ (SCClearSingleChatMsgRspBuilder*) builderWithPrototype:(SCClearSingleChatMsgRsp*) prototype {
+  return [[SCClearSingleChatMsgRsp builder] mergeFrom:prototype];
+}
+- (SCClearSingleChatMsgRspBuilder*) builder {
+  return [SCClearSingleChatMsgRsp builder];
+}
+- (SCClearSingleChatMsgRspBuilder*) toBuilder {
+  return [SCClearSingleChatMsgRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCClearSingleChatMsgRsp class]]) {
+    return NO;
+  }
+  SCClearSingleChatMsgRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCClearSingleChatMsgRspBuilder()
+@property (strong) SCClearSingleChatMsgRsp* result;
+@end
+
+@implementation SCClearSingleChatMsgRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCClearSingleChatMsgRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCClearSingleChatMsgRspBuilder*) clear {
+  self.result = [[SCClearSingleChatMsgRsp alloc] init];
+  return self;
+}
+- (SCClearSingleChatMsgRspBuilder*) clone {
+  return [SCClearSingleChatMsgRsp builderWithPrototype:result];
+}
+- (SCClearSingleChatMsgRsp*) defaultInstance {
+  return [SCClearSingleChatMsgRsp defaultInstance];
+}
+- (SCClearSingleChatMsgRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCClearSingleChatMsgRsp*) buildPartial {
+  SCClearSingleChatMsgRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCClearSingleChatMsgRspBuilder*) mergeFrom:(SCClearSingleChatMsgRsp*) other {
+  if (other == [SCClearSingleChatMsgRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCClearSingleChatMsgRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCClearSingleChatMsgRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCClearSingleChatMsgRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCClearSingleChatMsgRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+@end
+
 
 // @@protoc_insertion_point(global_scope)
