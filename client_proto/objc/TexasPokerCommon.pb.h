@@ -334,6 +334,7 @@ typedef enum {
   ERROR_CODE_TYPEErrorCodeTypeLeagueCreditNotCancel = 188,
   ERROR_CODE_TYPEErrorCodeTypeUserNotStandup = 189,
   ERROR_CODE_TYPEErrorCodeTypeUserErrorPwdLock = 190,
+  ERROR_CODE_TYPEErrorCodeTypeBetTimeoutFail = 191,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser = 9001,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney = 9002,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd = 9003,

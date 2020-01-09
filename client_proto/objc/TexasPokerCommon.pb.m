@@ -257,6 +257,7 @@ BOOL ERROR_CODE_TYPEIsValidValue(ERROR_CODE_TYPE value) {
     case ERROR_CODE_TYPEErrorCodeTypeLeagueCreditNotCancel:
     case ERROR_CODE_TYPEErrorCodeTypeUserNotStandup:
     case ERROR_CODE_TYPEErrorCodeTypeUserErrorPwdLock:
+    case ERROR_CODE_TYPEErrorCodeTypeBetTimeoutFail:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd:
