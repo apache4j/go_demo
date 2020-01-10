@@ -33,6 +33,8 @@ message CSClearSingleChatMsg{
 
 message SCClearSingleChatMsgRsp{
     required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 uuid = 2;                             //命令请求者uuid,客户端需要
+    optional int64 lMsgUuid = 3;                         //聊天对象uuid，客户端需要
 }
 
 
