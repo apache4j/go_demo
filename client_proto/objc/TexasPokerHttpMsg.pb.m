@@ -1106,6 +1106,8 @@ static CSClearSingleChatMsg* defaultCSClearSingleChatMsgInstance = nil;
 
 @interface SCClearSingleChatMsgRsp ()
 @property ERROR_CODE_TYPE eErrCode;
+@property SInt64 uuid;
+@property SInt64 lMsgUuid;
 @end
 
 @implementation SCClearSingleChatMsgRsp
@@ -1117,9 +1119,25 @@ static CSClearSingleChatMsg* defaultCSClearSingleChatMsgInstance = nil;
   hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLMsgUuid {
+  return !!hasLMsgUuid_;
+}
+- (void) setHasLMsgUuid:(BOOL) value_ {
+  hasLMsgUuid_ = !!value_;
+}
+@synthesize lMsgUuid;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.uuid = 0L;
+    self.lMsgUuid = 0L;
   }
   return self;
 }
@@ -1145,6 +1163,12 @@ static SCClearSingleChatMsgRsp* defaultSCClearSingleChatMsgRspInstance = nil;
   if (self.hasEErrCode) {
     [output writeEnum:1 value:self.eErrCode];
   }
+  if (self.hasUuid) {
+    [output writeInt64:2 value:self.uuid];
+  }
+  if (self.hasLMsgUuid) {
+    [output writeInt64:3 value:self.lMsgUuid];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1156,6 +1180,12 @@ static SCClearSingleChatMsgRsp* defaultSCClearSingleChatMsgRspInstance = nil;
   size_ = 0;
   if (self.hasEErrCode) {
     size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasUuid) {
+    size_ += computeInt64Size(2, self.uuid);
+  }
+  if (self.hasLMsgUuid) {
+    size_ += computeInt64Size(3, self.lMsgUuid);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1195,6 +1225,12 @@ static SCClearSingleChatMsgRsp* defaultSCClearSingleChatMsgRspInstance = nil;
   if (self.hasEErrCode) {
     [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLMsgUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMsgUuid", [NSNumber numberWithLongLong:self.lMsgUuid]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1208,12 +1244,22 @@ static SCClearSingleChatMsgRsp* defaultSCClearSingleChatMsgRspInstance = nil;
   return
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLMsgUuid == otherMessage.hasLMsgUuid &&
+      (!self.hasLMsgUuid || self.lMsgUuid == otherMessage.lMsgUuid) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
   if (self.hasEErrCode) {
     hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLMsgUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMsgUuid] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1261,6 +1307,12 @@ static SCClearSingleChatMsgRsp* defaultSCClearSingleChatMsgRspInstance = nil;
   if (other.hasEErrCode) {
     [self setEErrCode:other.eErrCode];
   }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLMsgUuid) {
+    [self setLMsgUuid:other.lMsgUuid];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1291,6 +1343,14 @@ static SCClearSingleChatMsgRsp* defaultSCClearSingleChatMsgRspInstance = nil;
         }
         break;
       }
+      case 16: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLMsgUuid:[input readInt64]];
+        break;
+      }
     }
   }
 }
@@ -1308,6 +1368,38 @@ static SCClearSingleChatMsgRsp* defaultSCClearSingleChatMsgRspInstance = nil;
 - (SCClearSingleChatMsgRspBuilder*) clearEErrCode {
   result.hasEErrCode = NO;
   result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (SCClearSingleChatMsgRspBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (SCClearSingleChatMsgRspBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLMsgUuid {
+  return result.hasLMsgUuid;
+}
+- (SInt64) lMsgUuid {
+  return result.lMsgUuid;
+}
+- (SCClearSingleChatMsgRspBuilder*) setLMsgUuid:(SInt64) value {
+  result.hasLMsgUuid = YES;
+  result.lMsgUuid = value;
+  return self;
+}
+- (SCClearSingleChatMsgRspBuilder*) clearLMsgUuid {
+  result.hasLMsgUuid = NO;
+  result.lMsgUuid = 0L;
   return self;
 }
 @end

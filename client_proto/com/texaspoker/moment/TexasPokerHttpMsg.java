@@ -2855,6 +2855,40 @@ public final class TexasPokerHttpMsg {
      * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
      */
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
+
+    /**
+     * <code>optional int64 uuid = 2;</code>
+     *
+     * <pre>
+     *命令请求者uuid,客户端需要
+     * </pre>
+     */
+    boolean hasUuid();
+    /**
+     * <code>optional int64 uuid = 2;</code>
+     *
+     * <pre>
+     *命令请求者uuid,客户端需要
+     * </pre>
+     */
+    long getUuid();
+
+    /**
+     * <code>optional int64 lMsgUuid = 3;</code>
+     *
+     * <pre>
+     *聊天对象uuid，客户端需要
+     * </pre>
+     */
+    boolean hasLMsgUuid();
+    /**
+     * <code>optional int64 lMsgUuid = 3;</code>
+     *
+     * <pre>
+     *聊天对象uuid，客户端需要
+     * </pre>
+     */
+    long getLMsgUuid();
   }
   /**
    * Protobuf type {@code texaspoker.SCClearSingleChatMsgRsp}
@@ -2919,6 +2953,16 @@ public final class TexasPokerHttpMsg {
               }
               break;
             }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              uuid_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              lMsgUuid_ = input.readInt64();
+              break;
+            }
           }
         }
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
@@ -2974,8 +3018,56 @@ public final class TexasPokerHttpMsg {
       return eErrCode_;
     }
 
+    public static final int UUID_FIELD_NUMBER = 2;
+    private long uuid_;
+    /**
+     * <code>optional int64 uuid = 2;</code>
+     *
+     * <pre>
+     *命令请求者uuid,客户端需要
+     * </pre>
+     */
+    public boolean hasUuid() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int64 uuid = 2;</code>
+     *
+     * <pre>
+     *命令请求者uuid,客户端需要
+     * </pre>
+     */
+    public long getUuid() {
+      return uuid_;
+    }
+
+    public static final int LMSGUUID_FIELD_NUMBER = 3;
+    private long lMsgUuid_;
+    /**
+     * <code>optional int64 lMsgUuid = 3;</code>
+     *
+     * <pre>
+     *聊天对象uuid，客户端需要
+     * </pre>
+     */
+    public boolean hasLMsgUuid() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int64 lMsgUuid = 3;</code>
+     *
+     * <pre>
+     *聊天对象uuid，客户端需要
+     * </pre>
+     */
+    public long getLMsgUuid() {
+      return lMsgUuid_;
+    }
+
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      uuid_ = 0L;
+      lMsgUuid_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2997,6 +3089,12 @@ public final class TexasPokerHttpMsg {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeEnum(1, eErrCode_.getNumber());
       }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, uuid_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, lMsgUuid_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -3009,6 +3107,14 @@ public final class TexasPokerHttpMsg {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(1, eErrCode_.getNumber());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, uuid_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, lMsgUuid_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -3129,6 +3235,10 @@ public final class TexasPokerHttpMsg {
         super.clear();
         eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
+        uuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lMsgUuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -3161,6 +3271,14 @@ public final class TexasPokerHttpMsg {
           to_bitField0_ |= 0x00000001;
         }
         result.eErrCode_ = eErrCode_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.uuid_ = uuid_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.lMsgUuid_ = lMsgUuid_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -3179,6 +3297,12 @@ public final class TexasPokerHttpMsg {
         if (other == com.texaspoker.moment.TexasPokerHttpMsg.SCClearSingleChatMsgRsp.getDefaultInstance()) return this;
         if (other.hasEErrCode()) {
           setEErrCode(other.getEErrCode());
+        }
+        if (other.hasUuid()) {
+          setUuid(other.getUuid());
+        }
+        if (other.hasLMsgUuid()) {
+          setLMsgUuid(other.getLMsgUuid());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -3246,6 +3370,102 @@ public final class TexasPokerHttpMsg {
         return this;
       }
 
+      private long uuid_ ;
+      /**
+       * <code>optional int64 uuid = 2;</code>
+       *
+       * <pre>
+       *命令请求者uuid,客户端需要
+       * </pre>
+       */
+      public boolean hasUuid() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int64 uuid = 2;</code>
+       *
+       * <pre>
+       *命令请求者uuid,客户端需要
+       * </pre>
+       */
+      public long getUuid() {
+        return uuid_;
+      }
+      /**
+       * <code>optional int64 uuid = 2;</code>
+       *
+       * <pre>
+       *命令请求者uuid,客户端需要
+       * </pre>
+       */
+      public Builder setUuid(long value) {
+        bitField0_ |= 0x00000002;
+        uuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 uuid = 2;</code>
+       *
+       * <pre>
+       *命令请求者uuid,客户端需要
+       * </pre>
+       */
+      public Builder clearUuid() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        uuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lMsgUuid_ ;
+      /**
+       * <code>optional int64 lMsgUuid = 3;</code>
+       *
+       * <pre>
+       *聊天对象uuid，客户端需要
+       * </pre>
+       */
+      public boolean hasLMsgUuid() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int64 lMsgUuid = 3;</code>
+       *
+       * <pre>
+       *聊天对象uuid，客户端需要
+       * </pre>
+       */
+      public long getLMsgUuid() {
+        return lMsgUuid_;
+      }
+      /**
+       * <code>optional int64 lMsgUuid = 3;</code>
+       *
+       * <pre>
+       *聊天对象uuid，客户端需要
+       * </pre>
+       */
+      public Builder setLMsgUuid(long value) {
+        bitField0_ |= 0x00000004;
+        lMsgUuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lMsgUuid = 3;</code>
+       *
+       * <pre>
+       *聊天对象uuid，客户端需要
+       * </pre>
+       */
+      public Builder clearLMsgUuid() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lMsgUuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:texaspoker.SCClearSingleChatMsgRsp)
     }
 
@@ -3297,10 +3517,11 @@ public final class TexasPokerHttpMsg {
       "MsgId\030\003 \001(\003\022\014\n\004iNum\030\004 \001(\005\022\021\n\tbCustomer\030\005" +
       " \001(\005\0220\n\016stClubBaseInfo\030\006 \001(\0132\030.texaspoke",
       "r.ClubBaseInfo\"6\n\024CSClearSingleChatMsg\022\014" +
-      "\n\004uuid\030\001 \002(\003\022\020\n\010lMsgUuid\030\002 \002(\003\"H\n\027SCClea" +
+      "\n\004uuid\030\001 \002(\003\022\020\n\010lMsgUuid\030\002 \002(\003\"h\n\027SCClea" +
       "rSingleChatMsgRsp\022-\n\010eErrCode\030\001 \002(\0162\033.te" +
-      "xaspoker.ERROR_CODE_TYPEB*\n\025com.texaspok" +
-      "er.momentB\021TexasPokerHttpMsg"
+      "xaspoker.ERROR_CODE_TYPE\022\014\n\004uuid\030\002 \001(\003\022\020" +
+      "\n\010lMsgUuid\030\003 \001(\003B*\n\025com.texaspoker.momen" +
+      "tB\021TexasPokerHttpMsg"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -3339,7 +3560,7 @@ public final class TexasPokerHttpMsg {
     internal_static_texaspoker_SCClearSingleChatMsgRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCClearSingleChatMsgRsp_descriptor,
-        new java.lang.String[] { "EErrCode", });
+        new java.lang.String[] { "EErrCode", "Uuid", "LMsgUuid", });
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
     com.texaspoker.moment.TexasPoker.getDescriptor();
   }

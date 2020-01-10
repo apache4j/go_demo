@@ -1191,11 +1191,19 @@
 
 @interface SCClearSingleChatMsgRsp : PBGeneratedMessage {
 @private
+  BOOL hasUuid_:1;
+  BOOL hasLMsgUuid_:1;
   BOOL hasEErrCode_:1;
+  SInt64 uuid;
+  SInt64 lMsgUuid;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
+- (BOOL) hasUuid;
+- (BOOL) hasLMsgUuid;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lMsgUuid;
 
 + (SCClearSingleChatMsgRsp*) defaultInstance;
 - (SCClearSingleChatMsgRsp*) defaultInstance;
@@ -1236,6 +1244,16 @@
 - (ERROR_CODE_TYPE) eErrCode;
 - (SCClearSingleChatMsgRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (SCClearSingleChatMsgRspBuilder*) clearEErrCode;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (SCClearSingleChatMsgRspBuilder*) setUuid:(SInt64) value;
+- (SCClearSingleChatMsgRspBuilder*) clearUuid;
+
+- (BOOL) hasLMsgUuid;
+- (SInt64) lMsgUuid;
+- (SCClearSingleChatMsgRspBuilder*) setLMsgUuid:(SInt64) value;
+- (SCClearSingleChatMsgRspBuilder*) clearLMsgUuid;
 @end
 
 
