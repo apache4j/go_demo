@@ -2798,3 +2798,12 @@ message CSUserStacksMsg{
     required int64 uuid=1;
 };
 
+// 拉取备用域名列表
+message CSGetPortal2ndDomain {
+    required int64 uuid = 1;// 请求者 uuid
+};
+
+message SCGetPortal2ndDomainRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;// 错误码
+    repeated string v2ndDomain = 2;// 二级域名列表
+};
