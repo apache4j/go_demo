@@ -480,6 +480,7 @@ enum TEXAS_CMD{
     Cmd_CSGetSingleChatMsg = 485;                       //拉取个人聊天信息
     Cmd_CSGetFriendStatusV2 = 486;                      //获取好友列表，增加俱乐部客服好友
     Cmd_CSClearSingleChatMsg = 487;                     //清空个人聊天信息
+    Cmd_CSGetPortal2ndDomain = 488;                     //拉取备用域名列表
 
 
 
@@ -950,6 +951,7 @@ enum TEXAS_CMD{
     Cmd_SCGetSingleChatMsgRsp = 10485;                  //拉取个人聊天信息
     Cmd_SCGetFriendStatusV2Rsp = 10486;
     Cmd_SCClearSingleChatMsgRsp = 10487;                //清空个人聊天信息
+    Cmd_SCGetPortal2ndDomainRsp = 10488;                //拉取备用域名列表
 
 
     //小游戏
