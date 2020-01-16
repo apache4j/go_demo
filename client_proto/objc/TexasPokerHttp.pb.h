@@ -249,6 +249,8 @@
 @class CSGetPokerTextHandResultByHandIDBuilder;
 @class CSGetPoolBaseInfo;
 @class CSGetPoolBaseInfoBuilder;
+@class CSGetPortal2ndDomain;
+@class CSGetPortal2ndDomainBuilder;
 @class CSGetQuickGameRoom;
 @class CSGetQuickGameRoomBuilder;
 @class CSGetShareUrl;
@@ -975,6 +977,8 @@
 @class SCGetPokerTextHandResultByHandIDRspBuilder;
 @class SCGetPoolBaseInfo;
 @class SCGetPoolBaseInfoBuilder;
+@class SCGetPortal2ndDomainRsp;
+@class SCGetPortal2ndDomainRspBuilder;
 @class SCGetQuickGameRoomRsp;
 @class SCGetQuickGameRoomRspBuilder;
 @class SCGetShareUrlRsp;

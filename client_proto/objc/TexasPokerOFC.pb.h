@@ -168,6 +168,8 @@
 @class CSGetOfcGameRoomLeagueClubsBuilder;
 @class CSGetOfcStandByList;
 @class CSGetOfcStandByListBuilder;
+@class CSGetPortal2ndDomain;
+@class CSGetPortal2ndDomainBuilder;
 @class CSGetQuickGameRoom;
 @class CSGetQuickGameRoomBuilder;
 @class CSGetStandByUuids;
@@ -736,6 +738,8 @@
 @class SCGetOfcGameRoomLeagueClubsRspBuilder;
 @class SCGetOfcStandByListRsp;
 @class SCGetOfcStandByListRspBuilder;
+@class SCGetPortal2ndDomainRsp;
+@class SCGetPortal2ndDomainRspBuilder;
 @class SCGetQuickGameRoomRsp;
 @class SCGetQuickGameRoomRspBuilder;
 @class SCGetStandByUuidsRsp;

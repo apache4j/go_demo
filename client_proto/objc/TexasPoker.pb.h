@@ -148,6 +148,8 @@
 @class CSGetOfcBillInfoByRoomIDBuilder;
 @class CSGetOfcBillInfos;
 @class CSGetOfcBillInfosBuilder;
+@class CSGetPortal2ndDomain;
+@class CSGetPortal2ndDomainBuilder;
 @class CSGetQuickGameRoom;
 @class CSGetQuickGameRoomBuilder;
 @class CSGetStandbyInfos;
@@ -646,6 +648,8 @@
 @class SCGetOfcBillInfoByRoomIDRspBuilder;
 @class SCGetOfcBillInfosRsp;
 @class SCGetOfcBillInfosRspBuilder;
+@class SCGetPortal2ndDomainRsp;
+@class SCGetPortal2ndDomainRspBuilder;
 @class SCGetQuickGameRoomRsp;
 @class SCGetQuickGameRoomRspBuilder;
 @class SCGetStandbyInfosRsp;
@@ -25650,6 +25654,113 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) uuid;
 - (CSUserStacksMsgBuilder*) setUuid:(SInt64) value;
 - (CSUserStacksMsgBuilder*) clearUuid;
+@end
+
+@interface CSGetPortal2ndDomain : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  SInt64 uuid;
+}
+- (BOOL) hasUuid;
+@property (readonly) SInt64 uuid;
+
++ (CSGetPortal2ndDomain*) defaultInstance;
+- (CSGetPortal2ndDomain*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetPortal2ndDomainBuilder*) builder;
++ (CSGetPortal2ndDomainBuilder*) builder;
++ (CSGetPortal2ndDomainBuilder*) builderWithPrototype:(CSGetPortal2ndDomain*) prototype;
+- (CSGetPortal2ndDomainBuilder*) toBuilder;
+
++ (CSGetPortal2ndDomain*) parseFromData:(NSData*) data;
++ (CSGetPortal2ndDomain*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetPortal2ndDomain*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetPortal2ndDomain*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetPortal2ndDomain*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetPortal2ndDomain*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetPortal2ndDomainBuilder : PBGeneratedMessageBuilder {
+@private
+  CSGetPortal2ndDomain* result;
+}
+
+- (CSGetPortal2ndDomain*) defaultInstance;
+
+- (CSGetPortal2ndDomainBuilder*) clear;
+- (CSGetPortal2ndDomainBuilder*) clone;
+
+- (CSGetPortal2ndDomain*) build;
+- (CSGetPortal2ndDomain*) buildPartial;
+
+- (CSGetPortal2ndDomainBuilder*) mergeFrom:(CSGetPortal2ndDomain*) other;
+- (CSGetPortal2ndDomainBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetPortal2ndDomainBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSGetPortal2ndDomainBuilder*) setUuid:(SInt64) value;
+- (CSGetPortal2ndDomainBuilder*) clearUuid;
+@end
+
+@interface SCGetPortal2ndDomainRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+  NSMutableArray * v2NdDomainArray;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly, strong) PBArray * v2NdDomain;
+- (NSString*)v2NdDomainAtIndex:(NSUInteger)index;
+
++ (SCGetPortal2ndDomainRsp*) defaultInstance;
+- (SCGetPortal2ndDomainRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetPortal2ndDomainRspBuilder*) builder;
++ (SCGetPortal2ndDomainRspBuilder*) builder;
++ (SCGetPortal2ndDomainRspBuilder*) builderWithPrototype:(SCGetPortal2ndDomainRsp*) prototype;
+- (SCGetPortal2ndDomainRspBuilder*) toBuilder;
+
++ (SCGetPortal2ndDomainRsp*) parseFromData:(NSData*) data;
++ (SCGetPortal2ndDomainRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetPortal2ndDomainRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetPortal2ndDomainRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetPortal2ndDomainRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetPortal2ndDomainRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetPortal2ndDomainRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetPortal2ndDomainRsp* result;
+}
+
+- (SCGetPortal2ndDomainRsp*) defaultInstance;
+
+- (SCGetPortal2ndDomainRspBuilder*) clear;
+- (SCGetPortal2ndDomainRspBuilder*) clone;
+
+- (SCGetPortal2ndDomainRsp*) build;
+- (SCGetPortal2ndDomainRsp*) buildPartial;
+
+- (SCGetPortal2ndDomainRspBuilder*) mergeFrom:(SCGetPortal2ndDomainRsp*) other;
+- (SCGetPortal2ndDomainRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetPortal2ndDomainRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetPortal2ndDomainRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetPortal2ndDomainRspBuilder*) clearEErrCode;
+
+- (NSMutableArray *)v2NdDomain;
+- (NSString*)v2NdDomainAtIndex:(NSUInteger)index;
+- (SCGetPortal2ndDomainRspBuilder *)addV2NdDomain:(NSString*)value;
+- (SCGetPortal2ndDomainRspBuilder *)setV2NdDomainArray:(NSArray *)array;
+- (SCGetPortal2ndDomainRspBuilder *)clearV2NdDomain;
 @end
 
 

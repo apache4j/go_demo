@@ -146,6 +146,8 @@
 @class CSGetOfcBillInfoByRoomIDBuilder;
 @class CSGetOfcBillInfos;
 @class CSGetOfcBillInfosBuilder;
+@class CSGetPortal2ndDomain;
+@class CSGetPortal2ndDomainBuilder;
 @class CSGetQuickGameRoom;
 @class CSGetQuickGameRoomBuilder;
 @class CSGetSingleChatMsg;
@@ -648,6 +650,8 @@
 @class SCGetOfcBillInfoByRoomIDRspBuilder;
 @class SCGetOfcBillInfosRsp;
 @class SCGetOfcBillInfosRspBuilder;
+@class SCGetPortal2ndDomainRsp;
+@class SCGetPortal2ndDomainRspBuilder;
 @class SCGetQuickGameRoomRsp;
 @class SCGetQuickGameRoomRspBuilder;
 @class SCGetSingleChatMsgRsp;

@@ -117015,5 +117015,476 @@ static CSUserStacksMsg* defaultCSUserStacksMsgInstance = nil;
 }
 @end
 
+@interface CSGetPortal2ndDomain ()
+@property SInt64 uuid;
+@end
+
+@implementation CSGetPortal2ndDomain
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+  }
+  return self;
+}
+static CSGetPortal2ndDomain* defaultCSGetPortal2ndDomainInstance = nil;
++ (void) initialize {
+  if (self == [CSGetPortal2ndDomain class]) {
+    defaultCSGetPortal2ndDomainInstance = [[CSGetPortal2ndDomain alloc] init];
+  }
+}
++ (CSGetPortal2ndDomain*) defaultInstance {
+  return defaultCSGetPortal2ndDomainInstance;
+}
+- (CSGetPortal2ndDomain*) defaultInstance {
+  return defaultCSGetPortal2ndDomainInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSGetPortal2ndDomain*) parseFromData:(NSData*) data {
+  return (CSGetPortal2ndDomain*)[[[CSGetPortal2ndDomain builder] mergeFromData:data] build];
+}
++ (CSGetPortal2ndDomain*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetPortal2ndDomain*)[[[CSGetPortal2ndDomain builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSGetPortal2ndDomain*) parseFromInputStream:(NSInputStream*) input {
+  return (CSGetPortal2ndDomain*)[[[CSGetPortal2ndDomain builder] mergeFromInputStream:input] build];
+}
++ (CSGetPortal2ndDomain*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetPortal2ndDomain*)[[[CSGetPortal2ndDomain builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetPortal2ndDomain*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSGetPortal2ndDomain*)[[[CSGetPortal2ndDomain builder] mergeFromCodedInputStream:input] build];
+}
++ (CSGetPortal2ndDomain*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSGetPortal2ndDomain*)[[[CSGetPortal2ndDomain builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSGetPortal2ndDomainBuilder*) builder {
+  return [[CSGetPortal2ndDomainBuilder alloc] init];
+}
++ (CSGetPortal2ndDomainBuilder*) builderWithPrototype:(CSGetPortal2ndDomain*) prototype {
+  return [[CSGetPortal2ndDomain builder] mergeFrom:prototype];
+}
+- (CSGetPortal2ndDomainBuilder*) builder {
+  return [CSGetPortal2ndDomain builder];
+}
+- (CSGetPortal2ndDomainBuilder*) toBuilder {
+  return [CSGetPortal2ndDomain builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSGetPortal2ndDomain class]]) {
+    return NO;
+  }
+  CSGetPortal2ndDomain *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSGetPortal2ndDomainBuilder()
+@property (strong) CSGetPortal2ndDomain* result;
+@end
+
+@implementation CSGetPortal2ndDomainBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSGetPortal2ndDomain alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSGetPortal2ndDomainBuilder*) clear {
+  self.result = [[CSGetPortal2ndDomain alloc] init];
+  return self;
+}
+- (CSGetPortal2ndDomainBuilder*) clone {
+  return [CSGetPortal2ndDomain builderWithPrototype:result];
+}
+- (CSGetPortal2ndDomain*) defaultInstance {
+  return [CSGetPortal2ndDomain defaultInstance];
+}
+- (CSGetPortal2ndDomain*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSGetPortal2ndDomain*) buildPartial {
+  CSGetPortal2ndDomain* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSGetPortal2ndDomainBuilder*) mergeFrom:(CSGetPortal2ndDomain*) other {
+  if (other == [CSGetPortal2ndDomain defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSGetPortal2ndDomainBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSGetPortal2ndDomainBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSGetPortal2ndDomainBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSGetPortal2ndDomainBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+@end
+
+@interface SCGetPortal2ndDomainRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property (strong) NSMutableArray * v2NdDomainArray;
+@end
+
+@implementation SCGetPortal2ndDomainRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+@synthesize v2NdDomainArray;
+@dynamic v2NdDomain;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  }
+  return self;
+}
+static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
++ (void) initialize {
+  if (self == [SCGetPortal2ndDomainRsp class]) {
+    defaultSCGetPortal2ndDomainRspInstance = [[SCGetPortal2ndDomainRsp alloc] init];
+  }
+}
++ (SCGetPortal2ndDomainRsp*) defaultInstance {
+  return defaultSCGetPortal2ndDomainRspInstance;
+}
+- (SCGetPortal2ndDomainRsp*) defaultInstance {
+  return defaultSCGetPortal2ndDomainRspInstance;
+}
+- (NSArray *)v2NdDomain {
+  return v2NdDomainArray;
+}
+- (NSString*)v2NdDomainAtIndex:(NSUInteger)index {
+  return [v2NdDomainArray objectAtIndex:index];
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  [self.v2NdDomainArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
+    [output writeString:2 value:element];
+  }];
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.v2NdDomainArray.count;
+    [self.v2NdDomainArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
+      dataSize += computeStringSizeNoTag(element);
+    }];
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCGetPortal2ndDomainRsp*) parseFromData:(NSData*) data {
+  return (SCGetPortal2ndDomainRsp*)[[[SCGetPortal2ndDomainRsp builder] mergeFromData:data] build];
+}
++ (SCGetPortal2ndDomainRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetPortal2ndDomainRsp*)[[[SCGetPortal2ndDomainRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCGetPortal2ndDomainRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCGetPortal2ndDomainRsp*)[[[SCGetPortal2ndDomainRsp builder] mergeFromInputStream:input] build];
+}
++ (SCGetPortal2ndDomainRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetPortal2ndDomainRsp*)[[[SCGetPortal2ndDomainRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetPortal2ndDomainRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCGetPortal2ndDomainRsp*)[[[SCGetPortal2ndDomainRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCGetPortal2ndDomainRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCGetPortal2ndDomainRsp*)[[[SCGetPortal2ndDomainRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCGetPortal2ndDomainRspBuilder*) builder {
+  return [[SCGetPortal2ndDomainRspBuilder alloc] init];
+}
++ (SCGetPortal2ndDomainRspBuilder*) builderWithPrototype:(SCGetPortal2ndDomainRsp*) prototype {
+  return [[SCGetPortal2ndDomainRsp builder] mergeFrom:prototype];
+}
+- (SCGetPortal2ndDomainRspBuilder*) builder {
+  return [SCGetPortal2ndDomainRsp builder];
+}
+- (SCGetPortal2ndDomainRspBuilder*) toBuilder {
+  return [SCGetPortal2ndDomainRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  [self.v2NdDomainArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"v2NdDomain", obj];
+  }];
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCGetPortal2ndDomainRsp class]]) {
+    return NO;
+  }
+  SCGetPortal2ndDomainRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      [self.v2NdDomainArray isEqualToArray:otherMessage.v2NdDomainArray] &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  [self.v2NdDomainArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCGetPortal2ndDomainRspBuilder()
+@property (strong) SCGetPortal2ndDomainRsp* result;
+@end
+
+@implementation SCGetPortal2ndDomainRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCGetPortal2ndDomainRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCGetPortal2ndDomainRspBuilder*) clear {
+  self.result = [[SCGetPortal2ndDomainRsp alloc] init];
+  return self;
+}
+- (SCGetPortal2ndDomainRspBuilder*) clone {
+  return [SCGetPortal2ndDomainRsp builderWithPrototype:result];
+}
+- (SCGetPortal2ndDomainRsp*) defaultInstance {
+  return [SCGetPortal2ndDomainRsp defaultInstance];
+}
+- (SCGetPortal2ndDomainRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCGetPortal2ndDomainRsp*) buildPartial {
+  SCGetPortal2ndDomainRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCGetPortal2ndDomainRspBuilder*) mergeFrom:(SCGetPortal2ndDomainRsp*) other {
+  if (other == [SCGetPortal2ndDomainRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.v2NdDomainArray.count > 0) {
+    if (result.v2NdDomainArray == nil) {
+      result.v2NdDomainArray = [[NSMutableArray alloc] initWithArray:other.v2NdDomainArray];
+    } else {
+      [result.v2NdDomainArray addObjectsFromArray:other.v2NdDomainArray];
+    }
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCGetPortal2ndDomainRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCGetPortal2ndDomainRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 18: {
+        [self addV2NdDomain:[input readString]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCGetPortal2ndDomainRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCGetPortal2ndDomainRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (NSMutableArray *)v2NdDomain {
+  return result.v2NdDomainArray;
+}
+- (NSString*)v2NdDomainAtIndex:(NSUInteger)index {
+  return [result v2NdDomainAtIndex:index];
+}
+- (SCGetPortal2ndDomainRspBuilder *)addV2NdDomain:(NSString*)value {
+  if (result.v2NdDomainArray == nil) {
+    result.v2NdDomainArray = [[NSMutableArray alloc]init];
+  }
+  [result.v2NdDomainArray addObject:value];
+  return self;
+}
+- (SCGetPortal2ndDomainRspBuilder *)setV2NdDomainArray:(NSArray *)array {
+  result.v2NdDomainArray = [[NSMutableArray alloc] initWithArray:array];
+  return self;
+}
+- (SCGetPortal2ndDomainRspBuilder *)clearV2NdDomain {
+  result.v2NdDomainArray = nil;
+  return self;
+}
+@end
+
 
 // @@protoc_insertion_point(global_scope)

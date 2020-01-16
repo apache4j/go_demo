@@ -191,6 +191,8 @@
 @class CSGetOfcBillInfosBuilder;
 @class CSGetPokerBullHandResultByHandID;
 @class CSGetPokerBullHandResultByHandIDBuilder;
+@class CSGetPortal2ndDomain;
+@class CSGetPortal2ndDomainBuilder;
 @class CSGetQuickGameRoom;
 @class CSGetQuickGameRoomBuilder;
 @class CSGetStandbyInfos;
@@ -749,6 +751,8 @@
 @class SCGetOfcBillInfosRspBuilder;
 @class SCGetPokerBullHandResultByHandIDRsp;
 @class SCGetPokerBullHandResultByHandIDRspBuilder;
+@class SCGetPortal2ndDomainRsp;
+@class SCGetPortal2ndDomainRspBuilder;
 @class SCGetQuickGameRoomRsp;
 @class SCGetQuickGameRoomRspBuilder;
 @class SCGetStandbyInfosRsp;
