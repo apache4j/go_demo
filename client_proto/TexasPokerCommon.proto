@@ -621,7 +621,8 @@ enum GAME_ROOM_TYPE{
     GAME_ROOM_COW_BOY = 13;                       //德州牛仔
     GAME_ROOM_BULL = 14;                          //牛牛(BULL)牌局
     GAME_ROOM_NORMAL_INSURANCE_NEW = 15;
-    GAME_ROOM_OMAHA_INSURANCE_NEW = 16;         
+    GAME_ROOM_OMAHA_INSURANCE_NEW = 16;
+    GAME_ROOM_SNG_NEW = 17;                       //主要后端用，新版SNG，新版SNG对应房间信息结构体同MTT
 };
 
 // [牌局类型]
@@ -695,10 +696,12 @@ message MTTGameRoomBaseInfo{
     required int64 lDelayTime = 25;                                                                //延迟报名结束时间点
     optional int32 iEliminated = 26;                                                               //被淘汰出局
     optional int32 bSyncShuffle = 27;                                                              //目前是否为同步发牌阶段
-    optional int64 lClubID = 28;                                                                   //所属俱乐部ID
-    optional int64 lLeagueID = 29;                                                                 //所属联盟ID
-    optional string sLeagueName = 30;                                                              //所属联盟名称
-    optional int64 lSignUpClubID = 31;                                                             //报名俱乐部ID
+    optional int64 lClubID = 28;                                                                   //创建所属俱乐部ID
+    optional int64 lLeagueID = 29;                                                                 //创建所属联盟ID
+    optional string sLeagueName = 30;                                                              //创建所属联盟名称
+    optional int64 lSignUpClubID = 31;                                                             //玩家报名俱乐部ID
+    optional int32 iMatchType=32;                                                                  //比赛类型，0默认MTT，1为SNG
+    optional int32 iCreditType=33;                                                                 //货币类型，0默认德扑币1为联盟币
 };
 
 // 大菠萝(OFC)房间基本属性
