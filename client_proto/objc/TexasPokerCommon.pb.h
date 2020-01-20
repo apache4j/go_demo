@@ -381,6 +381,7 @@ typedef enum {
   GAME_ROOM_TYPEGameRoomBull = 14,
   GAME_ROOM_TYPEGameRoomNormalInsuranceNew = 15,
   GAME_ROOM_TYPEGameRoomOmahaInsuranceNew = 16,
+  GAME_ROOM_TYPEGameRoomSngNew = 17,
 } GAME_ROOM_TYPE;
 
 BOOL GAME_ROOM_TYPEIsValidValue(GAME_ROOM_TYPE value);
@@ -3617,63 +3618,67 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 @interface MTTGameRoomBaseInfo : PBGeneratedMessage {
 @private
   BOOL hasLMttgameRoomId_:1;
+  BOOL hasLSignUpClubId_:1;
   BOOL hasLLeagueId_:1;
-  BOOL hasLClubId_:1;
   BOOL hasLCreateTime_:1;
   BOOL hasLStartTime_:1;
   BOOL hasLRegistrationFee_:1;
   BOOL hasLServiceFee_:1;
+  BOOL hasLClubId_:1;
   BOOL hasLDelayTime_:1;
-  BOOL hasLSignUpClubId_:1;
   BOOL hasICurrentSigupNums_:1;
   BOOL hasIPlayingNums_:1;
   BOOL hasIMinSigupNums_:1;
   BOOL hasIMaxSigupNums_:1;
   BOOL hasBInGame_:1;
-  BOOL hasBSatellite_:1;
+  BOOL hasIDelayLevel_:1;
   BOOL hasICurrentBlindLevel_:1;
   BOOL hasIReentryableNum_:1;
   BOOL hasIReentryMinLevel_:1;
   BOOL hasIReentryMaxLevel_:1;
   BOOL hasICurrentReentryNum_:1;
-  BOOL hasBReentry_:1;
+  BOOL hasBSatellite_:1;
   BOOL hasIEliminated_:1;
   BOOL hasBSyncShuffle_:1;
-  BOOL hasIDelayLevel_:1;
+  BOOL hasBReentry_:1;
+  BOOL hasIMatchType_:1;
+  BOOL hasICreditType_:1;
   BOOL hasEMttbgimgUrl_:1;
-  BOOL hasSMtttitle_:1;
   BOOL hasSLeagueName_:1;
+  BOOL hasSMtttitle_:1;
   BOOL hasEMttgameStatus_:1;
   BOOL hasEMttgameType_:1;
   BOOL hasESignUpFeeType_:1;
   BOOL hasEMtttype_:1;
   SInt64 lMttgameRoomId;
+  SInt64 lSignUpClubId;
   SInt64 lLeagueId;
-  SInt64 lClubId;
   SInt64 lCreateTime;
   SInt64 lStartTime;
   SInt64 lRegistrationFee;
   SInt64 lServiceFee;
+  SInt64 lClubId;
   SInt64 lDelayTime;
-  SInt64 lSignUpClubId;
   SInt32 iCurrentSigupNums;
   SInt32 iPlayingNums;
   SInt32 iMinSigupNums;
   SInt32 iMaxSigupNums;
   SInt32 bInGame;
-  SInt32 bSatellite;
+  SInt32 iDelayLevel;
   SInt32 iCurrentBlindLevel;
   SInt32 iReentryableNum;
   SInt32 iReentryMinLevel;
   SInt32 iReentryMaxLevel;
   SInt32 iCurrentReentryNum;
-  SInt32 bReentry;
+  SInt32 bSatellite;
   SInt32 iEliminated;
   SInt32 bSyncShuffle;
-  SInt32 iDelayLevel;
+  SInt32 bReentry;
+  SInt32 iMatchType;
+  SInt32 iCreditType;
   NSString* eMttbgimgUrl;
-  NSString* sMtttitle;
   NSString* sLeagueName;
+  NSString* sMtttitle;
   MTT_GAME_STATUS eMttgameStatus;
   MTT_GAME_TYPE eMttgameType;
   MTT_SIGNUP_FEE_TYPE eSignUpFeeType;
@@ -3710,6 +3715,8 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 - (BOOL) hasLLeagueId;
 - (BOOL) hasSLeagueName;
 - (BOOL) hasLSignUpClubId;
+- (BOOL) hasIMatchType;
+- (BOOL) hasICreditType;
 @property (readonly) SInt64 lMttgameRoomId;
 @property (readonly, strong) NSString* sMtttitle;
 @property (readonly, strong) NSString* eMttbgimgUrl;
@@ -3741,6 +3748,8 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 @property (readonly) SInt64 lLeagueId;
 @property (readonly, strong) NSString* sLeagueName;
 @property (readonly) SInt64 lSignUpClubId;
+@property (readonly) SInt32 iMatchType;
+@property (readonly) SInt32 iCreditType;
 
 + (MTTGameRoomBaseInfo*) defaultInstance;
 - (MTTGameRoomBaseInfo*) defaultInstance;
@@ -3931,6 +3940,16 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 - (SInt64) lSignUpClubId;
 - (MTTGameRoomBaseInfoBuilder*) setLSignUpClubId:(SInt64) value;
 - (MTTGameRoomBaseInfoBuilder*) clearLSignUpClubId;
+
+- (BOOL) hasIMatchType;
+- (SInt32) iMatchType;
+- (MTTGameRoomBaseInfoBuilder*) setIMatchType:(SInt32) value;
+- (MTTGameRoomBaseInfoBuilder*) clearIMatchType;
+
+- (BOOL) hasICreditType;
+- (SInt32) iCreditType;
+- (MTTGameRoomBaseInfoBuilder*) setICreditType:(SInt32) value;
+- (MTTGameRoomBaseInfoBuilder*) clearICreditType;
 @end
 
 @interface OfcGameRoomBaseInfo : PBGeneratedMessage {
