@@ -2369,6 +2369,1288 @@ public final class TexasPokerBusTranService {
     // @@protoc_insertion_point(class_scope:texaspoker.UpdateGameRoomTypeResponse)
   }
 
+  public interface TransGetClubGamesRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.TransGetClubGamesRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required .texaspoker.CSGetClubGamesByClubID stCSGetClubGamesByClubID = 1;</code>
+     *
+     * <pre>
+     *拉取俱乐部牌局命令
+     * </pre>
+     */
+    boolean hasStCSGetClubGamesByClubID();
+    /**
+     * <code>required .texaspoker.CSGetClubGamesByClubID stCSGetClubGamesByClubID = 1;</code>
+     *
+     * <pre>
+     *拉取俱乐部牌局命令
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID getStCSGetClubGamesByClubID();
+    /**
+     * <code>required .texaspoker.CSGetClubGamesByClubID stCSGetClubGamesByClubID = 1;</code>
+     *
+     * <pre>
+     *拉取俱乐部牌局命令
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubIDOrBuilder getStCSGetClubGamesByClubIDOrBuilder();
+  }
+  /**
+   * Protobuf type {@code texaspoker.TransGetClubGamesRequest}
+   */
+  public static final class TransGetClubGamesRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.TransGetClubGamesRequest)
+      TransGetClubGamesRequestOrBuilder {
+    // Use TransGetClubGamesRequest.newBuilder() to construct.
+    private TransGetClubGamesRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private TransGetClubGamesRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final TransGetClubGamesRequest defaultInstance;
+    public static TransGetClubGamesRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public TransGetClubGamesRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private TransGetClubGamesRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000001) == 0x00000001)) {
+                subBuilder = stCSGetClubGamesByClubID_.toBuilder();
+              }
+              stCSGetClubGamesByClubID_ = input.readMessage(com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(stCSGetClubGamesByClubID_);
+                stCSGetClubGamesByClubID_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000001;
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerBusTranService.internal_static_texaspoker_TransGetClubGamesRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerBusTranService.internal_static_texaspoker_TransGetClubGamesRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest.class, com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<TransGetClubGamesRequest> PARSER =
+        new com.google.protobuf.AbstractParser<TransGetClubGamesRequest>() {
+      public TransGetClubGamesRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new TransGetClubGamesRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<TransGetClubGamesRequest> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int STCSGETCLUBGAMESBYCLUBID_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID stCSGetClubGamesByClubID_;
+    /**
+     * <code>required .texaspoker.CSGetClubGamesByClubID stCSGetClubGamesByClubID = 1;</code>
+     *
+     * <pre>
+     *拉取俱乐部牌局命令
+     * </pre>
+     */
+    public boolean hasStCSGetClubGamesByClubID() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required .texaspoker.CSGetClubGamesByClubID stCSGetClubGamesByClubID = 1;</code>
+     *
+     * <pre>
+     *拉取俱乐部牌局命令
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID getStCSGetClubGamesByClubID() {
+      return stCSGetClubGamesByClubID_;
+    }
+    /**
+     * <code>required .texaspoker.CSGetClubGamesByClubID stCSGetClubGamesByClubID = 1;</code>
+     *
+     * <pre>
+     *拉取俱乐部牌局命令
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubIDOrBuilder getStCSGetClubGamesByClubIDOrBuilder() {
+      return stCSGetClubGamesByClubID_;
+    }
+
+    private void initFields() {
+      stCSGetClubGamesByClubID_ = com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID.getDefaultInstance();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasStCSGetClubGamesByClubID()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!getStCSGetClubGamesByClubID().isInitialized()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeMessage(1, stCSGetClubGamesByClubID_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, stCSGetClubGamesByClubID_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.TransGetClubGamesRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.TransGetClubGamesRequest)
+        com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerBusTranService.internal_static_texaspoker_TransGetClubGamesRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerBusTranService.internal_static_texaspoker_TransGetClubGamesRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest.class, com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getStCSGetClubGamesByClubIDFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        if (stCSGetClubGamesByClubIDBuilder_ == null) {
+          stCSGetClubGamesByClubID_ = com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID.getDefaultInstance();
+        } else {
+          stCSGetClubGamesByClubIDBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerBusTranService.internal_static_texaspoker_TransGetClubGamesRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest build() {
+        com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest result = new com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        if (stCSGetClubGamesByClubIDBuilder_ == null) {
+          result.stCSGetClubGamesByClubID_ = stCSGetClubGamesByClubID_;
+        } else {
+          result.stCSGetClubGamesByClubID_ = stCSGetClubGamesByClubIDBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest.getDefaultInstance()) return this;
+        if (other.hasStCSGetClubGamesByClubID()) {
+          mergeStCSGetClubGamesByClubID(other.getStCSGetClubGamesByClubID());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasStCSGetClubGamesByClubID()) {
+          
+          return false;
+        }
+        if (!getStCSGetClubGamesByClubID().isInitialized()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID stCSGetClubGamesByClubID_ = com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID, com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID.Builder, com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubIDOrBuilder> stCSGetClubGamesByClubIDBuilder_;
+      /**
+       * <code>required .texaspoker.CSGetClubGamesByClubID stCSGetClubGamesByClubID = 1;</code>
+       *
+       * <pre>
+       *拉取俱乐部牌局命令
+       * </pre>
+       */
+      public boolean hasStCSGetClubGamesByClubID() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required .texaspoker.CSGetClubGamesByClubID stCSGetClubGamesByClubID = 1;</code>
+       *
+       * <pre>
+       *拉取俱乐部牌局命令
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID getStCSGetClubGamesByClubID() {
+        if (stCSGetClubGamesByClubIDBuilder_ == null) {
+          return stCSGetClubGamesByClubID_;
+        } else {
+          return stCSGetClubGamesByClubIDBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>required .texaspoker.CSGetClubGamesByClubID stCSGetClubGamesByClubID = 1;</code>
+       *
+       * <pre>
+       *拉取俱乐部牌局命令
+       * </pre>
+       */
+      public Builder setStCSGetClubGamesByClubID(com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID value) {
+        if (stCSGetClubGamesByClubIDBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          stCSGetClubGamesByClubID_ = value;
+          onChanged();
+        } else {
+          stCSGetClubGamesByClubIDBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000001;
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.CSGetClubGamesByClubID stCSGetClubGamesByClubID = 1;</code>
+       *
+       * <pre>
+       *拉取俱乐部牌局命令
+       * </pre>
+       */
+      public Builder setStCSGetClubGamesByClubID(
+          com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID.Builder builderForValue) {
+        if (stCSGetClubGamesByClubIDBuilder_ == null) {
+          stCSGetClubGamesByClubID_ = builderForValue.build();
+          onChanged();
+        } else {
+          stCSGetClubGamesByClubIDBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000001;
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.CSGetClubGamesByClubID stCSGetClubGamesByClubID = 1;</code>
+       *
+       * <pre>
+       *拉取俱乐部牌局命令
+       * </pre>
+       */
+      public Builder mergeStCSGetClubGamesByClubID(com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID value) {
+        if (stCSGetClubGamesByClubIDBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) == 0x00000001) &&
+              stCSGetClubGamesByClubID_ != com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID.getDefaultInstance()) {
+            stCSGetClubGamesByClubID_ =
+              com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID.newBuilder(stCSGetClubGamesByClubID_).mergeFrom(value).buildPartial();
+          } else {
+            stCSGetClubGamesByClubID_ = value;
+          }
+          onChanged();
+        } else {
+          stCSGetClubGamesByClubIDBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000001;
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.CSGetClubGamesByClubID stCSGetClubGamesByClubID = 1;</code>
+       *
+       * <pre>
+       *拉取俱乐部牌局命令
+       * </pre>
+       */
+      public Builder clearStCSGetClubGamesByClubID() {
+        if (stCSGetClubGamesByClubIDBuilder_ == null) {
+          stCSGetClubGamesByClubID_ = com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID.getDefaultInstance();
+          onChanged();
+        } else {
+          stCSGetClubGamesByClubIDBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.CSGetClubGamesByClubID stCSGetClubGamesByClubID = 1;</code>
+       *
+       * <pre>
+       *拉取俱乐部牌局命令
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID.Builder getStCSGetClubGamesByClubIDBuilder() {
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return getStCSGetClubGamesByClubIDFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>required .texaspoker.CSGetClubGamesByClubID stCSGetClubGamesByClubID = 1;</code>
+       *
+       * <pre>
+       *拉取俱乐部牌局命令
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubIDOrBuilder getStCSGetClubGamesByClubIDOrBuilder() {
+        if (stCSGetClubGamesByClubIDBuilder_ != null) {
+          return stCSGetClubGamesByClubIDBuilder_.getMessageOrBuilder();
+        } else {
+          return stCSGetClubGamesByClubID_;
+        }
+      }
+      /**
+       * <code>required .texaspoker.CSGetClubGamesByClubID stCSGetClubGamesByClubID = 1;</code>
+       *
+       * <pre>
+       *拉取俱乐部牌局命令
+       * </pre>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID, com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID.Builder, com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubIDOrBuilder> 
+          getStCSGetClubGamesByClubIDFieldBuilder() {
+        if (stCSGetClubGamesByClubIDBuilder_ == null) {
+          stCSGetClubGamesByClubIDBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID, com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubID.Builder, com.texaspoker.moment.TexasPokerHttpClub.CSGetClubGamesByClubIDOrBuilder>(
+                  getStCSGetClubGamesByClubID(),
+                  getParentForChildren(),
+                  isClean());
+          stCSGetClubGamesByClubID_ = null;
+        }
+        return stCSGetClubGamesByClubIDBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.TransGetClubGamesRequest)
+    }
+
+    static {
+      defaultInstance = new TransGetClubGamesRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.TransGetClubGamesRequest)
+  }
+
+  public interface TransGetClubGamesResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.TransGetClubGamesResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *成功码 0成功 1失败
+     * </pre>
+     */
+    boolean hasIErrorCode();
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *成功码 0成功 1失败
+     * </pre>
+     */
+    int getIErrorCode();
+
+    /**
+     * <code>optional .texaspoker.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp = 2;</code>
+     *
+     * <pre>
+     *回包
+     * </pre>
+     */
+    boolean hasStSCGetClubGamesByClubIDRsp();
+    /**
+     * <code>optional .texaspoker.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp = 2;</code>
+     *
+     * <pre>
+     *回包
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp getStSCGetClubGamesByClubIDRsp();
+    /**
+     * <code>optional .texaspoker.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp = 2;</code>
+     *
+     * <pre>
+     *回包
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRspOrBuilder getStSCGetClubGamesByClubIDRspOrBuilder();
+  }
+  /**
+   * Protobuf type {@code texaspoker.TransGetClubGamesResponse}
+   */
+  public static final class TransGetClubGamesResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.TransGetClubGamesResponse)
+      TransGetClubGamesResponseOrBuilder {
+    // Use TransGetClubGamesResponse.newBuilder() to construct.
+    private TransGetClubGamesResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private TransGetClubGamesResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final TransGetClubGamesResponse defaultInstance;
+    public static TransGetClubGamesResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public TransGetClubGamesResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private TransGetClubGamesResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              iErrorCode_ = input.readInt32();
+              break;
+            }
+            case 18: {
+              com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000002) == 0x00000002)) {
+                subBuilder = stSCGetClubGamesByClubIDRsp_.toBuilder();
+              }
+              stSCGetClubGamesByClubIDRsp_ = input.readMessage(com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(stSCGetClubGamesByClubIDRsp_);
+                stSCGetClubGamesByClubIDRsp_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000002;
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerBusTranService.internal_static_texaspoker_TransGetClubGamesResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerBusTranService.internal_static_texaspoker_TransGetClubGamesResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse.class, com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<TransGetClubGamesResponse> PARSER =
+        new com.google.protobuf.AbstractParser<TransGetClubGamesResponse>() {
+      public TransGetClubGamesResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new TransGetClubGamesResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<TransGetClubGamesResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int IERRORCODE_FIELD_NUMBER = 1;
+    private int iErrorCode_;
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *成功码 0成功 1失败
+     * </pre>
+     */
+    public boolean hasIErrorCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *成功码 0成功 1失败
+     * </pre>
+     */
+    public int getIErrorCode() {
+      return iErrorCode_;
+    }
+
+    public static final int STSCGETCLUBGAMESBYCLUBIDRSP_FIELD_NUMBER = 2;
+    private com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp_;
+    /**
+     * <code>optional .texaspoker.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp = 2;</code>
+     *
+     * <pre>
+     *回包
+     * </pre>
+     */
+    public boolean hasStSCGetClubGamesByClubIDRsp() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional .texaspoker.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp = 2;</code>
+     *
+     * <pre>
+     *回包
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp getStSCGetClubGamesByClubIDRsp() {
+      return stSCGetClubGamesByClubIDRsp_;
+    }
+    /**
+     * <code>optional .texaspoker.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp = 2;</code>
+     *
+     * <pre>
+     *回包
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRspOrBuilder getStSCGetClubGamesByClubIDRspOrBuilder() {
+      return stSCGetClubGamesByClubIDRsp_;
+    }
+
+    private void initFields() {
+      iErrorCode_ = 0;
+      stSCGetClubGamesByClubIDRsp_ = com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp.getDefaultInstance();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasIErrorCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (hasStSCGetClubGamesByClubIDRsp()) {
+        if (!getStSCGetClubGamesByClubIDRsp().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, iErrorCode_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeMessage(2, stSCGetClubGamesByClubIDRsp_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, iErrorCode_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, stSCGetClubGamesByClubIDRsp_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.TransGetClubGamesResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.TransGetClubGamesResponse)
+        com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerBusTranService.internal_static_texaspoker_TransGetClubGamesResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerBusTranService.internal_static_texaspoker_TransGetClubGamesResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse.class, com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getStSCGetClubGamesByClubIDRspFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        iErrorCode_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        if (stSCGetClubGamesByClubIDRspBuilder_ == null) {
+          stSCGetClubGamesByClubIDRsp_ = com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp.getDefaultInstance();
+        } else {
+          stSCGetClubGamesByClubIDRspBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerBusTranService.internal_static_texaspoker_TransGetClubGamesResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse build() {
+        com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse result = new com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.iErrorCode_ = iErrorCode_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        if (stSCGetClubGamesByClubIDRspBuilder_ == null) {
+          result.stSCGetClubGamesByClubIDRsp_ = stSCGetClubGamesByClubIDRsp_;
+        } else {
+          result.stSCGetClubGamesByClubIDRsp_ = stSCGetClubGamesByClubIDRspBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse.getDefaultInstance()) return this;
+        if (other.hasIErrorCode()) {
+          setIErrorCode(other.getIErrorCode());
+        }
+        if (other.hasStSCGetClubGamesByClubIDRsp()) {
+          mergeStSCGetClubGamesByClubIDRsp(other.getStSCGetClubGamesByClubIDRsp());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasIErrorCode()) {
+          
+          return false;
+        }
+        if (hasStSCGetClubGamesByClubIDRsp()) {
+          if (!getStSCGetClubGamesByClubIDRsp().isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int iErrorCode_ ;
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *成功码 0成功 1失败
+       * </pre>
+       */
+      public boolean hasIErrorCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *成功码 0成功 1失败
+       * </pre>
+       */
+      public int getIErrorCode() {
+        return iErrorCode_;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *成功码 0成功 1失败
+       * </pre>
+       */
+      public Builder setIErrorCode(int value) {
+        bitField0_ |= 0x00000001;
+        iErrorCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *成功码 0成功 1失败
+       * </pre>
+       */
+      public Builder clearIErrorCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iErrorCode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp_ = com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp, com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp.Builder, com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRspOrBuilder> stSCGetClubGamesByClubIDRspBuilder_;
+      /**
+       * <code>optional .texaspoker.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp = 2;</code>
+       *
+       * <pre>
+       *回包
+       * </pre>
+       */
+      public boolean hasStSCGetClubGamesByClubIDRsp() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional .texaspoker.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp = 2;</code>
+       *
+       * <pre>
+       *回包
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp getStSCGetClubGamesByClubIDRsp() {
+        if (stSCGetClubGamesByClubIDRspBuilder_ == null) {
+          return stSCGetClubGamesByClubIDRsp_;
+        } else {
+          return stSCGetClubGamesByClubIDRspBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .texaspoker.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp = 2;</code>
+       *
+       * <pre>
+       *回包
+       * </pre>
+       */
+      public Builder setStSCGetClubGamesByClubIDRsp(com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp value) {
+        if (stSCGetClubGamesByClubIDRspBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          stSCGetClubGamesByClubIDRsp_ = value;
+          onChanged();
+        } else {
+          stSCGetClubGamesByClubIDRspBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp = 2;</code>
+       *
+       * <pre>
+       *回包
+       * </pre>
+       */
+      public Builder setStSCGetClubGamesByClubIDRsp(
+          com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp.Builder builderForValue) {
+        if (stSCGetClubGamesByClubIDRspBuilder_ == null) {
+          stSCGetClubGamesByClubIDRsp_ = builderForValue.build();
+          onChanged();
+        } else {
+          stSCGetClubGamesByClubIDRspBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp = 2;</code>
+       *
+       * <pre>
+       *回包
+       * </pre>
+       */
+      public Builder mergeStSCGetClubGamesByClubIDRsp(com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp value) {
+        if (stSCGetClubGamesByClubIDRspBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) == 0x00000002) &&
+              stSCGetClubGamesByClubIDRsp_ != com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp.getDefaultInstance()) {
+            stSCGetClubGamesByClubIDRsp_ =
+              com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp.newBuilder(stSCGetClubGamesByClubIDRsp_).mergeFrom(value).buildPartial();
+          } else {
+            stSCGetClubGamesByClubIDRsp_ = value;
+          }
+          onChanged();
+        } else {
+          stSCGetClubGamesByClubIDRspBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp = 2;</code>
+       *
+       * <pre>
+       *回包
+       * </pre>
+       */
+      public Builder clearStSCGetClubGamesByClubIDRsp() {
+        if (stSCGetClubGamesByClubIDRspBuilder_ == null) {
+          stSCGetClubGamesByClubIDRsp_ = com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp.getDefaultInstance();
+          onChanged();
+        } else {
+          stSCGetClubGamesByClubIDRspBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp = 2;</code>
+       *
+       * <pre>
+       *回包
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp.Builder getStSCGetClubGamesByClubIDRspBuilder() {
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return getStSCGetClubGamesByClubIDRspFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .texaspoker.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp = 2;</code>
+       *
+       * <pre>
+       *回包
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRspOrBuilder getStSCGetClubGamesByClubIDRspOrBuilder() {
+        if (stSCGetClubGamesByClubIDRspBuilder_ != null) {
+          return stSCGetClubGamesByClubIDRspBuilder_.getMessageOrBuilder();
+        } else {
+          return stSCGetClubGamesByClubIDRsp_;
+        }
+      }
+      /**
+       * <code>optional .texaspoker.SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp = 2;</code>
+       *
+       * <pre>
+       *回包
+       * </pre>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp, com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp.Builder, com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRspOrBuilder> 
+          getStSCGetClubGamesByClubIDRspFieldBuilder() {
+        if (stSCGetClubGamesByClubIDRspBuilder_ == null) {
+          stSCGetClubGamesByClubIDRspBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp, com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRsp.Builder, com.texaspoker.moment.TexasPokerHttpClub.SCGetClubGamesByClubIDRspOrBuilder>(
+                  getStSCGetClubGamesByClubIDRsp(),
+                  getParentForChildren(),
+                  isClean());
+          stSCGetClubGamesByClubIDRsp_ = null;
+        }
+        return stSCGetClubGamesByClubIDRspBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.TransGetClubGamesResponse)
+    }
+
+    static {
+      defaultInstance = new TransGetClubGamesResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.TransGetClubGamesResponse)
+  }
+
   /**
    * Protobuf service {@code texaspoker.BusTransService}
    */
@@ -2393,6 +3675,14 @@ public final class TexasPokerBusTranService {
           com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeResponse> done);
 
+      /**
+       * <code>rpc transGetClubGames(.texaspoker.TransGetClubGamesRequest) returns (.texaspoker.TransGetClubGamesResponse);</code>
+       */
+      public abstract void transGetClubGames(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse> done);
+
     }
 
     public static com.google.protobuf.Service newReflectiveService(
@@ -2412,6 +3702,14 @@ public final class TexasPokerBusTranService {
             com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeRequest request,
             com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeResponse> done) {
           impl.updateGameRoomType(controller, request, done);
+        }
+
+        @java.lang.Override
+        public  void transGetClubGames(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse> done) {
+          impl.transGetClubGames(controller, request, done);
         }
 
       };
@@ -2440,6 +3738,8 @@ public final class TexasPokerBusTranService {
               return impl.transGetFrontPage(controller, (com.texaspoker.moment.TexasPokerBusTranService.TransGetFrontPageRequest)request);
             case 1:
               return impl.updateGameRoomType(controller, (com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeRequest)request);
+            case 2:
+              return impl.transGetClubGames(controller, (com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -2458,6 +3758,8 @@ public final class TexasPokerBusTranService {
               return com.texaspoker.moment.TexasPokerBusTranService.TransGetFrontPageRequest.getDefaultInstance();
             case 1:
               return com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeRequest.getDefaultInstance();
+            case 2:
+              return com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -2476,6 +3778,8 @@ public final class TexasPokerBusTranService {
               return com.texaspoker.moment.TexasPokerBusTranService.TransGetFrontPageResponse.getDefaultInstance();
             case 1:
               return com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeResponse.getDefaultInstance();
+            case 2:
+              return com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -2499,6 +3803,14 @@ public final class TexasPokerBusTranService {
         com.google.protobuf.RpcController controller,
         com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeRequest request,
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeResponse> done);
+
+    /**
+     * <code>rpc transGetClubGames(.texaspoker.TransGetClubGamesRequest) returns (.texaspoker.TransGetClubGamesResponse);</code>
+     */
+    public abstract void transGetClubGames(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse> done);
 
     public static final
         com.google.protobuf.Descriptors.ServiceDescriptor
@@ -2532,6 +3844,11 @@ public final class TexasPokerBusTranService {
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeResponse>specializeCallback(
               done));
           return;
+        case 2:
+          this.transGetClubGames(controller, (com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse>specializeCallback(
+              done));
+          return;
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -2550,6 +3867,8 @@ public final class TexasPokerBusTranService {
           return com.texaspoker.moment.TexasPokerBusTranService.TransGetFrontPageRequest.getDefaultInstance();
         case 1:
           return com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeRequest.getDefaultInstance();
+        case 2:
+          return com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -2568,6 +3887,8 @@ public final class TexasPokerBusTranService {
           return com.texaspoker.moment.TexasPokerBusTranService.TransGetFrontPageResponse.getDefaultInstance();
         case 1:
           return com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeResponse.getDefaultInstance();
+        case 2:
+          return com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -2618,6 +3939,21 @@ public final class TexasPokerBusTranService {
             com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeResponse.class,
             com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeResponse.getDefaultInstance()));
       }
+
+      public  void transGetClubGames(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(2),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse.class,
+            com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse.getDefaultInstance()));
+      }
     }
 
     public static BlockingInterface newBlockingStub(
@@ -2634,6 +3970,11 @@ public final class TexasPokerBusTranService {
       public com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeResponse updateGameRoomType(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse transGetClubGames(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest request)
           throws com.google.protobuf.ServiceException;
     }
 
@@ -2667,6 +4008,18 @@ public final class TexasPokerBusTranService {
           com.texaspoker.moment.TexasPokerBusTranService.UpdateGameRoomTypeResponse.getDefaultInstance());
       }
 
+
+      public com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse transGetClubGames(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(2),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerBusTranService.TransGetClubGamesResponse.getDefaultInstance());
+      }
+
     }
 
     // @@protoc_insertion_point(class_scope:texaspoker.BusTransService)
@@ -2692,6 +4045,16 @@ public final class TexasPokerBusTranService {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_UpdateGameRoomTypeResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_TransGetClubGamesRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_TransGetClubGamesRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_TransGetClubGamesResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_TransGetClubGamesResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -2704,21 +4067,30 @@ public final class TexasPokerBusTranService {
       "\n+server_proto/TexasPokerBusTranService." +
       "proto\022\ntexaspoker\032\035client_proto/TexasPok" +
       "er.proto\032#client_proto/TexasPokerCommon." +
-      "proto\"\\\n\030TransGetFrontPageRequest\022@\n\026stC" +
-      "SGetFrontPageInfoV4\030\001 \002(\0132 .texaspoker.C" +
-      "SGetFrontPageInfoV4\"w\n\031TransGetFrontPage" +
-      "Response\022\022\n\niErrorCode\030\001 \002(\005\022F\n\031stSCGetF" +
-      "rontPageInfoV4Rsp\030\002 \001(\0132#.texaspoker.SCG" +
-      "etFrontPageInfoV4Rsp\"r\n\031UpdateGameRoomTy" +
-      "peRequest\022\023\n\013lGameRoomID\030\001 \002(\003\0221\n\reGameR",
-      "oomType\030\002 \001(\0162\032.texaspoker.GAME_ROOM_TYP" +
-      "E\022\r\n\005iType\030\003 \001(\005\".\n\032UpdateGameRoomTypeRe" +
-      "sponse\022\020\n\010iErrCode\030\001 \002(\0052\330\001\n\017BusTransSer" +
-      "vice\022`\n\021transGetFrontPage\022$.texaspoker.T" +
-      "ransGetFrontPageRequest\032%.texaspoker.Tra" +
-      "nsGetFrontPageResponse\022c\n\022updateGameRoom" +
-      "Type\022%.texaspoker.UpdateGameRoomTypeRequ" +
-      "est\032&.texaspoker.UpdateGameRoomTypeRespo" +
+      "proto\032%client_proto/TexasPokerHttpClub.p" +
+      "roto\"\\\n\030TransGetFrontPageRequest\022@\n\026stCS" +
+      "GetFrontPageInfoV4\030\001 \002(\0132 .texaspoker.CS" +
+      "GetFrontPageInfoV4\"w\n\031TransGetFrontPageR" +
+      "esponse\022\022\n\niErrorCode\030\001 \002(\005\022F\n\031stSCGetFr" +
+      "ontPageInfoV4Rsp\030\002 \001(\0132#.texaspoker.SCGe" +
+      "tFrontPageInfoV4Rsp\"r\n\031UpdateGameRoomTyp",
+      "eRequest\022\023\n\013lGameRoomID\030\001 \002(\003\0221\n\reGameRo" +
+      "omType\030\002 \001(\0162\032.texaspoker.GAME_ROOM_TYPE" +
+      "\022\r\n\005iType\030\003 \001(\005\".\n\032UpdateGameRoomTypeRes" +
+      "ponse\022\020\n\010iErrCode\030\001 \002(\005\"`\n\030TransGetClubG" +
+      "amesRequest\022D\n\030stCSGetClubGamesByClubID\030" +
+      "\001 \002(\0132\".texaspoker.CSGetClubGamesByClubI" +
+      "D\"{\n\031TransGetClubGamesResponse\022\022\n\niError" +
+      "Code\030\001 \002(\005\022J\n\033stSCGetClubGamesByClubIDRs" +
+      "p\030\002 \001(\0132%.texaspoker.SCGetClubGamesByClu" +
+      "bIDRsp2\272\002\n\017BusTransService\022`\n\021transGetFr",
+      "ontPage\022$.texaspoker.TransGetFrontPageRe" +
+      "quest\032%.texaspoker.TransGetFrontPageResp" +
+      "onse\022c\n\022updateGameRoomType\022%.texaspoker." +
+      "UpdateGameRoomTypeRequest\032&.texaspoker.U" +
+      "pdateGameRoomTypeResponse\022`\n\021transGetClu" +
+      "bGames\022$.texaspoker.TransGetClubGamesReq" +
+      "uest\032%.texaspoker.TransGetClubGamesRespo" +
       "nseB4\n\025com.texaspoker.momentB\030TexasPoker" +
       "BusTranService\210\001\001"
     };
@@ -2735,6 +4107,7 @@ public final class TexasPokerBusTranService {
         new com.google.protobuf.Descriptors.FileDescriptor[] {
           com.texaspoker.moment.TexasPoker.getDescriptor(),
           com.texaspoker.moment.TexasPokerCommon.getDescriptor(),
+          com.texaspoker.moment.TexasPokerHttpClub.getDescriptor(),
         }, assigner);
     internal_static_texaspoker_TransGetFrontPageRequest_descriptor =
       getDescriptor().getMessageTypes().get(0);
@@ -2760,8 +4133,21 @@ public final class TexasPokerBusTranService {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_UpdateGameRoomTypeResponse_descriptor,
         new java.lang.String[] { "IErrCode", });
+    internal_static_texaspoker_TransGetClubGamesRequest_descriptor =
+      getDescriptor().getMessageTypes().get(4);
+    internal_static_texaspoker_TransGetClubGamesRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_TransGetClubGamesRequest_descriptor,
+        new java.lang.String[] { "StCSGetClubGamesByClubID", });
+    internal_static_texaspoker_TransGetClubGamesResponse_descriptor =
+      getDescriptor().getMessageTypes().get(5);
+    internal_static_texaspoker_TransGetClubGamesResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_TransGetClubGamesResponse_descriptor,
+        new java.lang.String[] { "IErrorCode", "StSCGetClubGamesByClubIDRsp", });
     com.texaspoker.moment.TexasPoker.getDescriptor();
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
+    com.texaspoker.moment.TexasPokerHttpClub.getDescriptor();
   }
 
   // @@protoc_insertion_point(outer_class_scope)
