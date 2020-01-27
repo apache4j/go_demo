@@ -2,6 +2,7 @@ package texaspoker;
 
 import "client_proto/TexasPoker.proto";
 import "client_proto/TexasPokerCommon.proto";
+import "client_proto/TexasPokerHttpClub.proto";
 
 option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerBusTranService";
@@ -26,9 +27,19 @@ message UpdateGameRoomTypeResponse{
     required int32 iErrCode=1;
 };
 
+message	TransGetClubGamesRequest{
+	required  CSGetClubGamesByClubID stCSGetClubGamesByClubID=1;                //拉取俱乐部牌局命令
+}
+
+message	TransGetClubGamesResponse{
+	required int32 iErrorCode = 1;                                              //成功码 0成功 1失败
+	optional SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp =2;          //回包
+}
+
 service BusTransService {
 	rpc transGetFrontPage(TransGetFrontPageRequest) returns(TransGetFrontPageResponse);
 	rpc updateGameRoomType(UpdateGameRoomTypeRequest) returns (UpdateGameRoomTypeResponse);
+	rpc transGetClubGames(TransGetClubGamesRequest) returns(TransGetClubGamesResponse);
 }
 
 option java_generic_services = true;
