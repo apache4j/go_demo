@@ -308,6 +308,7 @@ BOOL GAME_ROOM_TYPEIsValidValue(GAME_ROOM_TYPE value) {
     case GAME_ROOM_TYPEGameRoomBull:
     case GAME_ROOM_TYPEGameRoomNormalInsuranceNew:
     case GAME_ROOM_TYPEGameRoomOmahaInsuranceNew:
+    case GAME_ROOM_TYPEGameRoomSngNew:
       return YES;
     default:
       return NO;
@@ -15811,6 +15812,8 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
 @property SInt64 lLeagueId;
 @property (strong) NSString* sLeagueName;
 @property SInt64 lSignUpClubId;
+@property SInt32 iMatchType;
+@property SInt32 iCreditType;
 @end
 
 @implementation MTTGameRoomBaseInfo
@@ -16032,6 +16035,20 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   hasLSignUpClubId_ = !!value_;
 }
 @synthesize lSignUpClubId;
+- (BOOL) hasIMatchType {
+  return !!hasIMatchType_;
+}
+- (void) setHasIMatchType:(BOOL) value_ {
+  hasIMatchType_ = !!value_;
+}
+@synthesize iMatchType;
+- (BOOL) hasICreditType {
+  return !!hasICreditType_;
+}
+- (void) setHasICreditType:(BOOL) value_ {
+  hasICreditType_ = !!value_;
+}
+@synthesize iCreditType;
 - (id) init {
   if ((self = [super init])) {
     self.lMttgameRoomId = 0L;
@@ -16065,6 +16082,8 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
     self.lLeagueId = 0L;
     self.sLeagueName = @"";
     self.lSignUpClubId = 0L;
+    self.iMatchType = 0;
+    self.iCreditType = 0;
   }
   return self;
 }
@@ -16222,6 +16241,12 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   if (self.hasLSignUpClubId) {
     [output writeInt64:31 value:self.lSignUpClubId];
   }
+  if (self.hasIMatchType) {
+    [output writeInt32:32 value:self.iMatchType];
+  }
+  if (self.hasICreditType) {
+    [output writeInt32:33 value:self.iCreditType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -16323,6 +16348,12 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   }
   if (self.hasLSignUpClubId) {
     size_ += computeInt64Size(31, self.lSignUpClubId);
+  }
+  if (self.hasIMatchType) {
+    size_ += computeInt32Size(32, self.iMatchType);
+  }
+  if (self.hasICreditType) {
+    size_ += computeInt32Size(33, self.iCreditType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -16452,6 +16483,12 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   if (self.hasLSignUpClubId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lSignUpClubId", [NSNumber numberWithLongLong:self.lSignUpClubId]];
   }
+  if (self.hasIMatchType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iMatchType", [NSNumber numberWithInteger:self.iMatchType]];
+  }
+  if (self.hasICreditType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iCreditType", [NSNumber numberWithInteger:self.iCreditType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -16525,6 +16562,10 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
       (!self.hasSLeagueName || [self.sLeagueName isEqual:otherMessage.sLeagueName]) &&
       self.hasLSignUpClubId == otherMessage.hasLSignUpClubId &&
       (!self.hasLSignUpClubId || self.lSignUpClubId == otherMessage.lSignUpClubId) &&
+      self.hasIMatchType == otherMessage.hasIMatchType &&
+      (!self.hasIMatchType || self.iMatchType == otherMessage.iMatchType) &&
+      self.hasICreditType == otherMessage.hasICreditType &&
+      (!self.hasICreditType || self.iCreditType == otherMessage.iCreditType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -16621,6 +16662,12 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   }
   if (self.hasLSignUpClubId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lSignUpClubId] hash];
+  }
+  if (self.hasIMatchType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iMatchType] hash];
+  }
+  if (self.hasICreditType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCreditType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -16757,6 +16804,12 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   }
   if (other.hasLSignUpClubId) {
     [self setLSignUpClubId:other.lSignUpClubId];
+  }
+  if (other.hasIMatchType) {
+    [self setIMatchType:other.iMatchType];
+  }
+  if (other.hasICreditType) {
+    [self setICreditType:other.iCreditType];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -16921,6 +16974,14 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
       }
       case 248: {
         [self setLSignUpClubId:[input readInt64]];
+        break;
+      }
+      case 256: {
+        [self setIMatchType:[input readInt32]];
+        break;
+      }
+      case 264: {
+        [self setICreditType:[input readInt32]];
         break;
       }
     }
@@ -17420,6 +17481,38 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
 - (MTTGameRoomBaseInfoBuilder*) clearLSignUpClubId {
   result.hasLSignUpClubId = NO;
   result.lSignUpClubId = 0L;
+  return self;
+}
+- (BOOL) hasIMatchType {
+  return result.hasIMatchType;
+}
+- (SInt32) iMatchType {
+  return result.iMatchType;
+}
+- (MTTGameRoomBaseInfoBuilder*) setIMatchType:(SInt32) value {
+  result.hasIMatchType = YES;
+  result.iMatchType = value;
+  return self;
+}
+- (MTTGameRoomBaseInfoBuilder*) clearIMatchType {
+  result.hasIMatchType = NO;
+  result.iMatchType = 0;
+  return self;
+}
+- (BOOL) hasICreditType {
+  return result.hasICreditType;
+}
+- (SInt32) iCreditType {
+  return result.iCreditType;
+}
+- (MTTGameRoomBaseInfoBuilder*) setICreditType:(SInt32) value {
+  result.hasICreditType = YES;
+  result.iCreditType = value;
+  return self;
+}
+- (MTTGameRoomBaseInfoBuilder*) clearICreditType {
+  result.hasICreditType = NO;
+  result.iCreditType = 0;
   return self;
 }
 @end
