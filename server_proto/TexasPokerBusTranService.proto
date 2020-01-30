@@ -36,10 +36,23 @@ message	TransGetClubGamesResponse{
 	optional SCGetClubGamesByClubIDRsp stSCGetClubGamesByClubIDRsp =2;          //回包
 }
 
+
+message	TransGetLeagueClubsRequest{
+	required CSGetGameRoomLeagueClubs stCSGetGameRoomLeagueClubs=1;            //获取玩家在联盟下俱乐部信息
+}
+
+message	TransGetLeagueClubsResponse{
+	required int32 iErrorCode = 1;                                              //成功码 0成功 1失败
+	optional SCGetGameRoomLeagueClubsRsp stSCGetGameRoomLeagueClubsRsp =2;          //回包
+}
+
+
 service BusTransService {
-	rpc transGetFrontPage(TransGetFrontPageRequest) returns(TransGetFrontPageResponse);
+	rpc transGetFrontPage(TransGetFrontPageRequest) returns (TransGetFrontPageResponse);
 	rpc updateGameRoomType(UpdateGameRoomTypeRequest) returns (UpdateGameRoomTypeResponse);
-	rpc transGetClubGames(TransGetClubGamesRequest) returns(TransGetClubGamesResponse);
+	rpc transGetClubGames(TransGetClubGamesRequest) returns (TransGetClubGamesResponse);
+	rpc transGetLeagueClubs(TransGetLeagueClubsRequest) returns(TransGetLeagueClubsResponse);
+
 }
 
 option java_generic_services = true;
