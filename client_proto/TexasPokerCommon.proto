@@ -492,7 +492,9 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_USER_ERROR_PWD_LOCK = 190;              //用户密码错误次数过多，被锁定登陆
     ERROR_CODE_TYPE_BET_TIMEOUT_FAIL = 191;                 //牛仔下注超时失败
 
-
+    ERROR_CODE_TYPE_STATUS_NOT_BETTING=192;                 //房间状态不是BETTING
+    ERROR_CODE_TYPE_BEYOND_THE_LIMIT=193;                   //下注区域超出上限
+    ERROR_CODE_TYPE_THE_ILLEGAL_BUYING=194;                 //非法买入(只能从一个俱乐部买入,玩家之前已经在某个俱乐部买过)
 
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
@@ -514,7 +516,9 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_RedAndBlack_INVALID_BET = 9016;          //无效下注
     ERROR_CODE_TYPE_RedAndBlack_ROOM_FULL = 9017;            //房间已满
     ERROR_CODE_TYPE_MINIGAME_NO_MONEY = 9018  ;              //余额不足	
-    ERROR_CODE_TYPE_MINIGAME_LINK_BROKEN = 9019  ;           //链接断开  	
+    ERROR_CODE_TYPE_MINIGAME_LINK_BROKEN = 9019  ;           //链接断开
+
+
 };
 
 // [通用的消息包]
