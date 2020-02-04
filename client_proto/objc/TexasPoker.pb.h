@@ -25710,11 +25710,14 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasEErrCode_:1;
   ERROR_CODE_TYPE eErrCode;
   NSMutableArray * v2NdDomainArray;
+  NSMutableArray * v3NdDomainArray;
 }
 - (BOOL) hasEErrCode;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) PBArray * v2NdDomain;
+@property (readonly, strong) PBArray * v3NdDomain;
 - (NSString*)v2NdDomainAtIndex:(NSUInteger)index;
+- (NSString*)v3NdDomainAtIndex:(NSUInteger)index;
 
 + (SCGetPortal2ndDomainRsp*) defaultInstance;
 - (SCGetPortal2ndDomainRsp*) defaultInstance;
@@ -25761,6 +25764,12 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SCGetPortal2ndDomainRspBuilder *)addV2NdDomain:(NSString*)value;
 - (SCGetPortal2ndDomainRspBuilder *)setV2NdDomainArray:(NSArray *)array;
 - (SCGetPortal2ndDomainRspBuilder *)clearV2NdDomain;
+
+- (NSMutableArray *)v3NdDomain;
+- (NSString*)v3NdDomainAtIndex:(NSUInteger)index;
+- (SCGetPortal2ndDomainRspBuilder *)addV3NdDomain:(NSString*)value;
+- (SCGetPortal2ndDomainRspBuilder *)setV3NdDomainArray:(NSArray *)array;
+- (SCGetPortal2ndDomainRspBuilder *)clearV3NdDomain;
 @end
 
 

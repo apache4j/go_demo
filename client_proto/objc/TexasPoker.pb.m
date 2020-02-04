@@ -117221,6 +117221,7 @@ static CSGetPortal2ndDomain* defaultCSGetPortal2ndDomainInstance = nil;
 @interface SCGetPortal2ndDomainRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property (strong) NSMutableArray * v2NdDomainArray;
+@property (strong) NSMutableArray * v3NdDomainArray;
 @end
 
 @implementation SCGetPortal2ndDomainRsp
@@ -117234,6 +117235,8 @@ static CSGetPortal2ndDomain* defaultCSGetPortal2ndDomainInstance = nil;
 @synthesize eErrCode;
 @synthesize v2NdDomainArray;
 @dynamic v2NdDomain;
+@synthesize v3NdDomainArray;
+@dynamic v3NdDomain;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -117258,6 +117261,12 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
 - (NSString*)v2NdDomainAtIndex:(NSUInteger)index {
   return [v2NdDomainArray objectAtIndex:index];
 }
+- (NSArray *)v3NdDomain {
+  return v3NdDomainArray;
+}
+- (NSString*)v3NdDomainAtIndex:(NSUInteger)index {
+  return [v3NdDomainArray objectAtIndex:index];
+}
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
     return NO;
@@ -117270,6 +117279,9 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
   }
   [self.v2NdDomainArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
     [output writeString:2 value:element];
+  }];
+  [self.v3NdDomainArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
+    [output writeString:3 value:element];
   }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -117287,6 +117299,15 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
     __block SInt32 dataSize = 0;
     const NSUInteger count = self.v2NdDomainArray.count;
     [self.v2NdDomainArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
+      dataSize += computeStringSizeNoTag(element);
+    }];
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.v3NdDomainArray.count;
+    [self.v3NdDomainArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
       dataSize += computeStringSizeNoTag(element);
     }];
     size_ += dataSize;
@@ -117333,6 +117354,9 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
   [self.v2NdDomainArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"v2NdDomain", obj];
   }];
+  [self.v3NdDomainArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"v3NdDomain", obj];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -117347,6 +117371,7 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       [self.v2NdDomainArray isEqualToArray:otherMessage.v2NdDomainArray] &&
+      [self.v3NdDomainArray isEqualToArray:otherMessage.v3NdDomainArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -117355,6 +117380,9 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
     hashCode = hashCode * 31 + self.eErrCode;
   }
   [self.v2NdDomainArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  [self.v3NdDomainArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -117410,6 +117438,13 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
       [result.v2NdDomainArray addObjectsFromArray:other.v2NdDomainArray];
     }
   }
+  if (other.v3NdDomainArray.count > 0) {
+    if (result.v3NdDomainArray == nil) {
+      result.v3NdDomainArray = [[NSMutableArray alloc] initWithArray:other.v3NdDomainArray];
+    } else {
+      [result.v3NdDomainArray addObjectsFromArray:other.v3NdDomainArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -117442,6 +117477,10 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
       }
       case 18: {
         [self addV2NdDomain:[input readString]];
+        break;
+      }
+      case 26: {
+        [self addV3NdDomain:[input readString]];
         break;
       }
     }
@@ -117482,6 +117521,27 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
 }
 - (SCGetPortal2ndDomainRspBuilder *)clearV2NdDomain {
   result.v2NdDomainArray = nil;
+  return self;
+}
+- (NSMutableArray *)v3NdDomain {
+  return result.v3NdDomainArray;
+}
+- (NSString*)v3NdDomainAtIndex:(NSUInteger)index {
+  return [result v3NdDomainAtIndex:index];
+}
+- (SCGetPortal2ndDomainRspBuilder *)addV3NdDomain:(NSString*)value {
+  if (result.v3NdDomainArray == nil) {
+    result.v3NdDomainArray = [[NSMutableArray alloc]init];
+  }
+  [result.v3NdDomainArray addObject:value];
+  return self;
+}
+- (SCGetPortal2ndDomainRspBuilder *)setV3NdDomainArray:(NSArray *)array {
+  result.v3NdDomainArray = [[NSMutableArray alloc] initWithArray:array];
+  return self;
+}
+- (SCGetPortal2ndDomainRspBuilder *)clearV3NdDomain {
+  result.v3NdDomainArray = nil;
   return self;
 }
 @end
