@@ -1,86 +1,64 @@
 package texaspoker;
 
-import "dubbo_server_proto/TexasPokerCMSCommonDubbo.proto";
+import "client_proto/TexasPokerCommon.proto";
 
 option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerMttDubbo";
-
 ////////////////////////////////////////////////////////////////////////////
-// MTT
+// MTT创建
 ////////////////////////////////////////////////////////////////////////////
 
-//CMS创建俱乐部MTT牌局
-message CreateCMSClubMTTRequest{
-    required int64 uuid=1;                                                                         //聊天室的创建者
-    optional CMSClubMTTGameInfo stCMSClubMTTGameInfo =2;                                           //MTT创建参数结构体
+//cms创建俱乐部MTT牌局，加入定时任务，扣除保证金
+message CreateCmsEventRequest{
+    required int64 uuid=1;                                                                         //创建者uuid
+    required int64 lCreateId=2;                                                                    //比赛创建ID
+};
+message CreateCmsEventResponse{
+    required int32 iErrorCode =1;                                                                  //0调用成功
 };
 
-message CreateCMSClubMTTResponse{
-    required int32 iErrorCode = 1;                                                                 //成功码  1不成功
-    optional int64 lRoomID=2;                                                                      //比赛ID
+//cms取消赛事，取消定时任务，返还保证金
+message CancelCmsEventRequest{
+    required int64 uuid=1;                                                                         //操作人uuid
+    required int64 lCreateId=2;                                                                    //比赛创建ID
+}
+
+message CancelCmsEventResponse{
+    required int32 iErrorCode = 1;                                                                 //0调用成功
+}
+
+message  EventUserRankInfo{
+    required int64 uuid=1;                                  //用户的uuid
+    optional string sNickName=2;                            //用户的昵称
+    optional int64 iMTTRank=3;                              //用户的MTT排名
+    optional string sMTTObjectBonus=4;                      //用户的MTT奖励
+    optional int64 lClubID=5;                               //账单玩家属于那个俱乐部的id
+    optional string sClubName=6;                            //账单玩家属于那个俱乐部的名称
+    optional int64 lRemainStacks=7;                         //剩余的记分牌
 };
 
-//通过MTTRoomID获取MTT的基本信息
-message GetCMSClubMTTGameRoomBaseInfoRequest{
-    required int64 lMTTGameRoomID=1;                                                                //MTT RoomID
-    optional int64 uuid=2;
-};
-
-message GetCMSClubMTTGameRoomBaseInfoResponse{
-    required int32 iErrorCode = 1;                                                                 //成功码  1不成功
-    optional CMSClubMTTGameRoomBaseInfo stCMSClubMTTGameRoomBaseInfo=2;
-};
-
-//取消报名MTT牌局
-message CancelCMSClubMTTGameRoomRequest{
-    required int64 uuid=1;                                                                          //用户的uuid
-    required int64 lMTTGameRoomID=2;                                                                //MTT牌局的id
-};
-
-message CancelCMSClubMTTGameRoomResponse{
-    required int32 iErrorCode = 1;                                                                 //成功码  1不成功
-    optional CMSClubMTTGameRoomBaseInfo stCMSClubMTTGameRoomBaseInfo = 2;                           //MTT牌局的信息
-};
-
-//通过ID获取MTT玩家信息（最多1000人）
-message GetCMSClubMTTUserInfosByRoomIDRequest
-{
-    required int64 lMTTGameRoomID=1;                                                                //MTT RoomID
-    optional int64 uuid=2;                                                                          //获取的用户的uuid
+//分页获取未结束牌局信息的名次奖励信息
+message GetUserRankInfoByPageRequest{
+    optional int64 uuid=1;                                                                          //获取的用户的uuid
+    required int64 lMTTGameRoomID=2;                                                                //MTT RoomID
     optional int32 iOffset=3;                                                                       //获取用户的偏移量，从第几个用户开始获取
-    optional int32 iNum=4;                                                                          //获取的用户数量，如果本参数为0，则返回所有的变量
-};
+    optional int32 iNum=4;                                                                          //获取单页玩家的数量
+}
 
-message GetCMSClubMTTUserInfosByRoomIDResponse{
-    required int32 iErrorCode = 1;                                                                 //成功码  1不成功
-    optional CMSClubMTTUserInfos stCMSClubMTTUserInfos = 2;                                                       //MTT的玩家信息
-    optional int32 iOffset=3;                                                                       //获取用户的偏移量，从第几个用户开始获取,直接赋值客户端带上来的数据
-    optional MTT_GAME_STATUS eMTTGameStatus = 4;                                                    //MTT牌局状态
-    optional int32 iCurrentBlindLevel = 5;                                                          //当前的盲注级别
-};
-
-//获取某一牌局账单信息
-message GetCMSClubMTTBillInfoByRoomIDRequest{
-    required int64 uuid=1;                                      //要获取账单的用户
-    optional int64 lRoomID=2;                                   //要获取的房间的账单
-    optional int32 iOffset = 3;                                 //获取的偏移量
-    optional int32 iNum = 4;                                    //获取数量，当给0是，为默认值，是20个
-};
-
-message GetCMSClubMTTBillInfoByRoomIDResponse{
-    required int32 iErrorCode = 1;                                                                 //成功码  1不成功
-    optional CMSClubMTTBillInfoNet stCMSClubMTTBillInfoNet=2;                  //获取的MTT战绩情况
-    optional int32 iTotalNum = 3;                                //战绩总人数
-};
+message GetUserRankInfoByPageResponse{
+    required int32 iErrorCode = 1;                                                                 //0调用成功
+    repeated EventUserRankInfo vEventUserRankInfos = 2;                                            //玩家游戏信息集合
+    optional int32 iOffset=3;                                                                      //原路返还
+    optional int32 iTotal=4;                                                                       //玩家总数量
+}
 
 service MttService {
-    // MTT
-    rpc createCMSClubMTT(CreateCMSClubMTTRequest)returns(CreateCMSClubMTTResponse);
-    rpc getCMSClubMTTGameRoomBaseInfo(GetCMSClubMTTGameRoomBaseInfoRequest) returns (GetCMSClubMTTGameRoomBaseInfoResponse);
-    rpc cancelCMSClubMTTGameRoom (CancelCMSClubMTTGameRoomRequest) returns (CancelCMSClubMTTGameRoomResponse);
-    rpc getCMSClubMTTUserInfosByRoomID(GetCMSClubMTTUserInfosByRoomIDRequest) returns (GetCMSClubMTTUserInfosByRoomIDResponse);
-    rpc getCMSClubMTTBillInfoByRoomID(GetCMSClubMTTBillInfoByRoomIDRequest) returns (GetCMSClubMTTBillInfoByRoomIDResponse);
-
+    //创建比赛
+    rpc createCmsEvent(CreateCmsEventRequest)returns(CreateCmsEventResponse);
+    //取消比赛
+    rpc cancelCmsEvent(CancelCmsEventRequest)returns(CancelCmsEventResponse);
+    //拉取玩家比赛信息（查看排名）
+    rpc getUserRankInfoByPage(GetUserRankInfoByPageRequest)returns(GetUserRankInfoByPageResponse);
 }
 
 option java_generic_services = true;

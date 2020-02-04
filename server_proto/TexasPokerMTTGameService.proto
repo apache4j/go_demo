@@ -46,6 +46,7 @@ message CMSMTTBonusLevelInfo{
     optional string sZHTObjectBonus=7;                                                                  //实物奖励(繁体)
     required int32  iLevelId=8;                                                                         //实物奖励级别ID，存排名用，便于做国际化
     optional string sJAObjectBonus=9;                                                                   //实物奖励(日文)
+    optional int64 iCreditCoin=10;                                                                      //实物奖对应的联盟币
 }
 
 //固定奖池方案结构体

@@ -273,7 +273,7 @@ message DrawBillResponse{
 message StandUpToBillRequest{
     required int64 uuid = 1;
     required int64 lGameRoomID= 2;
-    optional int64 lBetStacks=3;                         //该手玩家下注值
+    optional int64 lBetStacks=3;                         //该手玩家下注之后的剩余筹码
     optional int64 lHandId=4;                            //房间当前手术id
     optional GAME_ROOM_TYPE eGameType=5;                 //房间类型
     optional string sRoomName=6;
