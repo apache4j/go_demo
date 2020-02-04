@@ -26017,7 +26017,7 @@ public final class TexasPokerBillService {
      * <code>optional int64 lBetStacks = 3;</code>
      *
      * <pre>
-     *该手玩家下注值
+     *该手玩家下注之后的剩余筹码
      * </pre>
      */
     boolean hasLBetStacks();
@@ -26025,7 +26025,7 @@ public final class TexasPokerBillService {
      * <code>optional int64 lBetStacks = 3;</code>
      *
      * <pre>
-     *该手玩家下注值
+     *该手玩家下注之后的剩余筹码
      * </pre>
      */
     long getLBetStacks();
@@ -26279,7 +26279,7 @@ public final class TexasPokerBillService {
      * <code>optional int64 lBetStacks = 3;</code>
      *
      * <pre>
-     *该手玩家下注值
+     *该手玩家下注之后的剩余筹码
      * </pre>
      */
     public boolean hasLBetStacks() {
@@ -26289,7 +26289,7 @@ public final class TexasPokerBillService {
      * <code>optional int64 lBetStacks = 3;</code>
      *
      * <pre>
-     *该手玩家下注值
+     *该手玩家下注之后的剩余筹码
      * </pre>
      */
     public long getLBetStacks() {
@@ -26862,7 +26862,7 @@ public final class TexasPokerBillService {
        * <code>optional int64 lBetStacks = 3;</code>
        *
        * <pre>
-       *该手玩家下注值
+       *该手玩家下注之后的剩余筹码
        * </pre>
        */
       public boolean hasLBetStacks() {
@@ -26872,7 +26872,7 @@ public final class TexasPokerBillService {
        * <code>optional int64 lBetStacks = 3;</code>
        *
        * <pre>
-       *该手玩家下注值
+       *该手玩家下注之后的剩余筹码
        * </pre>
        */
       public long getLBetStacks() {
@@ -26882,7 +26882,7 @@ public final class TexasPokerBillService {
        * <code>optional int64 lBetStacks = 3;</code>
        *
        * <pre>
-       *该手玩家下注值
+       *该手玩家下注之后的剩余筹码
        * </pre>
        */
       public Builder setLBetStacks(long value) {
@@ -26895,7 +26895,7 @@ public final class TexasPokerBillService {
        * <code>optional int64 lBetStacks = 3;</code>
        *
        * <pre>
-       *该手玩家下注值
+       *该手玩家下注之后的剩余筹码
        * </pre>
        */
       public Builder clearLBetStacks() {
