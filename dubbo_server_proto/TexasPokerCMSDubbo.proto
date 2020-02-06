@@ -23,13 +23,16 @@ enum CMS_GAME_ROOM_TYPE
     CMS_GAME_ROOM_OMAHA = 5;                         //奥马哈牌局
     CMS_GAME_ROOM_OMAHA_INSURANCE=6;                 //奥马哈保险局
     CMS_GAME_ROOM_MIXED = 7;                          //混合所有牌局类型，用于某些不应区分具体牌局类型的情况
+    CMS_GAME_ROOM_MTT = 8;                            //MTT牌局
     CMS_GAME_ROOM_OFC = 9;                           //大菠萝(OFC)牌局
     CMS_GAME_ROOM_SHORT_DECK = 10;                   //短牌
     CMS_GAME_ROOM_SHORT_DECK_INSURANCE = 11;         //短牌保险
     CMS_GAME_ROOM_CRB = 12;                          //加勒比局
     CMS_GAME_ROOM_COW_BOY = 13;                      //德州牛仔
     CMS_GAME_ROOM_BULL = 14;                          //牛牛(BULL)牌局
-
+    CMS_GAME_ROOM_NORMAL_INSURANCE_NEW = 15;
+    CMS_GAME_ROOM_OMAHA_INSURANCE_NEW = 16;
+    CMS_GAME_ROOM_SNG_NEW = 17;                       //主要后端用，新版SNG，新版SNG对应房间信息结构体同MTT
    
 };
 
