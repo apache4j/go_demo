@@ -1662,6 +1662,17 @@ message SetClubWelcomeResponse{
 }
 
 
+//转发钻石基金给平台所有玩家
+message TransferDiamondToUserRequest{
+    required int64 lClubId = 1;                                     //俱乐部ID;
+    required int64 lUuid = 2;                                       //操作人ID;
+    required int64 lUserId = 3;                                     //玩家操作ID;
+    optional int64 lDiamondsNum = 4;                                //发放数量;                     
+}
+
+message TransferDiamondToUserResponse{
+    required int32 iErrCode = 1;                                    //错误码;
+}
 
 service CMSService {
     rpc removeClubUser(RemoveClubUserRequest) returns (RemoveClubUserResponse);
@@ -1767,6 +1778,9 @@ service CMSService {
 
     rpc setCMSCreditClubSettingV2(SetCMSCreditClubSettingV2Request) returns (SetCMSCreditClubSettingV2Response);
     rpc setCMSCreditClubPotSettingV2(SetCMSCreditClubPotSettingV2Request) returns (SetCMSCreditClubPotSettingV2Response); 
+
+    //钻石转账给玩家
+    rpc transferDiamondToUser(TransferDiamondToUserRequest) returns (TransferDiamondToUserResponse);
 
 }
 
