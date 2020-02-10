@@ -488,6 +488,20 @@ message PushUserStacksResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
 }
 
+
+//玩家之间的互发信息（TCP内部逻辑需要抽取出来）
+message PushTcpPushMsgRequest{
+    required int64 uuid=1;                                  //发送玩家uuid
+    optional int64 toUuid=2;                                //接收消息玩家uuid
+    optional int64 lClubId=3;                               //俱乐部ID，无关则为0
+    optional int64 lGameRoomId=4;                           //房间ID
+    optional PushMsg stPushMsg=5;                           //要push的信息
+}
+
+message PushTcpPushMsgResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
+
 service MsgService {
     rpc pushFriendMsg(FriendMsgRequest) returns (FriendMsgResponse);
     rpc pushClubMsg(ClubMsgRequest) returns (ClubMsgResponse);
@@ -552,8 +566,9 @@ service MsgService {
 
     //声纹验证push
     rpc pushVoicePrintVerification(PushVoicePrintVerificationRequest) returns (PushVoicePrintVerificationResponse);//触发玩家验证时下发
-
     rpc pushUserStacks(PushUserStacksRequest) returns (PushUserStacksResponse);
+    //TCP用户之间发消息
+    rpc pushTcpPushMsg(PushTcpPushMsgRequest) returns (PushTcpPushMsgResponse);
 };
 
 option java_generic_services = true;
