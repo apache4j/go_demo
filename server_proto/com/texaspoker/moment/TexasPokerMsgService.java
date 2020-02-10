@@ -53954,6 +53954,1456 @@ public final class TexasPokerMsgService {
     // @@protoc_insertion_point(class_scope:texaspoker.PushUserStacksResponse)
   }
 
+  public interface PushTcpPushMsgRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.PushTcpPushMsgRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 uuid = 1;</code>
+     *
+     * <pre>
+     *发送玩家uuid
+     * </pre>
+     */
+    boolean hasUuid();
+    /**
+     * <code>required int64 uuid = 1;</code>
+     *
+     * <pre>
+     *发送玩家uuid
+     * </pre>
+     */
+    long getUuid();
+
+    /**
+     * <code>optional int64 toUuid = 2;</code>
+     *
+     * <pre>
+     *接收消息玩家uuid
+     * </pre>
+     */
+    boolean hasToUuid();
+    /**
+     * <code>optional int64 toUuid = 2;</code>
+     *
+     * <pre>
+     *接收消息玩家uuid
+     * </pre>
+     */
+    long getToUuid();
+
+    /**
+     * <code>optional int64 lClubId = 3;</code>
+     *
+     * <pre>
+     *俱乐部ID，无关则为0
+     * </pre>
+     */
+    boolean hasLClubId();
+    /**
+     * <code>optional int64 lClubId = 3;</code>
+     *
+     * <pre>
+     *俱乐部ID，无关则为0
+     * </pre>
+     */
+    long getLClubId();
+
+    /**
+     * <code>optional int64 lGameRoomId = 4;</code>
+     *
+     * <pre>
+     *房间ID
+     * </pre>
+     */
+    boolean hasLGameRoomId();
+    /**
+     * <code>optional int64 lGameRoomId = 4;</code>
+     *
+     * <pre>
+     *房间ID
+     * </pre>
+     */
+    long getLGameRoomId();
+
+    /**
+     * <code>optional .texaspoker.PushMsg stPushMsg = 5;</code>
+     *
+     * <pre>
+     *要push的信息
+     * </pre>
+     */
+    boolean hasStPushMsg();
+    /**
+     * <code>optional .texaspoker.PushMsg stPushMsg = 5;</code>
+     *
+     * <pre>
+     *要push的信息
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPoker.PushMsg getStPushMsg();
+    /**
+     * <code>optional .texaspoker.PushMsg stPushMsg = 5;</code>
+     *
+     * <pre>
+     *要push的信息
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPoker.PushMsgOrBuilder getStPushMsgOrBuilder();
+  }
+  /**
+   * Protobuf type {@code texaspoker.PushTcpPushMsgRequest}
+   *
+   * <pre>
+   *玩家之间的互发信息（TCP内部逻辑需要抽取出来）
+   * </pre>
+   */
+  public static final class PushTcpPushMsgRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.PushTcpPushMsgRequest)
+      PushTcpPushMsgRequestOrBuilder {
+    // Use PushTcpPushMsgRequest.newBuilder() to construct.
+    private PushTcpPushMsgRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PushTcpPushMsgRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PushTcpPushMsgRequest defaultInstance;
+    public static PushTcpPushMsgRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PushTcpPushMsgRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PushTcpPushMsgRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              uuid_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              toUuid_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              lClubId_ = input.readInt64();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              lGameRoomId_ = input.readInt64();
+              break;
+            }
+            case 42: {
+              com.texaspoker.moment.TexasPoker.PushMsg.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000010) == 0x00000010)) {
+                subBuilder = stPushMsg_.toBuilder();
+              }
+              stPushMsg_ = input.readMessage(com.texaspoker.moment.TexasPoker.PushMsg.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(stPushMsg_);
+                stPushMsg_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000010;
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerMsgService.internal_static_texaspoker_PushTcpPushMsgRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerMsgService.internal_static_texaspoker_PushTcpPushMsgRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest.class, com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PushTcpPushMsgRequest> PARSER =
+        new com.google.protobuf.AbstractParser<PushTcpPushMsgRequest>() {
+      public PushTcpPushMsgRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PushTcpPushMsgRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PushTcpPushMsgRequest> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int UUID_FIELD_NUMBER = 1;
+    private long uuid_;
+    /**
+     * <code>required int64 uuid = 1;</code>
+     *
+     * <pre>
+     *发送玩家uuid
+     * </pre>
+     */
+    public boolean hasUuid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 uuid = 1;</code>
+     *
+     * <pre>
+     *发送玩家uuid
+     * </pre>
+     */
+    public long getUuid() {
+      return uuid_;
+    }
+
+    public static final int TOUUID_FIELD_NUMBER = 2;
+    private long toUuid_;
+    /**
+     * <code>optional int64 toUuid = 2;</code>
+     *
+     * <pre>
+     *接收消息玩家uuid
+     * </pre>
+     */
+    public boolean hasToUuid() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int64 toUuid = 2;</code>
+     *
+     * <pre>
+     *接收消息玩家uuid
+     * </pre>
+     */
+    public long getToUuid() {
+      return toUuid_;
+    }
+
+    public static final int LCLUBID_FIELD_NUMBER = 3;
+    private long lClubId_;
+    /**
+     * <code>optional int64 lClubId = 3;</code>
+     *
+     * <pre>
+     *俱乐部ID，无关则为0
+     * </pre>
+     */
+    public boolean hasLClubId() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int64 lClubId = 3;</code>
+     *
+     * <pre>
+     *俱乐部ID，无关则为0
+     * </pre>
+     */
+    public long getLClubId() {
+      return lClubId_;
+    }
+
+    public static final int LGAMEROOMID_FIELD_NUMBER = 4;
+    private long lGameRoomId_;
+    /**
+     * <code>optional int64 lGameRoomId = 4;</code>
+     *
+     * <pre>
+     *房间ID
+     * </pre>
+     */
+    public boolean hasLGameRoomId() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int64 lGameRoomId = 4;</code>
+     *
+     * <pre>
+     *房间ID
+     * </pre>
+     */
+    public long getLGameRoomId() {
+      return lGameRoomId_;
+    }
+
+    public static final int STPUSHMSG_FIELD_NUMBER = 5;
+    private com.texaspoker.moment.TexasPoker.PushMsg stPushMsg_;
+    /**
+     * <code>optional .texaspoker.PushMsg stPushMsg = 5;</code>
+     *
+     * <pre>
+     *要push的信息
+     * </pre>
+     */
+    public boolean hasStPushMsg() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional .texaspoker.PushMsg stPushMsg = 5;</code>
+     *
+     * <pre>
+     *要push的信息
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPoker.PushMsg getStPushMsg() {
+      return stPushMsg_;
+    }
+    /**
+     * <code>optional .texaspoker.PushMsg stPushMsg = 5;</code>
+     *
+     * <pre>
+     *要push的信息
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPoker.PushMsgOrBuilder getStPushMsgOrBuilder() {
+      return stPushMsg_;
+    }
+
+    private void initFields() {
+      uuid_ = 0L;
+      toUuid_ = 0L;
+      lClubId_ = 0L;
+      lGameRoomId_ = 0L;
+      stPushMsg_ = com.texaspoker.moment.TexasPoker.PushMsg.getDefaultInstance();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasUuid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (hasStPushMsg()) {
+        if (!getStPushMsg().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, toUuid_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, lClubId_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt64(4, lGameRoomId_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeMessage(5, stPushMsg_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, toUuid_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, lClubId_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(4, lGameRoomId_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(5, stPushMsg_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.PushTcpPushMsgRequest}
+     *
+     * <pre>
+     *玩家之间的互发信息（TCP内部逻辑需要抽取出来）
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.PushTcpPushMsgRequest)
+        com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerMsgService.internal_static_texaspoker_PushTcpPushMsgRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerMsgService.internal_static_texaspoker_PushTcpPushMsgRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest.class, com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getStPushMsgFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        uuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        toUuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lClubId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lGameRoomId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        if (stPushMsgBuilder_ == null) {
+          stPushMsg_ = com.texaspoker.moment.TexasPoker.PushMsg.getDefaultInstance();
+        } else {
+          stPushMsgBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000010);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerMsgService.internal_static_texaspoker_PushTcpPushMsgRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest build() {
+        com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest result = new com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.uuid_ = uuid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.toUuid_ = toUuid_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.lClubId_ = lClubId_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.lGameRoomId_ = lGameRoomId_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        if (stPushMsgBuilder_ == null) {
+          result.stPushMsg_ = stPushMsg_;
+        } else {
+          result.stPushMsg_ = stPushMsgBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest.getDefaultInstance()) return this;
+        if (other.hasUuid()) {
+          setUuid(other.getUuid());
+        }
+        if (other.hasToUuid()) {
+          setToUuid(other.getToUuid());
+        }
+        if (other.hasLClubId()) {
+          setLClubId(other.getLClubId());
+        }
+        if (other.hasLGameRoomId()) {
+          setLGameRoomId(other.getLGameRoomId());
+        }
+        if (other.hasStPushMsg()) {
+          mergeStPushMsg(other.getStPushMsg());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasUuid()) {
+          
+          return false;
+        }
+        if (hasStPushMsg()) {
+          if (!getStPushMsg().isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long uuid_ ;
+      /**
+       * <code>required int64 uuid = 1;</code>
+       *
+       * <pre>
+       *发送玩家uuid
+       * </pre>
+       */
+      public boolean hasUuid() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       *
+       * <pre>
+       *发送玩家uuid
+       * </pre>
+       */
+      public long getUuid() {
+        return uuid_;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       *
+       * <pre>
+       *发送玩家uuid
+       * </pre>
+       */
+      public Builder setUuid(long value) {
+        bitField0_ |= 0x00000001;
+        uuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       *
+       * <pre>
+       *发送玩家uuid
+       * </pre>
+       */
+      public Builder clearUuid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        uuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long toUuid_ ;
+      /**
+       * <code>optional int64 toUuid = 2;</code>
+       *
+       * <pre>
+       *接收消息玩家uuid
+       * </pre>
+       */
+      public boolean hasToUuid() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int64 toUuid = 2;</code>
+       *
+       * <pre>
+       *接收消息玩家uuid
+       * </pre>
+       */
+      public long getToUuid() {
+        return toUuid_;
+      }
+      /**
+       * <code>optional int64 toUuid = 2;</code>
+       *
+       * <pre>
+       *接收消息玩家uuid
+       * </pre>
+       */
+      public Builder setToUuid(long value) {
+        bitField0_ |= 0x00000002;
+        toUuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 toUuid = 2;</code>
+       *
+       * <pre>
+       *接收消息玩家uuid
+       * </pre>
+       */
+      public Builder clearToUuid() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        toUuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lClubId_ ;
+      /**
+       * <code>optional int64 lClubId = 3;</code>
+       *
+       * <pre>
+       *俱乐部ID，无关则为0
+       * </pre>
+       */
+      public boolean hasLClubId() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int64 lClubId = 3;</code>
+       *
+       * <pre>
+       *俱乐部ID，无关则为0
+       * </pre>
+       */
+      public long getLClubId() {
+        return lClubId_;
+      }
+      /**
+       * <code>optional int64 lClubId = 3;</code>
+       *
+       * <pre>
+       *俱乐部ID，无关则为0
+       * </pre>
+       */
+      public Builder setLClubId(long value) {
+        bitField0_ |= 0x00000004;
+        lClubId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lClubId = 3;</code>
+       *
+       * <pre>
+       *俱乐部ID，无关则为0
+       * </pre>
+       */
+      public Builder clearLClubId() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        lClubId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lGameRoomId_ ;
+      /**
+       * <code>optional int64 lGameRoomId = 4;</code>
+       *
+       * <pre>
+       *房间ID
+       * </pre>
+       */
+      public boolean hasLGameRoomId() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int64 lGameRoomId = 4;</code>
+       *
+       * <pre>
+       *房间ID
+       * </pre>
+       */
+      public long getLGameRoomId() {
+        return lGameRoomId_;
+      }
+      /**
+       * <code>optional int64 lGameRoomId = 4;</code>
+       *
+       * <pre>
+       *房间ID
+       * </pre>
+       */
+      public Builder setLGameRoomId(long value) {
+        bitField0_ |= 0x00000008;
+        lGameRoomId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lGameRoomId = 4;</code>
+       *
+       * <pre>
+       *房间ID
+       * </pre>
+       */
+      public Builder clearLGameRoomId() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        lGameRoomId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private com.texaspoker.moment.TexasPoker.PushMsg stPushMsg_ = com.texaspoker.moment.TexasPoker.PushMsg.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPoker.PushMsg, com.texaspoker.moment.TexasPoker.PushMsg.Builder, com.texaspoker.moment.TexasPoker.PushMsgOrBuilder> stPushMsgBuilder_;
+      /**
+       * <code>optional .texaspoker.PushMsg stPushMsg = 5;</code>
+       *
+       * <pre>
+       *要push的信息
+       * </pre>
+       */
+      public boolean hasStPushMsg() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional .texaspoker.PushMsg stPushMsg = 5;</code>
+       *
+       * <pre>
+       *要push的信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPoker.PushMsg getStPushMsg() {
+        if (stPushMsgBuilder_ == null) {
+          return stPushMsg_;
+        } else {
+          return stPushMsgBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .texaspoker.PushMsg stPushMsg = 5;</code>
+       *
+       * <pre>
+       *要push的信息
+       * </pre>
+       */
+      public Builder setStPushMsg(com.texaspoker.moment.TexasPoker.PushMsg value) {
+        if (stPushMsgBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          stPushMsg_ = value;
+          onChanged();
+        } else {
+          stPushMsgBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000010;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.PushMsg stPushMsg = 5;</code>
+       *
+       * <pre>
+       *要push的信息
+       * </pre>
+       */
+      public Builder setStPushMsg(
+          com.texaspoker.moment.TexasPoker.PushMsg.Builder builderForValue) {
+        if (stPushMsgBuilder_ == null) {
+          stPushMsg_ = builderForValue.build();
+          onChanged();
+        } else {
+          stPushMsgBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000010;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.PushMsg stPushMsg = 5;</code>
+       *
+       * <pre>
+       *要push的信息
+       * </pre>
+       */
+      public Builder mergeStPushMsg(com.texaspoker.moment.TexasPoker.PushMsg value) {
+        if (stPushMsgBuilder_ == null) {
+          if (((bitField0_ & 0x00000010) == 0x00000010) &&
+              stPushMsg_ != com.texaspoker.moment.TexasPoker.PushMsg.getDefaultInstance()) {
+            stPushMsg_ =
+              com.texaspoker.moment.TexasPoker.PushMsg.newBuilder(stPushMsg_).mergeFrom(value).buildPartial();
+          } else {
+            stPushMsg_ = value;
+          }
+          onChanged();
+        } else {
+          stPushMsgBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000010;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.PushMsg stPushMsg = 5;</code>
+       *
+       * <pre>
+       *要push的信息
+       * </pre>
+       */
+      public Builder clearStPushMsg() {
+        if (stPushMsgBuilder_ == null) {
+          stPushMsg_ = com.texaspoker.moment.TexasPoker.PushMsg.getDefaultInstance();
+          onChanged();
+        } else {
+          stPushMsgBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000010);
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.PushMsg stPushMsg = 5;</code>
+       *
+       * <pre>
+       *要push的信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPoker.PushMsg.Builder getStPushMsgBuilder() {
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return getStPushMsgFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .texaspoker.PushMsg stPushMsg = 5;</code>
+       *
+       * <pre>
+       *要push的信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPoker.PushMsgOrBuilder getStPushMsgOrBuilder() {
+        if (stPushMsgBuilder_ != null) {
+          return stPushMsgBuilder_.getMessageOrBuilder();
+        } else {
+          return stPushMsg_;
+        }
+      }
+      /**
+       * <code>optional .texaspoker.PushMsg stPushMsg = 5;</code>
+       *
+       * <pre>
+       *要push的信息
+       * </pre>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPoker.PushMsg, com.texaspoker.moment.TexasPoker.PushMsg.Builder, com.texaspoker.moment.TexasPoker.PushMsgOrBuilder> 
+          getStPushMsgFieldBuilder() {
+        if (stPushMsgBuilder_ == null) {
+          stPushMsgBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.texaspoker.moment.TexasPoker.PushMsg, com.texaspoker.moment.TexasPoker.PushMsg.Builder, com.texaspoker.moment.TexasPoker.PushMsgOrBuilder>(
+                  getStPushMsg(),
+                  getParentForChildren(),
+                  isClean());
+          stPushMsg_ = null;
+        }
+        return stPushMsgBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.PushTcpPushMsgRequest)
+    }
+
+    static {
+      defaultInstance = new PushTcpPushMsgRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.PushTcpPushMsgRequest)
+  }
+
+  public interface PushTcpPushMsgResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.PushTcpPushMsgResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    boolean hasEErrCode();
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
+  }
+  /**
+   * Protobuf type {@code texaspoker.PushTcpPushMsgResponse}
+   */
+  public static final class PushTcpPushMsgResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.PushTcpPushMsgResponse)
+      PushTcpPushMsgResponseOrBuilder {
+    // Use PushTcpPushMsgResponse.newBuilder() to construct.
+    private PushTcpPushMsgResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PushTcpPushMsgResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PushTcpPushMsgResponse defaultInstance;
+    public static PushTcpPushMsgResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PushTcpPushMsgResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PushTcpPushMsgResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrCode_ = value;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerMsgService.internal_static_texaspoker_PushTcpPushMsgResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerMsgService.internal_static_texaspoker_PushTcpPushMsgResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse.class, com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PushTcpPushMsgResponse> PARSER =
+        new com.google.protobuf.AbstractParser<PushTcpPushMsgResponse>() {
+      public PushTcpPushMsgResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PushTcpPushMsgResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PushTcpPushMsgResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int EERRCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    public boolean hasEErrCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+      return eErrCode_;
+    }
+
+    private void initFields() {
+      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasEErrCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeEnum(1, eErrCode_.getNumber());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, eErrCode_.getNumber());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.PushTcpPushMsgResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.PushTcpPushMsgResponse)
+        com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerMsgService.internal_static_texaspoker_PushTcpPushMsgResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerMsgService.internal_static_texaspoker_PushTcpPushMsgResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse.class, com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerMsgService.internal_static_texaspoker_PushTcpPushMsgResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse build() {
+        com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse result = new com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.eErrCode_ = eErrCode_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse.getDefaultInstance()) return this;
+        if (other.hasEErrCode()) {
+          setEErrCode(other.getEErrCode());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasEErrCode()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public boolean hasEErrCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
+        return eErrCode_;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        eErrCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
+       */
+      public Builder clearEErrCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.PushTcpPushMsgResponse)
+    }
+
+    static {
+      defaultInstance = new PushTcpPushMsgResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.PushTcpPushMsgResponse)
+  }
+
   /**
    * Protobuf service {@code texaspoker.MsgService}
    */
@@ -54354,6 +55804,18 @@ public final class TexasPokerMsgService {
           com.texaspoker.moment.TexasPokerMsgService.PushUserStacksRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerMsgService.PushUserStacksResponse> done);
 
+      /**
+       * <code>rpc pushTcpPushMsg(.texaspoker.PushTcpPushMsgRequest) returns (.texaspoker.PushTcpPushMsgResponse);</code>
+       *
+       * <pre>
+       *TCP用户之间发消息
+       * </pre>
+       */
+      public abstract void pushTcpPushMsg(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse> done);
+
     }
 
     public static com.google.protobuf.Service newReflectiveService(
@@ -54711,6 +56173,14 @@ public final class TexasPokerMsgService {
           impl.pushUserStacks(controller, request, done);
         }
 
+        @java.lang.Override
+        public  void pushTcpPushMsg(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse> done) {
+          impl.pushTcpPushMsg(controller, request, done);
+        }
+
       };
     }
 
@@ -54821,6 +56291,8 @@ public final class TexasPokerMsgService {
               return impl.pushVoicePrintVerification(controller, (com.texaspoker.moment.TexasPokerMsgService.PushVoicePrintVerificationRequest)request);
             case 43:
               return impl.pushUserStacks(controller, (com.texaspoker.moment.TexasPokerMsgService.PushUserStacksRequest)request);
+            case 44:
+              return impl.pushTcpPushMsg(controller, (com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -54923,6 +56395,8 @@ public final class TexasPokerMsgService {
               return com.texaspoker.moment.TexasPokerMsgService.PushVoicePrintVerificationRequest.getDefaultInstance();
             case 43:
               return com.texaspoker.moment.TexasPokerMsgService.PushUserStacksRequest.getDefaultInstance();
+            case 44:
+              return com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -55025,6 +56499,8 @@ public final class TexasPokerMsgService {
               return com.texaspoker.moment.TexasPokerMsgService.PushVoicePrintVerificationResponse.getDefaultInstance();
             case 43:
               return com.texaspoker.moment.TexasPokerMsgService.PushUserStacksResponse.getDefaultInstance();
+            case 44:
+              return com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -55425,6 +56901,18 @@ public final class TexasPokerMsgService {
         com.texaspoker.moment.TexasPokerMsgService.PushUserStacksRequest request,
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerMsgService.PushUserStacksResponse> done);
 
+    /**
+     * <code>rpc pushTcpPushMsg(.texaspoker.PushTcpPushMsgRequest) returns (.texaspoker.PushTcpPushMsgResponse);</code>
+     *
+     * <pre>
+     *TCP用户之间发消息
+     * </pre>
+     */
+    public abstract void pushTcpPushMsg(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse> done);
+
     public static final
         com.google.protobuf.Descriptors.ServiceDescriptor
         getDescriptor() {
@@ -55667,6 +57155,11 @@ public final class TexasPokerMsgService {
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerMsgService.PushUserStacksResponse>specializeCallback(
               done));
           return;
+        case 44:
+          this.pushTcpPushMsg(controller, (com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse>specializeCallback(
+              done));
+          return;
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -55769,6 +57262,8 @@ public final class TexasPokerMsgService {
           return com.texaspoker.moment.TexasPokerMsgService.PushVoicePrintVerificationRequest.getDefaultInstance();
         case 43:
           return com.texaspoker.moment.TexasPokerMsgService.PushUserStacksRequest.getDefaultInstance();
+        case 44:
+          return com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -55871,6 +57366,8 @@ public final class TexasPokerMsgService {
           return com.texaspoker.moment.TexasPokerMsgService.PushVoicePrintVerificationResponse.getDefaultInstance();
         case 43:
           return com.texaspoker.moment.TexasPokerMsgService.PushUserStacksResponse.getDefaultInstance();
+        case 44:
+          return com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -56551,6 +58048,21 @@ public final class TexasPokerMsgService {
             com.texaspoker.moment.TexasPokerMsgService.PushUserStacksResponse.class,
             com.texaspoker.moment.TexasPokerMsgService.PushUserStacksResponse.getDefaultInstance()));
       }
+
+      public  void pushTcpPushMsg(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(44),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse.class,
+            com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse.getDefaultInstance()));
+      }
     }
 
     public static BlockingInterface newBlockingStub(
@@ -56777,6 +58289,11 @@ public final class TexasPokerMsgService {
       public com.texaspoker.moment.TexasPokerMsgService.PushUserStacksResponse pushUserStacks(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerMsgService.PushUserStacksRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse pushTcpPushMsg(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest request)
           throws com.google.protobuf.ServiceException;
     }
 
@@ -57314,6 +58831,18 @@ public final class TexasPokerMsgService {
           com.texaspoker.moment.TexasPokerMsgService.PushUserStacksResponse.getDefaultInstance());
       }
 
+
+      public com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse pushTcpPushMsg(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(44),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerMsgService.PushTcpPushMsgResponse.getDefaultInstance());
+      }
+
     }
 
     // @@protoc_insertion_point(class_scope:texaspoker.MsgService)
@@ -57759,6 +59288,16 @@ public final class TexasPokerMsgService {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_PushUserStacksResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_PushTcpPushMsgRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_PushTcpPushMsgRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_PushTcpPushMsgResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_PushTcpPushMsgResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -57971,120 +59510,127 @@ public final class TexasPokerMsgService {
       "d\030\001 \002(\003\022\017\n\007lClubid\030\002 \001(\003\022\026\n\016lCreditBalan" +
       "ce\030\003 \001(\003\022\017\n\007lStacks\030\004 \001(\003\"G\n\026PushUserSta" +
       "cksResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspok" +
-      "er.ERROR_CODE_TYPE2\363\"\n\nMsgService\022L\n\rpus" +
-      "hFriendMsg\022\034.texaspoker.FriendMsgRequest" +
-      "\032\035.texaspoker.FriendMsgResponse\022F\n\013pushC" +
-      "lubMsg\022\032.texaspoker.ClubMsgRequest\032\033.tex" +
-      "aspoker.ClubMsgResponse\022L\n\rpushLeagueMsg" +
-      "\022\034.texaspoker.LeagueMsgRequest\032\035.texaspo" +
-      "ker.LeagueMsgResponse\022R\n\017pushChatRoomMsg",
-      "\022\036.texaspoker.ChatRoomMsgRequest\032\037.texas" +
-      "poker.ChatRoomMsgResponse\022e\n\020pushQuickRo" +
-      "omMsg\022\'.texaspoker.QuickGameRoomPushMsgR" +
-      "equest\032(.texaspoker.QuickGameRoomPushMsg" +
-      "Response\022^\n\023pushGameRoomPushMsg\022\".texasp" +
-      "oker.GameRoomPushMsgRequest\032#.texaspoker" +
-      ".GameRoomPushMsgResponse\022F\n\013pushPushMsg\022" +
-      "\032.texaspoker.PushMsgRequest\032\033.texaspoker" +
-      ".PushMsgResponse\022r\n\027pushGameRoomStateCha" +
-      "nge\022*.texaspoker.GameRoomStateChangePush",
-      "Request\032+.texaspoker.GameRoomStateChange" +
-      "PushResponse\022{\n\032pushOfcGameRoomStateChan" +
-      "ge\022-.texaspoker.OfcGameRoomStateChangePu" +
-      "shRequest\032..texaspoker.OfcGameRoomStateC" +
-      "hangePushResponse\022{\n\032pushCrbGameRoomStat" +
-      "eChange\022-.texaspoker.CrbGameRoomStateCha" +
-      "ngePushRequest\032..texaspoker.CrbGameRoomS" +
-      "tateChangePushResponse\022\204\001\n\035pushCowBoyGam" +
-      "eRoomStateChange\0220.texaspoker.CowBoyGame" +
-      "RoomStateChangePushRequest\0321.texaspoker.",
-      "CowBoyGameRoomStateChangePushResponse\022~\n" +
-      "\033pushBullGameRoomStateChange\022..texaspoke" +
-      "r.BullGameRoomStateChangePushRequest\032/.t" +
-      "exaspoker.BullGameRoomStateChangePushRes" +
-      "ponse\022[\n\022pushUseItemPushMsg\022!.texaspoker" +
-      ".UseItemPushMsgRequest\032\".texaspoker.UseI" +
-      "temPushMsgResponse\022^\n\023pushBuyinControlMs" +
-      "g\022\".texaspoker.BuyinControlMsgRequest\032#." +
-      "texaspoker.BuyinControlMsgResponse\022a\n\024pu" +
-      "shGiveMoneyPushMsg\022#.texaspoker.GiveMone",
-      "yPushMsgRequest\032$.texaspoker.GiveMoneyPu" +
-      "shMsgResponse\022g\n\026pushMTTGameRoomPushMsg\022" +
-      "%.texaspoker.MTTGameRoomPushMsgRequest\032&" +
-      ".texaspoker.MTTGameRoomPushMsgResponse\022g" +
-      "\n\026pushOfcGameRoomPushMsg\022%.texaspoker.Of" +
-      "cGameRoomPushMsgRequest\032&.texaspoker.Ofc" +
-      "GameRoomPushMsgResponse\022g\n\026pushCrbGameRo" +
-      "omPushMsg\022%.texaspoker.CrbGameRoomPushMs" +
-      "gRequest\032&.texaspoker.CrbGameRoomPushMsg" +
-      "Response\022p\n\031pushCowBoyGameRoomPushMsg\022(.",
-      "texaspoker.CowBoyGameRoomPushMsgRequest\032" +
-      ").texaspoker.CowBoyGameRoomPushMsgRespon" +
-      "se\022j\n\027pushBullGameRoomPushMsg\022&.texaspok" +
-      "er.BullGameRoomPushMsgRequest\032\'.texaspok" +
-      "er.BullGameRoomPushMsgResponse\022`\n\021getLas" +
-      "tGameHandID\022$.texaspoker.GetLastGameHand" +
-      "IDRequest\032%.texaspoker.GetLastGameHandID" +
-      "Response\022]\n\020addChatGameRooms\022#.texaspoke" +
-      "r.AddChatGameRoomsRequest\032$.texaspoker.A" +
-      "ddChatGameRoomsResponse\022f\n\023removeChatGam",
-      "eRooms\022&.texaspoker.RemoveChatGameRoomsR" +
-      "equest\032\'.texaspoker.RemoveChatGameRoomsR" +
-      "esponse\022]\n\020getChatGameRooms\022#.texaspoker" +
-      ".GetChatGameRoomsRequest\032$.texaspoker.Ge" +
-      "tChatGameRoomsResponse\022Z\n\017setChatRoomInf" +
-      "o\022\".texaspoker.SetChatRoomInfoRequest\032#." +
-      "texaspoker.SetChatRoomInfoResponse\022c\n\022re" +
-      "moveChatRoomInfo\022%.texaspoker.RemoveChat" +
-      "RoomInfoRequest\032&.texaspoker.RemoveChatR" +
-      "oomInfoResponse\022Z\n\017getChatRoomInfo\022\".tex",
-      "aspoker.GetChatRoomInfoRequest\032#.texaspo" +
-      "ker.GetChatRoomInfoResponse\022i\n\024getQuickG" +
-      "ameRoomInfo\022\'.texaspoker.GetQuickGameRoo" +
-      "mInfoRequest\032(.texaspoker.GetQuickGameRo" +
-      "omInfoResponse\022Z\n\017getGameRoomInfo\022\".texa" +
-      "spoker.GetGameRoomInfoRequest\032#.texaspok" +
-      "er.GetGameRoomInfoResponse\022Z\n\017getGameRoo" +
-      "mType\022\".texaspoker.GetGameRoomTypeReques" +
-      "t\032#.texaspoker.GetGameRoomTypeResponse\022Z" +
-      "\n\017setGameRoomType\022\".texaspoker.SetGameRo",
-      "omTypeRequest\032#.texaspoker.SetGameRoomTy" +
-      "peResponse\022f\n\023createGameByCmsRoom\022&.texa" +
-      "spoker.CreateGameRoomByCmsRequest\032\'.texa" +
-      "spoker.CreateGameRoomByCmsResponse\022T\n\rse" +
-      "tBootServer\022 .texaspoker.SetBootServerRe" +
-      "quest\032!.texaspoker.SetBootServerResponse" +
-      "\022r\n\027refreshLocalThinkTiming\022*.texaspoker" +
-      ".RefreshLocalThinkTimingRequest\032+.texasp" +
-      "oker.RefreshLocalThinkTimingResponse\022Z\n\017" +
-      "kickUserOffline\022\".texaspoker.KickUserOff",
-      "lineRequest\032#.texaspoker.KickUserOffline" +
-      "Response\022N\n\013pushUserMsg\022\036.texaspoker.Pus" +
-      "hUserMsgRequest\032\037.texaspoker.PushUserMsg" +
-      "Response\022Z\n\017buyInCreditRoom\022\".texaspoker" +
-      ".BuyInCreditRoomRequest\032#.texaspoker.Buy" +
-      "InCreditRoomResponse\022x\n\031pushFlopLottoHig" +
-      "hStakeWin\022,.texaspoker.PushFlopLottoHigh" +
-      "StakeWinRequest\032-.texaspoker.PushFlopLot" +
-      "toHighStakeWinResponse\022o\n\026pushFlopLottoG" +
-      "ameState\022).texaspoker.PushFlopLottoGameS",
-      "tateRequest\032*.texaspoker.PushFlopLottoGa" +
-      "meStateResponse\022l\n\025pushFlopLottoLiveInfo" +
-      "\022(.texaspoker.PushFlopLottoLiveInfoReque" +
-      "st\032).texaspoker.PushFlopLottoLiveInfoRes" +
-      "ponse\022x\n\031pushFlopLottoLiveInfoLite\022,.tex" +
-      "aspoker.PushFlopLottoLiveInfoLiteRequest" +
-      "\032-.texaspoker.PushFlopLottoLiveInfoLiteR" +
-      "esponse\022i\n\024pushFlopLottoBarrage\022\'.texasp" +
-      "oker.PushFlopLottoBarrageRequest\032(.texas" +
-      "poker.PushFlopLottoBarrageResponse\022{\n\032pu",
-      "shVoicePrintVerification\022-.texaspoker.Pu" +
-      "shVoicePrintVerificationRequest\032..texasp" +
-      "oker.PushVoicePrintVerificationResponse\022" +
-      "W\n\016pushUserStacks\022!.texaspoker.PushUserS" +
-      "tacksRequest\032\".texaspoker.PushUserStacks" +
-      "ResponseB0\n\025com.texaspoker.momentB\024Texas" +
-      "PokerMsgService\210\001\001"
+      "er.ERROR_CODE_TYPE\"\203\001\n\025PushTcpPushMsgReq" +
+      "uest\022\014\n\004uuid\030\001 \002(\003\022\016\n\006toUuid\030\002 \001(\003\022\017\n\007lC" +
+      "lubId\030\003 \001(\003\022\023\n\013lGameRoomId\030\004 \001(\003\022&\n\tstPu" +
+      "shMsg\030\005 \001(\0132\023.texaspoker.PushMsg\"G\n\026Push" +
+      "TcpPushMsgResponse\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
+      "exaspoker.ERROR_CODE_TYPE2\314#\n\nMsgService" +
+      "\022L\n\rpushFriendMsg\022\034.texaspoker.FriendMsg",
+      "Request\032\035.texaspoker.FriendMsgResponse\022F" +
+      "\n\013pushClubMsg\022\032.texaspoker.ClubMsgReques" +
+      "t\032\033.texaspoker.ClubMsgResponse\022L\n\rpushLe" +
+      "agueMsg\022\034.texaspoker.LeagueMsgRequest\032\035." +
+      "texaspoker.LeagueMsgResponse\022R\n\017pushChat" +
+      "RoomMsg\022\036.texaspoker.ChatRoomMsgRequest\032" +
+      "\037.texaspoker.ChatRoomMsgResponse\022e\n\020push" +
+      "QuickRoomMsg\022\'.texaspoker.QuickGameRoomP" +
+      "ushMsgRequest\032(.texaspoker.QuickGameRoom" +
+      "PushMsgResponse\022^\n\023pushGameRoomPushMsg\022\"",
+      ".texaspoker.GameRoomPushMsgRequest\032#.tex" +
+      "aspoker.GameRoomPushMsgResponse\022F\n\013pushP" +
+      "ushMsg\022\032.texaspoker.PushMsgRequest\032\033.tex" +
+      "aspoker.PushMsgResponse\022r\n\027pushGameRoomS" +
+      "tateChange\022*.texaspoker.GameRoomStateCha" +
+      "ngePushRequest\032+.texaspoker.GameRoomStat" +
+      "eChangePushResponse\022{\n\032pushOfcGameRoomSt" +
+      "ateChange\022-.texaspoker.OfcGameRoomStateC" +
+      "hangePushRequest\032..texaspoker.OfcGameRoo" +
+      "mStateChangePushResponse\022{\n\032pushCrbGameR",
+      "oomStateChange\022-.texaspoker.CrbGameRoomS" +
+      "tateChangePushRequest\032..texaspoker.CrbGa" +
+      "meRoomStateChangePushResponse\022\204\001\n\035pushCo" +
+      "wBoyGameRoomStateChange\0220.texaspoker.Cow" +
+      "BoyGameRoomStateChangePushRequest\0321.texa" +
+      "spoker.CowBoyGameRoomStateChangePushResp" +
+      "onse\022~\n\033pushBullGameRoomStateChange\022..te" +
+      "xaspoker.BullGameRoomStateChangePushRequ" +
+      "est\032/.texaspoker.BullGameRoomStateChange" +
+      "PushResponse\022[\n\022pushUseItemPushMsg\022!.tex",
+      "aspoker.UseItemPushMsgRequest\032\".texaspok" +
+      "er.UseItemPushMsgResponse\022^\n\023pushBuyinCo" +
+      "ntrolMsg\022\".texaspoker.BuyinControlMsgReq" +
+      "uest\032#.texaspoker.BuyinControlMsgRespons" +
+      "e\022a\n\024pushGiveMoneyPushMsg\022#.texaspoker.G" +
+      "iveMoneyPushMsgRequest\032$.texaspoker.Give" +
+      "MoneyPushMsgResponse\022g\n\026pushMTTGameRoomP" +
+      "ushMsg\022%.texaspoker.MTTGameRoomPushMsgRe" +
+      "quest\032&.texaspoker.MTTGameRoomPushMsgRes" +
+      "ponse\022g\n\026pushOfcGameRoomPushMsg\022%.texasp",
+      "oker.OfcGameRoomPushMsgRequest\032&.texaspo" +
+      "ker.OfcGameRoomPushMsgResponse\022g\n\026pushCr" +
+      "bGameRoomPushMsg\022%.texaspoker.CrbGameRoo" +
+      "mPushMsgRequest\032&.texaspoker.CrbGameRoom" +
+      "PushMsgResponse\022p\n\031pushCowBoyGameRoomPus" +
+      "hMsg\022(.texaspoker.CowBoyGameRoomPushMsgR" +
+      "equest\032).texaspoker.CowBoyGameRoomPushMs" +
+      "gResponse\022j\n\027pushBullGameRoomPushMsg\022&.t" +
+      "exaspoker.BullGameRoomPushMsgRequest\032\'.t" +
+      "exaspoker.BullGameRoomPushMsgResponse\022`\n",
+      "\021getLastGameHandID\022$.texaspoker.GetLastG" +
+      "ameHandIDRequest\032%.texaspoker.GetLastGam" +
+      "eHandIDResponse\022]\n\020addChatGameRooms\022#.te" +
+      "xaspoker.AddChatGameRoomsRequest\032$.texas" +
+      "poker.AddChatGameRoomsResponse\022f\n\023remove" +
+      "ChatGameRooms\022&.texaspoker.RemoveChatGam" +
+      "eRoomsRequest\032\'.texaspoker.RemoveChatGam" +
+      "eRoomsResponse\022]\n\020getChatGameRooms\022#.tex" +
+      "aspoker.GetChatGameRoomsRequest\032$.texasp" +
+      "oker.GetChatGameRoomsResponse\022Z\n\017setChat",
+      "RoomInfo\022\".texaspoker.SetChatRoomInfoReq" +
+      "uest\032#.texaspoker.SetChatRoomInfoRespons" +
+      "e\022c\n\022removeChatRoomInfo\022%.texaspoker.Rem" +
+      "oveChatRoomInfoRequest\032&.texaspoker.Remo" +
+      "veChatRoomInfoResponse\022Z\n\017getChatRoomInf" +
+      "o\022\".texaspoker.GetChatRoomInfoRequest\032#." +
+      "texaspoker.GetChatRoomInfoResponse\022i\n\024ge" +
+      "tQuickGameRoomInfo\022\'.texaspoker.GetQuick" +
+      "GameRoomInfoRequest\032(.texaspoker.GetQuic" +
+      "kGameRoomInfoResponse\022Z\n\017getGameRoomInfo",
+      "\022\".texaspoker.GetGameRoomInfoRequest\032#.t" +
+      "exaspoker.GetGameRoomInfoResponse\022Z\n\017get" +
+      "GameRoomType\022\".texaspoker.GetGameRoomTyp" +
+      "eRequest\032#.texaspoker.GetGameRoomTypeRes" +
+      "ponse\022Z\n\017setGameRoomType\022\".texaspoker.Se" +
+      "tGameRoomTypeRequest\032#.texaspoker.SetGam" +
+      "eRoomTypeResponse\022f\n\023createGameByCmsRoom" +
+      "\022&.texaspoker.CreateGameRoomByCmsRequest" +
+      "\032\'.texaspoker.CreateGameRoomByCmsRespons" +
+      "e\022T\n\rsetBootServer\022 .texaspoker.SetBootS",
+      "erverRequest\032!.texaspoker.SetBootServerR" +
+      "esponse\022r\n\027refreshLocalThinkTiming\022*.tex" +
+      "aspoker.RefreshLocalThinkTimingRequest\032+" +
+      ".texaspoker.RefreshLocalThinkTimingRespo" +
+      "nse\022Z\n\017kickUserOffline\022\".texaspoker.Kick" +
+      "UserOfflineRequest\032#.texaspoker.KickUser" +
+      "OfflineResponse\022N\n\013pushUserMsg\022\036.texaspo" +
+      "ker.PushUserMsgRequest\032\037.texaspoker.Push" +
+      "UserMsgResponse\022Z\n\017buyInCreditRoom\022\".tex" +
+      "aspoker.BuyInCreditRoomRequest\032#.texaspo",
+      "ker.BuyInCreditRoomResponse\022x\n\031pushFlopL" +
+      "ottoHighStakeWin\022,.texaspoker.PushFlopLo" +
+      "ttoHighStakeWinRequest\032-.texaspoker.Push" +
+      "FlopLottoHighStakeWinResponse\022o\n\026pushFlo" +
+      "pLottoGameState\022).texaspoker.PushFlopLot" +
+      "toGameStateRequest\032*.texaspoker.PushFlop" +
+      "LottoGameStateResponse\022l\n\025pushFlopLottoL" +
+      "iveInfo\022(.texaspoker.PushFlopLottoLiveIn" +
+      "foRequest\032).texaspoker.PushFlopLottoLive" +
+      "InfoResponse\022x\n\031pushFlopLottoLiveInfoLit",
+      "e\022,.texaspoker.PushFlopLottoLiveInfoLite" +
+      "Request\032-.texaspoker.PushFlopLottoLiveIn" +
+      "foLiteResponse\022i\n\024pushFlopLottoBarrage\022\'" +
+      ".texaspoker.PushFlopLottoBarrageRequest\032" +
+      "(.texaspoker.PushFlopLottoBarrageRespons" +
+      "e\022{\n\032pushVoicePrintVerification\022-.texasp" +
+      "oker.PushVoicePrintVerificationRequest\032." +
+      ".texaspoker.PushVoicePrintVerificationRe" +
+      "sponse\022W\n\016pushUserStacks\022!.texaspoker.Pu" +
+      "shUserStacksRequest\032\".texaspoker.PushUse",
+      "rStacksResponse\022W\n\016pushTcpPushMsg\022!.texa" +
+      "spoker.PushTcpPushMsgRequest\032\".texaspoke" +
+      "r.PushTcpPushMsgResponseB0\n\025com.texaspok" +
+      "er.momentB\024TexasPokerMsgService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -58635,6 +60181,18 @@ public final class TexasPokerMsgService {
     internal_static_texaspoker_PushUserStacksResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_PushUserStacksResponse_descriptor,
+        new java.lang.String[] { "EErrCode", });
+    internal_static_texaspoker_PushTcpPushMsgRequest_descriptor =
+      getDescriptor().getMessageTypes().get(88);
+    internal_static_texaspoker_PushTcpPushMsgRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_PushTcpPushMsgRequest_descriptor,
+        new java.lang.String[] { "Uuid", "ToUuid", "LClubId", "LGameRoomId", "StPushMsg", });
+    internal_static_texaspoker_PushTcpPushMsgResponse_descriptor =
+      getDescriptor().getMessageTypes().get(89);
+    internal_static_texaspoker_PushTcpPushMsgResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_PushTcpPushMsgResponse_descriptor,
         new java.lang.String[] { "EErrCode", });
     com.texaspoker.moment.TexasPoker.getDescriptor();
     com.texaspoker.moment.TexasPokerHttpUser.getDescriptor();
