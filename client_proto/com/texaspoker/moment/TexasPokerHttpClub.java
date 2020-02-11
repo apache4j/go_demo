@@ -1056,6 +1056,70 @@ public final class TexasPokerHttpClub {
      * </pre>
      */
     CREDIT_MSG_TYPE_LEAGUE_BULL_DRAW(29, 30),
+    /**
+     * <code>CREDIT_MSG_TYPE_LEAGUE_MTT_DEPOSIT = 31;</code>
+     *
+     * <pre>
+     *mtt联盟保证金
+     * </pre>
+     */
+    CREDIT_MSG_TYPE_LEAGUE_MTT_DEPOSIT(30, 31),
+    /**
+     * <code>CREDIT_MSG_TYPE_LEAGUE_MTT_TICKET = 32;</code>
+     *
+     * <pre>
+     *mtt门票
+     * </pre>
+     */
+    CREDIT_MSG_TYPE_LEAGUE_MTT_TICKET(31, 32),
+    /**
+     * <code>CREDIT_MSG_TYPE_LEAGUE_POT_OVERFLOW = 33;</code>
+     *
+     * <pre>
+     *mtt奖池溢出
+     * </pre>
+     */
+    CREDIT_MSG_TYPE_LEAGUE_POT_OVERFLOW(32, 33),
+    /**
+     * <code>CREDIT_MSG_TYPE_LEAGUE_MTT_SERVER = 34;</code>
+     *
+     * <pre>
+     *mtt联盟服务费 包含收取/退回
+     * </pre>
+     */
+    CREDIT_MSG_TYPE_LEAGUE_MTT_SERVER(33, 34),
+    /**
+     * <code>CREDIT_MSG_TYPE_MTT_DISPATCH = 35;</code>
+     *
+     * <pre>
+     *mtt再分配
+     * </pre>
+     */
+    CREDIT_MSG_TYPE_MTT_DISPATCH(34, 35),
+    /**
+     * <code>CREDIT_MSG_TYPE_USER_MTT_REWARD = 36;</code>
+     *
+     * <pre>
+     *玩家mtt结算奖励 (带出，即非实物赛事奖励) 
+     * </pre>
+     */
+    CREDIT_MSG_TYPE_USER_MTT_REWARD(35, 36),
+    /**
+     * <code>CREDIT_MSG_TYPE_USER_MTT_BUYIN = 37;</code>
+     *
+     * <pre>
+     *玩家买入报名费
+     * </pre>
+     */
+    CREDIT_MSG_TYPE_USER_MTT_BUYIN(36, 37),
+    /**
+     * <code>CREDIT_MSG_TYPE_USER_MTT_CANCEL = 38;</code>
+     *
+     * <pre>
+     *玩家取消报名
+     * </pre>
+     */
+    CREDIT_MSG_TYPE_USER_MTT_CANCEL(37, 38),
     ;
 
     /**
@@ -1298,6 +1362,70 @@ public final class TexasPokerHttpClub {
      * </pre>
      */
     public static final int CREDIT_MSG_TYPE_LEAGUE_BULL_DRAW_VALUE = 30;
+    /**
+     * <code>CREDIT_MSG_TYPE_LEAGUE_MTT_DEPOSIT = 31;</code>
+     *
+     * <pre>
+     *mtt联盟保证金
+     * </pre>
+     */
+    public static final int CREDIT_MSG_TYPE_LEAGUE_MTT_DEPOSIT_VALUE = 31;
+    /**
+     * <code>CREDIT_MSG_TYPE_LEAGUE_MTT_TICKET = 32;</code>
+     *
+     * <pre>
+     *mtt门票
+     * </pre>
+     */
+    public static final int CREDIT_MSG_TYPE_LEAGUE_MTT_TICKET_VALUE = 32;
+    /**
+     * <code>CREDIT_MSG_TYPE_LEAGUE_POT_OVERFLOW = 33;</code>
+     *
+     * <pre>
+     *mtt奖池溢出
+     * </pre>
+     */
+    public static final int CREDIT_MSG_TYPE_LEAGUE_POT_OVERFLOW_VALUE = 33;
+    /**
+     * <code>CREDIT_MSG_TYPE_LEAGUE_MTT_SERVER = 34;</code>
+     *
+     * <pre>
+     *mtt联盟服务费 包含收取/退回
+     * </pre>
+     */
+    public static final int CREDIT_MSG_TYPE_LEAGUE_MTT_SERVER_VALUE = 34;
+    /**
+     * <code>CREDIT_MSG_TYPE_MTT_DISPATCH = 35;</code>
+     *
+     * <pre>
+     *mtt再分配
+     * </pre>
+     */
+    public static final int CREDIT_MSG_TYPE_MTT_DISPATCH_VALUE = 35;
+    /**
+     * <code>CREDIT_MSG_TYPE_USER_MTT_REWARD = 36;</code>
+     *
+     * <pre>
+     *玩家mtt结算奖励 (带出，即非实物赛事奖励) 
+     * </pre>
+     */
+    public static final int CREDIT_MSG_TYPE_USER_MTT_REWARD_VALUE = 36;
+    /**
+     * <code>CREDIT_MSG_TYPE_USER_MTT_BUYIN = 37;</code>
+     *
+     * <pre>
+     *玩家买入报名费
+     * </pre>
+     */
+    public static final int CREDIT_MSG_TYPE_USER_MTT_BUYIN_VALUE = 37;
+    /**
+     * <code>CREDIT_MSG_TYPE_USER_MTT_CANCEL = 38;</code>
+     *
+     * <pre>
+     *玩家取消报名
+     * </pre>
+     */
+    public static final int CREDIT_MSG_TYPE_USER_MTT_CANCEL_VALUE = 38;
 
 
     public final int getNumber() { return value; }
@@ -1334,6 +1462,14 @@ public final class TexasPokerHttpClub {
         case 28: return CREDIT_MSG_TYPE_LEAGUE_OFC_DRAW;
         case 29: return CREDIT_MSG_TYPE_BULL_DISPATCH;
         case 30: return CREDIT_MSG_TYPE_LEAGUE_BULL_DRAW;
+        case 31: return CREDIT_MSG_TYPE_LEAGUE_MTT_DEPOSIT;
+        case 32: return CREDIT_MSG_TYPE_LEAGUE_MTT_TICKET;
+        case 33: return CREDIT_MSG_TYPE_LEAGUE_POT_OVERFLOW;
+        case 34: return CREDIT_MSG_TYPE_LEAGUE_MTT_SERVER;
+        case 35: return CREDIT_MSG_TYPE_MTT_DISPATCH;
+        case 36: return CREDIT_MSG_TYPE_USER_MTT_REWARD;
+        case 37: return CREDIT_MSG_TYPE_USER_MTT_BUYIN;
+        case 38: return CREDIT_MSG_TYPE_USER_MTT_CANCEL;
         default: return null;
       }
     }
@@ -94029,7 +94165,7 @@ public final class TexasPokerHttpClub {
       "TEM_POPULARITY\020\002*o\n\023APPLY_CREDIT_STATUS\022" +
       "\036\n\032APPLY_CREDIT_STATUS_BUYING\020\001\022\032\n\026APPLY" +
       "_CREDIT_STATUS_OK\020\002\022\034\n\030APPLY_CREDIT_STAT" +
-      "US_DENY\020\003*\301\010\n\017CREDIT_MSG_TYPE\022\031\n\025CREDIT_",
+      "US_DENY\020\003*\360\n\n\017CREDIT_MSG_TYPE\022\031\n\025CREDIT_",
       "MSG_TYPE_COUNT\020\001\022\030\n\024CREDIT_MSG_TYPE_DRAW" +
       "\020\002\022#\n\037CREDIT_MSG_TYPE_LEAGUE_DISPATCH\020\003\022" +
       "\031\n\025CREDIT_MSG_TYPE_PROXY\020\004\022\035\n\031CREDIT_MSG" +
@@ -94056,8 +94192,16 @@ public final class TexasPokerHttpClub {
       "\034CREDIT_MSG_TYPE_OFC_DISPATCH\020\033\022#\n\037CREDI" +
       "T_MSG_TYPE_LEAGUE_OFC_DRAW\020\034\022!\n\035CREDIT_M" +
       "SG_TYPE_BULL_DISPATCH\020\035\022$\n CREDIT_MSG_TY" +
-      "PE_LEAGUE_BULL_DRAW\020\036B+\n\025com.texaspoker." +
-      "momentB\022TexasPokerHttpClub"
+      "PE_LEAGUE_BULL_DRAW\020\036\022&\n\"CREDIT_MSG_TYPE" +
+      "_LEAGUE_MTT_DEPOSIT\020\037\022%\n!CREDIT_MSG_TYPE" +
+      "_LEAGUE_MTT_TICKET\020 \022\'\n#CREDIT_MSG_TYPE_" +
+      "LEAGUE_POT_OVERFLOW\020!\022%\n!CREDIT_MSG_TYPE",
+      "_LEAGUE_MTT_SERVER\020\"\022 \n\034CREDIT_MSG_TYPE_" +
+      "MTT_DISPATCH\020#\022#\n\037CREDIT_MSG_TYPE_USER_M" +
+      "TT_REWARD\020$\022\"\n\036CREDIT_MSG_TYPE_USER_MTT_" +
+      "BUYIN\020%\022#\n\037CREDIT_MSG_TYPE_USER_MTT_CANC" +
+      "EL\020&B+\n\025com.texaspoker.momentB\022TexasPoke" +
+      "rHttpClub"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {

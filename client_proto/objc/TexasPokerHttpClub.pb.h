@@ -1295,6 +1295,14 @@ typedef enum {
   CREDIT_MSG_TYPECreditMsgTypeLeagueOfcDraw = 28,
   CREDIT_MSG_TYPECreditMsgTypeBullDispatch = 29,
   CREDIT_MSG_TYPECreditMsgTypeLeagueBullDraw = 30,
+  CREDIT_MSG_TYPECreditMsgTypeLeagueMttDeposit = 31,
+  CREDIT_MSG_TYPECreditMsgTypeLeagueMttTicket = 32,
+  CREDIT_MSG_TYPECreditMsgTypeLeaguePotOverflow = 33,
+  CREDIT_MSG_TYPECreditMsgTypeLeagueMttServer = 34,
+  CREDIT_MSG_TYPECreditMsgTypeMttDispatch = 35,
+  CREDIT_MSG_TYPECreditMsgTypeUserMttReward = 36,
+  CREDIT_MSG_TYPECreditMsgTypeUserMttBuyin = 37,
+  CREDIT_MSG_TYPECreditMsgTypeUserMttCancel = 38,
 } CREDIT_MSG_TYPE;
 
 BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);

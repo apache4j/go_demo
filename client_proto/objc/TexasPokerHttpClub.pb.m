@@ -124,6 +124,14 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value) {
     case CREDIT_MSG_TYPECreditMsgTypeLeagueOfcDraw:
     case CREDIT_MSG_TYPECreditMsgTypeBullDispatch:
     case CREDIT_MSG_TYPECreditMsgTypeLeagueBullDraw:
+    case CREDIT_MSG_TYPECreditMsgTypeLeagueMttDeposit:
+    case CREDIT_MSG_TYPECreditMsgTypeLeagueMttTicket:
+    case CREDIT_MSG_TYPECreditMsgTypeLeaguePotOverflow:
+    case CREDIT_MSG_TYPECreditMsgTypeLeagueMttServer:
+    case CREDIT_MSG_TYPECreditMsgTypeMttDispatch:
+    case CREDIT_MSG_TYPECreditMsgTypeUserMttReward:
+    case CREDIT_MSG_TYPECreditMsgTypeUserMttBuyin:
+    case CREDIT_MSG_TYPECreditMsgTypeUserMttCancel:
       return YES;
     default:
       return NO;
