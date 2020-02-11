@@ -105139,7 +105139,7 @@ public final class TexasPokerClubService {
      * <code>optional int64 iType = 9;</code>
      *
      * <pre>
-     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
+     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄  12 mtt买入 13 mtt 再买入 14 mtt结算奖励 15 mtt取消报名
      * </pre>
      */
     boolean hasIType();
@@ -105147,7 +105147,7 @@ public final class TexasPokerClubService {
      * <code>optional int64 iType = 9;</code>
      *
      * <pre>
-     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
+     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄  12 mtt买入 13 mtt 再买入 14 mtt结算奖励 15 mtt取消报名
      * </pre>
      */
     long getIType();
@@ -105551,7 +105551,7 @@ public final class TexasPokerClubService {
      * <code>optional int64 iType = 9;</code>
      *
      * <pre>
-     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
+     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄  12 mtt买入 13 mtt 再买入 14 mtt结算奖励 15 mtt取消报名
      * </pre>
      */
     public boolean hasIType() {
@@ -105561,7 +105561,7 @@ public final class TexasPokerClubService {
      * <code>optional int64 iType = 9;</code>
      *
      * <pre>
-     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
+     *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄  12 mtt买入 13 mtt 再买入 14 mtt结算奖励 15 mtt取消报名
      * </pre>
      */
     public long getIType() {
@@ -106475,7 +106475,7 @@ public final class TexasPokerClubService {
        * <code>optional int64 iType = 9;</code>
        *
        * <pre>
-       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
+       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄  12 mtt买入 13 mtt 再买入 14 mtt结算奖励 15 mtt取消报名
        * </pre>
        */
       public boolean hasIType() {
@@ -106485,7 +106485,7 @@ public final class TexasPokerClubService {
        * <code>optional int64 iType = 9;</code>
        *
        * <pre>
-       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
+       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄  12 mtt买入 13 mtt 再买入 14 mtt结算奖励 15 mtt取消报名
        * </pre>
        */
       public long getIType() {
@@ -106495,7 +106495,7 @@ public final class TexasPokerClubService {
        * <code>optional int64 iType = 9;</code>
        *
        * <pre>
-       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
+       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄  12 mtt买入 13 mtt 再买入 14 mtt结算奖励 15 mtt取消报名
        * </pre>
        */
       public Builder setIType(long value) {
@@ -106508,7 +106508,7 @@ public final class TexasPokerClubService {
        * <code>optional int64 iType = 9;</code>
        *
        * <pre>
-       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄 
+       *操作类型预留字段  1买入 2站起 3坐下 4卸码  5结算 6俱乐部修改 7野保险下注 8野保险失效 9 野保险赢取  10牛仔上庄 11牛仔下庄  12 mtt买入 13 mtt 再买入 14 mtt结算奖励 15 mtt取消报名
        * </pre>
        */
       public Builder clearIType() {

@@ -35428,6 +35428,8 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
 @property SInt32 bBlindSupportDecimal;
 @property SInt32 bVoice;
 @property SInt32 bSimultAction;
+@property SInt32 iShowTableCardsType;
+@property SInt32 iShowTableCardsValue;
 @end
 
 @implementation GameRoomBaseInfo
@@ -35887,6 +35889,20 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
   hasBSimultAction_ = !!value_;
 }
 @synthesize bSimultAction;
+- (BOOL) hasIShowTableCardsType {
+  return !!hasIShowTableCardsType_;
+}
+- (void) setHasIShowTableCardsType:(BOOL) value_ {
+  hasIShowTableCardsType_ = !!value_;
+}
+@synthesize iShowTableCardsType;
+- (BOOL) hasIShowTableCardsValue {
+  return !!hasIShowTableCardsValue_;
+}
+- (void) setHasIShowTableCardsValue:(BOOL) value_ {
+  hasIShowTableCardsValue_ = !!value_;
+}
+@synthesize iShowTableCardsValue;
 - (id) init {
   if ((self = [super init])) {
     self.lGameRoomId = 0L;
@@ -35954,6 +35970,8 @@ static SCSetChatInfoSettingRsp* defaultSCSetChatInfoSettingRspInstance = nil;
     self.bBlindSupportDecimal = 0;
     self.bVoice = 0;
     self.bSimultAction = 0;
+    self.iShowTableCardsType = 0;
+    self.iShowTableCardsValue = 0;
   }
   return self;
 }
@@ -36201,6 +36219,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBSimultAction) {
     [output writeInt32:65 value:self.bSimultAction];
   }
+  if (self.hasIShowTableCardsType) {
+    [output writeInt32:66 value:self.iShowTableCardsType];
+  }
+  if (self.hasIShowTableCardsValue) {
+    [output writeInt32:67 value:self.iShowTableCardsValue];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -36404,6 +36428,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBSimultAction) {
     size_ += computeInt32Size(65, self.bSimultAction);
+  }
+  if (self.hasIShowTableCardsType) {
+    size_ += computeInt32Size(66, self.iShowTableCardsType);
+  }
+  if (self.hasIShowTableCardsValue) {
+    size_ += computeInt32Size(67, self.iShowTableCardsValue);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -36638,6 +36668,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   if (self.hasBSimultAction) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bSimultAction", [NSNumber numberWithInteger:self.bSimultAction]];
   }
+  if (self.hasIShowTableCardsType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iShowTableCardsType", [NSNumber numberWithInteger:self.iShowTableCardsType]];
+  }
+  if (self.hasIShowTableCardsValue) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iShowTableCardsValue", [NSNumber numberWithInteger:self.iShowTableCardsValue]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -36779,6 +36815,10 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       (!self.hasBVoice || self.bVoice == otherMessage.bVoice) &&
       self.hasBSimultAction == otherMessage.hasBSimultAction &&
       (!self.hasBSimultAction || self.bSimultAction == otherMessage.bSimultAction) &&
+      self.hasIShowTableCardsType == otherMessage.hasIShowTableCardsType &&
+      (!self.hasIShowTableCardsType || self.iShowTableCardsType == otherMessage.iShowTableCardsType) &&
+      self.hasIShowTableCardsValue == otherMessage.hasIShowTableCardsValue &&
+      (!self.hasIShowTableCardsValue || self.iShowTableCardsValue == otherMessage.iShowTableCardsValue) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -36977,6 +37017,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBSimultAction) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bSimultAction] hash];
+  }
+  if (self.hasIShowTableCardsType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iShowTableCardsType] hash];
+  }
+  if (self.hasIShowTableCardsValue) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iShowTableCardsValue] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -37215,6 +37261,12 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBSimultAction) {
     [self setBSimultAction:other.bSimultAction];
+  }
+  if (other.hasIShowTableCardsType) {
+    [self setIShowTableCardsType:other.iShowTableCardsType];
+  }
+  if (other.hasIShowTableCardsValue) {
+    [self setIShowTableCardsValue:other.iShowTableCardsValue];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -37515,6 +37567,14 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
       }
       case 520: {
         [self setBSimultAction:[input readInt32]];
+        break;
+      }
+      case 528: {
+        [self setIShowTableCardsType:[input readInt32]];
+        break;
+      }
+      case 536: {
+        [self setIShowTableCardsValue:[input readInt32]];
         break;
       }
     }
@@ -38572,6 +38632,38 @@ static GameRoomBaseInfo* defaultGameRoomBaseInfoInstance = nil;
 - (GameRoomBaseInfoBuilder*) clearBSimultAction {
   result.hasBSimultAction = NO;
   result.bSimultAction = 0;
+  return self;
+}
+- (BOOL) hasIShowTableCardsType {
+  return result.hasIShowTableCardsType;
+}
+- (SInt32) iShowTableCardsType {
+  return result.iShowTableCardsType;
+}
+- (GameRoomBaseInfoBuilder*) setIShowTableCardsType:(SInt32) value {
+  result.hasIShowTableCardsType = YES;
+  result.iShowTableCardsType = value;
+  return self;
+}
+- (GameRoomBaseInfoBuilder*) clearIShowTableCardsType {
+  result.hasIShowTableCardsType = NO;
+  result.iShowTableCardsType = 0;
+  return self;
+}
+- (BOOL) hasIShowTableCardsValue {
+  return result.hasIShowTableCardsValue;
+}
+- (SInt32) iShowTableCardsValue {
+  return result.iShowTableCardsValue;
+}
+- (GameRoomBaseInfoBuilder*) setIShowTableCardsValue:(SInt32) value {
+  result.hasIShowTableCardsValue = YES;
+  result.iShowTableCardsValue = value;
+  return self;
+}
+- (GameRoomBaseInfoBuilder*) clearIShowTableCardsValue {
+  result.hasIShowTableCardsValue = NO;
+  result.iShowTableCardsValue = 0;
   return self;
 }
 @end
@@ -42040,6 +42132,7 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
 @property SInt32 bBlindSupportDecimal;
 @property SInt32 bVoice;
 @property SInt32 bSimultAction;
+@property SInt32 iShowTableCardsType;
 @end
 
 @implementation CSCreateGameRoom
@@ -42361,6 +42454,13 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
   hasBSimultAction_ = !!value_;
 }
 @synthesize bSimultAction;
+- (BOOL) hasIShowTableCardsType {
+  return !!hasIShowTableCardsType_;
+}
+- (void) setHasIShowTableCardsType:(BOOL) value_ {
+  hasIShowTableCardsType_ = !!value_;
+}
+@synthesize iShowTableCardsType;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -42408,6 +42508,7 @@ static GameRoomInfo* defaultGameRoomInfoInstance = nil;
     self.bBlindSupportDecimal = 0;
     self.bVoice = 0;
     self.bSimultAction = 0;
+    self.iShowTableCardsType = 0;
   }
   return self;
 }
@@ -42606,6 +42707,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBSimultAction) {
     [output writeInt32:46 value:self.bSimultAction];
   }
+  if (self.hasIShowTableCardsType) {
+    [output writeInt32:47 value:self.iShowTableCardsType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -42752,6 +42856,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBSimultAction) {
     size_ += computeInt32Size(46, self.bSimultAction);
+  }
+  if (self.hasIShowTableCardsType) {
+    size_ += computeInt32Size(47, self.iShowTableCardsType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -42929,6 +43036,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   if (self.hasBSimultAction) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bSimultAction", [NSNumber numberWithInteger:self.bSimultAction]];
   }
+  if (self.hasIShowTableCardsType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iShowTableCardsType", [NSNumber numberWithInteger:self.iShowTableCardsType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -43031,6 +43141,8 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       (!self.hasBVoice || self.bVoice == otherMessage.bVoice) &&
       self.hasBSimultAction == otherMessage.hasBSimultAction &&
       (!self.hasBSimultAction || self.bSimultAction == otherMessage.bSimultAction) &&
+      self.hasIShowTableCardsType == otherMessage.hasIShowTableCardsType &&
+      (!self.hasIShowTableCardsType || self.iShowTableCardsType == otherMessage.iShowTableCardsType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -43172,6 +43284,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (self.hasBSimultAction) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bSimultAction] hash];
+  }
+  if (self.hasIShowTableCardsType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iShowTableCardsType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -43357,6 +43472,9 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
   }
   if (other.hasBSimultAction) {
     [self setBSimultAction:other.bSimultAction];
+  }
+  if (other.hasIShowTableCardsType) {
+    [self setIShowTableCardsType:other.iShowTableCardsType];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -43578,6 +43696,10 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
       }
       case 368: {
         [self setBSimultAction:[input readInt32]];
+        break;
+      }
+      case 376: {
+        [self setIShowTableCardsType:[input readInt32]];
         break;
       }
     }
@@ -44322,6 +44444,22 @@ static CSCreateGameRoom* defaultCSCreateGameRoomInstance = nil;
 - (CSCreateGameRoomBuilder*) clearBSimultAction {
   result.hasBSimultAction = NO;
   result.bSimultAction = 0;
+  return self;
+}
+- (BOOL) hasIShowTableCardsType {
+  return result.hasIShowTableCardsType;
+}
+- (SInt32) iShowTableCardsType {
+  return result.iShowTableCardsType;
+}
+- (CSCreateGameRoomBuilder*) setIShowTableCardsType:(SInt32) value {
+  result.hasIShowTableCardsType = YES;
+  result.iShowTableCardsType = value;
+  return self;
+}
+- (CSCreateGameRoomBuilder*) clearIShowTableCardsType {
+  result.hasIShowTableCardsType = NO;
+  result.iShowTableCardsType = 0;
   return self;
 }
 @end
@@ -64702,6 +64840,7 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
 @property SInt32 bIosLimit;
 @property SInt32 bVoice;
 @property SInt32 bSimultAction;
+@property SInt32 iShowTableCardsType;
 @end
 
 @implementation CSCreateQuickGameRoom
@@ -64951,6 +65090,13 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
   hasBSimultAction_ = !!value_;
 }
 @synthesize bSimultAction;
+- (BOOL) hasIShowTableCardsType {
+  return !!hasIShowTableCardsType_;
+}
+- (void) setHasIShowTableCardsType:(BOOL) value_ {
+  hasIShowTableCardsType_ = !!value_;
+}
+@synthesize iShowTableCardsType;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -64988,6 +65134,7 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
     self.bIosLimit = 0;
     self.bVoice = 0;
     self.bSimultAction = 0;
+    self.iShowTableCardsType = 0;
   }
   return self;
 }
@@ -65133,6 +65280,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   if (self.hasBSimultAction) {
     [output writeInt32:35 value:self.bSimultAction];
   }
+  if (self.hasIShowTableCardsType) {
+    [output writeInt32:36 value:self.iShowTableCardsType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -65246,6 +65396,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (self.hasBSimultAction) {
     size_ += computeInt32Size(35, self.bSimultAction);
+  }
+  if (self.hasIShowTableCardsType) {
+    size_ += computeInt32Size(36, self.iShowTableCardsType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -65387,6 +65540,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   if (self.hasBSimultAction) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bSimultAction", [NSNumber numberWithInteger:self.bSimultAction]];
   }
+  if (self.hasIShowTableCardsType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iShowTableCardsType", [NSNumber numberWithInteger:self.iShowTableCardsType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -65468,6 +65624,8 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
       (!self.hasBVoice || self.bVoice == otherMessage.bVoice) &&
       self.hasBSimultAction == otherMessage.hasBSimultAction &&
       (!self.hasBSimultAction || self.bSimultAction == otherMessage.bSimultAction) &&
+      self.hasIShowTableCardsType == otherMessage.hasIShowTableCardsType &&
+      (!self.hasIShowTableCardsType || self.iShowTableCardsType == otherMessage.iShowTableCardsType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -65576,6 +65734,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (self.hasBSimultAction) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bSimultAction] hash];
+  }
+  if (self.hasIShowTableCardsType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iShowTableCardsType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -65724,6 +65885,9 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (other.hasBSimultAction) {
     [self setBSimultAction:other.bSimultAction];
+  }
+  if (other.hasIShowTableCardsType) {
+    [self setIShowTableCardsType:other.iShowTableCardsType];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -65894,6 +66058,10 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
       }
       case 280: {
         [self setBSimultAction:[input readInt32]];
+        break;
+      }
+      case 288: {
+        [self setIShowTableCardsType:[input readInt32]];
         break;
       }
     }
@@ -66457,6 +66625,22 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
 - (CSCreateQuickGameRoomBuilder*) clearBSimultAction {
   result.hasBSimultAction = NO;
   result.bSimultAction = 0;
+  return self;
+}
+- (BOOL) hasIShowTableCardsType {
+  return result.hasIShowTableCardsType;
+}
+- (SInt32) iShowTableCardsType {
+  return result.iShowTableCardsType;
+}
+- (CSCreateQuickGameRoomBuilder*) setIShowTableCardsType:(SInt32) value {
+  result.hasIShowTableCardsType = YES;
+  result.iShowTableCardsType = value;
+  return self;
+}
+- (CSCreateQuickGameRoomBuilder*) clearIShowTableCardsType {
+  result.hasIShowTableCardsType = NO;
+  result.iShowTableCardsType = 0;
   return self;
 }
 @end
