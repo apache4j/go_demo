@@ -747,8 +747,21 @@ enum CREDIT_MSG_TYPE
     CREDIT_MSG_TYPE_FLOPLOTTO_DISPATCH =26;         //野保险再分配     
     CREDIT_MSG_TYPE_OFC_DISPATCH =27;               //大菠萝再分配 
     CREDIT_MSG_TYPE_LEAGUE_OFC_DRAW =28;            //大菠萝联盟抽水 
-    CREDIT_MSG_TYPE_BULL_DISPATCH =29;               //牛牛再分配 
-    CREDIT_MSG_TYPE_LEAGUE_BULL_DRAW =30;            //牛牛联盟抽水 
+    CREDIT_MSG_TYPE_BULL_DISPATCH =29;              //牛牛再分配 
+    CREDIT_MSG_TYPE_LEAGUE_BULL_DRAW =30;           //牛牛联盟抽水 
+
+    CREDIT_MSG_TYPE_LEAGUE_MTT_DEPOSIT =31;         //mtt联盟保证金
+    CREDIT_MSG_TYPE_LEAGUE_MTT_TICKET =32;          //mtt门票
+    CREDIT_MSG_TYPE_LEAGUE_POT_OVERFLOW =33;        //mtt奖池溢出
+    CREDIT_MSG_TYPE_LEAGUE_MTT_SERVER = 34;         //mtt联盟服务费 包含收取/退回
+    CREDIT_MSG_TYPE_MTT_DISPATCH = 35;              //mtt再分配
+
+    CREDIT_MSG_TYPE_USER_MTT_REWARD =36;            //玩家mtt结算奖励 (带出，即非实物赛事奖励) 
+    CREDIT_MSG_TYPE_USER_MTT_BUYIN =37;             //玩家买入报名费
+    CREDIT_MSG_TYPE_USER_MTT_CANCEL =38;            //玩家取消报名
+
+
+
 };
 //联盟币变化记录
 message CreditMsgData 
