@@ -556,6 +556,7 @@ message ShowTableCardsRequest{
     required int64 uuid = 1;                                                                    //用户的uuid
     required int64 lGameRoomID = 2;                                                             //需要看牌的牌局
     required int64 lGameHandID = 3;                                                             //需要看的手数
+    optional int32 bOldVersion = 4;                                                             //是否老版本 version<31?0:1
 };
 
 message ShowTableCardsResponse

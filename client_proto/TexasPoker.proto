@@ -1057,6 +1057,8 @@ message GameRoomBaseInfo{
     optional int32 bBlindSupportDecimal=63;                         //是否支持大小盲小数,默认0不支持 新版本支持 大小盲注,买入,前注都*100倍
     optional int32 bVoice=64;                                       //是否声纹牌局,0不开启 1开启
     optional int32 bSimultAction=65;                                //是否同时行动,0不开启 1开启
+    optional int32 iShowTableCardsType=66;                          //翻翻看扣币类型 0德扑币 1钻石
+    optional int32 iShowTableCardsValue=67;                         //翻翻看扣币值
 };
 
 
@@ -1176,6 +1178,7 @@ message CSCreateGameRoom{
     optional int32 bBlindSupportDecimal=44;                                 //是否支持大小盲小数,默认0不支持 新版本支持 大小盲注,买入,前注都*100倍
     optional int32 bVoice=45;                                               //是否声纹牌局,0不开启 1开启
     optional int32 bSimultAction=46;                                        //是否同时行动,0不开启 1开启
+    optional int32 iShowTableCardsType=47;                                  //翻翻看扣币类型 0德扑币 1钻石
 };
 
 message SCCreateGameRoomRsp{
@@ -1697,6 +1700,7 @@ message CSCreateQuickGameRoom{
     optional int32 bIosLimit=33;                                //是否仅支持苹果手机,默认0不开启
     optional int32 bVoice=34;                                   //是否声纹牌局,0不开启 1开启
     optional int32 bSimultAction=35;                            //是否同时行动,0不开启 1开启
+    optional int32 iShowTableCardsType=36;                      //翻翻看扣币类型 0德扑币 1钻石
 };
 
 message SCCreateQuickGameRoomRsp{
