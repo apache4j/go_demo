@@ -113,6 +113,8 @@ message CMSMTTGameInfo{
     optional int64 lLeagueID = 47;                                                                 //所属联盟ID
     optional string sLeagueName = 48;                                                              //所属联盟名称
     optional int32 bWhitelist = 49;                                                                //是否是白名单1是0不是
+    optional int32 iMatchType=50;                                                                  //比赛类型，0默认MTT，1为SNG
+    optional int32 iCreditType=51;                                                                 //货币类型，0默认德扑币1为联盟币
 }
 
 //创建牌局
