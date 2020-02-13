@@ -10557,6 +10557,7 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
 @property (strong) CowBoyBetInfos* stCowBoyBetInfos;
 @property SInt32 bIsBetFromBettingStart;
 @property SInt64 lBetDiffTime;
+@property SInt32 iHandId;
 @end
 
 @implementation CSBetInCowBoyGameRoom
@@ -10596,6 +10597,13 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
   hasLBetDiffTime_ = !!value_;
 }
 @synthesize lBetDiffTime;
+- (BOOL) hasIHandId {
+  return !!hasIHandId_;
+}
+- (void) setHasIHandId:(BOOL) value_ {
+  hasIHandId_ = !!value_;
+}
+@synthesize iHandId;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -10603,6 +10611,7 @@ static SCJoinCowBoyGameRoomRsp* defaultSCJoinCowBoyGameRoomRspInstance = nil;
     self.stCowBoyBetInfos = [CowBoyBetInfos defaultInstance];
     self.bIsBetFromBettingStart = 0;
     self.lBetDiffTime = 0L;
+    self.iHandId = 0;
   }
   return self;
 }
@@ -10645,6 +10654,9 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
   if (self.hasLBetDiffTime) {
     [output writeInt64:5 value:self.lBetDiffTime];
   }
+  if (self.hasIHandId) {
+    [output writeInt32:6 value:self.iHandId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -10668,6 +10680,9 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
   }
   if (self.hasLBetDiffTime) {
     size_ += computeInt64Size(5, self.lBetDiffTime);
+  }
+  if (self.hasIHandId) {
+    size_ += computeInt32Size(6, self.iHandId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -10722,6 +10737,9 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
   if (self.hasLBetDiffTime) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBetDiffTime", [NSNumber numberWithLongLong:self.lBetDiffTime]];
   }
+  if (self.hasIHandId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iHandId", [NSNumber numberWithInteger:self.iHandId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -10743,6 +10761,8 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
       (!self.hasBIsBetFromBettingStart || self.bIsBetFromBettingStart == otherMessage.bIsBetFromBettingStart) &&
       self.hasLBetDiffTime == otherMessage.hasLBetDiffTime &&
       (!self.hasLBetDiffTime || self.lBetDiffTime == otherMessage.lBetDiffTime) &&
+      self.hasIHandId == otherMessage.hasIHandId &&
+      (!self.hasIHandId || self.iHandId == otherMessage.iHandId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -10761,6 +10781,9 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
   }
   if (self.hasLBetDiffTime) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBetDiffTime] hash];
+  }
+  if (self.hasIHandId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iHandId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -10820,6 +10843,9 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
   if (other.hasLBetDiffTime) {
     [self setLBetDiffTime:other.lBetDiffTime];
   }
+  if (other.hasIHandId) {
+    [self setIHandId:other.iHandId];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -10864,6 +10890,10 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
       }
       case 40: {
         [self setLBetDiffTime:[input readInt64]];
+        break;
+      }
+      case 48: {
+        [self setIHandId:[input readInt32]];
         break;
       }
     }
@@ -10961,6 +10991,22 @@ static CSBetInCowBoyGameRoom* defaultCSBetInCowBoyGameRoomInstance = nil;
 - (CSBetInCowBoyGameRoomBuilder*) clearLBetDiffTime {
   result.hasLBetDiffTime = NO;
   result.lBetDiffTime = 0L;
+  return self;
+}
+- (BOOL) hasIHandId {
+  return result.hasIHandId;
+}
+- (SInt32) iHandId {
+  return result.iHandId;
+}
+- (CSBetInCowBoyGameRoomBuilder*) setIHandId:(SInt32) value {
+  result.hasIHandId = YES;
+  result.iHandId = value;
+  return self;
+}
+- (CSBetInCowBoyGameRoomBuilder*) clearIHandId {
+  result.hasIHandId = NO;
+  result.iHandId = 0;
   return self;
 }
 @end

@@ -3289,11 +3289,13 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   BOOL hasLGameRoomId_:1;
   BOOL hasLBetDiffTime_:1;
   BOOL hasBIsBetFromBettingStart_:1;
+  BOOL hasIHandId_:1;
   BOOL hasStCowBoyBetInfos_:1;
   SInt64 uuid;
   SInt64 lGameRoomId;
   SInt64 lBetDiffTime;
   SInt32 bIsBetFromBettingStart;
+  SInt32 iHandId;
   CowBoyBetInfos* stCowBoyBetInfos;
 }
 - (BOOL) hasUuid;
@@ -3301,11 +3303,13 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (BOOL) hasStCowBoyBetInfos;
 - (BOOL) hasBIsBetFromBettingStart;
 - (BOOL) hasLBetDiffTime;
+- (BOOL) hasIHandId;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly, strong) CowBoyBetInfos* stCowBoyBetInfos;
 @property (readonly) SInt32 bIsBetFromBettingStart;
 @property (readonly) SInt64 lBetDiffTime;
+@property (readonly) SInt32 iHandId;
 
 + (CSBetInCowBoyGameRoom*) defaultInstance;
 - (CSBetInCowBoyGameRoom*) defaultInstance;
@@ -3368,6 +3372,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SInt64) lBetDiffTime;
 - (CSBetInCowBoyGameRoomBuilder*) setLBetDiffTime:(SInt64) value;
 - (CSBetInCowBoyGameRoomBuilder*) clearLBetDiffTime;
+
+- (BOOL) hasIHandId;
+- (SInt32) iHandId;
+- (CSBetInCowBoyGameRoomBuilder*) setIHandId:(SInt32) value;
+- (CSBetInCowBoyGameRoomBuilder*) clearIHandId;
 @end
 
 @interface SCBetInCowBoyGameRoom : PBGeneratedMessage {
