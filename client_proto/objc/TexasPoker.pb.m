@@ -101602,6 +101602,7 @@ static CSShowTableCards* defaultCSShowTableCardsInstance = nil;
 @property SInt64 lGameHandId;
 @property (strong) PBAppendableArray * vTableCardsArray;
 @property SInt64 lPopularity;
+@property SInt64 lCoins;
 @end
 
 @implementation SCShowTableCardsRsp
@@ -101636,12 +101637,20 @@ static CSShowTableCards* defaultCSShowTableCardsInstance = nil;
   hasLPopularity_ = !!value_;
 }
 @synthesize lPopularity;
+- (BOOL) hasLCoins {
+  return !!hasLCoins_;
+}
+- (void) setHasLCoins:(BOOL) value_ {
+  hasLCoins_ = !!value_;
+}
+@synthesize lCoins;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lGameRoomId = 0L;
     self.lGameHandId = 0L;
     self.lPopularity = 0L;
+    self.lCoins = 0L;
   }
   return self;
 }
@@ -101689,6 +101698,9 @@ static SCShowTableCardsRsp* defaultSCShowTableCardsRspInstance = nil;
   if (self.hasLPopularity) {
     [output writeInt64:5 value:self.lPopularity];
   }
+  if (self.hasLCoins) {
+    [output writeInt64:6 value:self.lCoins];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -101719,6 +101731,9 @@ static SCShowTableCardsRsp* defaultSCShowTableCardsRspInstance = nil;
   }
   if (self.hasLPopularity) {
     size_ += computeInt64Size(5, self.lPopularity);
+  }
+  if (self.hasLCoins) {
+    size_ += computeInt64Size(6, self.lCoins);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -101770,6 +101785,9 @@ static SCShowTableCardsRsp* defaultSCShowTableCardsRspInstance = nil;
   if (self.hasLPopularity) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lPopularity", [NSNumber numberWithLongLong:self.lPopularity]];
   }
+  if (self.hasLCoins) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCoins", [NSNumber numberWithLongLong:self.lCoins]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -101790,6 +101808,8 @@ static SCShowTableCardsRsp* defaultSCShowTableCardsRspInstance = nil;
       [self.vTableCardsArray isEqualToArray:otherMessage.vTableCardsArray] &&
       self.hasLPopularity == otherMessage.hasLPopularity &&
       (!self.hasLPopularity || self.lPopularity == otherMessage.lPopularity) &&
+      self.hasLCoins == otherMessage.hasLCoins &&
+      (!self.hasLCoins || self.lCoins == otherMessage.lCoins) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -101808,6 +101828,9 @@ static SCShowTableCardsRsp* defaultSCShowTableCardsRspInstance = nil;
   }];
   if (self.hasLPopularity) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lPopularity] hash];
+  }
+  if (self.hasLCoins) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCoins] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -101871,6 +101894,9 @@ static SCShowTableCardsRsp* defaultSCShowTableCardsRspInstance = nil;
   if (other.hasLPopularity) {
     [self setLPopularity:other.lPopularity];
   }
+  if (other.hasLCoins) {
+    [self setLCoins:other.lCoins];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -101915,6 +101941,10 @@ static SCShowTableCardsRsp* defaultSCShowTableCardsRspInstance = nil;
       }
       case 40: {
         [self setLPopularity:[input readInt64]];
+        break;
+      }
+      case 48: {
+        [self setLCoins:[input readInt64]];
         break;
       }
     }
@@ -102007,6 +102037,22 @@ static SCShowTableCardsRsp* defaultSCShowTableCardsRspInstance = nil;
 - (SCShowTableCardsRspBuilder*) clearLPopularity {
   result.hasLPopularity = NO;
   result.lPopularity = 0L;
+  return self;
+}
+- (BOOL) hasLCoins {
+  return result.hasLCoins;
+}
+- (SInt64) lCoins {
+  return result.lCoins;
+}
+- (SCShowTableCardsRspBuilder*) setLCoins:(SInt64) value {
+  result.hasLCoins = YES;
+  result.lCoins = value;
+  return self;
+}
+- (SCShowTableCardsRspBuilder*) clearLCoins {
+  result.hasLCoins = NO;
+  result.lCoins = 0L;
   return self;
 }
 @end

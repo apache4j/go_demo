@@ -22243,10 +22243,12 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasLGameRoomId_:1;
   BOOL hasLGameHandId_:1;
   BOOL hasLPopularity_:1;
+  BOOL hasLCoins_:1;
   BOOL hasEErrCode_:1;
   SInt64 lGameRoomId;
   SInt64 lGameHandId;
   SInt64 lPopularity;
+  SInt64 lCoins;
   ERROR_CODE_TYPE eErrCode;
   PBAppendableArray * vTableCardsArray;
 }
@@ -22254,11 +22256,13 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasLGameRoomId;
 - (BOOL) hasLGameHandId;
 - (BOOL) hasLPopularity;
+- (BOOL) hasLCoins;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly) SInt64 lGameHandId;
 @property (readonly, strong) PBArray * vTableCards;
 @property (readonly) SInt64 lPopularity;
+@property (readonly) SInt64 lCoins;
 - (SInt32)vTableCardsAtIndex:(NSUInteger)index;
 
 + (SCShowTableCardsRsp*) defaultInstance;
@@ -22322,6 +22326,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) lPopularity;
 - (SCShowTableCardsRspBuilder*) setLPopularity:(SInt64) value;
 - (SCShowTableCardsRspBuilder*) clearLPopularity;
+
+- (BOOL) hasLCoins;
+- (SInt64) lCoins;
+- (SCShowTableCardsRspBuilder*) setLCoins:(SInt64) value;
+- (SCShowTableCardsRspBuilder*) clearLCoins;
 @end
 
 @interface UserClubCreditCoin : PBGeneratedMessage {
