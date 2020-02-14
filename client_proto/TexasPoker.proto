@@ -2480,6 +2480,7 @@ message SCShowTableCardsRsp
     optional int64 lGameHandID = 3;                                                             //需要看的手数
     repeated int32 vTableCards = 4;                                                             //要显示的桌上的牌
     optional int64 lPopularity = 5;                                                             //操作完后用户的德扑币
+    optional int64 lCoins = 6;                                                                  //操作完后用户的比特币
 };
 
 message UserClubCreditCoin
