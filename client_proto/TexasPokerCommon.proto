@@ -831,6 +831,13 @@ message TicketInfo{
     optional int32 iCirculationUsedNums = 10;                                                        //门票已流通次数
     optional int64 lBelongUuid = 11;                                                                 //门票的拥有者
     optional string sTicketDesc = 12;                                                                //门票的描述
+    optional int32 iUsedTag = 13;                                                                    //门票状态 0-未使用 1-已使用
+    optional int32 iHistoryType =14 ;                                                                //门票历史:默认0无历史记录，1被赠送的门票，2退还，3兑换的门票,4过期
+    optional int64 lFromUuid = 15 ;                                                                  //门票转赠者
+    optional int64 lToUuid = 16;                                                                     //门票被转赠者
+    optional int64 leagueid = 17;                                                                    //门票所属联盟Id
+    optional string createmark = 18;                                                                 //门票创建标识(一次创建,一次生成)
+
 };
 ///////////////////////////////////////////////////////////////////////////
 //CLUB MESSAGE PUSH相关功能
