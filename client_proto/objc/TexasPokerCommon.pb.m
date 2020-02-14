@@ -21577,6 +21577,12 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
 @property SInt32 iCirculationUsedNums;
 @property SInt64 lBelongUuid;
 @property (strong) NSString* sTicketDesc;
+@property SInt32 iUsedTag;
+@property SInt32 iHistoryType;
+@property SInt64 lFromUuid;
+@property SInt64 lToUuid;
+@property SInt64 leagueid;
+@property (strong) NSString* createmark;
 @end
 
 @implementation TicketInfo
@@ -21665,6 +21671,48 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   hasSTicketDesc_ = !!value_;
 }
 @synthesize sTicketDesc;
+- (BOOL) hasIUsedTag {
+  return !!hasIUsedTag_;
+}
+- (void) setHasIUsedTag:(BOOL) value_ {
+  hasIUsedTag_ = !!value_;
+}
+@synthesize iUsedTag;
+- (BOOL) hasIHistoryType {
+  return !!hasIHistoryType_;
+}
+- (void) setHasIHistoryType:(BOOL) value_ {
+  hasIHistoryType_ = !!value_;
+}
+@synthesize iHistoryType;
+- (BOOL) hasLFromUuid {
+  return !!hasLFromUuid_;
+}
+- (void) setHasLFromUuid:(BOOL) value_ {
+  hasLFromUuid_ = !!value_;
+}
+@synthesize lFromUuid;
+- (BOOL) hasLToUuid {
+  return !!hasLToUuid_;
+}
+- (void) setHasLToUuid:(BOOL) value_ {
+  hasLToUuid_ = !!value_;
+}
+@synthesize lToUuid;
+- (BOOL) hasLeagueid {
+  return !!hasLeagueid_;
+}
+- (void) setHasLeagueid:(BOOL) value_ {
+  hasLeagueid_ = !!value_;
+}
+@synthesize leagueid;
+- (BOOL) hasCreatemark {
+  return !!hasCreatemark_;
+}
+- (void) setHasCreatemark:(BOOL) value_ {
+  hasCreatemark_ = !!value_;
+}
+@synthesize createmark;
 - (id) init {
   if ((self = [super init])) {
     self.sTicketId = @"";
@@ -21679,6 +21727,12 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
     self.iCirculationUsedNums = 0;
     self.lBelongUuid = 0L;
     self.sTicketDesc = @"";
+    self.iUsedTag = 0;
+    self.iHistoryType = 0;
+    self.lFromUuid = 0L;
+    self.lToUuid = 0L;
+    self.leagueid = 0L;
+    self.createmark = @"";
   }
   return self;
 }
@@ -21755,6 +21809,24 @@ static TicketInfo* defaultTicketInfoInstance = nil;
   if (self.hasSTicketDesc) {
     [output writeString:12 value:self.sTicketDesc];
   }
+  if (self.hasIUsedTag) {
+    [output writeInt32:13 value:self.iUsedTag];
+  }
+  if (self.hasIHistoryType) {
+    [output writeInt32:14 value:self.iHistoryType];
+  }
+  if (self.hasLFromUuid) {
+    [output writeInt64:15 value:self.lFromUuid];
+  }
+  if (self.hasLToUuid) {
+    [output writeInt64:16 value:self.lToUuid];
+  }
+  if (self.hasLeagueid) {
+    [output writeInt64:17 value:self.leagueid];
+  }
+  if (self.hasCreatemark) {
+    [output writeString:18 value:self.createmark];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -21799,6 +21871,24 @@ static TicketInfo* defaultTicketInfoInstance = nil;
   }
   if (self.hasSTicketDesc) {
     size_ += computeStringSize(12, self.sTicketDesc);
+  }
+  if (self.hasIUsedTag) {
+    size_ += computeInt32Size(13, self.iUsedTag);
+  }
+  if (self.hasIHistoryType) {
+    size_ += computeInt32Size(14, self.iHistoryType);
+  }
+  if (self.hasLFromUuid) {
+    size_ += computeInt64Size(15, self.lFromUuid);
+  }
+  if (self.hasLToUuid) {
+    size_ += computeInt64Size(16, self.lToUuid);
+  }
+  if (self.hasLeagueid) {
+    size_ += computeInt64Size(17, self.leagueid);
+  }
+  if (self.hasCreatemark) {
+    size_ += computeStringSize(18, self.createmark);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -21871,6 +21961,24 @@ static TicketInfo* defaultTicketInfoInstance = nil;
   if (self.hasSTicketDesc) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sTicketDesc", self.sTicketDesc];
   }
+  if (self.hasIUsedTag) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iUsedTag", [NSNumber numberWithInteger:self.iUsedTag]];
+  }
+  if (self.hasIHistoryType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iHistoryType", [NSNumber numberWithInteger:self.iHistoryType]];
+  }
+  if (self.hasLFromUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lFromUuid", [NSNumber numberWithLongLong:self.lFromUuid]];
+  }
+  if (self.hasLToUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lToUuid", [NSNumber numberWithLongLong:self.lToUuid]];
+  }
+  if (self.hasLeagueid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"leagueid", [NSNumber numberWithLongLong:self.leagueid]];
+  }
+  if (self.hasCreatemark) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"createmark", self.createmark];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -21906,6 +22014,18 @@ static TicketInfo* defaultTicketInfoInstance = nil;
       (!self.hasLBelongUuid || self.lBelongUuid == otherMessage.lBelongUuid) &&
       self.hasSTicketDesc == otherMessage.hasSTicketDesc &&
       (!self.hasSTicketDesc || [self.sTicketDesc isEqual:otherMessage.sTicketDesc]) &&
+      self.hasIUsedTag == otherMessage.hasIUsedTag &&
+      (!self.hasIUsedTag || self.iUsedTag == otherMessage.iUsedTag) &&
+      self.hasIHistoryType == otherMessage.hasIHistoryType &&
+      (!self.hasIHistoryType || self.iHistoryType == otherMessage.iHistoryType) &&
+      self.hasLFromUuid == otherMessage.hasLFromUuid &&
+      (!self.hasLFromUuid || self.lFromUuid == otherMessage.lFromUuid) &&
+      self.hasLToUuid == otherMessage.hasLToUuid &&
+      (!self.hasLToUuid || self.lToUuid == otherMessage.lToUuid) &&
+      self.hasLeagueid == otherMessage.hasLeagueid &&
+      (!self.hasLeagueid || self.leagueid == otherMessage.leagueid) &&
+      self.hasCreatemark == otherMessage.hasCreatemark &&
+      (!self.hasCreatemark || [self.createmark isEqual:otherMessage.createmark]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -21945,6 +22065,24 @@ static TicketInfo* defaultTicketInfoInstance = nil;
   }
   if (self.hasSTicketDesc) {
     hashCode = hashCode * 31 + [self.sTicketDesc hash];
+  }
+  if (self.hasIUsedTag) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iUsedTag] hash];
+  }
+  if (self.hasIHistoryType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iHistoryType] hash];
+  }
+  if (self.hasLFromUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lFromUuid] hash];
+  }
+  if (self.hasLToUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lToUuid] hash];
+  }
+  if (self.hasLeagueid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.leagueid] hash];
+  }
+  if (self.hasCreatemark) {
+    hashCode = hashCode * 31 + [self.createmark hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -22025,6 +22163,24 @@ static TicketInfo* defaultTicketInfoInstance = nil;
   if (other.hasSTicketDesc) {
     [self setSTicketDesc:other.sTicketDesc];
   }
+  if (other.hasIUsedTag) {
+    [self setIUsedTag:other.iUsedTag];
+  }
+  if (other.hasIHistoryType) {
+    [self setIHistoryType:other.iHistoryType];
+  }
+  if (other.hasLFromUuid) {
+    [self setLFromUuid:other.lFromUuid];
+  }
+  if (other.hasLToUuid) {
+    [self setLToUuid:other.lToUuid];
+  }
+  if (other.hasLeagueid) {
+    [self setLeagueid:other.leagueid];
+  }
+  if (other.hasCreatemark) {
+    [self setCreatemark:other.createmark];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -22092,6 +22248,30 @@ static TicketInfo* defaultTicketInfoInstance = nil;
       }
       case 98: {
         [self setSTicketDesc:[input readString]];
+        break;
+      }
+      case 104: {
+        [self setIUsedTag:[input readInt32]];
+        break;
+      }
+      case 112: {
+        [self setIHistoryType:[input readInt32]];
+        break;
+      }
+      case 120: {
+        [self setLFromUuid:[input readInt64]];
+        break;
+      }
+      case 128: {
+        [self setLToUuid:[input readInt64]];
+        break;
+      }
+      case 136: {
+        [self setLeagueid:[input readInt64]];
+        break;
+      }
+      case 146: {
+        [self setCreatemark:[input readString]];
         break;
       }
     }
@@ -22287,6 +22467,102 @@ static TicketInfo* defaultTicketInfoInstance = nil;
 - (TicketInfoBuilder*) clearSTicketDesc {
   result.hasSTicketDesc = NO;
   result.sTicketDesc = @"";
+  return self;
+}
+- (BOOL) hasIUsedTag {
+  return result.hasIUsedTag;
+}
+- (SInt32) iUsedTag {
+  return result.iUsedTag;
+}
+- (TicketInfoBuilder*) setIUsedTag:(SInt32) value {
+  result.hasIUsedTag = YES;
+  result.iUsedTag = value;
+  return self;
+}
+- (TicketInfoBuilder*) clearIUsedTag {
+  result.hasIUsedTag = NO;
+  result.iUsedTag = 0;
+  return self;
+}
+- (BOOL) hasIHistoryType {
+  return result.hasIHistoryType;
+}
+- (SInt32) iHistoryType {
+  return result.iHistoryType;
+}
+- (TicketInfoBuilder*) setIHistoryType:(SInt32) value {
+  result.hasIHistoryType = YES;
+  result.iHistoryType = value;
+  return self;
+}
+- (TicketInfoBuilder*) clearIHistoryType {
+  result.hasIHistoryType = NO;
+  result.iHistoryType = 0;
+  return self;
+}
+- (BOOL) hasLFromUuid {
+  return result.hasLFromUuid;
+}
+- (SInt64) lFromUuid {
+  return result.lFromUuid;
+}
+- (TicketInfoBuilder*) setLFromUuid:(SInt64) value {
+  result.hasLFromUuid = YES;
+  result.lFromUuid = value;
+  return self;
+}
+- (TicketInfoBuilder*) clearLFromUuid {
+  result.hasLFromUuid = NO;
+  result.lFromUuid = 0L;
+  return self;
+}
+- (BOOL) hasLToUuid {
+  return result.hasLToUuid;
+}
+- (SInt64) lToUuid {
+  return result.lToUuid;
+}
+- (TicketInfoBuilder*) setLToUuid:(SInt64) value {
+  result.hasLToUuid = YES;
+  result.lToUuid = value;
+  return self;
+}
+- (TicketInfoBuilder*) clearLToUuid {
+  result.hasLToUuid = NO;
+  result.lToUuid = 0L;
+  return self;
+}
+- (BOOL) hasLeagueid {
+  return result.hasLeagueid;
+}
+- (SInt64) leagueid {
+  return result.leagueid;
+}
+- (TicketInfoBuilder*) setLeagueid:(SInt64) value {
+  result.hasLeagueid = YES;
+  result.leagueid = value;
+  return self;
+}
+- (TicketInfoBuilder*) clearLeagueid {
+  result.hasLeagueid = NO;
+  result.leagueid = 0L;
+  return self;
+}
+- (BOOL) hasCreatemark {
+  return result.hasCreatemark;
+}
+- (NSString*) createmark {
+  return result.createmark;
+}
+- (TicketInfoBuilder*) setCreatemark:(NSString*) value {
+  result.hasCreatemark = YES;
+  result.createmark = value;
+  return self;
+}
+- (TicketInfoBuilder*) clearCreatemark {
+  result.hasCreatemark = NO;
+  result.createmark = @"";
   return self;
 }
 @end
