@@ -2811,4 +2811,5 @@ message SCGetPortal2ndDomainRsp {
     required ERROR_CODE_TYPE eErrCode = 1;// 错误码
     repeated string v2ndDomain = 2;// 二级域名列表
     repeated string v3ndDomain = 3;// 三级域名列表
+    optional int64 port=4;//端口号
 };
