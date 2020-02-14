@@ -25743,21 +25743,20 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 
 @interface SCGetPortal2ndDomainRsp : PBGeneratedMessage {
 @private
-  BOOL hasPort_:1;
   BOOL hasEErrCode_:1;
-  SInt64 port;
   ERROR_CODE_TYPE eErrCode;
+  PBAppendableArray * vPortsArray;
   NSMutableArray * v2NdDomainArray;
   NSMutableArray * v3NdDomainArray;
 }
 - (BOOL) hasEErrCode;
-- (BOOL) hasPort;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) PBArray * v2NdDomain;
 @property (readonly, strong) PBArray * v3NdDomain;
-@property (readonly) SInt64 port;
+@property (readonly, strong) PBArray * vPorts;
 - (NSString*)v2NdDomainAtIndex:(NSUInteger)index;
 - (NSString*)v3NdDomainAtIndex:(NSUInteger)index;
+- (SInt32)vPortsAtIndex:(NSUInteger)index;
 
 + (SCGetPortal2ndDomainRsp*) defaultInstance;
 - (SCGetPortal2ndDomainRsp*) defaultInstance;
@@ -25811,10 +25810,12 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SCGetPortal2ndDomainRspBuilder *)setV3NdDomainArray:(NSArray *)array;
 - (SCGetPortal2ndDomainRspBuilder *)clearV3NdDomain;
 
-- (BOOL) hasPort;
-- (SInt64) port;
-- (SCGetPortal2ndDomainRspBuilder*) setPort:(SInt64) value;
-- (SCGetPortal2ndDomainRspBuilder*) clearPort;
+- (PBAppendableArray *)vPorts;
+- (SInt32)vPortsAtIndex:(NSUInteger)index;
+- (SCGetPortal2ndDomainRspBuilder *)addVPorts:(SInt32)value;
+- (SCGetPortal2ndDomainRspBuilder *)setVPortsArray:(NSArray *)array;
+- (SCGetPortal2ndDomainRspBuilder *)setVPortsValues:(const SInt32 *)values count:(NSUInteger)count;
+- (SCGetPortal2ndDomainRspBuilder *)clearVPorts;
 @end
 
 
