@@ -1823,7 +1823,7 @@ message GetClubWelcomeWordsResponse{
 }
 
 
-//更新联盟授信值  
+//更新联盟授信值 mtt 
 message UpdateLeagueCreditRequest{
     required int64 uuid= 1;
     required int64 lLeagueID= 2;
@@ -1833,13 +1833,13 @@ message UpdateLeagueCreditRequest{
     optional string msgKey =6;                                      //消息id 时间戳+leagueid+uuid
     optional int64 lRoomID = 7;                                     //房间id
     optional string sRoomName = 8;                                  //房间名
+    optional GAME_ROOM_TYPE eGameType= 9;                           //游戏类型   mtt 和 mtt-sng
 }
 
 message UpdateLeagueCreditResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;                            //错误码  1成功 0失败
 
 }
-
 
 
 service ClubService {
