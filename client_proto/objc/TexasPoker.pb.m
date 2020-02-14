@@ -117406,6 +117406,7 @@ static CSGetPortal2ndDomain* defaultCSGetPortal2ndDomainInstance = nil;
 @property ERROR_CODE_TYPE eErrCode;
 @property (strong) NSMutableArray * v2NdDomainArray;
 @property (strong) NSMutableArray * v3NdDomainArray;
+@property SInt64 port;
 @end
 
 @implementation SCGetPortal2ndDomainRsp
@@ -117421,9 +117422,17 @@ static CSGetPortal2ndDomain* defaultCSGetPortal2ndDomainInstance = nil;
 @dynamic v2NdDomain;
 @synthesize v3NdDomainArray;
 @dynamic v3NdDomain;
+- (BOOL) hasPort {
+  return !!hasPort_;
+}
+- (void) setHasPort:(BOOL) value_ {
+  hasPort_ = !!value_;
+}
+@synthesize port;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.port = 0L;
   }
   return self;
 }
@@ -117467,6 +117476,9 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
   [self.v3NdDomainArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
     [output writeString:3 value:element];
   }];
+  if (self.hasPort) {
+    [output writeInt64:4 value:self.port];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -117496,6 +117508,9 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
     }];
     size_ += dataSize;
     size_ += (SInt32)(1 * count);
+  }
+  if (self.hasPort) {
+    size_ += computeInt64Size(4, self.port);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -117541,6 +117556,9 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
   [self.v3NdDomainArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"v3NdDomain", obj];
   }];
+  if (self.hasPort) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"port", [NSNumber numberWithLongLong:self.port]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -117556,6 +117574,8 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       [self.v2NdDomainArray isEqualToArray:otherMessage.v2NdDomainArray] &&
       [self.v3NdDomainArray isEqualToArray:otherMessage.v3NdDomainArray] &&
+      self.hasPort == otherMessage.hasPort &&
+      (!self.hasPort || self.port == otherMessage.port) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -117569,6 +117589,9 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
   [self.v3NdDomainArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
+  if (self.hasPort) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.port] hash];
+  }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -117629,6 +117652,9 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
       [result.v3NdDomainArray addObjectsFromArray:other.v3NdDomainArray];
     }
   }
+  if (other.hasPort) {
+    [self setPort:other.port];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -117665,6 +117691,10 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
       }
       case 26: {
         [self addV3NdDomain:[input readString]];
+        break;
+      }
+      case 32: {
+        [self setPort:[input readInt64]];
         break;
       }
     }
@@ -117726,6 +117756,22 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
 }
 - (SCGetPortal2ndDomainRspBuilder *)clearV3NdDomain {
   result.v3NdDomainArray = nil;
+  return self;
+}
+- (BOOL) hasPort {
+  return result.hasPort;
+}
+- (SInt64) port {
+  return result.port;
+}
+- (SCGetPortal2ndDomainRspBuilder*) setPort:(SInt64) value {
+  result.hasPort = YES;
+  result.port = value;
+  return self;
+}
+- (SCGetPortal2ndDomainRspBuilder*) clearPort {
+  result.hasPort = NO;
+  result.port = 0L;
   return self;
 }
 @end

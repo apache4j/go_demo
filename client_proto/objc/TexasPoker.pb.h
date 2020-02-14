@@ -25743,15 +25743,19 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 
 @interface SCGetPortal2ndDomainRsp : PBGeneratedMessage {
 @private
+  BOOL hasPort_:1;
   BOOL hasEErrCode_:1;
+  SInt64 port;
   ERROR_CODE_TYPE eErrCode;
   NSMutableArray * v2NdDomainArray;
   NSMutableArray * v3NdDomainArray;
 }
 - (BOOL) hasEErrCode;
+- (BOOL) hasPort;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) PBArray * v2NdDomain;
 @property (readonly, strong) PBArray * v3NdDomain;
+@property (readonly) SInt64 port;
 - (NSString*)v2NdDomainAtIndex:(NSUInteger)index;
 - (NSString*)v3NdDomainAtIndex:(NSUInteger)index;
 
@@ -25806,6 +25810,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SCGetPortal2ndDomainRspBuilder *)addV3NdDomain:(NSString*)value;
 - (SCGetPortal2ndDomainRspBuilder *)setV3NdDomainArray:(NSArray *)array;
 - (SCGetPortal2ndDomainRspBuilder *)clearV3NdDomain;
+
+- (BOOL) hasPort;
+- (SInt64) port;
+- (SCGetPortal2ndDomainRspBuilder*) setPort:(SInt64) value;
+- (SCGetPortal2ndDomainRspBuilder*) clearPort;
 @end
 
 
