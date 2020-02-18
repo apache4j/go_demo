@@ -25704,10 +25704,14 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @interface CSGetPortal2ndDomain : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
+  BOOL hasIDeviceType_:1;
   SInt64 uuid;
+  SInt32 iDeviceType;
 }
 - (BOOL) hasUuid;
+- (BOOL) hasIDeviceType;
 @property (readonly) SInt64 uuid;
+@property (readonly) SInt32 iDeviceType;
 
 + (CSGetPortal2ndDomain*) defaultInstance;
 - (CSGetPortal2ndDomain*) defaultInstance;
@@ -25748,6 +25752,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) uuid;
 - (CSGetPortal2ndDomainBuilder*) setUuid:(SInt64) value;
 - (CSGetPortal2ndDomainBuilder*) clearUuid;
+
+- (BOOL) hasIDeviceType;
+- (SInt32) iDeviceType;
+- (CSGetPortal2ndDomainBuilder*) setIDeviceType:(SInt32) value;
+- (CSGetPortal2ndDomainBuilder*) clearIDeviceType;
 @end
 
 @interface SCGetPortal2ndDomainRsp : PBGeneratedMessage {

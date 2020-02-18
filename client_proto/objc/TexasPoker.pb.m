@@ -117247,6 +117247,7 @@ static CSUserStacksMsg* defaultCSUserStacksMsgInstance = nil;
 
 @interface CSGetPortal2ndDomain ()
 @property SInt64 uuid;
+@property SInt32 iDeviceType;
 @end
 
 @implementation CSGetPortal2ndDomain
@@ -117258,9 +117259,17 @@ static CSUserStacksMsg* defaultCSUserStacksMsgInstance = nil;
   hasUuid_ = !!value_;
 }
 @synthesize uuid;
+- (BOOL) hasIDeviceType {
+  return !!hasIDeviceType_;
+}
+- (void) setHasIDeviceType:(BOOL) value_ {
+  hasIDeviceType_ = !!value_;
+}
+@synthesize iDeviceType;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
+    self.iDeviceType = 0;
   }
   return self;
 }
@@ -117286,6 +117295,9 @@ static CSGetPortal2ndDomain* defaultCSGetPortal2ndDomainInstance = nil;
   if (self.hasUuid) {
     [output writeInt64:1 value:self.uuid];
   }
+  if (self.hasIDeviceType) {
+    [output writeInt32:10 value:self.iDeviceType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -117297,6 +117309,9 @@ static CSGetPortal2ndDomain* defaultCSGetPortal2ndDomainInstance = nil;
   size_ = 0;
   if (self.hasUuid) {
     size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasIDeviceType) {
+    size_ += computeInt32Size(10, self.iDeviceType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -117336,6 +117351,9 @@ static CSGetPortal2ndDomain* defaultCSGetPortal2ndDomainInstance = nil;
   if (self.hasUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
   }
+  if (self.hasIDeviceType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iDeviceType", [NSNumber numberWithInteger:self.iDeviceType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -117349,12 +117367,17 @@ static CSGetPortal2ndDomain* defaultCSGetPortal2ndDomainInstance = nil;
   return
       self.hasUuid == otherMessage.hasUuid &&
       (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasIDeviceType == otherMessage.hasIDeviceType &&
+      (!self.hasIDeviceType || self.iDeviceType == otherMessage.iDeviceType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
   if (self.hasUuid) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasIDeviceType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iDeviceType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -117402,6 +117425,9 @@ static CSGetPortal2ndDomain* defaultCSGetPortal2ndDomainInstance = nil;
   if (other.hasUuid) {
     [self setUuid:other.uuid];
   }
+  if (other.hasIDeviceType) {
+    [self setIDeviceType:other.iDeviceType];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -117427,6 +117453,10 @@ static CSGetPortal2ndDomain* defaultCSGetPortal2ndDomainInstance = nil;
         [self setUuid:[input readInt64]];
         break;
       }
+      case 80: {
+        [self setIDeviceType:[input readInt32]];
+        break;
+      }
     }
   }
 }
@@ -117444,6 +117474,22 @@ static CSGetPortal2ndDomain* defaultCSGetPortal2ndDomainInstance = nil;
 - (CSGetPortal2ndDomainBuilder*) clearUuid {
   result.hasUuid = NO;
   result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasIDeviceType {
+  return result.hasIDeviceType;
+}
+- (SInt32) iDeviceType {
+  return result.iDeviceType;
+}
+- (CSGetPortal2ndDomainBuilder*) setIDeviceType:(SInt32) value {
+  result.hasIDeviceType = YES;
+  result.iDeviceType = value;
+  return self;
+}
+- (CSGetPortal2ndDomainBuilder*) clearIDeviceType {
+  result.hasIDeviceType = NO;
+  result.iDeviceType = 0;
   return self;
 }
 @end
