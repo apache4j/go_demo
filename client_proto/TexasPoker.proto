@@ -2806,6 +2806,7 @@ message CSUserStacksMsg{
 // 拉取备用域名列表
 message CSGetPortal2ndDomain {
     required int64 uuid = 1;// 请求者 uuid
+    optional int32 iDeviceType=10;      //设备类型0-IOS，1-Android
 };
 
 message SCGetPortal2ndDomainRsp {
