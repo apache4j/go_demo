@@ -22,23 +22,105 @@ public final class TexasPokerTicketService {
     long getUuid();
 
     /**
-     * <code>repeated int32 vTicketTypeIDs = 2;</code>
+     * <code>optional int64 leagueid = 2;</code>
+     *
+     * <pre>
+     *当前用户所在联盟Id
+     * </pre>
      */
-    java.util.List<java.lang.Integer> getVTicketTypeIDsList();
+    boolean hasLeagueid();
     /**
-     * <code>repeated int32 vTicketTypeIDs = 2;</code>
+     * <code>optional int64 leagueid = 2;</code>
+     *
+     * <pre>
+     *当前用户所在联盟Id
+     * </pre>
      */
-    int getVTicketTypeIDsCount();
+    long getLeagueid();
+
     /**
-     * <code>repeated int32 vTicketTypeIDs = 2;</code>
+     * <code>optional int64 currentTime = 3;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
      */
-    int getVTicketTypeIDs(int index);
+    boolean hasCurrentTime();
+    /**
+     * <code>optional int64 currentTime = 3;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
+     */
+    long getCurrentTime();
+
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    com.google.protobuf.ProtocolStringList
+        getVTicketIDsList();
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    int getVTicketIDsCount();
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    java.lang.String getVTicketIDs(int index);
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getVTicketIDsBytes(int index);
+
+    /**
+     * <code>optional string createMark = 5;</code>
+     *
+     * <pre>
+     *所使用门票标识
+     * </pre>
+     */
+    boolean hasCreateMark();
+    /**
+     * <code>optional string createMark = 5;</code>
+     *
+     * <pre>
+     *所使用门票标识
+     * </pre>
+     */
+    java.lang.String getCreateMark();
+    /**
+     * <code>optional string createMark = 5;</code>
+     *
+     * <pre>
+     *所使用门票标识
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getCreateMarkBytes();
   }
   /**
    * Protobuf type {@code texaspoker.UseTicketRequest}
    *
    * <pre>
-   *使用所传类型中的一张门票，按照顺序来选择
+   *使用门票
    * </pre>
    */
   public static final class UseTicketRequest extends
@@ -96,24 +178,28 @@ public final class TexasPokerTicketService {
               break;
             }
             case 16: {
-              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-                vTicketTypeIDs_ = new java.util.ArrayList<java.lang.Integer>();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              vTicketTypeIDs_.add(input.readInt32());
+              bitField0_ |= 0x00000002;
+              leagueid_ = input.readInt64();
               break;
             }
-            case 18: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002) && input.getBytesUntilLimit() > 0) {
-                vTicketTypeIDs_ = new java.util.ArrayList<java.lang.Integer>();
-                mutable_bitField0_ |= 0x00000002;
+            case 24: {
+              bitField0_ |= 0x00000004;
+              currentTime_ = input.readInt64();
+              break;
+            }
+            case 34: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              if (!((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+                vTicketIDs_ = new com.google.protobuf.LazyStringArrayList();
+                mutable_bitField0_ |= 0x00000008;
               }
-              while (input.getBytesUntilLimit() > 0) {
-                vTicketTypeIDs_.add(input.readInt32());
-              }
-              input.popLimit(limit);
+              vTicketIDs_.add(bs);
+              break;
+            }
+            case 42: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000008;
+              createMark_ = bs;
               break;
             }
           }
@@ -124,8 +210,8 @@ public final class TexasPokerTicketService {
         throw new com.google.protobuf.InvalidProtocolBufferException(
             e.getMessage()).setUnfinishedMessage(this);
       } finally {
-        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-          vTicketTypeIDs_ = java.util.Collections.unmodifiableList(vTicketTypeIDs_);
+        if (((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+          vTicketIDs_ = vTicketIDs_.getUnmodifiableView();
         }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
@@ -174,31 +260,157 @@ public final class TexasPokerTicketService {
       return uuid_;
     }
 
-    public static final int VTICKETTYPEIDS_FIELD_NUMBER = 2;
-    private java.util.List<java.lang.Integer> vTicketTypeIDs_;
+    public static final int LEAGUEID_FIELD_NUMBER = 2;
+    private long leagueid_;
     /**
-     * <code>repeated int32 vTicketTypeIDs = 2;</code>
+     * <code>optional int64 leagueid = 2;</code>
+     *
+     * <pre>
+     *当前用户所在联盟Id
+     * </pre>
      */
-    public java.util.List<java.lang.Integer>
-        getVTicketTypeIDsList() {
-      return vTicketTypeIDs_;
+    public boolean hasLeagueid() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>repeated int32 vTicketTypeIDs = 2;</code>
+     * <code>optional int64 leagueid = 2;</code>
+     *
+     * <pre>
+     *当前用户所在联盟Id
+     * </pre>
      */
-    public int getVTicketTypeIDsCount() {
-      return vTicketTypeIDs_.size();
+    public long getLeagueid() {
+      return leagueid_;
+    }
+
+    public static final int CURRENTTIME_FIELD_NUMBER = 3;
+    private long currentTime_;
+    /**
+     * <code>optional int64 currentTime = 3;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
+     */
+    public boolean hasCurrentTime() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>repeated int32 vTicketTypeIDs = 2;</code>
+     * <code>optional int64 currentTime = 3;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
      */
-    public int getVTicketTypeIDs(int index) {
-      return vTicketTypeIDs_.get(index);
+    public long getCurrentTime() {
+      return currentTime_;
+    }
+
+    public static final int VTICKETIDS_FIELD_NUMBER = 4;
+    private com.google.protobuf.LazyStringList vTicketIDs_;
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    public com.google.protobuf.ProtocolStringList
+        getVTicketIDsList() {
+      return vTicketIDs_;
+    }
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    public int getVTicketIDsCount() {
+      return vTicketIDs_.size();
+    }
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    public java.lang.String getVTicketIDs(int index) {
+      return vTicketIDs_.get(index);
+    }
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getVTicketIDsBytes(int index) {
+      return vTicketIDs_.getByteString(index);
+    }
+
+    public static final int CREATEMARK_FIELD_NUMBER = 5;
+    private java.lang.Object createMark_;
+    /**
+     * <code>optional string createMark = 5;</code>
+     *
+     * <pre>
+     *所使用门票标识
+     * </pre>
+     */
+    public boolean hasCreateMark() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional string createMark = 5;</code>
+     *
+     * <pre>
+     *所使用门票标识
+     * </pre>
+     */
+    public java.lang.String getCreateMark() {
+      java.lang.Object ref = createMark_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          createMark_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string createMark = 5;</code>
+     *
+     * <pre>
+     *所使用门票标识
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getCreateMarkBytes() {
+      java.lang.Object ref = createMark_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        createMark_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
     }
 
     private void initFields() {
       uuid_ = 0L;
-      vTicketTypeIDs_ = java.util.Collections.emptyList();
+      leagueid_ = 0L;
+      currentTime_ = 0L;
+      vTicketIDs_ = com.google.protobuf.LazyStringArrayList.EMPTY;
+      createMark_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -220,8 +432,17 @@ public final class TexasPokerTicketService {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeInt64(1, uuid_);
       }
-      for (int i = 0; i < vTicketTypeIDs_.size(); i++) {
-        output.writeInt32(2, vTicketTypeIDs_.get(i));
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, leagueid_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, currentTime_);
+      }
+      for (int i = 0; i < vTicketIDs_.size(); i++) {
+        output.writeBytes(4, vTicketIDs_.getByteString(i));
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeBytes(5, getCreateMarkBytes());
       }
       getUnknownFields().writeTo(output);
     }
@@ -236,14 +457,26 @@ public final class TexasPokerTicketService {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(1, uuid_);
       }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, leagueid_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, currentTime_);
+      }
       {
         int dataSize = 0;
-        for (int i = 0; i < vTicketTypeIDs_.size(); i++) {
+        for (int i = 0; i < vTicketIDs_.size(); i++) {
           dataSize += com.google.protobuf.CodedOutputStream
-            .computeInt32SizeNoTag(vTicketTypeIDs_.get(i));
+            .computeBytesSizeNoTag(vTicketIDs_.getByteString(i));
         }
         size += dataSize;
-        size += 1 * getVTicketTypeIDsList().size();
+        size += 1 * getVTicketIDsList().size();
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(5, getCreateMarkBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -327,7 +560,7 @@ public final class TexasPokerTicketService {
      * Protobuf type {@code texaspoker.UseTicketRequest}
      *
      * <pre>
-     *使用所传类型中的一张门票，按照顺序来选择
+     *使用门票
      * </pre>
      */
     public static final class Builder extends
@@ -368,8 +601,14 @@ public final class TexasPokerTicketService {
         super.clear();
         uuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000001);
-        vTicketTypeIDs_ = java.util.Collections.emptyList();
+        leagueid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
+        currentTime_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        vTicketIDs_ = com.google.protobuf.LazyStringArrayList.EMPTY;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        createMark_ = "";
+        bitField0_ = (bitField0_ & ~0x00000010);
         return this;
       }
 
@@ -402,11 +641,23 @@ public final class TexasPokerTicketService {
           to_bitField0_ |= 0x00000001;
         }
         result.uuid_ = uuid_;
-        if (((bitField0_ & 0x00000002) == 0x00000002)) {
-          vTicketTypeIDs_ = java.util.Collections.unmodifiableList(vTicketTypeIDs_);
-          bitField0_ = (bitField0_ & ~0x00000002);
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
         }
-        result.vTicketTypeIDs_ = vTicketTypeIDs_;
+        result.leagueid_ = leagueid_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.currentTime_ = currentTime_;
+        if (((bitField0_ & 0x00000008) == 0x00000008)) {
+          vTicketIDs_ = vTicketIDs_.getUnmodifiableView();
+          bitField0_ = (bitField0_ & ~0x00000008);
+        }
+        result.vTicketIDs_ = vTicketIDs_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.createMark_ = createMark_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -426,14 +677,25 @@ public final class TexasPokerTicketService {
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
-        if (!other.vTicketTypeIDs_.isEmpty()) {
-          if (vTicketTypeIDs_.isEmpty()) {
-            vTicketTypeIDs_ = other.vTicketTypeIDs_;
-            bitField0_ = (bitField0_ & ~0x00000002);
+        if (other.hasLeagueid()) {
+          setLeagueid(other.getLeagueid());
+        }
+        if (other.hasCurrentTime()) {
+          setCurrentTime(other.getCurrentTime());
+        }
+        if (!other.vTicketIDs_.isEmpty()) {
+          if (vTicketIDs_.isEmpty()) {
+            vTicketIDs_ = other.vTicketIDs_;
+            bitField0_ = (bitField0_ & ~0x00000008);
           } else {
-            ensureVTicketTypeIDsIsMutable();
-            vTicketTypeIDs_.addAll(other.vTicketTypeIDs_);
+            ensureVTicketIDsIsMutable();
+            vTicketIDs_.addAll(other.vTicketIDs_);
           }
+          onChanged();
+        }
+        if (other.hasCreateMark()) {
+          bitField0_ |= 0x00000010;
+          createMark_ = other.createMark_;
           onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
@@ -499,68 +761,327 @@ public final class TexasPokerTicketService {
         return this;
       }
 
-      private java.util.List<java.lang.Integer> vTicketTypeIDs_ = java.util.Collections.emptyList();
-      private void ensureVTicketTypeIDsIsMutable() {
-        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
-          vTicketTypeIDs_ = new java.util.ArrayList<java.lang.Integer>(vTicketTypeIDs_);
-          bitField0_ |= 0x00000002;
+      private long leagueid_ ;
+      /**
+       * <code>optional int64 leagueid = 2;</code>
+       *
+       * <pre>
+       *当前用户所在联盟Id
+       * </pre>
+       */
+      public boolean hasLeagueid() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int64 leagueid = 2;</code>
+       *
+       * <pre>
+       *当前用户所在联盟Id
+       * </pre>
+       */
+      public long getLeagueid() {
+        return leagueid_;
+      }
+      /**
+       * <code>optional int64 leagueid = 2;</code>
+       *
+       * <pre>
+       *当前用户所在联盟Id
+       * </pre>
+       */
+      public Builder setLeagueid(long value) {
+        bitField0_ |= 0x00000002;
+        leagueid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 leagueid = 2;</code>
+       *
+       * <pre>
+       *当前用户所在联盟Id
+       * </pre>
+       */
+      public Builder clearLeagueid() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        leagueid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long currentTime_ ;
+      /**
+       * <code>optional int64 currentTime = 3;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public boolean hasCurrentTime() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int64 currentTime = 3;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public long getCurrentTime() {
+        return currentTime_;
+      }
+      /**
+       * <code>optional int64 currentTime = 3;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public Builder setCurrentTime(long value) {
+        bitField0_ |= 0x00000004;
+        currentTime_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 currentTime = 3;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public Builder clearCurrentTime() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        currentTime_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.LazyStringList vTicketIDs_ = com.google.protobuf.LazyStringArrayList.EMPTY;
+      private void ensureVTicketIDsIsMutable() {
+        if (!((bitField0_ & 0x00000008) == 0x00000008)) {
+          vTicketIDs_ = new com.google.protobuf.LazyStringArrayList(vTicketIDs_);
+          bitField0_ |= 0x00000008;
          }
       }
       /**
-       * <code>repeated int32 vTicketTypeIDs = 2;</code>
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
        */
-      public java.util.List<java.lang.Integer>
-          getVTicketTypeIDsList() {
-        return java.util.Collections.unmodifiableList(vTicketTypeIDs_);
+      public com.google.protobuf.ProtocolStringList
+          getVTicketIDsList() {
+        return vTicketIDs_.getUnmodifiableView();
       }
       /**
-       * <code>repeated int32 vTicketTypeIDs = 2;</code>
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
        */
-      public int getVTicketTypeIDsCount() {
-        return vTicketTypeIDs_.size();
+      public int getVTicketIDsCount() {
+        return vTicketIDs_.size();
       }
       /**
-       * <code>repeated int32 vTicketTypeIDs = 2;</code>
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
        */
-      public int getVTicketTypeIDs(int index) {
-        return vTicketTypeIDs_.get(index);
+      public java.lang.String getVTicketIDs(int index) {
+        return vTicketIDs_.get(index);
       }
       /**
-       * <code>repeated int32 vTicketTypeIDs = 2;</code>
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
        */
-      public Builder setVTicketTypeIDs(
-          int index, int value) {
-        ensureVTicketTypeIDsIsMutable();
-        vTicketTypeIDs_.set(index, value);
+      public com.google.protobuf.ByteString
+          getVTicketIDsBytes(int index) {
+        return vTicketIDs_.getByteString(index);
+      }
+      /**
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
+       */
+      public Builder setVTicketIDs(
+          int index, java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  ensureVTicketIDsIsMutable();
+        vTicketIDs_.set(index, value);
         onChanged();
         return this;
       }
       /**
-       * <code>repeated int32 vTicketTypeIDs = 2;</code>
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
        */
-      public Builder addVTicketTypeIDs(int value) {
-        ensureVTicketTypeIDsIsMutable();
-        vTicketTypeIDs_.add(value);
+      public Builder addVTicketIDs(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  ensureVTicketIDsIsMutable();
+        vTicketIDs_.add(value);
         onChanged();
         return this;
       }
       /**
-       * <code>repeated int32 vTicketTypeIDs = 2;</code>
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
        */
-      public Builder addAllVTicketTypeIDs(
-          java.lang.Iterable<? extends java.lang.Integer> values) {
-        ensureVTicketTypeIDsIsMutable();
+      public Builder addAllVTicketIDs(
+          java.lang.Iterable<java.lang.String> values) {
+        ensureVTicketIDsIsMutable();
         com.google.protobuf.AbstractMessageLite.Builder.addAll(
-            values, vTicketTypeIDs_);
+            values, vTicketIDs_);
         onChanged();
         return this;
       }
       /**
-       * <code>repeated int32 vTicketTypeIDs = 2;</code>
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
        */
-      public Builder clearVTicketTypeIDs() {
-        vTicketTypeIDs_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x00000002);
+      public Builder clearVTicketIDs() {
+        vTicketIDs_ = com.google.protobuf.LazyStringArrayList.EMPTY;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
+       */
+      public Builder addVTicketIDsBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  ensureVTicketIDsIsMutable();
+        vTicketIDs_.add(value);
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object createMark_ = "";
+      /**
+       * <code>optional string createMark = 5;</code>
+       *
+       * <pre>
+       *所使用门票标识
+       * </pre>
+       */
+      public boolean hasCreateMark() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional string createMark = 5;</code>
+       *
+       * <pre>
+       *所使用门票标识
+       * </pre>
+       */
+      public java.lang.String getCreateMark() {
+        java.lang.Object ref = createMark_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            createMark_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string createMark = 5;</code>
+       *
+       * <pre>
+       *所使用门票标识
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getCreateMarkBytes() {
+        java.lang.Object ref = createMark_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          createMark_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string createMark = 5;</code>
+       *
+       * <pre>
+       *所使用门票标识
+       * </pre>
+       */
+      public Builder setCreateMark(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000010;
+        createMark_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string createMark = 5;</code>
+       *
+       * <pre>
+       *所使用门票标识
+       * </pre>
+       */
+      public Builder clearCreateMark() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        createMark_ = getDefaultInstance().getCreateMark();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string createMark = 5;</code>
+       *
+       * <pre>
+       *所使用门票标识
+       * </pre>
+       */
+      public Builder setCreateMarkBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000010;
+        createMark_ = value;
         onChanged();
         return this;
       }
@@ -590,38 +1111,33 @@ public final class TexasPokerTicketService {
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode();
 
     /**
-     * <code>optional string sTicketID = 2;</code>
+     * <code>optional string createMark = 2;</code>
+     *
+     * <pre>
+     *所使用门票标识
+     * </pre>
      */
-    boolean hasSTicketID();
+    boolean hasCreateMark();
     /**
-     * <code>optional string sTicketID = 2;</code>
+     * <code>optional string createMark = 2;</code>
+     *
+     * <pre>
+     *所使用门票标识
+     * </pre>
      */
-    java.lang.String getSTicketID();
+    java.lang.String getCreateMark();
     /**
-     * <code>optional string sTicketID = 2;</code>
+     * <code>optional string createMark = 2;</code>
+     *
+     * <pre>
+     *所使用门票标识
+     * </pre>
      */
     com.google.protobuf.ByteString
-        getSTicketIDBytes();
+        getCreateMarkBytes();
 
     /**
-     * <code>optional int32 iTicketTypeID = 3;</code>
-     *
-     * <pre>
-     *所使用门票门票类型ID
-     * </pre>
-     */
-    boolean hasITicketTypeID();
-    /**
-     * <code>optional int32 iTicketTypeID = 3;</code>
-     *
-     * <pre>
-     *所使用门票门票类型ID
-     * </pre>
-     */
-    int getITicketTypeID();
-
-    /**
-     * <code>optional int32 iRemainNum = 4;</code>
+     * <code>optional int32 iRemainNum = 3;</code>
      *
      * <pre>
      *门票剩余数量
@@ -629,7 +1145,7 @@ public final class TexasPokerTicketService {
      */
     boolean hasIRemainNum();
     /**
-     * <code>optional int32 iRemainNum = 4;</code>
+     * <code>optional int32 iRemainNum = 3;</code>
      *
      * <pre>
      *门票剩余数量
@@ -703,16 +1219,11 @@ public final class TexasPokerTicketService {
             case 18: {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000002;
-              sTicketID_ = bs;
+              createMark_ = bs;
               break;
             }
             case 24: {
               bitField0_ |= 0x00000004;
-              iTicketTypeID_ = input.readInt32();
-              break;
-            }
-            case 32: {
-              bitField0_ |= 0x00000008;
               iRemainNum_ = input.readInt32();
               break;
             }
@@ -771,19 +1282,27 @@ public final class TexasPokerTicketService {
       return eErrorCode_;
     }
 
-    public static final int STICKETID_FIELD_NUMBER = 2;
-    private java.lang.Object sTicketID_;
+    public static final int CREATEMARK_FIELD_NUMBER = 2;
+    private java.lang.Object createMark_;
     /**
-     * <code>optional string sTicketID = 2;</code>
+     * <code>optional string createMark = 2;</code>
+     *
+     * <pre>
+     *所使用门票标识
+     * </pre>
      */
-    public boolean hasSTicketID() {
+    public boolean hasCreateMark() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>optional string sTicketID = 2;</code>
+     * <code>optional string createMark = 2;</code>
+     *
+     * <pre>
+     *所使用门票标识
+     * </pre>
      */
-    public java.lang.String getSTicketID() {
-      java.lang.Object ref = sTicketID_;
+    public java.lang.String getCreateMark() {
+      java.lang.Object ref = createMark_;
       if (ref instanceof java.lang.String) {
         return (java.lang.String) ref;
       } else {
@@ -791,65 +1310,46 @@ public final class TexasPokerTicketService {
             (com.google.protobuf.ByteString) ref;
         java.lang.String s = bs.toStringUtf8();
         if (bs.isValidUtf8()) {
-          sTicketID_ = s;
+          createMark_ = s;
         }
         return s;
       }
     }
     /**
-     * <code>optional string sTicketID = 2;</code>
+     * <code>optional string createMark = 2;</code>
+     *
+     * <pre>
+     *所使用门票标识
+     * </pre>
      */
     public com.google.protobuf.ByteString
-        getSTicketIDBytes() {
-      java.lang.Object ref = sTicketID_;
+        getCreateMarkBytes() {
+      java.lang.Object ref = createMark_;
       if (ref instanceof java.lang.String) {
         com.google.protobuf.ByteString b = 
             com.google.protobuf.ByteString.copyFromUtf8(
                 (java.lang.String) ref);
-        sTicketID_ = b;
+        createMark_ = b;
         return b;
       } else {
         return (com.google.protobuf.ByteString) ref;
       }
     }
 
-    public static final int ITICKETTYPEID_FIELD_NUMBER = 3;
-    private int iTicketTypeID_;
-    /**
-     * <code>optional int32 iTicketTypeID = 3;</code>
-     *
-     * <pre>
-     *所使用门票门票类型ID
-     * </pre>
-     */
-    public boolean hasITicketTypeID() {
-      return ((bitField0_ & 0x00000004) == 0x00000004);
-    }
-    /**
-     * <code>optional int32 iTicketTypeID = 3;</code>
-     *
-     * <pre>
-     *所使用门票门票类型ID
-     * </pre>
-     */
-    public int getITicketTypeID() {
-      return iTicketTypeID_;
-    }
-
-    public static final int IREMAINNUM_FIELD_NUMBER = 4;
+    public static final int IREMAINNUM_FIELD_NUMBER = 3;
     private int iRemainNum_;
     /**
-     * <code>optional int32 iRemainNum = 4;</code>
+     * <code>optional int32 iRemainNum = 3;</code>
      *
      * <pre>
      *门票剩余数量
      * </pre>
      */
     public boolean hasIRemainNum() {
-      return ((bitField0_ & 0x00000008) == 0x00000008);
+      return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>optional int32 iRemainNum = 4;</code>
+     * <code>optional int32 iRemainNum = 3;</code>
      *
      * <pre>
      *门票剩余数量
@@ -861,8 +1361,7 @@ public final class TexasPokerTicketService {
 
     private void initFields() {
       eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      sTicketID_ = "";
-      iTicketTypeID_ = 0;
+      createMark_ = "";
       iRemainNum_ = 0;
     }
     private byte memoizedIsInitialized = -1;
@@ -886,13 +1385,10 @@ public final class TexasPokerTicketService {
         output.writeEnum(1, eErrorCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeBytes(2, getSTicketIDBytes());
+        output.writeBytes(2, getCreateMarkBytes());
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeInt32(3, iTicketTypeID_);
-      }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeInt32(4, iRemainNum_);
+        output.writeInt32(3, iRemainNum_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -909,15 +1405,11 @@ public final class TexasPokerTicketService {
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(2, getSTicketIDBytes());
+          .computeBytesSize(2, getCreateMarkBytes());
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(3, iTicketTypeID_);
-      }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(4, iRemainNum_);
+          .computeInt32Size(3, iRemainNum_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -1038,12 +1530,10 @@ public final class TexasPokerTicketService {
         super.clear();
         eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
-        sTicketID_ = "";
+        createMark_ = "";
         bitField0_ = (bitField0_ & ~0x00000002);
-        iTicketTypeID_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000004);
         iRemainNum_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000008);
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -1079,13 +1569,9 @@ public final class TexasPokerTicketService {
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000002;
         }
-        result.sTicketID_ = sTicketID_;
+        result.createMark_ = createMark_;
         if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
           to_bitField0_ |= 0x00000004;
-        }
-        result.iTicketTypeID_ = iTicketTypeID_;
-        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
-          to_bitField0_ |= 0x00000008;
         }
         result.iRemainNum_ = iRemainNum_;
         result.bitField0_ = to_bitField0_;
@@ -1107,13 +1593,10 @@ public final class TexasPokerTicketService {
         if (other.hasEErrorCode()) {
           setEErrorCode(other.getEErrorCode());
         }
-        if (other.hasSTicketID()) {
+        if (other.hasCreateMark()) {
           bitField0_ |= 0x00000002;
-          sTicketID_ = other.sTicketID_;
+          createMark_ = other.createMark_;
           onChanged();
-        }
-        if (other.hasITicketTypeID()) {
-          setITicketTypeID(other.getITicketTypeID());
         }
         if (other.hasIRemainNum()) {
           setIRemainNum(other.getIRemainNum());
@@ -1184,24 +1667,32 @@ public final class TexasPokerTicketService {
         return this;
       }
 
-      private java.lang.Object sTicketID_ = "";
+      private java.lang.Object createMark_ = "";
       /**
-       * <code>optional string sTicketID = 2;</code>
+       * <code>optional string createMark = 2;</code>
+       *
+       * <pre>
+       *所使用门票标识
+       * </pre>
        */
-      public boolean hasSTicketID() {
+      public boolean hasCreateMark() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>optional string sTicketID = 2;</code>
+       * <code>optional string createMark = 2;</code>
+       *
+       * <pre>
+       *所使用门票标识
+       * </pre>
        */
-      public java.lang.String getSTicketID() {
-        java.lang.Object ref = sTicketID_;
+      public java.lang.String getCreateMark() {
+        java.lang.Object ref = createMark_;
         if (!(ref instanceof java.lang.String)) {
           com.google.protobuf.ByteString bs =
               (com.google.protobuf.ByteString) ref;
           java.lang.String s = bs.toStringUtf8();
           if (bs.isValidUtf8()) {
-            sTicketID_ = s;
+            createMark_ = s;
           }
           return s;
         } else {
@@ -1209,118 +1700,86 @@ public final class TexasPokerTicketService {
         }
       }
       /**
-       * <code>optional string sTicketID = 2;</code>
+       * <code>optional string createMark = 2;</code>
+       *
+       * <pre>
+       *所使用门票标识
+       * </pre>
        */
       public com.google.protobuf.ByteString
-          getSTicketIDBytes() {
-        java.lang.Object ref = sTicketID_;
+          getCreateMarkBytes() {
+        java.lang.Object ref = createMark_;
         if (ref instanceof String) {
           com.google.protobuf.ByteString b = 
               com.google.protobuf.ByteString.copyFromUtf8(
                   (java.lang.String) ref);
-          sTicketID_ = b;
+          createMark_ = b;
           return b;
         } else {
           return (com.google.protobuf.ByteString) ref;
         }
       }
       /**
-       * <code>optional string sTicketID = 2;</code>
+       * <code>optional string createMark = 2;</code>
+       *
+       * <pre>
+       *所使用门票标识
+       * </pre>
        */
-      public Builder setSTicketID(
+      public Builder setCreateMark(
           java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
   bitField0_ |= 0x00000002;
-        sTicketID_ = value;
+        createMark_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional string sTicketID = 2;</code>
+       * <code>optional string createMark = 2;</code>
+       *
+       * <pre>
+       *所使用门票标识
+       * </pre>
        */
-      public Builder clearSTicketID() {
+      public Builder clearCreateMark() {
         bitField0_ = (bitField0_ & ~0x00000002);
-        sTicketID_ = getDefaultInstance().getSTicketID();
+        createMark_ = getDefaultInstance().getCreateMark();
         onChanged();
         return this;
       }
       /**
-       * <code>optional string sTicketID = 2;</code>
+       * <code>optional string createMark = 2;</code>
+       *
+       * <pre>
+       *所使用门票标识
+       * </pre>
        */
-      public Builder setSTicketIDBytes(
+      public Builder setCreateMarkBytes(
           com.google.protobuf.ByteString value) {
         if (value == null) {
     throw new NullPointerException();
   }
   bitField0_ |= 0x00000002;
-        sTicketID_ = value;
-        onChanged();
-        return this;
-      }
-
-      private int iTicketTypeID_ ;
-      /**
-       * <code>optional int32 iTicketTypeID = 3;</code>
-       *
-       * <pre>
-       *所使用门票门票类型ID
-       * </pre>
-       */
-      public boolean hasITicketTypeID() {
-        return ((bitField0_ & 0x00000004) == 0x00000004);
-      }
-      /**
-       * <code>optional int32 iTicketTypeID = 3;</code>
-       *
-       * <pre>
-       *所使用门票门票类型ID
-       * </pre>
-       */
-      public int getITicketTypeID() {
-        return iTicketTypeID_;
-      }
-      /**
-       * <code>optional int32 iTicketTypeID = 3;</code>
-       *
-       * <pre>
-       *所使用门票门票类型ID
-       * </pre>
-       */
-      public Builder setITicketTypeID(int value) {
-        bitField0_ |= 0x00000004;
-        iTicketTypeID_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional int32 iTicketTypeID = 3;</code>
-       *
-       * <pre>
-       *所使用门票门票类型ID
-       * </pre>
-       */
-      public Builder clearITicketTypeID() {
-        bitField0_ = (bitField0_ & ~0x00000004);
-        iTicketTypeID_ = 0;
+        createMark_ = value;
         onChanged();
         return this;
       }
 
       private int iRemainNum_ ;
       /**
-       * <code>optional int32 iRemainNum = 4;</code>
+       * <code>optional int32 iRemainNum = 3;</code>
        *
        * <pre>
        *门票剩余数量
        * </pre>
        */
       public boolean hasIRemainNum() {
-        return ((bitField0_ & 0x00000008) == 0x00000008);
+        return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>optional int32 iRemainNum = 4;</code>
+       * <code>optional int32 iRemainNum = 3;</code>
        *
        * <pre>
        *门票剩余数量
@@ -1330,27 +1789,27 @@ public final class TexasPokerTicketService {
         return iRemainNum_;
       }
       /**
-       * <code>optional int32 iRemainNum = 4;</code>
+       * <code>optional int32 iRemainNum = 3;</code>
        *
        * <pre>
        *门票剩余数量
        * </pre>
        */
       public Builder setIRemainNum(int value) {
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000004;
         iRemainNum_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int32 iRemainNum = 4;</code>
+       * <code>optional int32 iRemainNum = 3;</code>
        *
        * <pre>
        *门票剩余数量
        * </pre>
        */
       public Builder clearIRemainNum() {
-        bitField0_ = (bitField0_ & ~0x00000008);
+        bitField0_ = (bitField0_ & ~0x00000004);
         iRemainNum_ = 0;
         onChanged();
         return this;
@@ -1367,8 +1826,8 @@ public final class TexasPokerTicketService {
     // @@protoc_insertion_point(class_scope:texaspoker.UseTicketResponse)
   }
 
-  public interface AddTicketRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.AddTicketRequest)
+  public interface CheckTicketRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CheckTicketRequest)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -1381,42 +1840,98 @@ public final class TexasPokerTicketService {
     long getUuid();
 
     /**
-     * <code>repeated int32 iTicketTypeID = 2;</code>
+     * <code>optional int64 leagueid = 2;</code>
+     *
+     * <pre>
+     *当前用户所在联盟Id
+     * </pre>
      */
-    java.util.List<java.lang.Integer> getITicketTypeIDList();
+    boolean hasLeagueid();
     /**
-     * <code>repeated int32 iTicketTypeID = 2;</code>
+     * <code>optional int64 leagueid = 2;</code>
+     *
+     * <pre>
+     *当前用户所在联盟Id
+     * </pre>
      */
-    int getITicketTypeIDCount();
+    long getLeagueid();
+
     /**
-     * <code>repeated int32 iTicketTypeID = 2;</code>
+     * <code>optional int64 currentTime = 3;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
      */
-    int getITicketTypeID(int index);
+    boolean hasCurrentTime();
+    /**
+     * <code>optional int64 currentTime = 3;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
+     */
+    long getCurrentTime();
+
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    com.google.protobuf.ProtocolStringList
+        getVTicketIDsList();
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    int getVTicketIDsCount();
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    java.lang.String getVTicketIDs(int index);
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getVTicketIDsBytes(int index);
   }
   /**
-   * Protobuf type {@code texaspoker.AddTicketRequest}
+   * Protobuf type {@code texaspoker.CheckTicketRequest}
    *
    * <pre>
-   *给某个用户添加一张门票
+   *检查门票是否可用
    * </pre>
    */
-  public static final class AddTicketRequest extends
+  public static final class CheckTicketRequest extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.AddTicketRequest)
-      AddTicketRequestOrBuilder {
-    // Use AddTicketRequest.newBuilder() to construct.
-    private AddTicketRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.CheckTicketRequest)
+      CheckTicketRequestOrBuilder {
+    // Use CheckTicketRequest.newBuilder() to construct.
+    private CheckTicketRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private AddTicketRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private CheckTicketRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final AddTicketRequest defaultInstance;
-    public static AddTicketRequest getDefaultInstance() {
+    private static final CheckTicketRequest defaultInstance;
+    public static CheckTicketRequest getDefaultInstance() {
       return defaultInstance;
     }
 
-    public AddTicketRequest getDefaultInstanceForType() {
+    public CheckTicketRequest getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -1426,7 +1941,7 @@ public final class TexasPokerTicketService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private AddTicketRequest(
+    private CheckTicketRequest(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -1455,24 +1970,22 @@ public final class TexasPokerTicketService {
               break;
             }
             case 16: {
-              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-                iTicketTypeID_ = new java.util.ArrayList<java.lang.Integer>();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              iTicketTypeID_.add(input.readInt32());
+              bitField0_ |= 0x00000002;
+              leagueid_ = input.readInt64();
               break;
             }
-            case 18: {
-              int length = input.readRawVarint32();
-              int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002) && input.getBytesUntilLimit() > 0) {
-                iTicketTypeID_ = new java.util.ArrayList<java.lang.Integer>();
-                mutable_bitField0_ |= 0x00000002;
+            case 24: {
+              bitField0_ |= 0x00000004;
+              currentTime_ = input.readInt64();
+              break;
+            }
+            case 34: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              if (!((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+                vTicketIDs_ = new com.google.protobuf.LazyStringArrayList();
+                mutable_bitField0_ |= 0x00000008;
               }
-              while (input.getBytesUntilLimit() > 0) {
-                iTicketTypeID_.add(input.readInt32());
-              }
-              input.popLimit(limit);
+              vTicketIDs_.add(bs);
               break;
             }
           }
@@ -1483,8 +1996,8 @@ public final class TexasPokerTicketService {
         throw new com.google.protobuf.InvalidProtocolBufferException(
             e.getMessage()).setUnfinishedMessage(this);
       } finally {
-        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-          iTicketTypeID_ = java.util.Collections.unmodifiableList(iTicketTypeID_);
+        if (((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+          vTicketIDs_ = vTicketIDs_.getUnmodifiableView();
         }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
@@ -1492,28 +2005,28 @@ public final class TexasPokerTicketService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketRequest_descriptor;
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CheckTicketRequest_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketRequest_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CheckTicketRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest.class, com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest.Builder.class);
+              com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest.class, com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<AddTicketRequest> PARSER =
-        new com.google.protobuf.AbstractParser<AddTicketRequest>() {
-      public AddTicketRequest parsePartialFrom(
+    public static com.google.protobuf.Parser<CheckTicketRequest> PARSER =
+        new com.google.protobuf.AbstractParser<CheckTicketRequest>() {
+      public CheckTicketRequest parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new AddTicketRequest(input, extensionRegistry);
+        return new CheckTicketRequest(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<AddTicketRequest> getParserForType() {
+    public com.google.protobuf.Parser<CheckTicketRequest> getParserForType() {
       return PARSER;
     }
 
@@ -1533,31 +2046,102 @@ public final class TexasPokerTicketService {
       return uuid_;
     }
 
-    public static final int ITICKETTYPEID_FIELD_NUMBER = 2;
-    private java.util.List<java.lang.Integer> iTicketTypeID_;
+    public static final int LEAGUEID_FIELD_NUMBER = 2;
+    private long leagueid_;
     /**
-     * <code>repeated int32 iTicketTypeID = 2;</code>
+     * <code>optional int64 leagueid = 2;</code>
+     *
+     * <pre>
+     *当前用户所在联盟Id
+     * </pre>
      */
-    public java.util.List<java.lang.Integer>
-        getITicketTypeIDList() {
-      return iTicketTypeID_;
+    public boolean hasLeagueid() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>repeated int32 iTicketTypeID = 2;</code>
+     * <code>optional int64 leagueid = 2;</code>
+     *
+     * <pre>
+     *当前用户所在联盟Id
+     * </pre>
      */
-    public int getITicketTypeIDCount() {
-      return iTicketTypeID_.size();
+    public long getLeagueid() {
+      return leagueid_;
+    }
+
+    public static final int CURRENTTIME_FIELD_NUMBER = 3;
+    private long currentTime_;
+    /**
+     * <code>optional int64 currentTime = 3;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
+     */
+    public boolean hasCurrentTime() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>repeated int32 iTicketTypeID = 2;</code>
+     * <code>optional int64 currentTime = 3;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
      */
-    public int getITicketTypeID(int index) {
-      return iTicketTypeID_.get(index);
+    public long getCurrentTime() {
+      return currentTime_;
+    }
+
+    public static final int VTICKETIDS_FIELD_NUMBER = 4;
+    private com.google.protobuf.LazyStringList vTicketIDs_;
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    public com.google.protobuf.ProtocolStringList
+        getVTicketIDsList() {
+      return vTicketIDs_;
+    }
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    public int getVTicketIDsCount() {
+      return vTicketIDs_.size();
+    }
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    public java.lang.String getVTicketIDs(int index) {
+      return vTicketIDs_.get(index);
+    }
+    /**
+     * <code>repeated string vTicketIDs = 4;</code>
+     *
+     * <pre>
+     *门票Id
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getVTicketIDsBytes(int index) {
+      return vTicketIDs_.getByteString(index);
     }
 
     private void initFields() {
       uuid_ = 0L;
-      iTicketTypeID_ = java.util.Collections.emptyList();
+      leagueid_ = 0L;
+      currentTime_ = 0L;
+      vTicketIDs_ = com.google.protobuf.LazyStringArrayList.EMPTY;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -1579,8 +2163,14 @@ public final class TexasPokerTicketService {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeInt64(1, uuid_);
       }
-      for (int i = 0; i < iTicketTypeID_.size(); i++) {
-        output.writeInt32(2, iTicketTypeID_.get(i));
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, leagueid_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, currentTime_);
+      }
+      for (int i = 0; i < vTicketIDs_.size(); i++) {
+        output.writeBytes(4, vTicketIDs_.getByteString(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -1595,14 +2185,22 @@ public final class TexasPokerTicketService {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(1, uuid_);
       }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, leagueid_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, currentTime_);
+      }
       {
         int dataSize = 0;
-        for (int i = 0; i < iTicketTypeID_.size(); i++) {
+        for (int i = 0; i < vTicketIDs_.size(); i++) {
           dataSize += com.google.protobuf.CodedOutputStream
-            .computeInt32SizeNoTag(iTicketTypeID_.get(i));
+            .computeBytesSizeNoTag(vTicketIDs_.getByteString(i));
         }
         size += dataSize;
-        size += 1 * getITicketTypeIDList().size();
+        size += 1 * getVTicketIDsList().size();
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -1616,53 +2214,53 @@ public final class TexasPokerTicketService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -1671,7 +2269,7 @@ public final class TexasPokerTicketService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -1683,29 +2281,29 @@ public final class TexasPokerTicketService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.AddTicketRequest}
+     * Protobuf type {@code texaspoker.CheckTicketRequest}
      *
      * <pre>
-     *给某个用户添加一张门票
+     *检查门票是否可用
      * </pre>
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.AddTicketRequest)
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketRequestOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.CheckTicketRequest)
+        com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequestOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CheckTicketRequest_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketRequest_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CheckTicketRequest_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest.class, com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest.Builder.class);
+                com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest.class, com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -1727,8 +2325,12 @@ public final class TexasPokerTicketService {
         super.clear();
         uuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000001);
-        iTicketTypeID_ = java.util.Collections.emptyList();
+        leagueid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
+        currentTime_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        vTicketIDs_ = com.google.protobuf.LazyStringArrayList.EMPTY;
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -1738,60 +2340,74 @@ public final class TexasPokerTicketService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CheckTicketRequest_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest build() {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest result = buildPartial();
+      public com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest build() {
+        com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest result = new com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest(this);
+      public com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest result = new com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
           to_bitField0_ |= 0x00000001;
         }
         result.uuid_ = uuid_;
-        if (((bitField0_ & 0x00000002) == 0x00000002)) {
-          iTicketTypeID_ = java.util.Collections.unmodifiableList(iTicketTypeID_);
-          bitField0_ = (bitField0_ & ~0x00000002);
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
         }
-        result.iTicketTypeID_ = iTicketTypeID_;
+        result.leagueid_ = leagueid_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.currentTime_ = currentTime_;
+        if (((bitField0_ & 0x00000008) == 0x00000008)) {
+          vTicketIDs_ = vTicketIDs_.getUnmodifiableView();
+          bitField0_ = (bitField0_ & ~0x00000008);
+        }
+        result.vTicketIDs_ = vTicketIDs_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest.getDefaultInstance()) return this;
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
-        if (!other.iTicketTypeID_.isEmpty()) {
-          if (iTicketTypeID_.isEmpty()) {
-            iTicketTypeID_ = other.iTicketTypeID_;
-            bitField0_ = (bitField0_ & ~0x00000002);
+        if (other.hasLeagueid()) {
+          setLeagueid(other.getLeagueid());
+        }
+        if (other.hasCurrentTime()) {
+          setCurrentTime(other.getCurrentTime());
+        }
+        if (!other.vTicketIDs_.isEmpty()) {
+          if (vTicketIDs_.isEmpty()) {
+            vTicketIDs_ = other.vTicketIDs_;
+            bitField0_ = (bitField0_ & ~0x00000008);
           } else {
-            ensureITicketTypeIDIsMutable();
-            iTicketTypeID_.addAll(other.iTicketTypeID_);
+            ensureVTicketIDsIsMutable();
+            vTicketIDs_.addAll(other.vTicketIDs_);
           }
           onChanged();
         }
@@ -1811,11 +2427,11 @@ public final class TexasPokerTicketService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest parsedMessage = null;
+        com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -1858,85 +2474,244 @@ public final class TexasPokerTicketService {
         return this;
       }
 
-      private java.util.List<java.lang.Integer> iTicketTypeID_ = java.util.Collections.emptyList();
-      private void ensureITicketTypeIDIsMutable() {
-        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
-          iTicketTypeID_ = new java.util.ArrayList<java.lang.Integer>(iTicketTypeID_);
-          bitField0_ |= 0x00000002;
+      private long leagueid_ ;
+      /**
+       * <code>optional int64 leagueid = 2;</code>
+       *
+       * <pre>
+       *当前用户所在联盟Id
+       * </pre>
+       */
+      public boolean hasLeagueid() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int64 leagueid = 2;</code>
+       *
+       * <pre>
+       *当前用户所在联盟Id
+       * </pre>
+       */
+      public long getLeagueid() {
+        return leagueid_;
+      }
+      /**
+       * <code>optional int64 leagueid = 2;</code>
+       *
+       * <pre>
+       *当前用户所在联盟Id
+       * </pre>
+       */
+      public Builder setLeagueid(long value) {
+        bitField0_ |= 0x00000002;
+        leagueid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 leagueid = 2;</code>
+       *
+       * <pre>
+       *当前用户所在联盟Id
+       * </pre>
+       */
+      public Builder clearLeagueid() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        leagueid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long currentTime_ ;
+      /**
+       * <code>optional int64 currentTime = 3;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public boolean hasCurrentTime() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int64 currentTime = 3;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public long getCurrentTime() {
+        return currentTime_;
+      }
+      /**
+       * <code>optional int64 currentTime = 3;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public Builder setCurrentTime(long value) {
+        bitField0_ |= 0x00000004;
+        currentTime_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 currentTime = 3;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public Builder clearCurrentTime() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        currentTime_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.LazyStringList vTicketIDs_ = com.google.protobuf.LazyStringArrayList.EMPTY;
+      private void ensureVTicketIDsIsMutable() {
+        if (!((bitField0_ & 0x00000008) == 0x00000008)) {
+          vTicketIDs_ = new com.google.protobuf.LazyStringArrayList(vTicketIDs_);
+          bitField0_ |= 0x00000008;
          }
       }
       /**
-       * <code>repeated int32 iTicketTypeID = 2;</code>
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
        */
-      public java.util.List<java.lang.Integer>
-          getITicketTypeIDList() {
-        return java.util.Collections.unmodifiableList(iTicketTypeID_);
+      public com.google.protobuf.ProtocolStringList
+          getVTicketIDsList() {
+        return vTicketIDs_.getUnmodifiableView();
       }
       /**
-       * <code>repeated int32 iTicketTypeID = 2;</code>
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
        */
-      public int getITicketTypeIDCount() {
-        return iTicketTypeID_.size();
+      public int getVTicketIDsCount() {
+        return vTicketIDs_.size();
       }
       /**
-       * <code>repeated int32 iTicketTypeID = 2;</code>
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
        */
-      public int getITicketTypeID(int index) {
-        return iTicketTypeID_.get(index);
+      public java.lang.String getVTicketIDs(int index) {
+        return vTicketIDs_.get(index);
       }
       /**
-       * <code>repeated int32 iTicketTypeID = 2;</code>
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
        */
-      public Builder setITicketTypeID(
-          int index, int value) {
-        ensureITicketTypeIDIsMutable();
-        iTicketTypeID_.set(index, value);
+      public com.google.protobuf.ByteString
+          getVTicketIDsBytes(int index) {
+        return vTicketIDs_.getByteString(index);
+      }
+      /**
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
+       */
+      public Builder setVTicketIDs(
+          int index, java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  ensureVTicketIDsIsMutable();
+        vTicketIDs_.set(index, value);
         onChanged();
         return this;
       }
       /**
-       * <code>repeated int32 iTicketTypeID = 2;</code>
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
        */
-      public Builder addITicketTypeID(int value) {
-        ensureITicketTypeIDIsMutable();
-        iTicketTypeID_.add(value);
+      public Builder addVTicketIDs(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  ensureVTicketIDsIsMutable();
+        vTicketIDs_.add(value);
         onChanged();
         return this;
       }
       /**
-       * <code>repeated int32 iTicketTypeID = 2;</code>
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
        */
-      public Builder addAllITicketTypeID(
-          java.lang.Iterable<? extends java.lang.Integer> values) {
-        ensureITicketTypeIDIsMutable();
+      public Builder addAllVTicketIDs(
+          java.lang.Iterable<java.lang.String> values) {
+        ensureVTicketIDsIsMutable();
         com.google.protobuf.AbstractMessageLite.Builder.addAll(
-            values, iTicketTypeID_);
+            values, vTicketIDs_);
         onChanged();
         return this;
       }
       /**
-       * <code>repeated int32 iTicketTypeID = 2;</code>
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
        */
-      public Builder clearITicketTypeID() {
-        iTicketTypeID_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x00000002);
+      public Builder clearVTicketIDs() {
+        vTicketIDs_ = com.google.protobuf.LazyStringArrayList.EMPTY;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string vTicketIDs = 4;</code>
+       *
+       * <pre>
+       *门票Id
+       * </pre>
+       */
+      public Builder addVTicketIDsBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  ensureVTicketIDsIsMutable();
+        vTicketIDs_.add(value);
         onChanged();
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.AddTicketRequest)
+      // @@protoc_insertion_point(builder_scope:texaspoker.CheckTicketRequest)
     }
 
     static {
-      defaultInstance = new AddTicketRequest(true);
+      defaultInstance = new CheckTicketRequest(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.AddTicketRequest)
+    // @@protoc_insertion_point(class_scope:texaspoker.CheckTicketRequest)
   }
 
-  public interface AddTicketResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.AddTicketResponse)
+  public interface CheckTicketResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CheckTicketResponse)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -1949,25 +2724,25 @@ public final class TexasPokerTicketService {
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode();
   }
   /**
-   * Protobuf type {@code texaspoker.AddTicketResponse}
+   * Protobuf type {@code texaspoker.CheckTicketResponse}
    */
-  public static final class AddTicketResponse extends
+  public static final class CheckTicketResponse extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.AddTicketResponse)
-      AddTicketResponseOrBuilder {
-    // Use AddTicketResponse.newBuilder() to construct.
-    private AddTicketResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.CheckTicketResponse)
+      CheckTicketResponseOrBuilder {
+    // Use CheckTicketResponse.newBuilder() to construct.
+    private CheckTicketResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private AddTicketResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private CheckTicketResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final AddTicketResponse defaultInstance;
-    public static AddTicketResponse getDefaultInstance() {
+    private static final CheckTicketResponse defaultInstance;
+    public static CheckTicketResponse getDefaultInstance() {
       return defaultInstance;
     }
 
-    public AddTicketResponse getDefaultInstanceForType() {
+    public CheckTicketResponse getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -1977,7 +2752,7 @@ public final class TexasPokerTicketService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private AddTicketResponse(
+    private CheckTicketResponse(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -2025,28 +2800,28 @@ public final class TexasPokerTicketService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketResponse_descriptor;
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CheckTicketResponse_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketResponse_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CheckTicketResponse_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse.class, com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse.Builder.class);
+              com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse.class, com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<AddTicketResponse> PARSER =
-        new com.google.protobuf.AbstractParser<AddTicketResponse>() {
-      public AddTicketResponse parsePartialFrom(
+    public static com.google.protobuf.Parser<CheckTicketResponse> PARSER =
+        new com.google.protobuf.AbstractParser<CheckTicketResponse>() {
+      public CheckTicketResponse parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new AddTicketResponse(input, extensionRegistry);
+        return new CheckTicketResponse(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<AddTicketResponse> getParserForType() {
+    public com.google.protobuf.Parser<CheckTicketResponse> getParserForType() {
       return PARSER;
     }
 
@@ -2114,53 +2889,53 @@ public final class TexasPokerTicketService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -2169,7 +2944,7 @@ public final class TexasPokerTicketService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -2181,25 +2956,25 @@ public final class TexasPokerTicketService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.AddTicketResponse}
+     * Protobuf type {@code texaspoker.CheckTicketResponse}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.AddTicketResponse)
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketResponseOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.CheckTicketResponse)
+        com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponseOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CheckTicketResponse_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketResponse_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CheckTicketResponse_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse.class, com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse.Builder.class);
+                com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse.class, com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -2230,23 +3005,23 @@ public final class TexasPokerTicketService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CheckTicketResponse_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse build() {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse result = buildPartial();
+      public com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse build() {
+        com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse result = new com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse(this);
+      public com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse result = new com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -2259,16 +3034,16 @@ public final class TexasPokerTicketService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse.getDefaultInstance()) return this;
         if (other.hasEErrorCode()) {
           setEErrorCode(other.getEErrorCode());
         }
@@ -2288,11 +3063,11 @@ public final class TexasPokerTicketService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse parsedMessage = null;
+        com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -2338,68 +3113,71 @@ public final class TexasPokerTicketService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.AddTicketResponse)
+      // @@protoc_insertion_point(builder_scope:texaspoker.CheckTicketResponse)
     }
 
     static {
-      defaultInstance = new AddTicketResponse(true);
+      defaultInstance = new CheckTicketResponse(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.AddTicketResponse)
+    // @@protoc_insertion_point(class_scope:texaspoker.CheckTicketResponse)
   }
 
-  public interface AddTicketByTicketIDRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.AddTicketByTicketIDRequest)
+  public interface RefundTicketByTicketIDRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.RefundTicketByTicketIDRequest)
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int64 uuid = 1;</code>
-     */
-    boolean hasUuid();
-    /**
-     * <code>required int64 uuid = 1;</code>
-     */
-    long getUuid();
-
-    /**
-     * <code>optional string sTicketID = 2;</code>
+     * <code>required string sTicketID = 3;</code>
+     *
+     * <pre>
+     *门票ID
+     * </pre>
      */
     boolean hasSTicketID();
     /**
-     * <code>optional string sTicketID = 2;</code>
+     * <code>required string sTicketID = 3;</code>
+     *
+     * <pre>
+     *门票ID
+     * </pre>
      */
     java.lang.String getSTicketID();
     /**
-     * <code>optional string sTicketID = 2;</code>
+     * <code>required string sTicketID = 3;</code>
+     *
+     * <pre>
+     *门票ID
+     * </pre>
      */
     com.google.protobuf.ByteString
         getSTicketIDBytes();
   }
   /**
-   * Protobuf type {@code texaspoker.AddTicketByTicketIDRequest}
+   * Protobuf type {@code texaspoker.RefundTicketByTicketIDRequest}
    *
    * <pre>
-   *给某个用户添加一张门票
+   *门票退回
    * </pre>
    */
-  public static final class AddTicketByTicketIDRequest extends
+  public static final class RefundTicketByTicketIDRequest extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.AddTicketByTicketIDRequest)
-      AddTicketByTicketIDRequestOrBuilder {
-    // Use AddTicketByTicketIDRequest.newBuilder() to construct.
-    private AddTicketByTicketIDRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.RefundTicketByTicketIDRequest)
+      RefundTicketByTicketIDRequestOrBuilder {
+    // Use RefundTicketByTicketIDRequest.newBuilder() to construct.
+    private RefundTicketByTicketIDRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private AddTicketByTicketIDRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private RefundTicketByTicketIDRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final AddTicketByTicketIDRequest defaultInstance;
-    public static AddTicketByTicketIDRequest getDefaultInstance() {
+    private static final RefundTicketByTicketIDRequest defaultInstance;
+    public static RefundTicketByTicketIDRequest getDefaultInstance() {
       return defaultInstance;
     }
 
-    public AddTicketByTicketIDRequest getDefaultInstanceForType() {
+    public RefundTicketByTicketIDRequest getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -2409,7 +3187,7 @@ public final class TexasPokerTicketService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private AddTicketByTicketIDRequest(
+    private RefundTicketByTicketIDRequest(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -2432,14 +3210,9 @@ public final class TexasPokerTicketService {
               }
               break;
             }
-            case 8: {
-              bitField0_ |= 0x00000001;
-              uuid_ = input.readInt64();
-              break;
-            }
-            case 18: {
+            case 26: {
               com.google.protobuf.ByteString bs = input.readBytes();
-              bitField0_ |= 0x00000002;
+              bitField0_ |= 0x00000001;
               sTicketID_ = bs;
               break;
             }
@@ -2457,57 +3230,50 @@ public final class TexasPokerTicketService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketByTicketIDRequest_descriptor;
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_RefundTicketByTicketIDRequest_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketByTicketIDRequest_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_RefundTicketByTicketIDRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest.class, com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest.Builder.class);
+              com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest.class, com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<AddTicketByTicketIDRequest> PARSER =
-        new com.google.protobuf.AbstractParser<AddTicketByTicketIDRequest>() {
-      public AddTicketByTicketIDRequest parsePartialFrom(
+    public static com.google.protobuf.Parser<RefundTicketByTicketIDRequest> PARSER =
+        new com.google.protobuf.AbstractParser<RefundTicketByTicketIDRequest>() {
+      public RefundTicketByTicketIDRequest parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new AddTicketByTicketIDRequest(input, extensionRegistry);
+        return new RefundTicketByTicketIDRequest(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<AddTicketByTicketIDRequest> getParserForType() {
+    public com.google.protobuf.Parser<RefundTicketByTicketIDRequest> getParserForType() {
       return PARSER;
     }
 
     private int bitField0_;
-    public static final int UUID_FIELD_NUMBER = 1;
-    private long uuid_;
+    public static final int STICKETID_FIELD_NUMBER = 3;
+    private java.lang.Object sTicketID_;
     /**
-     * <code>required int64 uuid = 1;</code>
+     * <code>required string sTicketID = 3;</code>
+     *
+     * <pre>
+     *门票ID
+     * </pre>
      */
-    public boolean hasUuid() {
+    public boolean hasSTicketID() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int64 uuid = 1;</code>
-     */
-    public long getUuid() {
-      return uuid_;
-    }
-
-    public static final int STICKETID_FIELD_NUMBER = 2;
-    private java.lang.Object sTicketID_;
-    /**
-     * <code>optional string sTicketID = 2;</code>
-     */
-    public boolean hasSTicketID() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
-    }
-    /**
-     * <code>optional string sTicketID = 2;</code>
+     * <code>required string sTicketID = 3;</code>
+     *
+     * <pre>
+     *门票ID
+     * </pre>
      */
     public java.lang.String getSTicketID() {
       java.lang.Object ref = sTicketID_;
@@ -2524,7 +3290,11 @@ public final class TexasPokerTicketService {
       }
     }
     /**
-     * <code>optional string sTicketID = 2;</code>
+     * <code>required string sTicketID = 3;</code>
+     *
+     * <pre>
+     *门票ID
+     * </pre>
      */
     public com.google.protobuf.ByteString
         getSTicketIDBytes() {
@@ -2541,7 +3311,6 @@ public final class TexasPokerTicketService {
     }
 
     private void initFields() {
-      uuid_ = 0L;
       sTicketID_ = "";
     }
     private byte memoizedIsInitialized = -1;
@@ -2550,7 +3319,7 @@ public final class TexasPokerTicketService {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasUuid()) {
+      if (!hasSTicketID()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -2562,10 +3331,7 @@ public final class TexasPokerTicketService {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt64(1, uuid_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeBytes(2, getSTicketIDBytes());
+        output.writeBytes(3, getSTicketIDBytes());
       }
       getUnknownFields().writeTo(output);
     }
@@ -2578,11 +3344,7 @@ public final class TexasPokerTicketService {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(1, uuid_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(2, getSTicketIDBytes());
+          .computeBytesSize(3, getSTicketIDBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -2596,53 +3358,53 @@ public final class TexasPokerTicketService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -2651,7 +3413,7 @@ public final class TexasPokerTicketService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -2663,29 +3425,29 @@ public final class TexasPokerTicketService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.AddTicketByTicketIDRequest}
+     * Protobuf type {@code texaspoker.RefundTicketByTicketIDRequest}
      *
      * <pre>
-     *给某个用户添加一张门票
+     *门票退回
      * </pre>
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.AddTicketByTicketIDRequest)
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequestOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.RefundTicketByTicketIDRequest)
+        com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequestOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketByTicketIDRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_RefundTicketByTicketIDRequest_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketByTicketIDRequest_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_RefundTicketByTicketIDRequest_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest.class, com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest.Builder.class);
+                com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest.class, com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -2705,10 +3467,8 @@ public final class TexasPokerTicketService {
 
       public Builder clear() {
         super.clear();
-        uuid_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000001);
         sTicketID_ = "";
-        bitField0_ = (bitField0_ & ~0x00000002);
+        bitField0_ = (bitField0_ & ~0x00000001);
         return this;
       }
 
@@ -2718,31 +3478,27 @@ public final class TexasPokerTicketService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketByTicketIDRequest_descriptor;
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_RefundTicketByTicketIDRequest_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest build() {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest result = buildPartial();
+      public com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest build() {
+        com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest result = new com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest(this);
+      public com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest result = new com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
           to_bitField0_ |= 0x00000001;
-        }
-        result.uuid_ = uuid_;
-        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
-          to_bitField0_ |= 0x00000002;
         }
         result.sTicketID_ = sTicketID_;
         result.bitField0_ = to_bitField0_;
@@ -2751,21 +3507,18 @@ public final class TexasPokerTicketService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest.getDefaultInstance()) return this;
-        if (other.hasUuid()) {
-          setUuid(other.getUuid());
-        }
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest.getDefaultInstance()) return this;
         if (other.hasSTicketID()) {
-          bitField0_ |= 0x00000002;
+          bitField0_ |= 0x00000001;
           sTicketID_ = other.sTicketID_;
           onChanged();
         }
@@ -2774,7 +3527,7 @@ public final class TexasPokerTicketService {
       }
 
       public final boolean isInitialized() {
-        if (!hasUuid()) {
+        if (!hasSTicketID()) {
           
           return false;
         }
@@ -2785,11 +3538,11 @@ public final class TexasPokerTicketService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest parsedMessage = null;
+        com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -2800,47 +3553,23 @@ public final class TexasPokerTicketService {
       }
       private int bitField0_;
 
-      private long uuid_ ;
+      private java.lang.Object sTicketID_ = "";
       /**
-       * <code>required int64 uuid = 1;</code>
+       * <code>required string sTicketID = 3;</code>
+       *
+       * <pre>
+       *门票ID
+       * </pre>
        */
-      public boolean hasUuid() {
+      public boolean hasSTicketID() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int64 uuid = 1;</code>
-       */
-      public long getUuid() {
-        return uuid_;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       */
-      public Builder setUuid(long value) {
-        bitField0_ |= 0x00000001;
-        uuid_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       */
-      public Builder clearUuid() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        uuid_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object sTicketID_ = "";
-      /**
-       * <code>optional string sTicketID = 2;</code>
-       */
-      public boolean hasSTicketID() {
-        return ((bitField0_ & 0x00000002) == 0x00000002);
-      }
-      /**
-       * <code>optional string sTicketID = 2;</code>
+       * <code>required string sTicketID = 3;</code>
+       *
+       * <pre>
+       *门票ID
+       * </pre>
        */
       public java.lang.String getSTicketID() {
         java.lang.Object ref = sTicketID_;
@@ -2857,7 +3586,11 @@ public final class TexasPokerTicketService {
         }
       }
       /**
-       * <code>optional string sTicketID = 2;</code>
+       * <code>required string sTicketID = 3;</code>
+       *
+       * <pre>
+       *门票ID
+       * </pre>
        */
       public com.google.protobuf.ByteString
           getSTicketIDBytes() {
@@ -2873,62 +3606,82 @@ public final class TexasPokerTicketService {
         }
       }
       /**
-       * <code>optional string sTicketID = 2;</code>
+       * <code>required string sTicketID = 3;</code>
+       *
+       * <pre>
+       *门票ID
+       * </pre>
        */
       public Builder setSTicketID(
           java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00000002;
+  bitField0_ |= 0x00000001;
         sTicketID_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional string sTicketID = 2;</code>
+       * <code>required string sTicketID = 3;</code>
+       *
+       * <pre>
+       *门票ID
+       * </pre>
        */
       public Builder clearSTicketID() {
-        bitField0_ = (bitField0_ & ~0x00000002);
+        bitField0_ = (bitField0_ & ~0x00000001);
         sTicketID_ = getDefaultInstance().getSTicketID();
         onChanged();
         return this;
       }
       /**
-       * <code>optional string sTicketID = 2;</code>
+       * <code>required string sTicketID = 3;</code>
+       *
+       * <pre>
+       *门票ID
+       * </pre>
        */
       public Builder setSTicketIDBytes(
           com.google.protobuf.ByteString value) {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00000002;
+  bitField0_ |= 0x00000001;
         sTicketID_ = value;
         onChanged();
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.AddTicketByTicketIDRequest)
+      // @@protoc_insertion_point(builder_scope:texaspoker.RefundTicketByTicketIDRequest)
     }
 
     static {
-      defaultInstance = new AddTicketByTicketIDRequest(true);
+      defaultInstance = new RefundTicketByTicketIDRequest(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.AddTicketByTicketIDRequest)
+    // @@protoc_insertion_point(class_scope:texaspoker.RefundTicketByTicketIDRequest)
   }
 
-  public interface AddTicketByTicketIDResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.AddTicketByTicketIDResponse)
+  public interface RefundTicketByTicketIDResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.RefundTicketByTicketIDResponse)
       com.google.protobuf.MessageOrBuilder {
 
     /**
      * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+     *
+     * <pre>
+     *1,成功   0,失败
+     * </pre>
      */
     boolean hasEErrorCode();
     /**
      * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+     *
+     * <pre>
+     *1,成功   0,失败
+     * </pre>
      */
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode();
 
@@ -2936,7 +3689,7 @@ public final class TexasPokerTicketService {
      * <code>optional int32 iTicketTypeID = 2;</code>
      *
      * <pre>
-     *所使用门票门票类型ID
+     *门票类型ID
      * </pre>
      */
     boolean hasITicketTypeID();
@@ -2944,7 +3697,7 @@ public final class TexasPokerTicketService {
      * <code>optional int32 iTicketTypeID = 2;</code>
      *
      * <pre>
-     *所使用门票门票类型ID
+     *门票类型ID
      * </pre>
      */
     int getITicketTypeID();
@@ -2967,25 +3720,25 @@ public final class TexasPokerTicketService {
     int getIRemainNum();
   }
   /**
-   * Protobuf type {@code texaspoker.AddTicketByTicketIDResponse}
+   * Protobuf type {@code texaspoker.RefundTicketByTicketIDResponse}
    */
-  public static final class AddTicketByTicketIDResponse extends
+  public static final class RefundTicketByTicketIDResponse extends
       com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.AddTicketByTicketIDResponse)
-      AddTicketByTicketIDResponseOrBuilder {
-    // Use AddTicketByTicketIDResponse.newBuilder() to construct.
-    private AddTicketByTicketIDResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      // @@protoc_insertion_point(message_implements:texaspoker.RefundTicketByTicketIDResponse)
+      RefundTicketByTicketIDResponseOrBuilder {
+    // Use RefundTicketByTicketIDResponse.newBuilder() to construct.
+    private RefundTicketByTicketIDResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
       super(builder);
       this.unknownFields = builder.getUnknownFields();
     }
-    private AddTicketByTicketIDResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+    private RefundTicketByTicketIDResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
 
-    private static final AddTicketByTicketIDResponse defaultInstance;
-    public static AddTicketByTicketIDResponse getDefaultInstance() {
+    private static final RefundTicketByTicketIDResponse defaultInstance;
+    public static RefundTicketByTicketIDResponse getDefaultInstance() {
       return defaultInstance;
     }
 
-    public AddTicketByTicketIDResponse getDefaultInstanceForType() {
+    public RefundTicketByTicketIDResponse getDefaultInstanceForType() {
       return defaultInstance;
     }
 
@@ -2995,7 +3748,7 @@ public final class TexasPokerTicketService {
         getUnknownFields() {
       return this.unknownFields;
     }
-    private AddTicketByTicketIDResponse(
+    private RefundTicketByTicketIDResponse(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -3053,28 +3806,28 @@ public final class TexasPokerTicketService {
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketByTicketIDResponse_descriptor;
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_RefundTicketByTicketIDResponse_descriptor;
     }
 
     protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketByTicketIDResponse_fieldAccessorTable
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_RefundTicketByTicketIDResponse_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse.class, com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse.Builder.class);
+              com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse.class, com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse.Builder.class);
     }
 
-    public static com.google.protobuf.Parser<AddTicketByTicketIDResponse> PARSER =
-        new com.google.protobuf.AbstractParser<AddTicketByTicketIDResponse>() {
-      public AddTicketByTicketIDResponse parsePartialFrom(
+    public static com.google.protobuf.Parser<RefundTicketByTicketIDResponse> PARSER =
+        new com.google.protobuf.AbstractParser<RefundTicketByTicketIDResponse>() {
+      public RefundTicketByTicketIDResponse parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new AddTicketByTicketIDResponse(input, extensionRegistry);
+        return new RefundTicketByTicketIDResponse(input, extensionRegistry);
       }
     };
 
     @java.lang.Override
-    public com.google.protobuf.Parser<AddTicketByTicketIDResponse> getParserForType() {
+    public com.google.protobuf.Parser<RefundTicketByTicketIDResponse> getParserForType() {
       return PARSER;
     }
 
@@ -3083,12 +3836,20 @@ public final class TexasPokerTicketService {
     private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrorCode_;
     /**
      * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+     *
+     * <pre>
+     *1,成功   0,失败
+     * </pre>
      */
     public boolean hasEErrorCode() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
      * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+     *
+     * <pre>
+     *1,成功   0,失败
+     * </pre>
      */
     public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode() {
       return eErrorCode_;
@@ -3100,7 +3861,7 @@ public final class TexasPokerTicketService {
      * <code>optional int32 iTicketTypeID = 2;</code>
      *
      * <pre>
-     *所使用门票门票类型ID
+     *门票类型ID
      * </pre>
      */
     public boolean hasITicketTypeID() {
@@ -3110,7 +3871,7 @@ public final class TexasPokerTicketService {
      * <code>optional int32 iTicketTypeID = 2;</code>
      *
      * <pre>
-     *所使用门票门票类型ID
+     *门票类型ID
      * </pre>
      */
     public int getITicketTypeID() {
@@ -3204,53 +3965,53 @@ public final class TexasPokerTicketService {
       return super.writeReplace();
     }
 
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse parseFrom(byte[] data)
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse parseFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse parseDelimitedFrom(java.io.InputStream input)
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse parseDelimitedFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return PARSER.parseDelimitedFrom(input, extensionRegistry);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return PARSER.parseFrom(input);
     }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse parseFrom(
+    public static com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -3259,7 +4020,7 @@ public final class TexasPokerTicketService {
 
     public static Builder newBuilder() { return Builder.create(); }
     public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse prototype) {
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse prototype) {
       return newBuilder().mergeFrom(prototype);
     }
     public Builder toBuilder() { return newBuilder(this); }
@@ -3271,25 +4032,25 @@ public final class TexasPokerTicketService {
       return builder;
     }
     /**
-     * Protobuf type {@code texaspoker.AddTicketByTicketIDResponse}
+     * Protobuf type {@code texaspoker.RefundTicketByTicketIDResponse}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.AddTicketByTicketIDResponse)
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponseOrBuilder {
+        // @@protoc_insertion_point(builder_implements:texaspoker.RefundTicketByTicketIDResponse)
+        com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponseOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketByTicketIDResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_RefundTicketByTicketIDResponse_descriptor;
       }
 
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketByTicketIDResponse_fieldAccessorTable
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_RefundTicketByTicketIDResponse_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse.class, com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse.Builder.class);
+                com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse.class, com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse.Builder.class);
       }
 
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse.newBuilder()
+      // Construct using com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -3324,23 +4085,23 @@ public final class TexasPokerTicketService {
 
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketByTicketIDResponse_descriptor;
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_RefundTicketByTicketIDResponse_descriptor;
       }
 
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse.getDefaultInstance();
+      public com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse.getDefaultInstance();
       }
 
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse build() {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse result = buildPartial();
+      public com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse build() {
+        com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
         return result;
       }
 
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse result = new com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse(this);
+      public com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse result = new com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse(this);
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
@@ -3361,16 +4122,16 @@ public final class TexasPokerTicketService {
       }
 
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse)other);
+        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse.getDefaultInstance()) return this;
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse.getDefaultInstance()) return this;
         if (other.hasEErrorCode()) {
           setEErrorCode(other.getEErrorCode());
         }
@@ -3396,11 +4157,11 @@ public final class TexasPokerTicketService {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse parsedMessage = null;
+        com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse) e.getUnfinishedMessage();
+          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse) e.getUnfinishedMessage();
           throw e;
         } finally {
           if (parsedMessage != null) {
@@ -3414,18 +4175,30 @@ public final class TexasPokerTicketService {
       private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       /**
        * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+       *
+       * <pre>
+       *1,成功   0,失败
+       * </pre>
        */
       public boolean hasEErrorCode() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
        * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+       *
+       * <pre>
+       *1,成功   0,失败
+       * </pre>
        */
       public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode() {
         return eErrorCode_;
       }
       /**
        * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+       *
+       * <pre>
+       *1,成功   0,失败
+       * </pre>
        */
       public Builder setEErrorCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
         if (value == null) {
@@ -3438,6 +4211,10 @@ public final class TexasPokerTicketService {
       }
       /**
        * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+       *
+       * <pre>
+       *1,成功   0,失败
+       * </pre>
        */
       public Builder clearEErrorCode() {
         bitField0_ = (bitField0_ & ~0x00000001);
@@ -3451,7 +4228,7 @@ public final class TexasPokerTicketService {
        * <code>optional int32 iTicketTypeID = 2;</code>
        *
        * <pre>
-       *所使用门票门票类型ID
+       *门票类型ID
        * </pre>
        */
       public boolean hasITicketTypeID() {
@@ -3461,7 +4238,7 @@ public final class TexasPokerTicketService {
        * <code>optional int32 iTicketTypeID = 2;</code>
        *
        * <pre>
-       *所使用门票门票类型ID
+       *门票类型ID
        * </pre>
        */
       public int getITicketTypeID() {
@@ -3471,7 +4248,7 @@ public final class TexasPokerTicketService {
        * <code>optional int32 iTicketTypeID = 2;</code>
        *
        * <pre>
-       *所使用门票门票类型ID
+       *门票类型ID
        * </pre>
        */
       public Builder setITicketTypeID(int value) {
@@ -3484,7 +4261,7 @@ public final class TexasPokerTicketService {
        * <code>optional int32 iTicketTypeID = 2;</code>
        *
        * <pre>
-       *所使用门票门票类型ID
+       *门票类型ID
        * </pre>
        */
       public Builder clearITicketTypeID() {
@@ -3542,15 +4319,1250 @@ public final class TexasPokerTicketService {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:texaspoker.AddTicketByTicketIDResponse)
+      // @@protoc_insertion_point(builder_scope:texaspoker.RefundTicketByTicketIDResponse)
     }
 
     static {
-      defaultInstance = new AddTicketByTicketIDResponse(true);
+      defaultInstance = new RefundTicketByTicketIDResponse(true);
       defaultInstance.initFields();
     }
 
-    // @@protoc_insertion_point(class_scope:texaspoker.AddTicketByTicketIDResponse)
+    // @@protoc_insertion_point(class_scope:texaspoker.RefundTicketByTicketIDResponse)
+  }
+
+  public interface GetAvailableTicketsNumRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetAvailableTicketsNumRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    boolean hasUuid();
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    long getUuid();
+
+    /**
+     * <code>optional int64 leagueid = 2;</code>
+     *
+     * <pre>
+     *当前用户所在联盟Id
+     * </pre>
+     */
+    boolean hasLeagueid();
+    /**
+     * <code>optional int64 leagueid = 2;</code>
+     *
+     * <pre>
+     *当前用户所在联盟Id
+     * </pre>
+     */
+    long getLeagueid();
+
+    /**
+     * <code>optional int64 currentTime = 3;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
+     */
+    boolean hasCurrentTime();
+    /**
+     * <code>optional int64 currentTime = 3;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
+     */
+    long getCurrentTime();
+
+    /**
+     * <code>optional int32 ticketTypeId = 4;</code>
+     */
+    boolean hasTicketTypeId();
+    /**
+     * <code>optional int32 ticketTypeId = 4;</code>
+     */
+    int getTicketTypeId();
+  }
+  /**
+   * Protobuf type {@code texaspoker.GetAvailableTicketsNumRequest}
+   *
+   * <pre>
+   *比赛报名弹框显示可用门票数量
+   * </pre>
+   */
+  public static final class GetAvailableTicketsNumRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.GetAvailableTicketsNumRequest)
+      GetAvailableTicketsNumRequestOrBuilder {
+    // Use GetAvailableTicketsNumRequest.newBuilder() to construct.
+    private GetAvailableTicketsNumRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private GetAvailableTicketsNumRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final GetAvailableTicketsNumRequest defaultInstance;
+    public static GetAvailableTicketsNumRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public GetAvailableTicketsNumRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private GetAvailableTicketsNumRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              uuid_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              leagueid_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              currentTime_ = input.readInt64();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              ticketTypeId_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetAvailableTicketsNumRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetAvailableTicketsNumRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest.class, com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<GetAvailableTicketsNumRequest> PARSER =
+        new com.google.protobuf.AbstractParser<GetAvailableTicketsNumRequest>() {
+      public GetAvailableTicketsNumRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new GetAvailableTicketsNumRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetAvailableTicketsNumRequest> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int UUID_FIELD_NUMBER = 1;
+    private long uuid_;
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public boolean hasUuid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public long getUuid() {
+      return uuid_;
+    }
+
+    public static final int LEAGUEID_FIELD_NUMBER = 2;
+    private long leagueid_;
+    /**
+     * <code>optional int64 leagueid = 2;</code>
+     *
+     * <pre>
+     *当前用户所在联盟Id
+     * </pre>
+     */
+    public boolean hasLeagueid() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int64 leagueid = 2;</code>
+     *
+     * <pre>
+     *当前用户所在联盟Id
+     * </pre>
+     */
+    public long getLeagueid() {
+      return leagueid_;
+    }
+
+    public static final int CURRENTTIME_FIELD_NUMBER = 3;
+    private long currentTime_;
+    /**
+     * <code>optional int64 currentTime = 3;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
+     */
+    public boolean hasCurrentTime() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int64 currentTime = 3;</code>
+     *
+     * <pre>
+     *当前时间戳
+     * </pre>
+     */
+    public long getCurrentTime() {
+      return currentTime_;
+    }
+
+    public static final int TICKETTYPEID_FIELD_NUMBER = 4;
+    private int ticketTypeId_;
+    /**
+     * <code>optional int32 ticketTypeId = 4;</code>
+     */
+    public boolean hasTicketTypeId() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int32 ticketTypeId = 4;</code>
+     */
+    public int getTicketTypeId() {
+      return ticketTypeId_;
+    }
+
+    private void initFields() {
+      uuid_ = 0L;
+      leagueid_ = 0L;
+      currentTime_ = 0L;
+      ticketTypeId_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasUuid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, leagueid_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, currentTime_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt32(4, ticketTypeId_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, leagueid_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, currentTime_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, ticketTypeId_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.GetAvailableTicketsNumRequest}
+     *
+     * <pre>
+     *比赛报名弹框显示可用门票数量
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetAvailableTicketsNumRequest)
+        com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetAvailableTicketsNumRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetAvailableTicketsNumRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest.class, com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        uuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        leagueid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        currentTime_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        ticketTypeId_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetAvailableTicketsNumRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest build() {
+        com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest result = new com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.uuid_ = uuid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.leagueid_ = leagueid_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.currentTime_ = currentTime_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.ticketTypeId_ = ticketTypeId_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest.getDefaultInstance()) return this;
+        if (other.hasUuid()) {
+          setUuid(other.getUuid());
+        }
+        if (other.hasLeagueid()) {
+          setLeagueid(other.getLeagueid());
+        }
+        if (other.hasCurrentTime()) {
+          setCurrentTime(other.getCurrentTime());
+        }
+        if (other.hasTicketTypeId()) {
+          setTicketTypeId(other.getTicketTypeId());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasUuid()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long uuid_ ;
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public boolean hasUuid() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public long getUuid() {
+        return uuid_;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder setUuid(long value) {
+        bitField0_ |= 0x00000001;
+        uuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder clearUuid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        uuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long leagueid_ ;
+      /**
+       * <code>optional int64 leagueid = 2;</code>
+       *
+       * <pre>
+       *当前用户所在联盟Id
+       * </pre>
+       */
+      public boolean hasLeagueid() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int64 leagueid = 2;</code>
+       *
+       * <pre>
+       *当前用户所在联盟Id
+       * </pre>
+       */
+      public long getLeagueid() {
+        return leagueid_;
+      }
+      /**
+       * <code>optional int64 leagueid = 2;</code>
+       *
+       * <pre>
+       *当前用户所在联盟Id
+       * </pre>
+       */
+      public Builder setLeagueid(long value) {
+        bitField0_ |= 0x00000002;
+        leagueid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 leagueid = 2;</code>
+       *
+       * <pre>
+       *当前用户所在联盟Id
+       * </pre>
+       */
+      public Builder clearLeagueid() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        leagueid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long currentTime_ ;
+      /**
+       * <code>optional int64 currentTime = 3;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public boolean hasCurrentTime() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int64 currentTime = 3;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public long getCurrentTime() {
+        return currentTime_;
+      }
+      /**
+       * <code>optional int64 currentTime = 3;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public Builder setCurrentTime(long value) {
+        bitField0_ |= 0x00000004;
+        currentTime_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 currentTime = 3;</code>
+       *
+       * <pre>
+       *当前时间戳
+       * </pre>
+       */
+      public Builder clearCurrentTime() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        currentTime_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int ticketTypeId_ ;
+      /**
+       * <code>optional int32 ticketTypeId = 4;</code>
+       */
+      public boolean hasTicketTypeId() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int32 ticketTypeId = 4;</code>
+       */
+      public int getTicketTypeId() {
+        return ticketTypeId_;
+      }
+      /**
+       * <code>optional int32 ticketTypeId = 4;</code>
+       */
+      public Builder setTicketTypeId(int value) {
+        bitField0_ |= 0x00000008;
+        ticketTypeId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 ticketTypeId = 4;</code>
+       */
+      public Builder clearTicketTypeId() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        ticketTypeId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetAvailableTicketsNumRequest)
+    }
+
+    static {
+      defaultInstance = new GetAvailableTicketsNumRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.GetAvailableTicketsNumRequest)
+  }
+
+  public interface GetAvailableTicketsNumResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetAvailableTicketsNumResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+     */
+    boolean hasEErrorCode();
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+     */
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode();
+
+    /**
+     * <code>optional int32 num = 2;</code>
+     *
+     * <pre>
+     *可用门票数量
+     * </pre>
+     */
+    boolean hasNum();
+    /**
+     * <code>optional int32 num = 2;</code>
+     *
+     * <pre>
+     *可用门票数量
+     * </pre>
+     */
+    int getNum();
+  }
+  /**
+   * Protobuf type {@code texaspoker.GetAvailableTicketsNumResponse}
+   */
+  public static final class GetAvailableTicketsNumResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.GetAvailableTicketsNumResponse)
+      GetAvailableTicketsNumResponseOrBuilder {
+    // Use GetAvailableTicketsNumResponse.newBuilder() to construct.
+    private GetAvailableTicketsNumResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private GetAvailableTicketsNumResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final GetAvailableTicketsNumResponse defaultInstance;
+    public static GetAvailableTicketsNumResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public GetAvailableTicketsNumResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private GetAvailableTicketsNumResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrorCode_ = value;
+              }
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              num_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetAvailableTicketsNumResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetAvailableTicketsNumResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse.class, com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<GetAvailableTicketsNumResponse> PARSER =
+        new com.google.protobuf.AbstractParser<GetAvailableTicketsNumResponse>() {
+      public GetAvailableTicketsNumResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new GetAvailableTicketsNumResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetAvailableTicketsNumResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int EERRORCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrorCode_;
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+     */
+    public boolean hasEErrorCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode() {
+      return eErrorCode_;
+    }
+
+    public static final int NUM_FIELD_NUMBER = 2;
+    private int num_;
+    /**
+     * <code>optional int32 num = 2;</code>
+     *
+     * <pre>
+     *可用门票数量
+     * </pre>
+     */
+    public boolean hasNum() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int32 num = 2;</code>
+     *
+     * <pre>
+     *可用门票数量
+     * </pre>
+     */
+    public int getNum() {
+      return num_;
+    }
+
+    private void initFields() {
+      eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      num_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasEErrorCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeEnum(1, eErrorCode_.getNumber());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, num_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, eErrorCode_.getNumber());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, num_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.GetAvailableTicketsNumResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetAvailableTicketsNumResponse)
+        com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetAvailableTicketsNumResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetAvailableTicketsNumResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse.class, com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        num_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetAvailableTicketsNumResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse build() {
+        com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse result = new com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.eErrorCode_ = eErrorCode_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.num_ = num_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse.getDefaultInstance()) return this;
+        if (other.hasEErrorCode()) {
+          setEErrorCode(other.getEErrorCode());
+        }
+        if (other.hasNum()) {
+          setNum(other.getNum());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasEErrorCode()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+       */
+      public boolean hasEErrorCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode() {
+        return eErrorCode_;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+       */
+      public Builder setEErrorCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        eErrorCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+       */
+      public Builder clearEErrorCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        onChanged();
+        return this;
+      }
+
+      private int num_ ;
+      /**
+       * <code>optional int32 num = 2;</code>
+       *
+       * <pre>
+       *可用门票数量
+       * </pre>
+       */
+      public boolean hasNum() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int32 num = 2;</code>
+       *
+       * <pre>
+       *可用门票数量
+       * </pre>
+       */
+      public int getNum() {
+        return num_;
+      }
+      /**
+       * <code>optional int32 num = 2;</code>
+       *
+       * <pre>
+       *可用门票数量
+       * </pre>
+       */
+      public Builder setNum(int value) {
+        bitField0_ |= 0x00000002;
+        num_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 num = 2;</code>
+       *
+       * <pre>
+       *可用门票数量
+       * </pre>
+       */
+      public Builder clearNum() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        num_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetAvailableTicketsNumResponse)
+    }
+
+    static {
+      defaultInstance = new GetAvailableTicketsNumResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.GetAvailableTicketsNumResponse)
   }
 
   public interface GiveTicketRequestOrBuilder extends
@@ -3592,29 +5604,30 @@ public final class TexasPokerTicketService {
     long getLToUuid();
 
     /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfo = 3;</code>
+     * <code>optional string createmark = 3;</code>
      *
      * <pre>
      *赠送门票的类别
      * </pre>
      */
-    boolean hasStTicketInfo();
+    boolean hasCreatemark();
     /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfo = 3;</code>
+     * <code>optional string createmark = 3;</code>
      *
      * <pre>
      *赠送门票的类别
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerCommon.TicketInfo getStTicketInfo();
+    java.lang.String getCreatemark();
     /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfo = 3;</code>
+     * <code>optional string createmark = 3;</code>
      *
      * <pre>
      *赠送门票的类别
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder getStTicketInfoOrBuilder();
+    com.google.protobuf.ByteString
+        getCreatemarkBytes();
 
     /**
      * <code>optional int32 iNum = 4;</code>
@@ -3700,16 +5713,9 @@ public final class TexasPokerTicketService {
               break;
             }
             case 26: {
-              com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder subBuilder = null;
-              if (((bitField0_ & 0x00000004) == 0x00000004)) {
-                subBuilder = stTicketInfo_.toBuilder();
-              }
-              stTicketInfo_ = input.readMessage(com.texaspoker.moment.TexasPokerCommon.TicketInfo.PARSER, extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(stTicketInfo_);
-                stTicketInfo_ = subBuilder.buildPartial();
-              }
+              com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000004;
+              createmark_ = bs;
               break;
             }
             case 32: {
@@ -3803,37 +5809,58 @@ public final class TexasPokerTicketService {
       return lToUuid_;
     }
 
-    public static final int STTICKETINFO_FIELD_NUMBER = 3;
-    private com.texaspoker.moment.TexasPokerCommon.TicketInfo stTicketInfo_;
+    public static final int CREATEMARK_FIELD_NUMBER = 3;
+    private java.lang.Object createmark_;
     /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfo = 3;</code>
+     * <code>optional string createmark = 3;</code>
      *
      * <pre>
      *赠送门票的类别
      * </pre>
      */
-    public boolean hasStTicketInfo() {
+    public boolean hasCreatemark() {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfo = 3;</code>
+     * <code>optional string createmark = 3;</code>
      *
      * <pre>
      *赠送门票的类别
      * </pre>
      */
-    public com.texaspoker.moment.TexasPokerCommon.TicketInfo getStTicketInfo() {
-      return stTicketInfo_;
+    public java.lang.String getCreatemark() {
+      java.lang.Object ref = createmark_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          createmark_ = s;
+        }
+        return s;
+      }
     }
     /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfo = 3;</code>
+     * <code>optional string createmark = 3;</code>
      *
      * <pre>
      *赠送门票的类别
      * </pre>
      */
-    public com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder getStTicketInfoOrBuilder() {
-      return stTicketInfo_;
+    public com.google.protobuf.ByteString
+        getCreatemarkBytes() {
+      java.lang.Object ref = createmark_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        createmark_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
     }
 
     public static final int INUM_FIELD_NUMBER = 4;
@@ -3862,7 +5889,7 @@ public final class TexasPokerTicketService {
     private void initFields() {
       lFromUuid_ = 0L;
       lToUuid_ = 0L;
-      stTicketInfo_ = com.texaspoker.moment.TexasPokerCommon.TicketInfo.getDefaultInstance();
+      createmark_ = "";
       iNum_ = 0;
     }
     private byte memoizedIsInitialized = -1;
@@ -3879,12 +5906,6 @@ public final class TexasPokerTicketService {
         memoizedIsInitialized = 0;
         return false;
       }
-      if (hasStTicketInfo()) {
-        if (!getStTicketInfo().isInitialized()) {
-          memoizedIsInitialized = 0;
-          return false;
-        }
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -3899,7 +5920,7 @@ public final class TexasPokerTicketService {
         output.writeInt64(2, lToUuid_);
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeMessage(3, stTicketInfo_);
+        output.writeBytes(3, getCreatemarkBytes());
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         output.writeInt32(4, iNum_);
@@ -3923,7 +5944,7 @@ public final class TexasPokerTicketService {
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(3, stTicketInfo_);
+          .computeBytesSize(3, getCreatemarkBytes());
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
@@ -4042,7 +6063,6 @@ public final class TexasPokerTicketService {
       }
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-          getStTicketInfoFieldBuilder();
         }
       }
       private static Builder create() {
@@ -4055,11 +6075,7 @@ public final class TexasPokerTicketService {
         bitField0_ = (bitField0_ & ~0x00000001);
         lToUuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
-        if (stTicketInfoBuilder_ == null) {
-          stTicketInfo_ = com.texaspoker.moment.TexasPokerCommon.TicketInfo.getDefaultInstance();
-        } else {
-          stTicketInfoBuilder_.clear();
-        }
+        createmark_ = "";
         bitField0_ = (bitField0_ & ~0x00000004);
         iNum_ = 0;
         bitField0_ = (bitField0_ & ~0x00000008);
@@ -4102,11 +6118,7 @@ public final class TexasPokerTicketService {
         if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
           to_bitField0_ |= 0x00000004;
         }
-        if (stTicketInfoBuilder_ == null) {
-          result.stTicketInfo_ = stTicketInfo_;
-        } else {
-          result.stTicketInfo_ = stTicketInfoBuilder_.build();
-        }
+        result.createmark_ = createmark_;
         if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
           to_bitField0_ |= 0x00000008;
         }
@@ -4133,8 +6145,10 @@ public final class TexasPokerTicketService {
         if (other.hasLToUuid()) {
           setLToUuid(other.getLToUuid());
         }
-        if (other.hasStTicketInfo()) {
-          mergeStTicketInfo(other.getStTicketInfo());
+        if (other.hasCreatemark()) {
+          bitField0_ |= 0x00000004;
+          createmark_ = other.createmark_;
+          onChanged();
         }
         if (other.hasINum()) {
           setINum(other.getINum());
@@ -4151,12 +6165,6 @@ public final class TexasPokerTicketService {
         if (!hasLToUuid()) {
           
           return false;
-        }
-        if (hasStTicketInfo()) {
-          if (!getStTicketInfo().isInitialized()) {
-            
-            return false;
-          }
         }
         return true;
       }
@@ -4276,156 +6284,104 @@ public final class TexasPokerTicketService {
         return this;
       }
 
-      private com.texaspoker.moment.TexasPokerCommon.TicketInfo stTicketInfo_ = com.texaspoker.moment.TexasPokerCommon.TicketInfo.getDefaultInstance();
-      private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerCommon.TicketInfo, com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder, com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder> stTicketInfoBuilder_;
+      private java.lang.Object createmark_ = "";
       /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 3;</code>
+       * <code>optional string createmark = 3;</code>
        *
        * <pre>
        *赠送门票的类别
        * </pre>
        */
-      public boolean hasStTicketInfo() {
+      public boolean hasCreatemark() {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 3;</code>
+       * <code>optional string createmark = 3;</code>
        *
        * <pre>
        *赠送门票的类别
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerCommon.TicketInfo getStTicketInfo() {
-        if (stTicketInfoBuilder_ == null) {
-          return stTicketInfo_;
-        } else {
-          return stTicketInfoBuilder_.getMessage();
-        }
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 3;</code>
-       *
-       * <pre>
-       *赠送门票的类别
-       * </pre>
-       */
-      public Builder setStTicketInfo(com.texaspoker.moment.TexasPokerCommon.TicketInfo value) {
-        if (stTicketInfoBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
+      public java.lang.String getCreatemark() {
+        java.lang.Object ref = createmark_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            createmark_ = s;
           }
-          stTicketInfo_ = value;
-          onChanged();
+          return s;
         } else {
-          stTicketInfoBuilder_.setMessage(value);
+          return (java.lang.String) ref;
         }
-        bitField0_ |= 0x00000004;
-        return this;
       }
       /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 3;</code>
+       * <code>optional string createmark = 3;</code>
        *
        * <pre>
        *赠送门票的类别
        * </pre>
        */
-      public Builder setStTicketInfo(
-          com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder builderForValue) {
-        if (stTicketInfoBuilder_ == null) {
-          stTicketInfo_ = builderForValue.build();
-          onChanged();
+      public com.google.protobuf.ByteString
+          getCreatemarkBytes() {
+        java.lang.Object ref = createmark_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          createmark_ = b;
+          return b;
         } else {
-          stTicketInfoBuilder_.setMessage(builderForValue.build());
+          return (com.google.protobuf.ByteString) ref;
         }
-        bitField0_ |= 0x00000004;
-        return this;
       }
       /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 3;</code>
+       * <code>optional string createmark = 3;</code>
        *
        * <pre>
        *赠送门票的类别
        * </pre>
        */
-      public Builder mergeStTicketInfo(com.texaspoker.moment.TexasPokerCommon.TicketInfo value) {
-        if (stTicketInfoBuilder_ == null) {
-          if (((bitField0_ & 0x00000004) == 0x00000004) &&
-              stTicketInfo_ != com.texaspoker.moment.TexasPokerCommon.TicketInfo.getDefaultInstance()) {
-            stTicketInfo_ =
-              com.texaspoker.moment.TexasPokerCommon.TicketInfo.newBuilder(stTicketInfo_).mergeFrom(value).buildPartial();
-          } else {
-            stTicketInfo_ = value;
-          }
-          onChanged();
-        } else {
-          stTicketInfoBuilder_.mergeFrom(value);
-        }
-        bitField0_ |= 0x00000004;
-        return this;
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 3;</code>
-       *
-       * <pre>
-       *赠送门票的类别
-       * </pre>
-       */
-      public Builder clearStTicketInfo() {
-        if (stTicketInfoBuilder_ == null) {
-          stTicketInfo_ = com.texaspoker.moment.TexasPokerCommon.TicketInfo.getDefaultInstance();
-          onChanged();
-        } else {
-          stTicketInfoBuilder_.clear();
-        }
-        bitField0_ = (bitField0_ & ~0x00000004);
-        return this;
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 3;</code>
-       *
-       * <pre>
-       *赠送门票的类别
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder getStTicketInfoBuilder() {
-        bitField0_ |= 0x00000004;
+      public Builder setCreatemark(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        createmark_ = value;
         onChanged();
-        return getStTicketInfoFieldBuilder().getBuilder();
+        return this;
       }
       /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 3;</code>
+       * <code>optional string createmark = 3;</code>
        *
        * <pre>
        *赠送门票的类别
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder getStTicketInfoOrBuilder() {
-        if (stTicketInfoBuilder_ != null) {
-          return stTicketInfoBuilder_.getMessageOrBuilder();
-        } else {
-          return stTicketInfo_;
-        }
+      public Builder clearCreatemark() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        createmark_ = getDefaultInstance().getCreatemark();
+        onChanged();
+        return this;
       }
       /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 3;</code>
+       * <code>optional string createmark = 3;</code>
        *
        * <pre>
        *赠送门票的类别
        * </pre>
        */
-      private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerCommon.TicketInfo, com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder, com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder> 
-          getStTicketInfoFieldBuilder() {
-        if (stTicketInfoBuilder_ == null) {
-          stTicketInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
-              com.texaspoker.moment.TexasPokerCommon.TicketInfo, com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder, com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder>(
-                  getStTicketInfo(),
-                  getParentForChildren(),
-                  isClean());
-          stTicketInfo_ = null;
-        }
-        return stTicketInfoBuilder_;
+      public Builder setCreatemarkBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        createmark_ = value;
+        onChanged();
+        return this;
       }
 
       private int iNum_ ;
@@ -4901,6 +6857,2069 @@ public final class TexasPokerTicketService {
     // @@protoc_insertion_point(class_scope:texaspoker.GiveTicketResponse)
   }
 
+  public interface CreateTicketRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CreateTicketRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 leagueid = 1;</code>
+     */
+    boolean hasLeagueid();
+    /**
+     * <code>required int64 leagueid = 1;</code>
+     */
+    long getLeagueid();
+
+    /**
+     * <code>required int64 uuid = 2;</code>
+     */
+    boolean hasUuid();
+    /**
+     * <code>required int64 uuid = 2;</code>
+     */
+    long getUuid();
+
+    /**
+     * <code>optional string logoUrl = 3;</code>
+     *
+     * <pre>
+     *图片LogoUrl
+     * </pre>
+     */
+    boolean hasLogoUrl();
+    /**
+     * <code>optional string logoUrl = 3;</code>
+     *
+     * <pre>
+     *图片LogoUrl
+     * </pre>
+     */
+    java.lang.String getLogoUrl();
+    /**
+     * <code>optional string logoUrl = 3;</code>
+     *
+     * <pre>
+     *图片LogoUrl
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getLogoUrlBytes();
+
+    /**
+     * <code>optional int32 typeId = 4;</code>
+     *
+     * <pre>
+     *门票类型Id
+     * </pre>
+     */
+    boolean hasTypeId();
+    /**
+     * <code>optional int32 typeId = 4;</code>
+     *
+     * <pre>
+     *门票类型Id
+     * </pre>
+     */
+    int getTypeId();
+
+    /**
+     * <code>optional string ticketTypeName = 5;</code>
+     *
+     * <pre>
+     *门票类型名称
+     * </pre>
+     */
+    boolean hasTicketTypeName();
+    /**
+     * <code>optional string ticketTypeName = 5;</code>
+     *
+     * <pre>
+     *门票类型名称
+     * </pre>
+     */
+    java.lang.String getTicketTypeName();
+    /**
+     * <code>optional string ticketTypeName = 5;</code>
+     *
+     * <pre>
+     *门票类型名称
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getTicketTypeNameBytes();
+
+    /**
+     * <code>optional string ticketName = 6;</code>
+     *
+     * <pre>
+     *门票名称
+     * </pre>
+     */
+    boolean hasTicketName();
+    /**
+     * <code>optional string ticketName = 6;</code>
+     *
+     * <pre>
+     *门票名称
+     * </pre>
+     */
+    java.lang.String getTicketName();
+    /**
+     * <code>optional string ticketName = 6;</code>
+     *
+     * <pre>
+     *门票名称
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getTicketNameBytes();
+
+    /**
+     * <code>optional string ticketDesc = 7;</code>
+     *
+     * <pre>
+     *门票描述
+     * </pre>
+     */
+    boolean hasTicketDesc();
+    /**
+     * <code>optional string ticketDesc = 7;</code>
+     *
+     * <pre>
+     *门票描述
+     * </pre>
+     */
+    java.lang.String getTicketDesc();
+    /**
+     * <code>optional string ticketDesc = 7;</code>
+     *
+     * <pre>
+     *门票描述
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getTicketDescBytes();
+
+    /**
+     * <code>optional int32 num = 8;</code>
+     *
+     * <pre>
+     *门票数量
+     * </pre>
+     */
+    boolean hasNum();
+    /**
+     * <code>optional int32 num = 8;</code>
+     *
+     * <pre>
+     *门票数量
+     * </pre>
+     */
+    int getNum();
+
+    /**
+     * <code>optional int32 validDays = 9;</code>
+     *
+     * <pre>
+     *有效期
+     * </pre>
+     */
+    boolean hasValidDays();
+    /**
+     * <code>optional int32 validDays = 9;</code>
+     *
+     * <pre>
+     *有效期
+     * </pre>
+     */
+    int getValidDays();
+  }
+  /**
+   * Protobuf type {@code texaspoker.CreateTicketRequest}
+   *
+   * <pre>
+   *cms创建门票
+   * </pre>
+   */
+  public static final class CreateTicketRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.CreateTicketRequest)
+      CreateTicketRequestOrBuilder {
+    // Use CreateTicketRequest.newBuilder() to construct.
+    private CreateTicketRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CreateTicketRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CreateTicketRequest defaultInstance;
+    public static CreateTicketRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CreateTicketRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CreateTicketRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              leagueid_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              uuid_ = input.readInt64();
+              break;
+            }
+            case 26: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000004;
+              logoUrl_ = bs;
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              typeId_ = input.readInt32();
+              break;
+            }
+            case 42: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000010;
+              ticketTypeName_ = bs;
+              break;
+            }
+            case 50: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000020;
+              ticketName_ = bs;
+              break;
+            }
+            case 58: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000040;
+              ticketDesc_ = bs;
+              break;
+            }
+            case 64: {
+              bitField0_ |= 0x00000080;
+              num_ = input.readInt32();
+              break;
+            }
+            case 72: {
+              bitField0_ |= 0x00000100;
+              validDays_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CreateTicketRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CreateTicketRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest.class, com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<CreateTicketRequest> PARSER =
+        new com.google.protobuf.AbstractParser<CreateTicketRequest>() {
+      public CreateTicketRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new CreateTicketRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CreateTicketRequest> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int LEAGUEID_FIELD_NUMBER = 1;
+    private long leagueid_;
+    /**
+     * <code>required int64 leagueid = 1;</code>
+     */
+    public boolean hasLeagueid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 leagueid = 1;</code>
+     */
+    public long getLeagueid() {
+      return leagueid_;
+    }
+
+    public static final int UUID_FIELD_NUMBER = 2;
+    private long uuid_;
+    /**
+     * <code>required int64 uuid = 2;</code>
+     */
+    public boolean hasUuid() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int64 uuid = 2;</code>
+     */
+    public long getUuid() {
+      return uuid_;
+    }
+
+    public static final int LOGOURL_FIELD_NUMBER = 3;
+    private java.lang.Object logoUrl_;
+    /**
+     * <code>optional string logoUrl = 3;</code>
+     *
+     * <pre>
+     *图片LogoUrl
+     * </pre>
+     */
+    public boolean hasLogoUrl() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional string logoUrl = 3;</code>
+     *
+     * <pre>
+     *图片LogoUrl
+     * </pre>
+     */
+    public java.lang.String getLogoUrl() {
+      java.lang.Object ref = logoUrl_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          logoUrl_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string logoUrl = 3;</code>
+     *
+     * <pre>
+     *图片LogoUrl
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getLogoUrlBytes() {
+      java.lang.Object ref = logoUrl_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        logoUrl_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int TYPEID_FIELD_NUMBER = 4;
+    private int typeId_;
+    /**
+     * <code>optional int32 typeId = 4;</code>
+     *
+     * <pre>
+     *门票类型Id
+     * </pre>
+     */
+    public boolean hasTypeId() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int32 typeId = 4;</code>
+     *
+     * <pre>
+     *门票类型Id
+     * </pre>
+     */
+    public int getTypeId() {
+      return typeId_;
+    }
+
+    public static final int TICKETTYPENAME_FIELD_NUMBER = 5;
+    private java.lang.Object ticketTypeName_;
+    /**
+     * <code>optional string ticketTypeName = 5;</code>
+     *
+     * <pre>
+     *门票类型名称
+     * </pre>
+     */
+    public boolean hasTicketTypeName() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional string ticketTypeName = 5;</code>
+     *
+     * <pre>
+     *门票类型名称
+     * </pre>
+     */
+    public java.lang.String getTicketTypeName() {
+      java.lang.Object ref = ticketTypeName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          ticketTypeName_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string ticketTypeName = 5;</code>
+     *
+     * <pre>
+     *门票类型名称
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getTicketTypeNameBytes() {
+      java.lang.Object ref = ticketTypeName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        ticketTypeName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int TICKETNAME_FIELD_NUMBER = 6;
+    private java.lang.Object ticketName_;
+    /**
+     * <code>optional string ticketName = 6;</code>
+     *
+     * <pre>
+     *门票名称
+     * </pre>
+     */
+    public boolean hasTicketName() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional string ticketName = 6;</code>
+     *
+     * <pre>
+     *门票名称
+     * </pre>
+     */
+    public java.lang.String getTicketName() {
+      java.lang.Object ref = ticketName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          ticketName_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string ticketName = 6;</code>
+     *
+     * <pre>
+     *门票名称
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getTicketNameBytes() {
+      java.lang.Object ref = ticketName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        ticketName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int TICKETDESC_FIELD_NUMBER = 7;
+    private java.lang.Object ticketDesc_;
+    /**
+     * <code>optional string ticketDesc = 7;</code>
+     *
+     * <pre>
+     *门票描述
+     * </pre>
+     */
+    public boolean hasTicketDesc() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional string ticketDesc = 7;</code>
+     *
+     * <pre>
+     *门票描述
+     * </pre>
+     */
+    public java.lang.String getTicketDesc() {
+      java.lang.Object ref = ticketDesc_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          ticketDesc_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string ticketDesc = 7;</code>
+     *
+     * <pre>
+     *门票描述
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getTicketDescBytes() {
+      java.lang.Object ref = ticketDesc_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        ticketDesc_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int NUM_FIELD_NUMBER = 8;
+    private int num_;
+    /**
+     * <code>optional int32 num = 8;</code>
+     *
+     * <pre>
+     *门票数量
+     * </pre>
+     */
+    public boolean hasNum() {
+      return ((bitField0_ & 0x00000080) == 0x00000080);
+    }
+    /**
+     * <code>optional int32 num = 8;</code>
+     *
+     * <pre>
+     *门票数量
+     * </pre>
+     */
+    public int getNum() {
+      return num_;
+    }
+
+    public static final int VALIDDAYS_FIELD_NUMBER = 9;
+    private int validDays_;
+    /**
+     * <code>optional int32 validDays = 9;</code>
+     *
+     * <pre>
+     *有效期
+     * </pre>
+     */
+    public boolean hasValidDays() {
+      return ((bitField0_ & 0x00000100) == 0x00000100);
+    }
+    /**
+     * <code>optional int32 validDays = 9;</code>
+     *
+     * <pre>
+     *有效期
+     * </pre>
+     */
+    public int getValidDays() {
+      return validDays_;
+    }
+
+    private void initFields() {
+      leagueid_ = 0L;
+      uuid_ = 0L;
+      logoUrl_ = "";
+      typeId_ = 0;
+      ticketTypeName_ = "";
+      ticketName_ = "";
+      ticketDesc_ = "";
+      num_ = 0;
+      validDays_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasLeagueid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasUuid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, leagueid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, uuid_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(3, getLogoUrlBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt32(4, typeId_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeBytes(5, getTicketTypeNameBytes());
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeBytes(6, getTicketNameBytes());
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeBytes(7, getTicketDescBytes());
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        output.writeInt32(8, num_);
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        output.writeInt32(9, validDays_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, leagueid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, uuid_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, getLogoUrlBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, typeId_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(5, getTicketTypeNameBytes());
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(6, getTicketNameBytes());
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(7, getTicketDescBytes());
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(8, num_);
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(9, validDays_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.CreateTicketRequest}
+     *
+     * <pre>
+     *cms创建门票
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.CreateTicketRequest)
+        com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CreateTicketRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CreateTicketRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest.class, com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        leagueid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        uuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        logoUrl_ = "";
+        bitField0_ = (bitField0_ & ~0x00000004);
+        typeId_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        ticketTypeName_ = "";
+        bitField0_ = (bitField0_ & ~0x00000010);
+        ticketName_ = "";
+        bitField0_ = (bitField0_ & ~0x00000020);
+        ticketDesc_ = "";
+        bitField0_ = (bitField0_ & ~0x00000040);
+        num_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000080);
+        validDays_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000100);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CreateTicketRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest build() {
+        com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest result = new com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.leagueid_ = leagueid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.uuid_ = uuid_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.logoUrl_ = logoUrl_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.typeId_ = typeId_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.ticketTypeName_ = ticketTypeName_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.ticketName_ = ticketName_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.ticketDesc_ = ticketDesc_;
+        if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+          to_bitField0_ |= 0x00000080;
+        }
+        result.num_ = num_;
+        if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
+          to_bitField0_ |= 0x00000100;
+        }
+        result.validDays_ = validDays_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest.getDefaultInstance()) return this;
+        if (other.hasLeagueid()) {
+          setLeagueid(other.getLeagueid());
+        }
+        if (other.hasUuid()) {
+          setUuid(other.getUuid());
+        }
+        if (other.hasLogoUrl()) {
+          bitField0_ |= 0x00000004;
+          logoUrl_ = other.logoUrl_;
+          onChanged();
+        }
+        if (other.hasTypeId()) {
+          setTypeId(other.getTypeId());
+        }
+        if (other.hasTicketTypeName()) {
+          bitField0_ |= 0x00000010;
+          ticketTypeName_ = other.ticketTypeName_;
+          onChanged();
+        }
+        if (other.hasTicketName()) {
+          bitField0_ |= 0x00000020;
+          ticketName_ = other.ticketName_;
+          onChanged();
+        }
+        if (other.hasTicketDesc()) {
+          bitField0_ |= 0x00000040;
+          ticketDesc_ = other.ticketDesc_;
+          onChanged();
+        }
+        if (other.hasNum()) {
+          setNum(other.getNum());
+        }
+        if (other.hasValidDays()) {
+          setValidDays(other.getValidDays());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasLeagueid()) {
+          
+          return false;
+        }
+        if (!hasUuid()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long leagueid_ ;
+      /**
+       * <code>required int64 leagueid = 1;</code>
+       */
+      public boolean hasLeagueid() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 leagueid = 1;</code>
+       */
+      public long getLeagueid() {
+        return leagueid_;
+      }
+      /**
+       * <code>required int64 leagueid = 1;</code>
+       */
+      public Builder setLeagueid(long value) {
+        bitField0_ |= 0x00000001;
+        leagueid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 leagueid = 1;</code>
+       */
+      public Builder clearLeagueid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        leagueid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long uuid_ ;
+      /**
+       * <code>required int64 uuid = 2;</code>
+       */
+      public boolean hasUuid() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int64 uuid = 2;</code>
+       */
+      public long getUuid() {
+        return uuid_;
+      }
+      /**
+       * <code>required int64 uuid = 2;</code>
+       */
+      public Builder setUuid(long value) {
+        bitField0_ |= 0x00000002;
+        uuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 uuid = 2;</code>
+       */
+      public Builder clearUuid() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        uuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object logoUrl_ = "";
+      /**
+       * <code>optional string logoUrl = 3;</code>
+       *
+       * <pre>
+       *图片LogoUrl
+       * </pre>
+       */
+      public boolean hasLogoUrl() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional string logoUrl = 3;</code>
+       *
+       * <pre>
+       *图片LogoUrl
+       * </pre>
+       */
+      public java.lang.String getLogoUrl() {
+        java.lang.Object ref = logoUrl_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            logoUrl_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string logoUrl = 3;</code>
+       *
+       * <pre>
+       *图片LogoUrl
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getLogoUrlBytes() {
+        java.lang.Object ref = logoUrl_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          logoUrl_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string logoUrl = 3;</code>
+       *
+       * <pre>
+       *图片LogoUrl
+       * </pre>
+       */
+      public Builder setLogoUrl(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        logoUrl_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string logoUrl = 3;</code>
+       *
+       * <pre>
+       *图片LogoUrl
+       * </pre>
+       */
+      public Builder clearLogoUrl() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        logoUrl_ = getDefaultInstance().getLogoUrl();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string logoUrl = 3;</code>
+       *
+       * <pre>
+       *图片LogoUrl
+       * </pre>
+       */
+      public Builder setLogoUrlBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        logoUrl_ = value;
+        onChanged();
+        return this;
+      }
+
+      private int typeId_ ;
+      /**
+       * <code>optional int32 typeId = 4;</code>
+       *
+       * <pre>
+       *门票类型Id
+       * </pre>
+       */
+      public boolean hasTypeId() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int32 typeId = 4;</code>
+       *
+       * <pre>
+       *门票类型Id
+       * </pre>
+       */
+      public int getTypeId() {
+        return typeId_;
+      }
+      /**
+       * <code>optional int32 typeId = 4;</code>
+       *
+       * <pre>
+       *门票类型Id
+       * </pre>
+       */
+      public Builder setTypeId(int value) {
+        bitField0_ |= 0x00000008;
+        typeId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 typeId = 4;</code>
+       *
+       * <pre>
+       *门票类型Id
+       * </pre>
+       */
+      public Builder clearTypeId() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        typeId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object ticketTypeName_ = "";
+      /**
+       * <code>optional string ticketTypeName = 5;</code>
+       *
+       * <pre>
+       *门票类型名称
+       * </pre>
+       */
+      public boolean hasTicketTypeName() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional string ticketTypeName = 5;</code>
+       *
+       * <pre>
+       *门票类型名称
+       * </pre>
+       */
+      public java.lang.String getTicketTypeName() {
+        java.lang.Object ref = ticketTypeName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            ticketTypeName_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string ticketTypeName = 5;</code>
+       *
+       * <pre>
+       *门票类型名称
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getTicketTypeNameBytes() {
+        java.lang.Object ref = ticketTypeName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          ticketTypeName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string ticketTypeName = 5;</code>
+       *
+       * <pre>
+       *门票类型名称
+       * </pre>
+       */
+      public Builder setTicketTypeName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000010;
+        ticketTypeName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string ticketTypeName = 5;</code>
+       *
+       * <pre>
+       *门票类型名称
+       * </pre>
+       */
+      public Builder clearTicketTypeName() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        ticketTypeName_ = getDefaultInstance().getTicketTypeName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string ticketTypeName = 5;</code>
+       *
+       * <pre>
+       *门票类型名称
+       * </pre>
+       */
+      public Builder setTicketTypeNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000010;
+        ticketTypeName_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object ticketName_ = "";
+      /**
+       * <code>optional string ticketName = 6;</code>
+       *
+       * <pre>
+       *门票名称
+       * </pre>
+       */
+      public boolean hasTicketName() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional string ticketName = 6;</code>
+       *
+       * <pre>
+       *门票名称
+       * </pre>
+       */
+      public java.lang.String getTicketName() {
+        java.lang.Object ref = ticketName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            ticketName_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string ticketName = 6;</code>
+       *
+       * <pre>
+       *门票名称
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getTicketNameBytes() {
+        java.lang.Object ref = ticketName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          ticketName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string ticketName = 6;</code>
+       *
+       * <pre>
+       *门票名称
+       * </pre>
+       */
+      public Builder setTicketName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000020;
+        ticketName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string ticketName = 6;</code>
+       *
+       * <pre>
+       *门票名称
+       * </pre>
+       */
+      public Builder clearTicketName() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        ticketName_ = getDefaultInstance().getTicketName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string ticketName = 6;</code>
+       *
+       * <pre>
+       *门票名称
+       * </pre>
+       */
+      public Builder setTicketNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000020;
+        ticketName_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object ticketDesc_ = "";
+      /**
+       * <code>optional string ticketDesc = 7;</code>
+       *
+       * <pre>
+       *门票描述
+       * </pre>
+       */
+      public boolean hasTicketDesc() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional string ticketDesc = 7;</code>
+       *
+       * <pre>
+       *门票描述
+       * </pre>
+       */
+      public java.lang.String getTicketDesc() {
+        java.lang.Object ref = ticketDesc_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            ticketDesc_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string ticketDesc = 7;</code>
+       *
+       * <pre>
+       *门票描述
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getTicketDescBytes() {
+        java.lang.Object ref = ticketDesc_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          ticketDesc_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string ticketDesc = 7;</code>
+       *
+       * <pre>
+       *门票描述
+       * </pre>
+       */
+      public Builder setTicketDesc(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000040;
+        ticketDesc_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string ticketDesc = 7;</code>
+       *
+       * <pre>
+       *门票描述
+       * </pre>
+       */
+      public Builder clearTicketDesc() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        ticketDesc_ = getDefaultInstance().getTicketDesc();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string ticketDesc = 7;</code>
+       *
+       * <pre>
+       *门票描述
+       * </pre>
+       */
+      public Builder setTicketDescBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000040;
+        ticketDesc_ = value;
+        onChanged();
+        return this;
+      }
+
+      private int num_ ;
+      /**
+       * <code>optional int32 num = 8;</code>
+       *
+       * <pre>
+       *门票数量
+       * </pre>
+       */
+      public boolean hasNum() {
+        return ((bitField0_ & 0x00000080) == 0x00000080);
+      }
+      /**
+       * <code>optional int32 num = 8;</code>
+       *
+       * <pre>
+       *门票数量
+       * </pre>
+       */
+      public int getNum() {
+        return num_;
+      }
+      /**
+       * <code>optional int32 num = 8;</code>
+       *
+       * <pre>
+       *门票数量
+       * </pre>
+       */
+      public Builder setNum(int value) {
+        bitField0_ |= 0x00000080;
+        num_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 num = 8;</code>
+       *
+       * <pre>
+       *门票数量
+       * </pre>
+       */
+      public Builder clearNum() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        num_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int validDays_ ;
+      /**
+       * <code>optional int32 validDays = 9;</code>
+       *
+       * <pre>
+       *有效期
+       * </pre>
+       */
+      public boolean hasValidDays() {
+        return ((bitField0_ & 0x00000100) == 0x00000100);
+      }
+      /**
+       * <code>optional int32 validDays = 9;</code>
+       *
+       * <pre>
+       *有效期
+       * </pre>
+       */
+      public int getValidDays() {
+        return validDays_;
+      }
+      /**
+       * <code>optional int32 validDays = 9;</code>
+       *
+       * <pre>
+       *有效期
+       * </pre>
+       */
+      public Builder setValidDays(int value) {
+        bitField0_ |= 0x00000100;
+        validDays_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 validDays = 9;</code>
+       *
+       * <pre>
+       *有效期
+       * </pre>
+       */
+      public Builder clearValidDays() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        validDays_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.CreateTicketRequest)
+    }
+
+    static {
+      defaultInstance = new CreateTicketRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.CreateTicketRequest)
+  }
+
+  public interface CreateTicketResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.CreateTicketResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+     */
+    boolean hasEErrorCode();
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+     */
+    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode();
+  }
+  /**
+   * Protobuf type {@code texaspoker.CreateTicketResponse}
+   */
+  public static final class CreateTicketResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.CreateTicketResponse)
+      CreateTicketResponseOrBuilder {
+    // Use CreateTicketResponse.newBuilder() to construct.
+    private CreateTicketResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CreateTicketResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CreateTicketResponse defaultInstance;
+    public static CreateTicketResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CreateTicketResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CreateTicketResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(1, rawValue);
+              } else {
+                bitField0_ |= 0x00000001;
+                eErrorCode_ = value;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CreateTicketResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CreateTicketResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse.class, com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<CreateTicketResponse> PARSER =
+        new com.google.protobuf.AbstractParser<CreateTicketResponse>() {
+      public CreateTicketResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new CreateTicketResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CreateTicketResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int EERRORCODE_FIELD_NUMBER = 1;
+    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrorCode_;
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+     */
+    public boolean hasEErrorCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+     */
+    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode() {
+      return eErrorCode_;
+    }
+
+    private void initFields() {
+      eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasEErrorCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeEnum(1, eErrorCode_.getNumber());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, eErrorCode_.getNumber());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.CreateTicketResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.CreateTicketResponse)
+        com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CreateTicketResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CreateTicketResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse.class, com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CreateTicketResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse build() {
+        com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse result = new com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.eErrorCode_ = eErrorCode_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse.getDefaultInstance()) return this;
+        if (other.hasEErrorCode()) {
+          setEErrorCode(other.getEErrorCode());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasEErrorCode()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+       */
+      public boolean hasEErrorCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+       */
+      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode() {
+        return eErrorCode_;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+       */
+      public Builder setEErrorCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        eErrorCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
+       */
+      public Builder clearEErrorCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.CreateTicketResponse)
+    }
+
+    static {
+      defaultInstance = new CreateTicketResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.CreateTicketResponse)
+  }
+
   public interface GetUserTicketsRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:texaspoker.GetUserTicketsRequest)
       com.google.protobuf.MessageOrBuilder {
@@ -4926,7 +8945,7 @@ public final class TexasPokerTicketService {
    * Protobuf type {@code texaspoker.GetUserTicketsRequest}
    *
    * <pre>
-   *获取用户的门票信息
+   *获取用户的门票信息(背包)
    * </pre>
    */
   public static final class GetUserTicketsRequest extends
@@ -5164,7 +9183,7 @@ public final class TexasPokerTicketService {
      * Protobuf type {@code texaspoker.GetUserTicketsRequest}
      *
      * <pre>
-     *获取用户的门票信息
+     *获取用户的门票信息(背包)
      * </pre>
      */
     public static final class Builder extends
@@ -7768,8488 +11787,6 @@ public final class TexasPokerTicketService {
     // @@protoc_insertion_point(class_scope:texaspoker.GetTicketHistoryResponse)
   }
 
-  public interface getTicketShopItemByTypeIdRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.getTicketShopItemByTypeIdRequest)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required int64 uuid = 1;</code>
-     */
-    boolean hasUuid();
-    /**
-     * <code>required int64 uuid = 1;</code>
-     */
-    long getUuid();
-
-    /**
-     * <code>required int32 iTicketTypeIDs = 2;</code>
-     */
-    boolean hasITicketTypeIDs();
-    /**
-     * <code>required int32 iTicketTypeIDs = 2;</code>
-     */
-    int getITicketTypeIDs();
-  }
-  /**
-   * Protobuf type {@code texaspoker.getTicketShopItemByTypeIdRequest}
-   *
-   * <pre>
-   *获取一种类型门票的基本信息
-   * </pre>
-   */
-  public static final class getTicketShopItemByTypeIdRequest extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.getTicketShopItemByTypeIdRequest)
-      getTicketShopItemByTypeIdRequestOrBuilder {
-    // Use getTicketShopItemByTypeIdRequest.newBuilder() to construct.
-    private getTicketShopItemByTypeIdRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private getTicketShopItemByTypeIdRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final getTicketShopItemByTypeIdRequest defaultInstance;
-    public static getTicketShopItemByTypeIdRequest getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public getTicketShopItemByTypeIdRequest getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private getTicketShopItemByTypeIdRequest(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              bitField0_ |= 0x00000001;
-              uuid_ = input.readInt64();
-              break;
-            }
-            case 16: {
-              bitField0_ |= 0x00000002;
-              iTicketTypeIDs_ = input.readInt32();
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_getTicketShopItemByTypeIdRequest_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_getTicketShopItemByTypeIdRequest_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest.class, com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<getTicketShopItemByTypeIdRequest> PARSER =
-        new com.google.protobuf.AbstractParser<getTicketShopItemByTypeIdRequest>() {
-      public getTicketShopItemByTypeIdRequest parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new getTicketShopItemByTypeIdRequest(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<getTicketShopItemByTypeIdRequest> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int UUID_FIELD_NUMBER = 1;
-    private long uuid_;
-    /**
-     * <code>required int64 uuid = 1;</code>
-     */
-    public boolean hasUuid() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required int64 uuid = 1;</code>
-     */
-    public long getUuid() {
-      return uuid_;
-    }
-
-    public static final int ITICKETTYPEIDS_FIELD_NUMBER = 2;
-    private int iTicketTypeIDs_;
-    /**
-     * <code>required int32 iTicketTypeIDs = 2;</code>
-     */
-    public boolean hasITicketTypeIDs() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
-    }
-    /**
-     * <code>required int32 iTicketTypeIDs = 2;</code>
-     */
-    public int getITicketTypeIDs() {
-      return iTicketTypeIDs_;
-    }
-
-    private void initFields() {
-      uuid_ = 0L;
-      iTicketTypeIDs_ = 0;
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasITicketTypeIDs()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt64(1, uuid_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeInt32(2, iTicketTypeIDs_);
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(1, uuid_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(2, iTicketTypeIDs_);
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.getTicketShopItemByTypeIdRequest}
-     *
-     * <pre>
-     *获取一种类型门票的基本信息
-     * </pre>
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.getTicketShopItemByTypeIdRequest)
-        com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequestOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_getTicketShopItemByTypeIdRequest_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_getTicketShopItemByTypeIdRequest_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest.class, com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        uuid_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        iTicketTypeIDs_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000002);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_getTicketShopItemByTypeIdRequest_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest build() {
-        com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest result = new com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.uuid_ = uuid_;
-        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
-          to_bitField0_ |= 0x00000002;
-        }
-        result.iTicketTypeIDs_ = iTicketTypeIDs_;
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest.getDefaultInstance()) return this;
-        if (other.hasUuid()) {
-          setUuid(other.getUuid());
-        }
-        if (other.hasITicketTypeIDs()) {
-          setITicketTypeIDs(other.getITicketTypeIDs());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasUuid()) {
-          
-          return false;
-        }
-        if (!hasITicketTypeIDs()) {
-          
-          return false;
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private long uuid_ ;
-      /**
-       * <code>required int64 uuid = 1;</code>
-       */
-      public boolean hasUuid() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       */
-      public long getUuid() {
-        return uuid_;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       */
-      public Builder setUuid(long value) {
-        bitField0_ |= 0x00000001;
-        uuid_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       */
-      public Builder clearUuid() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        uuid_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private int iTicketTypeIDs_ ;
-      /**
-       * <code>required int32 iTicketTypeIDs = 2;</code>
-       */
-      public boolean hasITicketTypeIDs() {
-        return ((bitField0_ & 0x00000002) == 0x00000002);
-      }
-      /**
-       * <code>required int32 iTicketTypeIDs = 2;</code>
-       */
-      public int getITicketTypeIDs() {
-        return iTicketTypeIDs_;
-      }
-      /**
-       * <code>required int32 iTicketTypeIDs = 2;</code>
-       */
-      public Builder setITicketTypeIDs(int value) {
-        bitField0_ |= 0x00000002;
-        iTicketTypeIDs_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int32 iTicketTypeIDs = 2;</code>
-       */
-      public Builder clearITicketTypeIDs() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        iTicketTypeIDs_ = 0;
-        onChanged();
-        return this;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.getTicketShopItemByTypeIdRequest)
-    }
-
-    static {
-      defaultInstance = new getTicketShopItemByTypeIdRequest(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.getTicketShopItemByTypeIdRequest)
-  }
-
-  public interface getTicketShopItemByTypeIdResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.getTicketShopItemByTypeIdResponse)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    boolean hasEErrCode();
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
-
-    /**
-     * <code>optional .texaspoker.TicketShopItem stTicketShopItem = 2;</code>
-     *
-     * <pre>
-     *门票商城价格
-     * </pre>
-     */
-    boolean hasStTicketShopItem();
-    /**
-     * <code>optional .texaspoker.TicketShopItem stTicketShopItem = 2;</code>
-     *
-     * <pre>
-     *门票商城价格
-     * </pre>
-     */
-    com.texaspoker.moment.TexasPokerHttp.TicketShopItem getStTicketShopItem();
-    /**
-     * <code>optional .texaspoker.TicketShopItem stTicketShopItem = 2;</code>
-     *
-     * <pre>
-     *门票商城价格
-     * </pre>
-     */
-    com.texaspoker.moment.TexasPokerHttp.TicketShopItemOrBuilder getStTicketShopItemOrBuilder();
-  }
-  /**
-   * Protobuf type {@code texaspoker.getTicketShopItemByTypeIdResponse}
-   */
-  public static final class getTicketShopItemByTypeIdResponse extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.getTicketShopItemByTypeIdResponse)
-      getTicketShopItemByTypeIdResponseOrBuilder {
-    // Use getTicketShopItemByTypeIdResponse.newBuilder() to construct.
-    private getTicketShopItemByTypeIdResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private getTicketShopItemByTypeIdResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final getTicketShopItemByTypeIdResponse defaultInstance;
-    public static getTicketShopItemByTypeIdResponse getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public getTicketShopItemByTypeIdResponse getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private getTicketShopItemByTypeIdResponse(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              int rawValue = input.readEnum();
-              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
-              if (value == null) {
-                unknownFields.mergeVarintField(1, rawValue);
-              } else {
-                bitField0_ |= 0x00000001;
-                eErrCode_ = value;
-              }
-              break;
-            }
-            case 18: {
-              com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder subBuilder = null;
-              if (((bitField0_ & 0x00000002) == 0x00000002)) {
-                subBuilder = stTicketShopItem_.toBuilder();
-              }
-              stTicketShopItem_ = input.readMessage(com.texaspoker.moment.TexasPokerHttp.TicketShopItem.PARSER, extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(stTicketShopItem_);
-                stTicketShopItem_ = subBuilder.buildPartial();
-              }
-              bitField0_ |= 0x00000002;
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_getTicketShopItemByTypeIdResponse_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_getTicketShopItemByTypeIdResponse_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse.class, com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<getTicketShopItemByTypeIdResponse> PARSER =
-        new com.google.protobuf.AbstractParser<getTicketShopItemByTypeIdResponse>() {
-      public getTicketShopItemByTypeIdResponse parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new getTicketShopItemByTypeIdResponse(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<getTicketShopItemByTypeIdResponse> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int EERRCODE_FIELD_NUMBER = 1;
-    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    public boolean hasEErrCode() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
-      return eErrCode_;
-    }
-
-    public static final int STTICKETSHOPITEM_FIELD_NUMBER = 2;
-    private com.texaspoker.moment.TexasPokerHttp.TicketShopItem stTicketShopItem_;
-    /**
-     * <code>optional .texaspoker.TicketShopItem stTicketShopItem = 2;</code>
-     *
-     * <pre>
-     *门票商城价格
-     * </pre>
-     */
-    public boolean hasStTicketShopItem() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
-    }
-    /**
-     * <code>optional .texaspoker.TicketShopItem stTicketShopItem = 2;</code>
-     *
-     * <pre>
-     *门票商城价格
-     * </pre>
-     */
-    public com.texaspoker.moment.TexasPokerHttp.TicketShopItem getStTicketShopItem() {
-      return stTicketShopItem_;
-    }
-    /**
-     * <code>optional .texaspoker.TicketShopItem stTicketShopItem = 2;</code>
-     *
-     * <pre>
-     *门票商城价格
-     * </pre>
-     */
-    public com.texaspoker.moment.TexasPokerHttp.TicketShopItemOrBuilder getStTicketShopItemOrBuilder() {
-      return stTicketShopItem_;
-    }
-
-    private void initFields() {
-      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      stTicketShopItem_ = com.texaspoker.moment.TexasPokerHttp.TicketShopItem.getDefaultInstance();
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasEErrCode()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (hasStTicketShopItem()) {
-        if (!getStTicketShopItem().isInitialized()) {
-          memoizedIsInitialized = 0;
-          return false;
-        }
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeEnum(1, eErrCode_.getNumber());
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeMessage(2, stTicketShopItem_);
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(1, eErrCode_.getNumber());
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(2, stTicketShopItem_);
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.getTicketShopItemByTypeIdResponse}
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.getTicketShopItemByTypeIdResponse)
-        com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponseOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_getTicketShopItemByTypeIdResponse_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_getTicketShopItemByTypeIdResponse_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse.class, com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-          getStTicketShopItemFieldBuilder();
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        if (stTicketShopItemBuilder_ == null) {
-          stTicketShopItem_ = com.texaspoker.moment.TexasPokerHttp.TicketShopItem.getDefaultInstance();
-        } else {
-          stTicketShopItemBuilder_.clear();
-        }
-        bitField0_ = (bitField0_ & ~0x00000002);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_getTicketShopItemByTypeIdResponse_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse build() {
-        com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse result = new com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.eErrCode_ = eErrCode_;
-        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
-          to_bitField0_ |= 0x00000002;
-        }
-        if (stTicketShopItemBuilder_ == null) {
-          result.stTicketShopItem_ = stTicketShopItem_;
-        } else {
-          result.stTicketShopItem_ = stTicketShopItemBuilder_.build();
-        }
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse.getDefaultInstance()) return this;
-        if (other.hasEErrCode()) {
-          setEErrCode(other.getEErrCode());
-        }
-        if (other.hasStTicketShopItem()) {
-          mergeStTicketShopItem(other.getStTicketShopItem());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasEErrCode()) {
-          
-          return false;
-        }
-        if (hasStTicketShopItem()) {
-          if (!getStTicketShopItem().isInitialized()) {
-            
-            return false;
-          }
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public boolean hasEErrCode() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
-        return eErrCode_;
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
-        if (value == null) {
-          throw new NullPointerException();
-        }
-        bitField0_ |= 0x00000001;
-        eErrCode_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public Builder clearEErrCode() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-        onChanged();
-        return this;
-      }
-
-      private com.texaspoker.moment.TexasPokerHttp.TicketShopItem stTicketShopItem_ = com.texaspoker.moment.TexasPokerHttp.TicketShopItem.getDefaultInstance();
-      private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerHttp.TicketShopItem, com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder, com.texaspoker.moment.TexasPokerHttp.TicketShopItemOrBuilder> stTicketShopItemBuilder_;
-      /**
-       * <code>optional .texaspoker.TicketShopItem stTicketShopItem = 2;</code>
-       *
-       * <pre>
-       *门票商城价格
-       * </pre>
-       */
-      public boolean hasStTicketShopItem() {
-        return ((bitField0_ & 0x00000002) == 0x00000002);
-      }
-      /**
-       * <code>optional .texaspoker.TicketShopItem stTicketShopItem = 2;</code>
-       *
-       * <pre>
-       *门票商城价格
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerHttp.TicketShopItem getStTicketShopItem() {
-        if (stTicketShopItemBuilder_ == null) {
-          return stTicketShopItem_;
-        } else {
-          return stTicketShopItemBuilder_.getMessage();
-        }
-      }
-      /**
-       * <code>optional .texaspoker.TicketShopItem stTicketShopItem = 2;</code>
-       *
-       * <pre>
-       *门票商城价格
-       * </pre>
-       */
-      public Builder setStTicketShopItem(com.texaspoker.moment.TexasPokerHttp.TicketShopItem value) {
-        if (stTicketShopItemBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          stTicketShopItem_ = value;
-          onChanged();
-        } else {
-          stTicketShopItemBuilder_.setMessage(value);
-        }
-        bitField0_ |= 0x00000002;
-        return this;
-      }
-      /**
-       * <code>optional .texaspoker.TicketShopItem stTicketShopItem = 2;</code>
-       *
-       * <pre>
-       *门票商城价格
-       * </pre>
-       */
-      public Builder setStTicketShopItem(
-          com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder builderForValue) {
-        if (stTicketShopItemBuilder_ == null) {
-          stTicketShopItem_ = builderForValue.build();
-          onChanged();
-        } else {
-          stTicketShopItemBuilder_.setMessage(builderForValue.build());
-        }
-        bitField0_ |= 0x00000002;
-        return this;
-      }
-      /**
-       * <code>optional .texaspoker.TicketShopItem stTicketShopItem = 2;</code>
-       *
-       * <pre>
-       *门票商城价格
-       * </pre>
-       */
-      public Builder mergeStTicketShopItem(com.texaspoker.moment.TexasPokerHttp.TicketShopItem value) {
-        if (stTicketShopItemBuilder_ == null) {
-          if (((bitField0_ & 0x00000002) == 0x00000002) &&
-              stTicketShopItem_ != com.texaspoker.moment.TexasPokerHttp.TicketShopItem.getDefaultInstance()) {
-            stTicketShopItem_ =
-              com.texaspoker.moment.TexasPokerHttp.TicketShopItem.newBuilder(stTicketShopItem_).mergeFrom(value).buildPartial();
-          } else {
-            stTicketShopItem_ = value;
-          }
-          onChanged();
-        } else {
-          stTicketShopItemBuilder_.mergeFrom(value);
-        }
-        bitField0_ |= 0x00000002;
-        return this;
-      }
-      /**
-       * <code>optional .texaspoker.TicketShopItem stTicketShopItem = 2;</code>
-       *
-       * <pre>
-       *门票商城价格
-       * </pre>
-       */
-      public Builder clearStTicketShopItem() {
-        if (stTicketShopItemBuilder_ == null) {
-          stTicketShopItem_ = com.texaspoker.moment.TexasPokerHttp.TicketShopItem.getDefaultInstance();
-          onChanged();
-        } else {
-          stTicketShopItemBuilder_.clear();
-        }
-        bitField0_ = (bitField0_ & ~0x00000002);
-        return this;
-      }
-      /**
-       * <code>optional .texaspoker.TicketShopItem stTicketShopItem = 2;</code>
-       *
-       * <pre>
-       *门票商城价格
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder getStTicketShopItemBuilder() {
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return getStTicketShopItemFieldBuilder().getBuilder();
-      }
-      /**
-       * <code>optional .texaspoker.TicketShopItem stTicketShopItem = 2;</code>
-       *
-       * <pre>
-       *门票商城价格
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerHttp.TicketShopItemOrBuilder getStTicketShopItemOrBuilder() {
-        if (stTicketShopItemBuilder_ != null) {
-          return stTicketShopItemBuilder_.getMessageOrBuilder();
-        } else {
-          return stTicketShopItem_;
-        }
-      }
-      /**
-       * <code>optional .texaspoker.TicketShopItem stTicketShopItem = 2;</code>
-       *
-       * <pre>
-       *门票商城价格
-       * </pre>
-       */
-      private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerHttp.TicketShopItem, com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder, com.texaspoker.moment.TexasPokerHttp.TicketShopItemOrBuilder> 
-          getStTicketShopItemFieldBuilder() {
-        if (stTicketShopItemBuilder_ == null) {
-          stTicketShopItemBuilder_ = new com.google.protobuf.SingleFieldBuilder<
-              com.texaspoker.moment.TexasPokerHttp.TicketShopItem, com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder, com.texaspoker.moment.TexasPokerHttp.TicketShopItemOrBuilder>(
-                  getStTicketShopItem(),
-                  getParentForChildren(),
-                  isClean());
-          stTicketShopItem_ = null;
-        }
-        return stTicketShopItemBuilder_;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.getTicketShopItemByTypeIdResponse)
-    }
-
-    static {
-      defaultInstance = new getTicketShopItemByTypeIdResponse(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.getTicketShopItemByTypeIdResponse)
-  }
-
-  public interface GetTicketShopRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.GetTicketShopRequest)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作的用户的uuid
-     * </pre>
-     */
-    boolean hasUuid();
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作的用户的uuid
-     * </pre>
-     */
-    long getUuid();
-  }
-  /**
-   * Protobuf type {@code texaspoker.GetTicketShopRequest}
-   *
-   * <pre>
-   *获取门票商城列表
-   * </pre>
-   */
-  public static final class GetTicketShopRequest extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.GetTicketShopRequest)
-      GetTicketShopRequestOrBuilder {
-    // Use GetTicketShopRequest.newBuilder() to construct.
-    private GetTicketShopRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private GetTicketShopRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final GetTicketShopRequest defaultInstance;
-    public static GetTicketShopRequest getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public GetTicketShopRequest getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private GetTicketShopRequest(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              bitField0_ |= 0x00000001;
-              uuid_ = input.readInt64();
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketShopRequest_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketShopRequest_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest.class, com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<GetTicketShopRequest> PARSER =
-        new com.google.protobuf.AbstractParser<GetTicketShopRequest>() {
-      public GetTicketShopRequest parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new GetTicketShopRequest(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<GetTicketShopRequest> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int UUID_FIELD_NUMBER = 1;
-    private long uuid_;
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作的用户的uuid
-     * </pre>
-     */
-    public boolean hasUuid() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作的用户的uuid
-     * </pre>
-     */
-    public long getUuid() {
-      return uuid_;
-    }
-
-    private void initFields() {
-      uuid_ = 0L;
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt64(1, uuid_);
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(1, uuid_);
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.GetTicketShopRequest}
-     *
-     * <pre>
-     *获取门票商城列表
-     * </pre>
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.GetTicketShopRequest)
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequestOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketShopRequest_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketShopRequest_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest.class, com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        uuid_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketShopRequest_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest build() {
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest result = new com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.uuid_ = uuid_;
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest.getDefaultInstance()) return this;
-        if (other.hasUuid()) {
-          setUuid(other.getUuid());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasUuid()) {
-          
-          return false;
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private long uuid_ ;
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作的用户的uuid
-       * </pre>
-       */
-      public boolean hasUuid() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作的用户的uuid
-       * </pre>
-       */
-      public long getUuid() {
-        return uuid_;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作的用户的uuid
-       * </pre>
-       */
-      public Builder setUuid(long value) {
-        bitField0_ |= 0x00000001;
-        uuid_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作的用户的uuid
-       * </pre>
-       */
-      public Builder clearUuid() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        uuid_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.GetTicketShopRequest)
-    }
-
-    static {
-      defaultInstance = new GetTicketShopRequest(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.GetTicketShopRequest)
-  }
-
-  public interface GetTicketShopResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.GetTicketShopResponse)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    boolean hasEErrCode();
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
-
-    /**
-     * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-     *
-     * <pre>
-     *返回所有可购买的门票信息
-     * </pre>
-     */
-    java.util.List<com.texaspoker.moment.TexasPokerHttp.TicketShopItem> 
-        getVTicketShopItemsList();
-    /**
-     * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-     *
-     * <pre>
-     *返回所有可购买的门票信息
-     * </pre>
-     */
-    com.texaspoker.moment.TexasPokerHttp.TicketShopItem getVTicketShopItems(int index);
-    /**
-     * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-     *
-     * <pre>
-     *返回所有可购买的门票信息
-     * </pre>
-     */
-    int getVTicketShopItemsCount();
-    /**
-     * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-     *
-     * <pre>
-     *返回所有可购买的门票信息
-     * </pre>
-     */
-    java.util.List<? extends com.texaspoker.moment.TexasPokerHttp.TicketShopItemOrBuilder> 
-        getVTicketShopItemsOrBuilderList();
-    /**
-     * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-     *
-     * <pre>
-     *返回所有可购买的门票信息
-     * </pre>
-     */
-    com.texaspoker.moment.TexasPokerHttp.TicketShopItemOrBuilder getVTicketShopItemsOrBuilder(
-        int index);
-  }
-  /**
-   * Protobuf type {@code texaspoker.GetTicketShopResponse}
-   */
-  public static final class GetTicketShopResponse extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.GetTicketShopResponse)
-      GetTicketShopResponseOrBuilder {
-    // Use GetTicketShopResponse.newBuilder() to construct.
-    private GetTicketShopResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private GetTicketShopResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final GetTicketShopResponse defaultInstance;
-    public static GetTicketShopResponse getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public GetTicketShopResponse getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private GetTicketShopResponse(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              int rawValue = input.readEnum();
-              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
-              if (value == null) {
-                unknownFields.mergeVarintField(1, rawValue);
-              } else {
-                bitField0_ |= 0x00000001;
-                eErrCode_ = value;
-              }
-              break;
-            }
-            case 18: {
-              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-                vTicketShopItems_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerHttp.TicketShopItem>();
-                mutable_bitField0_ |= 0x00000002;
-              }
-              vTicketShopItems_.add(input.readMessage(com.texaspoker.moment.TexasPokerHttp.TicketShopItem.PARSER, extensionRegistry));
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
-          vTicketShopItems_ = java.util.Collections.unmodifiableList(vTicketShopItems_);
-        }
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketShopResponse_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketShopResponse_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse.class, com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<GetTicketShopResponse> PARSER =
-        new com.google.protobuf.AbstractParser<GetTicketShopResponse>() {
-      public GetTicketShopResponse parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new GetTicketShopResponse(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<GetTicketShopResponse> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int EERRCODE_FIELD_NUMBER = 1;
-    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    public boolean hasEErrCode() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
-      return eErrCode_;
-    }
-
-    public static final int VTICKETSHOPITEMS_FIELD_NUMBER = 2;
-    private java.util.List<com.texaspoker.moment.TexasPokerHttp.TicketShopItem> vTicketShopItems_;
-    /**
-     * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-     *
-     * <pre>
-     *返回所有可购买的门票信息
-     * </pre>
-     */
-    public java.util.List<com.texaspoker.moment.TexasPokerHttp.TicketShopItem> getVTicketShopItemsList() {
-      return vTicketShopItems_;
-    }
-    /**
-     * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-     *
-     * <pre>
-     *返回所有可购买的门票信息
-     * </pre>
-     */
-    public java.util.List<? extends com.texaspoker.moment.TexasPokerHttp.TicketShopItemOrBuilder> 
-        getVTicketShopItemsOrBuilderList() {
-      return vTicketShopItems_;
-    }
-    /**
-     * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-     *
-     * <pre>
-     *返回所有可购买的门票信息
-     * </pre>
-     */
-    public int getVTicketShopItemsCount() {
-      return vTicketShopItems_.size();
-    }
-    /**
-     * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-     *
-     * <pre>
-     *返回所有可购买的门票信息
-     * </pre>
-     */
-    public com.texaspoker.moment.TexasPokerHttp.TicketShopItem getVTicketShopItems(int index) {
-      return vTicketShopItems_.get(index);
-    }
-    /**
-     * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-     *
-     * <pre>
-     *返回所有可购买的门票信息
-     * </pre>
-     */
-    public com.texaspoker.moment.TexasPokerHttp.TicketShopItemOrBuilder getVTicketShopItemsOrBuilder(
-        int index) {
-      return vTicketShopItems_.get(index);
-    }
-
-    private void initFields() {
-      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      vTicketShopItems_ = java.util.Collections.emptyList();
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasEErrCode()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      for (int i = 0; i < getVTicketShopItemsCount(); i++) {
-        if (!getVTicketShopItems(i).isInitialized()) {
-          memoizedIsInitialized = 0;
-          return false;
-        }
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeEnum(1, eErrCode_.getNumber());
-      }
-      for (int i = 0; i < vTicketShopItems_.size(); i++) {
-        output.writeMessage(2, vTicketShopItems_.get(i));
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(1, eErrCode_.getNumber());
-      }
-      for (int i = 0; i < vTicketShopItems_.size(); i++) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(2, vTicketShopItems_.get(i));
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.GetTicketShopResponse}
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.GetTicketShopResponse)
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponseOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketShopResponse_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketShopResponse_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse.class, com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-          getVTicketShopItemsFieldBuilder();
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        if (vTicketShopItemsBuilder_ == null) {
-          vTicketShopItems_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000002);
-        } else {
-          vTicketShopItemsBuilder_.clear();
-        }
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketShopResponse_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse build() {
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse result = new com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.eErrCode_ = eErrCode_;
-        if (vTicketShopItemsBuilder_ == null) {
-          if (((bitField0_ & 0x00000002) == 0x00000002)) {
-            vTicketShopItems_ = java.util.Collections.unmodifiableList(vTicketShopItems_);
-            bitField0_ = (bitField0_ & ~0x00000002);
-          }
-          result.vTicketShopItems_ = vTicketShopItems_;
-        } else {
-          result.vTicketShopItems_ = vTicketShopItemsBuilder_.build();
-        }
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse.getDefaultInstance()) return this;
-        if (other.hasEErrCode()) {
-          setEErrCode(other.getEErrCode());
-        }
-        if (vTicketShopItemsBuilder_ == null) {
-          if (!other.vTicketShopItems_.isEmpty()) {
-            if (vTicketShopItems_.isEmpty()) {
-              vTicketShopItems_ = other.vTicketShopItems_;
-              bitField0_ = (bitField0_ & ~0x00000002);
-            } else {
-              ensureVTicketShopItemsIsMutable();
-              vTicketShopItems_.addAll(other.vTicketShopItems_);
-            }
-            onChanged();
-          }
-        } else {
-          if (!other.vTicketShopItems_.isEmpty()) {
-            if (vTicketShopItemsBuilder_.isEmpty()) {
-              vTicketShopItemsBuilder_.dispose();
-              vTicketShopItemsBuilder_ = null;
-              vTicketShopItems_ = other.vTicketShopItems_;
-              bitField0_ = (bitField0_ & ~0x00000002);
-              vTicketShopItemsBuilder_ = 
-                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
-                   getVTicketShopItemsFieldBuilder() : null;
-            } else {
-              vTicketShopItemsBuilder_.addAllMessages(other.vTicketShopItems_);
-            }
-          }
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasEErrCode()) {
-          
-          return false;
-        }
-        for (int i = 0; i < getVTicketShopItemsCount(); i++) {
-          if (!getVTicketShopItems(i).isInitialized()) {
-            
-            return false;
-          }
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public boolean hasEErrCode() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
-        return eErrCode_;
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
-        if (value == null) {
-          throw new NullPointerException();
-        }
-        bitField0_ |= 0x00000001;
-        eErrCode_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public Builder clearEErrCode() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-        onChanged();
-        return this;
-      }
-
-      private java.util.List<com.texaspoker.moment.TexasPokerHttp.TicketShopItem> vTicketShopItems_ =
-        java.util.Collections.emptyList();
-      private void ensureVTicketShopItemsIsMutable() {
-        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
-          vTicketShopItems_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerHttp.TicketShopItem>(vTicketShopItems_);
-          bitField0_ |= 0x00000002;
-         }
-      }
-
-      private com.google.protobuf.RepeatedFieldBuilder<
-          com.texaspoker.moment.TexasPokerHttp.TicketShopItem, com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder, com.texaspoker.moment.TexasPokerHttp.TicketShopItemOrBuilder> vTicketShopItemsBuilder_;
-
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public java.util.List<com.texaspoker.moment.TexasPokerHttp.TicketShopItem> getVTicketShopItemsList() {
-        if (vTicketShopItemsBuilder_ == null) {
-          return java.util.Collections.unmodifiableList(vTicketShopItems_);
-        } else {
-          return vTicketShopItemsBuilder_.getMessageList();
-        }
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public int getVTicketShopItemsCount() {
-        if (vTicketShopItemsBuilder_ == null) {
-          return vTicketShopItems_.size();
-        } else {
-          return vTicketShopItemsBuilder_.getCount();
-        }
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerHttp.TicketShopItem getVTicketShopItems(int index) {
-        if (vTicketShopItemsBuilder_ == null) {
-          return vTicketShopItems_.get(index);
-        } else {
-          return vTicketShopItemsBuilder_.getMessage(index);
-        }
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public Builder setVTicketShopItems(
-          int index, com.texaspoker.moment.TexasPokerHttp.TicketShopItem value) {
-        if (vTicketShopItemsBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          ensureVTicketShopItemsIsMutable();
-          vTicketShopItems_.set(index, value);
-          onChanged();
-        } else {
-          vTicketShopItemsBuilder_.setMessage(index, value);
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public Builder setVTicketShopItems(
-          int index, com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder builderForValue) {
-        if (vTicketShopItemsBuilder_ == null) {
-          ensureVTicketShopItemsIsMutable();
-          vTicketShopItems_.set(index, builderForValue.build());
-          onChanged();
-        } else {
-          vTicketShopItemsBuilder_.setMessage(index, builderForValue.build());
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public Builder addVTicketShopItems(com.texaspoker.moment.TexasPokerHttp.TicketShopItem value) {
-        if (vTicketShopItemsBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          ensureVTicketShopItemsIsMutable();
-          vTicketShopItems_.add(value);
-          onChanged();
-        } else {
-          vTicketShopItemsBuilder_.addMessage(value);
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public Builder addVTicketShopItems(
-          int index, com.texaspoker.moment.TexasPokerHttp.TicketShopItem value) {
-        if (vTicketShopItemsBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          ensureVTicketShopItemsIsMutable();
-          vTicketShopItems_.add(index, value);
-          onChanged();
-        } else {
-          vTicketShopItemsBuilder_.addMessage(index, value);
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public Builder addVTicketShopItems(
-          com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder builderForValue) {
-        if (vTicketShopItemsBuilder_ == null) {
-          ensureVTicketShopItemsIsMutable();
-          vTicketShopItems_.add(builderForValue.build());
-          onChanged();
-        } else {
-          vTicketShopItemsBuilder_.addMessage(builderForValue.build());
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public Builder addVTicketShopItems(
-          int index, com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder builderForValue) {
-        if (vTicketShopItemsBuilder_ == null) {
-          ensureVTicketShopItemsIsMutable();
-          vTicketShopItems_.add(index, builderForValue.build());
-          onChanged();
-        } else {
-          vTicketShopItemsBuilder_.addMessage(index, builderForValue.build());
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public Builder addAllVTicketShopItems(
-          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerHttp.TicketShopItem> values) {
-        if (vTicketShopItemsBuilder_ == null) {
-          ensureVTicketShopItemsIsMutable();
-          com.google.protobuf.AbstractMessageLite.Builder.addAll(
-              values, vTicketShopItems_);
-          onChanged();
-        } else {
-          vTicketShopItemsBuilder_.addAllMessages(values);
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public Builder clearVTicketShopItems() {
-        if (vTicketShopItemsBuilder_ == null) {
-          vTicketShopItems_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000002);
-          onChanged();
-        } else {
-          vTicketShopItemsBuilder_.clear();
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public Builder removeVTicketShopItems(int index) {
-        if (vTicketShopItemsBuilder_ == null) {
-          ensureVTicketShopItemsIsMutable();
-          vTicketShopItems_.remove(index);
-          onChanged();
-        } else {
-          vTicketShopItemsBuilder_.remove(index);
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder getVTicketShopItemsBuilder(
-          int index) {
-        return getVTicketShopItemsFieldBuilder().getBuilder(index);
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerHttp.TicketShopItemOrBuilder getVTicketShopItemsOrBuilder(
-          int index) {
-        if (vTicketShopItemsBuilder_ == null) {
-          return vTicketShopItems_.get(index);  } else {
-          return vTicketShopItemsBuilder_.getMessageOrBuilder(index);
-        }
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public java.util.List<? extends com.texaspoker.moment.TexasPokerHttp.TicketShopItemOrBuilder> 
-           getVTicketShopItemsOrBuilderList() {
-        if (vTicketShopItemsBuilder_ != null) {
-          return vTicketShopItemsBuilder_.getMessageOrBuilderList();
-        } else {
-          return java.util.Collections.unmodifiableList(vTicketShopItems_);
-        }
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder addVTicketShopItemsBuilder() {
-        return getVTicketShopItemsFieldBuilder().addBuilder(
-            com.texaspoker.moment.TexasPokerHttp.TicketShopItem.getDefaultInstance());
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder addVTicketShopItemsBuilder(
-          int index) {
-        return getVTicketShopItemsFieldBuilder().addBuilder(
-            index, com.texaspoker.moment.TexasPokerHttp.TicketShopItem.getDefaultInstance());
-      }
-      /**
-       * <code>repeated .texaspoker.TicketShopItem vTicketShopItems = 2;</code>
-       *
-       * <pre>
-       *返回所有可购买的门票信息
-       * </pre>
-       */
-      public java.util.List<com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder> 
-           getVTicketShopItemsBuilderList() {
-        return getVTicketShopItemsFieldBuilder().getBuilderList();
-      }
-      private com.google.protobuf.RepeatedFieldBuilder<
-          com.texaspoker.moment.TexasPokerHttp.TicketShopItem, com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder, com.texaspoker.moment.TexasPokerHttp.TicketShopItemOrBuilder> 
-          getVTicketShopItemsFieldBuilder() {
-        if (vTicketShopItemsBuilder_ == null) {
-          vTicketShopItemsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
-              com.texaspoker.moment.TexasPokerHttp.TicketShopItem, com.texaspoker.moment.TexasPokerHttp.TicketShopItem.Builder, com.texaspoker.moment.TexasPokerHttp.TicketShopItemOrBuilder>(
-                  vTicketShopItems_,
-                  ((bitField0_ & 0x00000002) == 0x00000002),
-                  getParentForChildren(),
-                  isClean());
-          vTicketShopItems_ = null;
-        }
-        return vTicketShopItemsBuilder_;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.GetTicketShopResponse)
-    }
-
-    static {
-      defaultInstance = new GetTicketShopResponse(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.GetTicketShopResponse)
-  }
-
-  public interface ReloadTicketTypeRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.ReloadTicketTypeRequest)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作的用户的uuid
-     * </pre>
-     */
-    boolean hasUuid();
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作的用户的uuid
-     * </pre>
-     */
-    long getUuid();
-  }
-  /**
-   * Protobuf type {@code texaspoker.ReloadTicketTypeRequest}
-   *
-   * <pre>
-   *刷新门票类型reload
-   * </pre>
-   */
-  public static final class ReloadTicketTypeRequest extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.ReloadTicketTypeRequest)
-      ReloadTicketTypeRequestOrBuilder {
-    // Use ReloadTicketTypeRequest.newBuilder() to construct.
-    private ReloadTicketTypeRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private ReloadTicketTypeRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final ReloadTicketTypeRequest defaultInstance;
-    public static ReloadTicketTypeRequest getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public ReloadTicketTypeRequest getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private ReloadTicketTypeRequest(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              bitField0_ |= 0x00000001;
-              uuid_ = input.readInt64();
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ReloadTicketTypeRequest_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ReloadTicketTypeRequest_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest.class, com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<ReloadTicketTypeRequest> PARSER =
-        new com.google.protobuf.AbstractParser<ReloadTicketTypeRequest>() {
-      public ReloadTicketTypeRequest parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new ReloadTicketTypeRequest(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<ReloadTicketTypeRequest> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int UUID_FIELD_NUMBER = 1;
-    private long uuid_;
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作的用户的uuid
-     * </pre>
-     */
-    public boolean hasUuid() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作的用户的uuid
-     * </pre>
-     */
-    public long getUuid() {
-      return uuid_;
-    }
-
-    private void initFields() {
-      uuid_ = 0L;
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt64(1, uuid_);
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(1, uuid_);
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.ReloadTicketTypeRequest}
-     *
-     * <pre>
-     *刷新门票类型reload
-     * </pre>
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.ReloadTicketTypeRequest)
-        com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequestOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ReloadTicketTypeRequest_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ReloadTicketTypeRequest_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest.class, com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        uuid_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ReloadTicketTypeRequest_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest build() {
-        com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest result = new com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.uuid_ = uuid_;
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest.getDefaultInstance()) return this;
-        if (other.hasUuid()) {
-          setUuid(other.getUuid());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasUuid()) {
-          
-          return false;
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private long uuid_ ;
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作的用户的uuid
-       * </pre>
-       */
-      public boolean hasUuid() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作的用户的uuid
-       * </pre>
-       */
-      public long getUuid() {
-        return uuid_;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作的用户的uuid
-       * </pre>
-       */
-      public Builder setUuid(long value) {
-        bitField0_ |= 0x00000001;
-        uuid_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作的用户的uuid
-       * </pre>
-       */
-      public Builder clearUuid() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        uuid_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.ReloadTicketTypeRequest)
-    }
-
-    static {
-      defaultInstance = new ReloadTicketTypeRequest(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.ReloadTicketTypeRequest)
-  }
-
-  public interface ReloadTicketTypeResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.ReloadTicketTypeResponse)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    boolean hasEErrCode();
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
-  }
-  /**
-   * Protobuf type {@code texaspoker.ReloadTicketTypeResponse}
-   */
-  public static final class ReloadTicketTypeResponse extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.ReloadTicketTypeResponse)
-      ReloadTicketTypeResponseOrBuilder {
-    // Use ReloadTicketTypeResponse.newBuilder() to construct.
-    private ReloadTicketTypeResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private ReloadTicketTypeResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final ReloadTicketTypeResponse defaultInstance;
-    public static ReloadTicketTypeResponse getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public ReloadTicketTypeResponse getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private ReloadTicketTypeResponse(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              int rawValue = input.readEnum();
-              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
-              if (value == null) {
-                unknownFields.mergeVarintField(1, rawValue);
-              } else {
-                bitField0_ |= 0x00000001;
-                eErrCode_ = value;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ReloadTicketTypeResponse_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ReloadTicketTypeResponse_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse.class, com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<ReloadTicketTypeResponse> PARSER =
-        new com.google.protobuf.AbstractParser<ReloadTicketTypeResponse>() {
-      public ReloadTicketTypeResponse parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new ReloadTicketTypeResponse(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<ReloadTicketTypeResponse> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int EERRCODE_FIELD_NUMBER = 1;
-    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    public boolean hasEErrCode() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
-      return eErrCode_;
-    }
-
-    private void initFields() {
-      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasEErrCode()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeEnum(1, eErrCode_.getNumber());
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(1, eErrCode_.getNumber());
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.ReloadTicketTypeResponse}
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.ReloadTicketTypeResponse)
-        com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponseOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ReloadTicketTypeResponse_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ReloadTicketTypeResponse_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse.class, com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ReloadTicketTypeResponse_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse build() {
-        com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse result = new com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.eErrCode_ = eErrCode_;
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse.getDefaultInstance()) return this;
-        if (other.hasEErrCode()) {
-          setEErrCode(other.getEErrCode());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasEErrCode()) {
-          
-          return false;
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public boolean hasEErrCode() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
-        return eErrCode_;
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
-        if (value == null) {
-          throw new NullPointerException();
-        }
-        bitField0_ |= 0x00000001;
-        eErrCode_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public Builder clearEErrCode() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-        onChanged();
-        return this;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.ReloadTicketTypeResponse)
-    }
-
-    static {
-      defaultInstance = new ReloadTicketTypeResponse(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.ReloadTicketTypeResponse)
-  }
-
-  public interface ExchangeTicketRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.ExchangeTicketRequest)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作的用户的uuid
-     * </pre>
-     */
-    boolean hasUuid();
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作的用户的uuid
-     * </pre>
-     */
-    long getUuid();
-
-    /**
-     * <code>required string sRedeemCode = 2;</code>
-     *
-     * <pre>
-     *兑换码16位字母数字组合，不区分大小写
-     * </pre>
-     */
-    boolean hasSRedeemCode();
-    /**
-     * <code>required string sRedeemCode = 2;</code>
-     *
-     * <pre>
-     *兑换码16位字母数字组合，不区分大小写
-     * </pre>
-     */
-    java.lang.String getSRedeemCode();
-    /**
-     * <code>required string sRedeemCode = 2;</code>
-     *
-     * <pre>
-     *兑换码16位字母数字组合，不区分大小写
-     * </pre>
-     */
-    com.google.protobuf.ByteString
-        getSRedeemCodeBytes();
-  }
-  /**
-   * Protobuf type {@code texaspoker.ExchangeTicketRequest}
-   *
-   * <pre>
-   *用户兑换门票
-   * </pre>
-   */
-  public static final class ExchangeTicketRequest extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.ExchangeTicketRequest)
-      ExchangeTicketRequestOrBuilder {
-    // Use ExchangeTicketRequest.newBuilder() to construct.
-    private ExchangeTicketRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private ExchangeTicketRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final ExchangeTicketRequest defaultInstance;
-    public static ExchangeTicketRequest getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public ExchangeTicketRequest getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private ExchangeTicketRequest(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              bitField0_ |= 0x00000001;
-              uuid_ = input.readInt64();
-              break;
-            }
-            case 18: {
-              com.google.protobuf.ByteString bs = input.readBytes();
-              bitField0_ |= 0x00000002;
-              sRedeemCode_ = bs;
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ExchangeTicketRequest_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ExchangeTicketRequest_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest.class, com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<ExchangeTicketRequest> PARSER =
-        new com.google.protobuf.AbstractParser<ExchangeTicketRequest>() {
-      public ExchangeTicketRequest parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new ExchangeTicketRequest(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<ExchangeTicketRequest> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int UUID_FIELD_NUMBER = 1;
-    private long uuid_;
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作的用户的uuid
-     * </pre>
-     */
-    public boolean hasUuid() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作的用户的uuid
-     * </pre>
-     */
-    public long getUuid() {
-      return uuid_;
-    }
-
-    public static final int SREDEEMCODE_FIELD_NUMBER = 2;
-    private java.lang.Object sRedeemCode_;
-    /**
-     * <code>required string sRedeemCode = 2;</code>
-     *
-     * <pre>
-     *兑换码16位字母数字组合，不区分大小写
-     * </pre>
-     */
-    public boolean hasSRedeemCode() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
-    }
-    /**
-     * <code>required string sRedeemCode = 2;</code>
-     *
-     * <pre>
-     *兑换码16位字母数字组合，不区分大小写
-     * </pre>
-     */
-    public java.lang.String getSRedeemCode() {
-      java.lang.Object ref = sRedeemCode_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        if (bs.isValidUtf8()) {
-          sRedeemCode_ = s;
-        }
-        return s;
-      }
-    }
-    /**
-     * <code>required string sRedeemCode = 2;</code>
-     *
-     * <pre>
-     *兑换码16位字母数字组合，不区分大小写
-     * </pre>
-     */
-    public com.google.protobuf.ByteString
-        getSRedeemCodeBytes() {
-      java.lang.Object ref = sRedeemCode_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        sRedeemCode_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    private void initFields() {
-      uuid_ = 0L;
-      sRedeemCode_ = "";
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasSRedeemCode()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt64(1, uuid_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeBytes(2, getSRedeemCodeBytes());
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(1, uuid_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(2, getSRedeemCodeBytes());
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.ExchangeTicketRequest}
-     *
-     * <pre>
-     *用户兑换门票
-     * </pre>
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.ExchangeTicketRequest)
-        com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequestOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ExchangeTicketRequest_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ExchangeTicketRequest_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest.class, com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        uuid_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        sRedeemCode_ = "";
-        bitField0_ = (bitField0_ & ~0x00000002);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ExchangeTicketRequest_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest build() {
-        com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest result = new com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.uuid_ = uuid_;
-        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
-          to_bitField0_ |= 0x00000002;
-        }
-        result.sRedeemCode_ = sRedeemCode_;
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest.getDefaultInstance()) return this;
-        if (other.hasUuid()) {
-          setUuid(other.getUuid());
-        }
-        if (other.hasSRedeemCode()) {
-          bitField0_ |= 0x00000002;
-          sRedeemCode_ = other.sRedeemCode_;
-          onChanged();
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasUuid()) {
-          
-          return false;
-        }
-        if (!hasSRedeemCode()) {
-          
-          return false;
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private long uuid_ ;
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作的用户的uuid
-       * </pre>
-       */
-      public boolean hasUuid() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作的用户的uuid
-       * </pre>
-       */
-      public long getUuid() {
-        return uuid_;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作的用户的uuid
-       * </pre>
-       */
-      public Builder setUuid(long value) {
-        bitField0_ |= 0x00000001;
-        uuid_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作的用户的uuid
-       * </pre>
-       */
-      public Builder clearUuid() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        uuid_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object sRedeemCode_ = "";
-      /**
-       * <code>required string sRedeemCode = 2;</code>
-       *
-       * <pre>
-       *兑换码16位字母数字组合，不区分大小写
-       * </pre>
-       */
-      public boolean hasSRedeemCode() {
-        return ((bitField0_ & 0x00000002) == 0x00000002);
-      }
-      /**
-       * <code>required string sRedeemCode = 2;</code>
-       *
-       * <pre>
-       *兑换码16位字母数字组合，不区分大小写
-       * </pre>
-       */
-      public java.lang.String getSRedeemCode() {
-        java.lang.Object ref = sRedeemCode_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          if (bs.isValidUtf8()) {
-            sRedeemCode_ = s;
-          }
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <code>required string sRedeemCode = 2;</code>
-       *
-       * <pre>
-       *兑换码16位字母数字组合，不区分大小写
-       * </pre>
-       */
-      public com.google.protobuf.ByteString
-          getSRedeemCodeBytes() {
-        java.lang.Object ref = sRedeemCode_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          sRedeemCode_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <code>required string sRedeemCode = 2;</code>
-       *
-       * <pre>
-       *兑换码16位字母数字组合，不区分大小写
-       * </pre>
-       */
-      public Builder setSRedeemCode(
-          java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  bitField0_ |= 0x00000002;
-        sRedeemCode_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required string sRedeemCode = 2;</code>
-       *
-       * <pre>
-       *兑换码16位字母数字组合，不区分大小写
-       * </pre>
-       */
-      public Builder clearSRedeemCode() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        sRedeemCode_ = getDefaultInstance().getSRedeemCode();
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required string sRedeemCode = 2;</code>
-       *
-       * <pre>
-       *兑换码16位字母数字组合，不区分大小写
-       * </pre>
-       */
-      public Builder setSRedeemCodeBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  bitField0_ |= 0x00000002;
-        sRedeemCode_ = value;
-        onChanged();
-        return this;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.ExchangeTicketRequest)
-    }
-
-    static {
-      defaultInstance = new ExchangeTicketRequest(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.ExchangeTicketRequest)
-  }
-
-  public interface ExchangeTicketResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.ExchangeTicketResponse)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    boolean hasEErrCode();
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
-
-    /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfos = 2;</code>
-     *
-     * <pre>
-     *兑换成功后，门票的基本类型
-     * </pre>
-     */
-    boolean hasStTicketInfos();
-    /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfos = 2;</code>
-     *
-     * <pre>
-     *兑换成功后，门票的基本类型
-     * </pre>
-     */
-    com.texaspoker.moment.TexasPokerCommon.TicketInfo getStTicketInfos();
-    /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfos = 2;</code>
-     *
-     * <pre>
-     *兑换成功后，门票的基本类型
-     * </pre>
-     */
-    com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder getStTicketInfosOrBuilder();
-  }
-  /**
-   * Protobuf type {@code texaspoker.ExchangeTicketResponse}
-   */
-  public static final class ExchangeTicketResponse extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.ExchangeTicketResponse)
-      ExchangeTicketResponseOrBuilder {
-    // Use ExchangeTicketResponse.newBuilder() to construct.
-    private ExchangeTicketResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private ExchangeTicketResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final ExchangeTicketResponse defaultInstance;
-    public static ExchangeTicketResponse getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public ExchangeTicketResponse getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private ExchangeTicketResponse(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              int rawValue = input.readEnum();
-              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
-              if (value == null) {
-                unknownFields.mergeVarintField(1, rawValue);
-              } else {
-                bitField0_ |= 0x00000001;
-                eErrCode_ = value;
-              }
-              break;
-            }
-            case 18: {
-              com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder subBuilder = null;
-              if (((bitField0_ & 0x00000002) == 0x00000002)) {
-                subBuilder = stTicketInfos_.toBuilder();
-              }
-              stTicketInfos_ = input.readMessage(com.texaspoker.moment.TexasPokerCommon.TicketInfo.PARSER, extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(stTicketInfos_);
-                stTicketInfos_ = subBuilder.buildPartial();
-              }
-              bitField0_ |= 0x00000002;
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ExchangeTicketResponse_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ExchangeTicketResponse_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse.class, com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<ExchangeTicketResponse> PARSER =
-        new com.google.protobuf.AbstractParser<ExchangeTicketResponse>() {
-      public ExchangeTicketResponse parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new ExchangeTicketResponse(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<ExchangeTicketResponse> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int EERRCODE_FIELD_NUMBER = 1;
-    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_;
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    public boolean hasEErrCode() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-     */
-    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
-      return eErrCode_;
-    }
-
-    public static final int STTICKETINFOS_FIELD_NUMBER = 2;
-    private com.texaspoker.moment.TexasPokerCommon.TicketInfo stTicketInfos_;
-    /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfos = 2;</code>
-     *
-     * <pre>
-     *兑换成功后，门票的基本类型
-     * </pre>
-     */
-    public boolean hasStTicketInfos() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
-    }
-    /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfos = 2;</code>
-     *
-     * <pre>
-     *兑换成功后，门票的基本类型
-     * </pre>
-     */
-    public com.texaspoker.moment.TexasPokerCommon.TicketInfo getStTicketInfos() {
-      return stTicketInfos_;
-    }
-    /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfos = 2;</code>
-     *
-     * <pre>
-     *兑换成功后，门票的基本类型
-     * </pre>
-     */
-    public com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder getStTicketInfosOrBuilder() {
-      return stTicketInfos_;
-    }
-
-    private void initFields() {
-      eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      stTicketInfos_ = com.texaspoker.moment.TexasPokerCommon.TicketInfo.getDefaultInstance();
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasEErrCode()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (hasStTicketInfos()) {
-        if (!getStTicketInfos().isInitialized()) {
-          memoizedIsInitialized = 0;
-          return false;
-        }
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeEnum(1, eErrCode_.getNumber());
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeMessage(2, stTicketInfos_);
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(1, eErrCode_.getNumber());
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(2, stTicketInfos_);
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.ExchangeTicketResponse}
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.ExchangeTicketResponse)
-        com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponseOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ExchangeTicketResponse_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ExchangeTicketResponse_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse.class, com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-          getStTicketInfosFieldBuilder();
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        if (stTicketInfosBuilder_ == null) {
-          stTicketInfos_ = com.texaspoker.moment.TexasPokerCommon.TicketInfo.getDefaultInstance();
-        } else {
-          stTicketInfosBuilder_.clear();
-        }
-        bitField0_ = (bitField0_ & ~0x00000002);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_ExchangeTicketResponse_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse build() {
-        com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse result = new com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.eErrCode_ = eErrCode_;
-        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
-          to_bitField0_ |= 0x00000002;
-        }
-        if (stTicketInfosBuilder_ == null) {
-          result.stTicketInfos_ = stTicketInfos_;
-        } else {
-          result.stTicketInfos_ = stTicketInfosBuilder_.build();
-        }
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse.getDefaultInstance()) return this;
-        if (other.hasEErrCode()) {
-          setEErrCode(other.getEErrCode());
-        }
-        if (other.hasStTicketInfos()) {
-          mergeStTicketInfos(other.getStTicketInfos());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasEErrCode()) {
-          
-          return false;
-        }
-        if (hasStTicketInfos()) {
-          if (!getStTicketInfos().isInitialized()) {
-            
-            return false;
-          }
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public boolean hasEErrCode() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode() {
-        return eErrCode_;
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public Builder setEErrCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
-        if (value == null) {
-          throw new NullPointerException();
-        }
-        bitField0_ |= 0x00000001;
-        eErrCode_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrCode = 1;</code>
-       */
-      public Builder clearEErrCode() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-        onChanged();
-        return this;
-      }
-
-      private com.texaspoker.moment.TexasPokerCommon.TicketInfo stTicketInfos_ = com.texaspoker.moment.TexasPokerCommon.TicketInfo.getDefaultInstance();
-      private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerCommon.TicketInfo, com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder, com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder> stTicketInfosBuilder_;
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfos = 2;</code>
-       *
-       * <pre>
-       *兑换成功后，门票的基本类型
-       * </pre>
-       */
-      public boolean hasStTicketInfos() {
-        return ((bitField0_ & 0x00000002) == 0x00000002);
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfos = 2;</code>
-       *
-       * <pre>
-       *兑换成功后，门票的基本类型
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerCommon.TicketInfo getStTicketInfos() {
-        if (stTicketInfosBuilder_ == null) {
-          return stTicketInfos_;
-        } else {
-          return stTicketInfosBuilder_.getMessage();
-        }
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfos = 2;</code>
-       *
-       * <pre>
-       *兑换成功后，门票的基本类型
-       * </pre>
-       */
-      public Builder setStTicketInfos(com.texaspoker.moment.TexasPokerCommon.TicketInfo value) {
-        if (stTicketInfosBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          stTicketInfos_ = value;
-          onChanged();
-        } else {
-          stTicketInfosBuilder_.setMessage(value);
-        }
-        bitField0_ |= 0x00000002;
-        return this;
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfos = 2;</code>
-       *
-       * <pre>
-       *兑换成功后，门票的基本类型
-       * </pre>
-       */
-      public Builder setStTicketInfos(
-          com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder builderForValue) {
-        if (stTicketInfosBuilder_ == null) {
-          stTicketInfos_ = builderForValue.build();
-          onChanged();
-        } else {
-          stTicketInfosBuilder_.setMessage(builderForValue.build());
-        }
-        bitField0_ |= 0x00000002;
-        return this;
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfos = 2;</code>
-       *
-       * <pre>
-       *兑换成功后，门票的基本类型
-       * </pre>
-       */
-      public Builder mergeStTicketInfos(com.texaspoker.moment.TexasPokerCommon.TicketInfo value) {
-        if (stTicketInfosBuilder_ == null) {
-          if (((bitField0_ & 0x00000002) == 0x00000002) &&
-              stTicketInfos_ != com.texaspoker.moment.TexasPokerCommon.TicketInfo.getDefaultInstance()) {
-            stTicketInfos_ =
-              com.texaspoker.moment.TexasPokerCommon.TicketInfo.newBuilder(stTicketInfos_).mergeFrom(value).buildPartial();
-          } else {
-            stTicketInfos_ = value;
-          }
-          onChanged();
-        } else {
-          stTicketInfosBuilder_.mergeFrom(value);
-        }
-        bitField0_ |= 0x00000002;
-        return this;
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfos = 2;</code>
-       *
-       * <pre>
-       *兑换成功后，门票的基本类型
-       * </pre>
-       */
-      public Builder clearStTicketInfos() {
-        if (stTicketInfosBuilder_ == null) {
-          stTicketInfos_ = com.texaspoker.moment.TexasPokerCommon.TicketInfo.getDefaultInstance();
-          onChanged();
-        } else {
-          stTicketInfosBuilder_.clear();
-        }
-        bitField0_ = (bitField0_ & ~0x00000002);
-        return this;
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfos = 2;</code>
-       *
-       * <pre>
-       *兑换成功后，门票的基本类型
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder getStTicketInfosBuilder() {
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return getStTicketInfosFieldBuilder().getBuilder();
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfos = 2;</code>
-       *
-       * <pre>
-       *兑换成功后，门票的基本类型
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder getStTicketInfosOrBuilder() {
-        if (stTicketInfosBuilder_ != null) {
-          return stTicketInfosBuilder_.getMessageOrBuilder();
-        } else {
-          return stTicketInfos_;
-        }
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfos = 2;</code>
-       *
-       * <pre>
-       *兑换成功后，门票的基本类型
-       * </pre>
-       */
-      private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerCommon.TicketInfo, com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder, com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder> 
-          getStTicketInfosFieldBuilder() {
-        if (stTicketInfosBuilder_ == null) {
-          stTicketInfosBuilder_ = new com.google.protobuf.SingleFieldBuilder<
-              com.texaspoker.moment.TexasPokerCommon.TicketInfo, com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder, com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder>(
-                  getStTicketInfos(),
-                  getParentForChildren(),
-                  isClean());
-          stTicketInfos_ = null;
-        }
-        return stTicketInfosBuilder_;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.ExchangeTicketResponse)
-    }
-
-    static {
-      defaultInstance = new ExchangeTicketResponse(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.ExchangeTicketResponse)
-  }
-
-  public interface GetTicketTypeRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.GetTicketTypeRequest)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required int64 uuid = 1;</code>
-     */
-    boolean hasUuid();
-    /**
-     * <code>required int64 uuid = 1;</code>
-     */
-    long getUuid();
-
-    /**
-     * <code>required int32 iTicketTypeIDs = 2;</code>
-     *
-     * <pre>
-     *门票的typeID   
-     * </pre>
-     */
-    boolean hasITicketTypeIDs();
-    /**
-     * <code>required int32 iTicketTypeIDs = 2;</code>
-     *
-     * <pre>
-     *门票的typeID   
-     * </pre>
-     */
-    int getITicketTypeIDs();
-
-    /**
-     * <code>optional .texaspoker.SERVICE_LANGUAGE_TYPE eLanguageType = 3;</code>
-     *
-     * <pre>
-     *语言类型
-     * </pre>
-     */
-    boolean hasELanguageType();
-    /**
-     * <code>optional .texaspoker.SERVICE_LANGUAGE_TYPE eLanguageType = 3;</code>
-     *
-     * <pre>
-     *语言类型
-     * </pre>
-     */
-    com.texaspoker.moment.TexasPokerServiceData.SERVICE_LANGUAGE_TYPE getELanguageType();
-  }
-  /**
-   * Protobuf type {@code texaspoker.GetTicketTypeRequest}
-   *
-   * <pre>
-   *通过TypeID获取门票详情
-   * </pre>
-   */
-  public static final class GetTicketTypeRequest extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.GetTicketTypeRequest)
-      GetTicketTypeRequestOrBuilder {
-    // Use GetTicketTypeRequest.newBuilder() to construct.
-    private GetTicketTypeRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private GetTicketTypeRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final GetTicketTypeRequest defaultInstance;
-    public static GetTicketTypeRequest getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public GetTicketTypeRequest getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private GetTicketTypeRequest(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              bitField0_ |= 0x00000001;
-              uuid_ = input.readInt64();
-              break;
-            }
-            case 16: {
-              bitField0_ |= 0x00000002;
-              iTicketTypeIDs_ = input.readInt32();
-              break;
-            }
-            case 24: {
-              int rawValue = input.readEnum();
-              com.texaspoker.moment.TexasPokerServiceData.SERVICE_LANGUAGE_TYPE value = com.texaspoker.moment.TexasPokerServiceData.SERVICE_LANGUAGE_TYPE.valueOf(rawValue);
-              if (value == null) {
-                unknownFields.mergeVarintField(3, rawValue);
-              } else {
-                bitField0_ |= 0x00000004;
-                eLanguageType_ = value;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketTypeRequest_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketTypeRequest_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest.class, com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<GetTicketTypeRequest> PARSER =
-        new com.google.protobuf.AbstractParser<GetTicketTypeRequest>() {
-      public GetTicketTypeRequest parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new GetTicketTypeRequest(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<GetTicketTypeRequest> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int UUID_FIELD_NUMBER = 1;
-    private long uuid_;
-    /**
-     * <code>required int64 uuid = 1;</code>
-     */
-    public boolean hasUuid() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required int64 uuid = 1;</code>
-     */
-    public long getUuid() {
-      return uuid_;
-    }
-
-    public static final int ITICKETTYPEIDS_FIELD_NUMBER = 2;
-    private int iTicketTypeIDs_;
-    /**
-     * <code>required int32 iTicketTypeIDs = 2;</code>
-     *
-     * <pre>
-     *门票的typeID   
-     * </pre>
-     */
-    public boolean hasITicketTypeIDs() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
-    }
-    /**
-     * <code>required int32 iTicketTypeIDs = 2;</code>
-     *
-     * <pre>
-     *门票的typeID   
-     * </pre>
-     */
-    public int getITicketTypeIDs() {
-      return iTicketTypeIDs_;
-    }
-
-    public static final int ELANGUAGETYPE_FIELD_NUMBER = 3;
-    private com.texaspoker.moment.TexasPokerServiceData.SERVICE_LANGUAGE_TYPE eLanguageType_;
-    /**
-     * <code>optional .texaspoker.SERVICE_LANGUAGE_TYPE eLanguageType = 3;</code>
-     *
-     * <pre>
-     *语言类型
-     * </pre>
-     */
-    public boolean hasELanguageType() {
-      return ((bitField0_ & 0x00000004) == 0x00000004);
-    }
-    /**
-     * <code>optional .texaspoker.SERVICE_LANGUAGE_TYPE eLanguageType = 3;</code>
-     *
-     * <pre>
-     *语言类型
-     * </pre>
-     */
-    public com.texaspoker.moment.TexasPokerServiceData.SERVICE_LANGUAGE_TYPE getELanguageType() {
-      return eLanguageType_;
-    }
-
-    private void initFields() {
-      uuid_ = 0L;
-      iTicketTypeIDs_ = 0;
-      eLanguageType_ = com.texaspoker.moment.TexasPokerServiceData.SERVICE_LANGUAGE_TYPE.SERVICE_LANGUAGE_TYPE_SIMPLIFIED_CHINESE;
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasITicketTypeIDs()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt64(1, uuid_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeInt32(2, iTicketTypeIDs_);
-      }
-      if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeEnum(3, eLanguageType_.getNumber());
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(1, uuid_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(2, iTicketTypeIDs_);
-      }
-      if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(3, eLanguageType_.getNumber());
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.GetTicketTypeRequest}
-     *
-     * <pre>
-     *通过TypeID获取门票详情
-     * </pre>
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.GetTicketTypeRequest)
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequestOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketTypeRequest_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketTypeRequest_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest.class, com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        uuid_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        iTicketTypeIDs_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000002);
-        eLanguageType_ = com.texaspoker.moment.TexasPokerServiceData.SERVICE_LANGUAGE_TYPE.SERVICE_LANGUAGE_TYPE_SIMPLIFIED_CHINESE;
-        bitField0_ = (bitField0_ & ~0x00000004);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketTypeRequest_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest build() {
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest result = new com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.uuid_ = uuid_;
-        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
-          to_bitField0_ |= 0x00000002;
-        }
-        result.iTicketTypeIDs_ = iTicketTypeIDs_;
-        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
-          to_bitField0_ |= 0x00000004;
-        }
-        result.eLanguageType_ = eLanguageType_;
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest.getDefaultInstance()) return this;
-        if (other.hasUuid()) {
-          setUuid(other.getUuid());
-        }
-        if (other.hasITicketTypeIDs()) {
-          setITicketTypeIDs(other.getITicketTypeIDs());
-        }
-        if (other.hasELanguageType()) {
-          setELanguageType(other.getELanguageType());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasUuid()) {
-          
-          return false;
-        }
-        if (!hasITicketTypeIDs()) {
-          
-          return false;
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private long uuid_ ;
-      /**
-       * <code>required int64 uuid = 1;</code>
-       */
-      public boolean hasUuid() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       */
-      public long getUuid() {
-        return uuid_;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       */
-      public Builder setUuid(long value) {
-        bitField0_ |= 0x00000001;
-        uuid_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       */
-      public Builder clearUuid() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        uuid_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private int iTicketTypeIDs_ ;
-      /**
-       * <code>required int32 iTicketTypeIDs = 2;</code>
-       *
-       * <pre>
-       *门票的typeID   
-       * </pre>
-       */
-      public boolean hasITicketTypeIDs() {
-        return ((bitField0_ & 0x00000002) == 0x00000002);
-      }
-      /**
-       * <code>required int32 iTicketTypeIDs = 2;</code>
-       *
-       * <pre>
-       *门票的typeID   
-       * </pre>
-       */
-      public int getITicketTypeIDs() {
-        return iTicketTypeIDs_;
-      }
-      /**
-       * <code>required int32 iTicketTypeIDs = 2;</code>
-       *
-       * <pre>
-       *门票的typeID   
-       * </pre>
-       */
-      public Builder setITicketTypeIDs(int value) {
-        bitField0_ |= 0x00000002;
-        iTicketTypeIDs_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int32 iTicketTypeIDs = 2;</code>
-       *
-       * <pre>
-       *门票的typeID   
-       * </pre>
-       */
-      public Builder clearITicketTypeIDs() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        iTicketTypeIDs_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private com.texaspoker.moment.TexasPokerServiceData.SERVICE_LANGUAGE_TYPE eLanguageType_ = com.texaspoker.moment.TexasPokerServiceData.SERVICE_LANGUAGE_TYPE.SERVICE_LANGUAGE_TYPE_SIMPLIFIED_CHINESE;
-      /**
-       * <code>optional .texaspoker.SERVICE_LANGUAGE_TYPE eLanguageType = 3;</code>
-       *
-       * <pre>
-       *语言类型
-       * </pre>
-       */
-      public boolean hasELanguageType() {
-        return ((bitField0_ & 0x00000004) == 0x00000004);
-      }
-      /**
-       * <code>optional .texaspoker.SERVICE_LANGUAGE_TYPE eLanguageType = 3;</code>
-       *
-       * <pre>
-       *语言类型
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerServiceData.SERVICE_LANGUAGE_TYPE getELanguageType() {
-        return eLanguageType_;
-      }
-      /**
-       * <code>optional .texaspoker.SERVICE_LANGUAGE_TYPE eLanguageType = 3;</code>
-       *
-       * <pre>
-       *语言类型
-       * </pre>
-       */
-      public Builder setELanguageType(com.texaspoker.moment.TexasPokerServiceData.SERVICE_LANGUAGE_TYPE value) {
-        if (value == null) {
-          throw new NullPointerException();
-        }
-        bitField0_ |= 0x00000004;
-        eLanguageType_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional .texaspoker.SERVICE_LANGUAGE_TYPE eLanguageType = 3;</code>
-       *
-       * <pre>
-       *语言类型
-       * </pre>
-       */
-      public Builder clearELanguageType() {
-        bitField0_ = (bitField0_ & ~0x00000004);
-        eLanguageType_ = com.texaspoker.moment.TexasPokerServiceData.SERVICE_LANGUAGE_TYPE.SERVICE_LANGUAGE_TYPE_SIMPLIFIED_CHINESE;
-        onChanged();
-        return this;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.GetTicketTypeRequest)
-    }
-
-    static {
-      defaultInstance = new GetTicketTypeRequest(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.GetTicketTypeRequest)
-  }
-
-  public interface GetTicketTypeResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.GetTicketTypeResponse)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-     */
-    boolean hasEErrorCode();
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-     */
-    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode();
-
-    /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfo = 2;</code>
-     *
-     * <pre>
-     *获取门票的类别信息
-     * </pre>
-     */
-    boolean hasStTicketInfo();
-    /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfo = 2;</code>
-     *
-     * <pre>
-     *获取门票的类别信息
-     * </pre>
-     */
-    com.texaspoker.moment.TexasPokerCommon.TicketInfo getStTicketInfo();
-    /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfo = 2;</code>
-     *
-     * <pre>
-     *获取门票的类别信息
-     * </pre>
-     */
-    com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder getStTicketInfoOrBuilder();
-  }
-  /**
-   * Protobuf type {@code texaspoker.GetTicketTypeResponse}
-   */
-  public static final class GetTicketTypeResponse extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.GetTicketTypeResponse)
-      GetTicketTypeResponseOrBuilder {
-    // Use GetTicketTypeResponse.newBuilder() to construct.
-    private GetTicketTypeResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private GetTicketTypeResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final GetTicketTypeResponse defaultInstance;
-    public static GetTicketTypeResponse getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public GetTicketTypeResponse getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private GetTicketTypeResponse(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              int rawValue = input.readEnum();
-              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
-              if (value == null) {
-                unknownFields.mergeVarintField(1, rawValue);
-              } else {
-                bitField0_ |= 0x00000001;
-                eErrorCode_ = value;
-              }
-              break;
-            }
-            case 18: {
-              com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder subBuilder = null;
-              if (((bitField0_ & 0x00000002) == 0x00000002)) {
-                subBuilder = stTicketInfo_.toBuilder();
-              }
-              stTicketInfo_ = input.readMessage(com.texaspoker.moment.TexasPokerCommon.TicketInfo.PARSER, extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom(stTicketInfo_);
-                stTicketInfo_ = subBuilder.buildPartial();
-              }
-              bitField0_ |= 0x00000002;
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketTypeResponse_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketTypeResponse_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse.class, com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<GetTicketTypeResponse> PARSER =
-        new com.google.protobuf.AbstractParser<GetTicketTypeResponse>() {
-      public GetTicketTypeResponse parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new GetTicketTypeResponse(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<GetTicketTypeResponse> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int EERRORCODE_FIELD_NUMBER = 1;
-    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrorCode_;
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-     */
-    public boolean hasEErrorCode() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-     */
-    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode() {
-      return eErrorCode_;
-    }
-
-    public static final int STTICKETINFO_FIELD_NUMBER = 2;
-    private com.texaspoker.moment.TexasPokerCommon.TicketInfo stTicketInfo_;
-    /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfo = 2;</code>
-     *
-     * <pre>
-     *获取门票的类别信息
-     * </pre>
-     */
-    public boolean hasStTicketInfo() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
-    }
-    /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfo = 2;</code>
-     *
-     * <pre>
-     *获取门票的类别信息
-     * </pre>
-     */
-    public com.texaspoker.moment.TexasPokerCommon.TicketInfo getStTicketInfo() {
-      return stTicketInfo_;
-    }
-    /**
-     * <code>optional .texaspoker.TicketInfo stTicketInfo = 2;</code>
-     *
-     * <pre>
-     *获取门票的类别信息
-     * </pre>
-     */
-    public com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder getStTicketInfoOrBuilder() {
-      return stTicketInfo_;
-    }
-
-    private void initFields() {
-      eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      stTicketInfo_ = com.texaspoker.moment.TexasPokerCommon.TicketInfo.getDefaultInstance();
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasEErrorCode()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (hasStTicketInfo()) {
-        if (!getStTicketInfo().isInitialized()) {
-          memoizedIsInitialized = 0;
-          return false;
-        }
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeEnum(1, eErrorCode_.getNumber());
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeMessage(2, stTicketInfo_);
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(1, eErrorCode_.getNumber());
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(2, stTicketInfo_);
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.GetTicketTypeResponse}
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.GetTicketTypeResponse)
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponseOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketTypeResponse_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketTypeResponse_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse.class, com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-          getStTicketInfoFieldBuilder();
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        if (stTicketInfoBuilder_ == null) {
-          stTicketInfo_ = com.texaspoker.moment.TexasPokerCommon.TicketInfo.getDefaultInstance();
-        } else {
-          stTicketInfoBuilder_.clear();
-        }
-        bitField0_ = (bitField0_ & ~0x00000002);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_GetTicketTypeResponse_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse build() {
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse result = new com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.eErrorCode_ = eErrorCode_;
-        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
-          to_bitField0_ |= 0x00000002;
-        }
-        if (stTicketInfoBuilder_ == null) {
-          result.stTicketInfo_ = stTicketInfo_;
-        } else {
-          result.stTicketInfo_ = stTicketInfoBuilder_.build();
-        }
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse.getDefaultInstance()) return this;
-        if (other.hasEErrorCode()) {
-          setEErrorCode(other.getEErrorCode());
-        }
-        if (other.hasStTicketInfo()) {
-          mergeStTicketInfo(other.getStTicketInfo());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasEErrorCode()) {
-          
-          return false;
-        }
-        if (hasStTicketInfo()) {
-          if (!getStTicketInfo().isInitialized()) {
-            
-            return false;
-          }
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-       */
-      public boolean hasEErrorCode() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-       */
-      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode() {
-        return eErrorCode_;
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-       */
-      public Builder setEErrorCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
-        if (value == null) {
-          throw new NullPointerException();
-        }
-        bitField0_ |= 0x00000001;
-        eErrorCode_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-       */
-      public Builder clearEErrorCode() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-        onChanged();
-        return this;
-      }
-
-      private com.texaspoker.moment.TexasPokerCommon.TicketInfo stTicketInfo_ = com.texaspoker.moment.TexasPokerCommon.TicketInfo.getDefaultInstance();
-      private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerCommon.TicketInfo, com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder, com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder> stTicketInfoBuilder_;
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 2;</code>
-       *
-       * <pre>
-       *获取门票的类别信息
-       * </pre>
-       */
-      public boolean hasStTicketInfo() {
-        return ((bitField0_ & 0x00000002) == 0x00000002);
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 2;</code>
-       *
-       * <pre>
-       *获取门票的类别信息
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerCommon.TicketInfo getStTicketInfo() {
-        if (stTicketInfoBuilder_ == null) {
-          return stTicketInfo_;
-        } else {
-          return stTicketInfoBuilder_.getMessage();
-        }
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 2;</code>
-       *
-       * <pre>
-       *获取门票的类别信息
-       * </pre>
-       */
-      public Builder setStTicketInfo(com.texaspoker.moment.TexasPokerCommon.TicketInfo value) {
-        if (stTicketInfoBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          stTicketInfo_ = value;
-          onChanged();
-        } else {
-          stTicketInfoBuilder_.setMessage(value);
-        }
-        bitField0_ |= 0x00000002;
-        return this;
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 2;</code>
-       *
-       * <pre>
-       *获取门票的类别信息
-       * </pre>
-       */
-      public Builder setStTicketInfo(
-          com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder builderForValue) {
-        if (stTicketInfoBuilder_ == null) {
-          stTicketInfo_ = builderForValue.build();
-          onChanged();
-        } else {
-          stTicketInfoBuilder_.setMessage(builderForValue.build());
-        }
-        bitField0_ |= 0x00000002;
-        return this;
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 2;</code>
-       *
-       * <pre>
-       *获取门票的类别信息
-       * </pre>
-       */
-      public Builder mergeStTicketInfo(com.texaspoker.moment.TexasPokerCommon.TicketInfo value) {
-        if (stTicketInfoBuilder_ == null) {
-          if (((bitField0_ & 0x00000002) == 0x00000002) &&
-              stTicketInfo_ != com.texaspoker.moment.TexasPokerCommon.TicketInfo.getDefaultInstance()) {
-            stTicketInfo_ =
-              com.texaspoker.moment.TexasPokerCommon.TicketInfo.newBuilder(stTicketInfo_).mergeFrom(value).buildPartial();
-          } else {
-            stTicketInfo_ = value;
-          }
-          onChanged();
-        } else {
-          stTicketInfoBuilder_.mergeFrom(value);
-        }
-        bitField0_ |= 0x00000002;
-        return this;
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 2;</code>
-       *
-       * <pre>
-       *获取门票的类别信息
-       * </pre>
-       */
-      public Builder clearStTicketInfo() {
-        if (stTicketInfoBuilder_ == null) {
-          stTicketInfo_ = com.texaspoker.moment.TexasPokerCommon.TicketInfo.getDefaultInstance();
-          onChanged();
-        } else {
-          stTicketInfoBuilder_.clear();
-        }
-        bitField0_ = (bitField0_ & ~0x00000002);
-        return this;
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 2;</code>
-       *
-       * <pre>
-       *获取门票的类别信息
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder getStTicketInfoBuilder() {
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return getStTicketInfoFieldBuilder().getBuilder();
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 2;</code>
-       *
-       * <pre>
-       *获取门票的类别信息
-       * </pre>
-       */
-      public com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder getStTicketInfoOrBuilder() {
-        if (stTicketInfoBuilder_ != null) {
-          return stTicketInfoBuilder_.getMessageOrBuilder();
-        } else {
-          return stTicketInfo_;
-        }
-      }
-      /**
-       * <code>optional .texaspoker.TicketInfo stTicketInfo = 2;</code>
-       *
-       * <pre>
-       *获取门票的类别信息
-       * </pre>
-       */
-      private com.google.protobuf.SingleFieldBuilder<
-          com.texaspoker.moment.TexasPokerCommon.TicketInfo, com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder, com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder> 
-          getStTicketInfoFieldBuilder() {
-        if (stTicketInfoBuilder_ == null) {
-          stTicketInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
-              com.texaspoker.moment.TexasPokerCommon.TicketInfo, com.texaspoker.moment.TexasPokerCommon.TicketInfo.Builder, com.texaspoker.moment.TexasPokerCommon.TicketInfoOrBuilder>(
-                  getStTicketInfo(),
-                  getParentForChildren(),
-                  isClean());
-          stTicketInfo_ = null;
-        }
-        return stTicketInfoBuilder_;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.GetTicketTypeResponse)
-    }
-
-    static {
-      defaultInstance = new GetTicketTypeResponse(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.GetTicketTypeResponse)
-  }
-
-  public interface CmsRechargeRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.CmsRechargeRequest)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作人UUID
-     * </pre>
-     */
-    boolean hasUuid();
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作人UUID
-     * </pre>
-     */
-    long getUuid();
-
-    /**
-     * <code>required int64 lToUuid = 2;</code>
-     *
-     * <pre>
-     *兑换人UUID
-     * </pre>
-     */
-    boolean hasLToUuid();
-    /**
-     * <code>required int64 lToUuid = 2;</code>
-     *
-     * <pre>
-     *兑换人UUID
-     * </pre>
-     */
-    long getLToUuid();
-
-    /**
-     * <code>required int32 iTicketTypeID = 3;</code>
-     *
-     * <pre>
-     *兑换门票TYPEID
-     * </pre>
-     */
-    boolean hasITicketTypeID();
-    /**
-     * <code>required int32 iTicketTypeID = 3;</code>
-     *
-     * <pre>
-     *兑换门票TYPEID
-     * </pre>
-     */
-    int getITicketTypeID();
-
-    /**
-     * <code>required int32 iNum = 4;</code>
-     *
-     * <pre>
-     *兑换数量
-     * </pre>
-     */
-    boolean hasINum();
-    /**
-     * <code>required int32 iNum = 4;</code>
-     *
-     * <pre>
-     *兑换数量
-     * </pre>
-     */
-    int getINum();
-
-    /**
-     * <code>required int32 iTotalPrice = 5;</code>
-     *
-     * <pre>
-     *总扣除德扑币
-     * </pre>
-     */
-    boolean hasITotalPrice();
-    /**
-     * <code>required int32 iTotalPrice = 5;</code>
-     *
-     * <pre>
-     *总扣除德扑币
-     * </pre>
-     */
-    int getITotalPrice();
-  }
-  /**
-   * Protobuf type {@code texaspoker.CmsRechargeRequest}
-   *
-   * <pre>
-   *CMS兑换门票
-   * </pre>
-   */
-  public static final class CmsRechargeRequest extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.CmsRechargeRequest)
-      CmsRechargeRequestOrBuilder {
-    // Use CmsRechargeRequest.newBuilder() to construct.
-    private CmsRechargeRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private CmsRechargeRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final CmsRechargeRequest defaultInstance;
-    public static CmsRechargeRequest getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public CmsRechargeRequest getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private CmsRechargeRequest(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              bitField0_ |= 0x00000001;
-              uuid_ = input.readInt64();
-              break;
-            }
-            case 16: {
-              bitField0_ |= 0x00000002;
-              lToUuid_ = input.readInt64();
-              break;
-            }
-            case 24: {
-              bitField0_ |= 0x00000004;
-              iTicketTypeID_ = input.readInt32();
-              break;
-            }
-            case 32: {
-              bitField0_ |= 0x00000008;
-              iNum_ = input.readInt32();
-              break;
-            }
-            case 40: {
-              bitField0_ |= 0x00000010;
-              iTotalPrice_ = input.readInt32();
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CmsRechargeRequest_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CmsRechargeRequest_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest.class, com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<CmsRechargeRequest> PARSER =
-        new com.google.protobuf.AbstractParser<CmsRechargeRequest>() {
-      public CmsRechargeRequest parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new CmsRechargeRequest(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<CmsRechargeRequest> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int UUID_FIELD_NUMBER = 1;
-    private long uuid_;
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作人UUID
-     * </pre>
-     */
-    public boolean hasUuid() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required int64 uuid = 1;</code>
-     *
-     * <pre>
-     *操作人UUID
-     * </pre>
-     */
-    public long getUuid() {
-      return uuid_;
-    }
-
-    public static final int LTOUUID_FIELD_NUMBER = 2;
-    private long lToUuid_;
-    /**
-     * <code>required int64 lToUuid = 2;</code>
-     *
-     * <pre>
-     *兑换人UUID
-     * </pre>
-     */
-    public boolean hasLToUuid() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
-    }
-    /**
-     * <code>required int64 lToUuid = 2;</code>
-     *
-     * <pre>
-     *兑换人UUID
-     * </pre>
-     */
-    public long getLToUuid() {
-      return lToUuid_;
-    }
-
-    public static final int ITICKETTYPEID_FIELD_NUMBER = 3;
-    private int iTicketTypeID_;
-    /**
-     * <code>required int32 iTicketTypeID = 3;</code>
-     *
-     * <pre>
-     *兑换门票TYPEID
-     * </pre>
-     */
-    public boolean hasITicketTypeID() {
-      return ((bitField0_ & 0x00000004) == 0x00000004);
-    }
-    /**
-     * <code>required int32 iTicketTypeID = 3;</code>
-     *
-     * <pre>
-     *兑换门票TYPEID
-     * </pre>
-     */
-    public int getITicketTypeID() {
-      return iTicketTypeID_;
-    }
-
-    public static final int INUM_FIELD_NUMBER = 4;
-    private int iNum_;
-    /**
-     * <code>required int32 iNum = 4;</code>
-     *
-     * <pre>
-     *兑换数量
-     * </pre>
-     */
-    public boolean hasINum() {
-      return ((bitField0_ & 0x00000008) == 0x00000008);
-    }
-    /**
-     * <code>required int32 iNum = 4;</code>
-     *
-     * <pre>
-     *兑换数量
-     * </pre>
-     */
-    public int getINum() {
-      return iNum_;
-    }
-
-    public static final int ITOTALPRICE_FIELD_NUMBER = 5;
-    private int iTotalPrice_;
-    /**
-     * <code>required int32 iTotalPrice = 5;</code>
-     *
-     * <pre>
-     *总扣除德扑币
-     * </pre>
-     */
-    public boolean hasITotalPrice() {
-      return ((bitField0_ & 0x00000010) == 0x00000010);
-    }
-    /**
-     * <code>required int32 iTotalPrice = 5;</code>
-     *
-     * <pre>
-     *总扣除德扑币
-     * </pre>
-     */
-    public int getITotalPrice() {
-      return iTotalPrice_;
-    }
-
-    private void initFields() {
-      uuid_ = 0L;
-      lToUuid_ = 0L;
-      iTicketTypeID_ = 0;
-      iNum_ = 0;
-      iTotalPrice_ = 0;
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasLToUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasITicketTypeID()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasINum()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasITotalPrice()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt64(1, uuid_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeInt64(2, lToUuid_);
-      }
-      if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeInt32(3, iTicketTypeID_);
-      }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeInt32(4, iNum_);
-      }
-      if (((bitField0_ & 0x00000010) == 0x00000010)) {
-        output.writeInt32(5, iTotalPrice_);
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(1, uuid_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(2, lToUuid_);
-      }
-      if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(3, iTicketTypeID_);
-      }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(4, iNum_);
-      }
-      if (((bitField0_ & 0x00000010) == 0x00000010)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(5, iTotalPrice_);
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.CmsRechargeRequest}
-     *
-     * <pre>
-     *CMS兑换门票
-     * </pre>
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.CmsRechargeRequest)
-        com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequestOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CmsRechargeRequest_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CmsRechargeRequest_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest.class, com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        uuid_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        lToUuid_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000002);
-        iTicketTypeID_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000004);
-        iNum_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000008);
-        iTotalPrice_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000010);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CmsRechargeRequest_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest build() {
-        com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest result = new com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.uuid_ = uuid_;
-        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
-          to_bitField0_ |= 0x00000002;
-        }
-        result.lToUuid_ = lToUuid_;
-        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
-          to_bitField0_ |= 0x00000004;
-        }
-        result.iTicketTypeID_ = iTicketTypeID_;
-        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
-          to_bitField0_ |= 0x00000008;
-        }
-        result.iNum_ = iNum_;
-        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
-          to_bitField0_ |= 0x00000010;
-        }
-        result.iTotalPrice_ = iTotalPrice_;
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest.getDefaultInstance()) return this;
-        if (other.hasUuid()) {
-          setUuid(other.getUuid());
-        }
-        if (other.hasLToUuid()) {
-          setLToUuid(other.getLToUuid());
-        }
-        if (other.hasITicketTypeID()) {
-          setITicketTypeID(other.getITicketTypeID());
-        }
-        if (other.hasINum()) {
-          setINum(other.getINum());
-        }
-        if (other.hasITotalPrice()) {
-          setITotalPrice(other.getITotalPrice());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasUuid()) {
-          
-          return false;
-        }
-        if (!hasLToUuid()) {
-          
-          return false;
-        }
-        if (!hasITicketTypeID()) {
-          
-          return false;
-        }
-        if (!hasINum()) {
-          
-          return false;
-        }
-        if (!hasITotalPrice()) {
-          
-          return false;
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private long uuid_ ;
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作人UUID
-       * </pre>
-       */
-      public boolean hasUuid() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作人UUID
-       * </pre>
-       */
-      public long getUuid() {
-        return uuid_;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作人UUID
-       * </pre>
-       */
-      public Builder setUuid(long value) {
-        bitField0_ |= 0x00000001;
-        uuid_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       *
-       * <pre>
-       *操作人UUID
-       * </pre>
-       */
-      public Builder clearUuid() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        uuid_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private long lToUuid_ ;
-      /**
-       * <code>required int64 lToUuid = 2;</code>
-       *
-       * <pre>
-       *兑换人UUID
-       * </pre>
-       */
-      public boolean hasLToUuid() {
-        return ((bitField0_ & 0x00000002) == 0x00000002);
-      }
-      /**
-       * <code>required int64 lToUuid = 2;</code>
-       *
-       * <pre>
-       *兑换人UUID
-       * </pre>
-       */
-      public long getLToUuid() {
-        return lToUuid_;
-      }
-      /**
-       * <code>required int64 lToUuid = 2;</code>
-       *
-       * <pre>
-       *兑换人UUID
-       * </pre>
-       */
-      public Builder setLToUuid(long value) {
-        bitField0_ |= 0x00000002;
-        lToUuid_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int64 lToUuid = 2;</code>
-       *
-       * <pre>
-       *兑换人UUID
-       * </pre>
-       */
-      public Builder clearLToUuid() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        lToUuid_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private int iTicketTypeID_ ;
-      /**
-       * <code>required int32 iTicketTypeID = 3;</code>
-       *
-       * <pre>
-       *兑换门票TYPEID
-       * </pre>
-       */
-      public boolean hasITicketTypeID() {
-        return ((bitField0_ & 0x00000004) == 0x00000004);
-      }
-      /**
-       * <code>required int32 iTicketTypeID = 3;</code>
-       *
-       * <pre>
-       *兑换门票TYPEID
-       * </pre>
-       */
-      public int getITicketTypeID() {
-        return iTicketTypeID_;
-      }
-      /**
-       * <code>required int32 iTicketTypeID = 3;</code>
-       *
-       * <pre>
-       *兑换门票TYPEID
-       * </pre>
-       */
-      public Builder setITicketTypeID(int value) {
-        bitField0_ |= 0x00000004;
-        iTicketTypeID_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int32 iTicketTypeID = 3;</code>
-       *
-       * <pre>
-       *兑换门票TYPEID
-       * </pre>
-       */
-      public Builder clearITicketTypeID() {
-        bitField0_ = (bitField0_ & ~0x00000004);
-        iTicketTypeID_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private int iNum_ ;
-      /**
-       * <code>required int32 iNum = 4;</code>
-       *
-       * <pre>
-       *兑换数量
-       * </pre>
-       */
-      public boolean hasINum() {
-        return ((bitField0_ & 0x00000008) == 0x00000008);
-      }
-      /**
-       * <code>required int32 iNum = 4;</code>
-       *
-       * <pre>
-       *兑换数量
-       * </pre>
-       */
-      public int getINum() {
-        return iNum_;
-      }
-      /**
-       * <code>required int32 iNum = 4;</code>
-       *
-       * <pre>
-       *兑换数量
-       * </pre>
-       */
-      public Builder setINum(int value) {
-        bitField0_ |= 0x00000008;
-        iNum_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int32 iNum = 4;</code>
-       *
-       * <pre>
-       *兑换数量
-       * </pre>
-       */
-      public Builder clearINum() {
-        bitField0_ = (bitField0_ & ~0x00000008);
-        iNum_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private int iTotalPrice_ ;
-      /**
-       * <code>required int32 iTotalPrice = 5;</code>
-       *
-       * <pre>
-       *总扣除德扑币
-       * </pre>
-       */
-      public boolean hasITotalPrice() {
-        return ((bitField0_ & 0x00000010) == 0x00000010);
-      }
-      /**
-       * <code>required int32 iTotalPrice = 5;</code>
-       *
-       * <pre>
-       *总扣除德扑币
-       * </pre>
-       */
-      public int getITotalPrice() {
-        return iTotalPrice_;
-      }
-      /**
-       * <code>required int32 iTotalPrice = 5;</code>
-       *
-       * <pre>
-       *总扣除德扑币
-       * </pre>
-       */
-      public Builder setITotalPrice(int value) {
-        bitField0_ |= 0x00000010;
-        iTotalPrice_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int32 iTotalPrice = 5;</code>
-       *
-       * <pre>
-       *总扣除德扑币
-       * </pre>
-       */
-      public Builder clearITotalPrice() {
-        bitField0_ = (bitField0_ & ~0x00000010);
-        iTotalPrice_ = 0;
-        onChanged();
-        return this;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.CmsRechargeRequest)
-    }
-
-    static {
-      defaultInstance = new CmsRechargeRequest(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.CmsRechargeRequest)
-  }
-
-  public interface CmsRechargeResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.CmsRechargeResponse)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-     */
-    boolean hasEErrorCode();
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-     */
-    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode();
-  }
-  /**
-   * Protobuf type {@code texaspoker.CmsRechargeResponse}
-   */
-  public static final class CmsRechargeResponse extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.CmsRechargeResponse)
-      CmsRechargeResponseOrBuilder {
-    // Use CmsRechargeResponse.newBuilder() to construct.
-    private CmsRechargeResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private CmsRechargeResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final CmsRechargeResponse defaultInstance;
-    public static CmsRechargeResponse getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public CmsRechargeResponse getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private CmsRechargeResponse(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              int rawValue = input.readEnum();
-              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
-              if (value == null) {
-                unknownFields.mergeVarintField(1, rawValue);
-              } else {
-                bitField0_ |= 0x00000001;
-                eErrorCode_ = value;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CmsRechargeResponse_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CmsRechargeResponse_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse.class, com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<CmsRechargeResponse> PARSER =
-        new com.google.protobuf.AbstractParser<CmsRechargeResponse>() {
-      public CmsRechargeResponse parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new CmsRechargeResponse(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<CmsRechargeResponse> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int EERRORCODE_FIELD_NUMBER = 1;
-    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrorCode_;
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-     */
-    public boolean hasEErrorCode() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-     */
-    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode() {
-      return eErrorCode_;
-    }
-
-    private void initFields() {
-      eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasEErrorCode()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeEnum(1, eErrorCode_.getNumber());
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(1, eErrorCode_.getNumber());
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.CmsRechargeResponse}
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.CmsRechargeResponse)
-        com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponseOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CmsRechargeResponse_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CmsRechargeResponse_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse.class, com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_CmsRechargeResponse_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse build() {
-        com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse result = new com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.eErrorCode_ = eErrorCode_;
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse.getDefaultInstance()) return this;
-        if (other.hasEErrorCode()) {
-          setEErrorCode(other.getEErrorCode());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasEErrorCode()) {
-          
-          return false;
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-       */
-      public boolean hasEErrorCode() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-       */
-      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode() {
-        return eErrorCode_;
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-       */
-      public Builder setEErrorCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
-        if (value == null) {
-          throw new NullPointerException();
-        }
-        bitField0_ |= 0x00000001;
-        eErrorCode_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-       */
-      public Builder clearEErrorCode() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-        onChanged();
-        return this;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.CmsRechargeResponse)
-    }
-
-    static {
-      defaultInstance = new CmsRechargeResponse(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.CmsRechargeResponse)
-  }
-
-  public interface AddTicketBatchRequestOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.AddTicketBatchRequest)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required int64 uuid = 1;</code>
-     */
-    boolean hasUuid();
-    /**
-     * <code>required int64 uuid = 1;</code>
-     */
-    long getUuid();
-
-    /**
-     * <code>required int64 lToUuid = 2;</code>
-     */
-    boolean hasLToUuid();
-    /**
-     * <code>required int64 lToUuid = 2;</code>
-     */
-    long getLToUuid();
-
-    /**
-     * <code>required int32 iTicketTypeID = 3;</code>
-     */
-    boolean hasITicketTypeID();
-    /**
-     * <code>required int32 iTicketTypeID = 3;</code>
-     */
-    int getITicketTypeID();
-
-    /**
-     * <code>required int32 iNum = 4;</code>
-     *
-     * <pre>
-     *添加数量
-     * </pre>
-     */
-    boolean hasINum();
-    /**
-     * <code>required int32 iNum = 4;</code>
-     *
-     * <pre>
-     *添加数量
-     * </pre>
-     */
-    int getINum();
-  }
-  /**
-   * Protobuf type {@code texaspoker.AddTicketBatchRequest}
-   *
-   * <pre>
-   *OMS给某个用户添加N张门票
-   * </pre>
-   */
-  public static final class AddTicketBatchRequest extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.AddTicketBatchRequest)
-      AddTicketBatchRequestOrBuilder {
-    // Use AddTicketBatchRequest.newBuilder() to construct.
-    private AddTicketBatchRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private AddTicketBatchRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final AddTicketBatchRequest defaultInstance;
-    public static AddTicketBatchRequest getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public AddTicketBatchRequest getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private AddTicketBatchRequest(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              bitField0_ |= 0x00000001;
-              uuid_ = input.readInt64();
-              break;
-            }
-            case 16: {
-              bitField0_ |= 0x00000002;
-              lToUuid_ = input.readInt64();
-              break;
-            }
-            case 24: {
-              bitField0_ |= 0x00000004;
-              iTicketTypeID_ = input.readInt32();
-              break;
-            }
-            case 32: {
-              bitField0_ |= 0x00000008;
-              iNum_ = input.readInt32();
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketBatchRequest_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketBatchRequest_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest.class, com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<AddTicketBatchRequest> PARSER =
-        new com.google.protobuf.AbstractParser<AddTicketBatchRequest>() {
-      public AddTicketBatchRequest parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new AddTicketBatchRequest(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<AddTicketBatchRequest> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int UUID_FIELD_NUMBER = 1;
-    private long uuid_;
-    /**
-     * <code>required int64 uuid = 1;</code>
-     */
-    public boolean hasUuid() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required int64 uuid = 1;</code>
-     */
-    public long getUuid() {
-      return uuid_;
-    }
-
-    public static final int LTOUUID_FIELD_NUMBER = 2;
-    private long lToUuid_;
-    /**
-     * <code>required int64 lToUuid = 2;</code>
-     */
-    public boolean hasLToUuid() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
-    }
-    /**
-     * <code>required int64 lToUuid = 2;</code>
-     */
-    public long getLToUuid() {
-      return lToUuid_;
-    }
-
-    public static final int ITICKETTYPEID_FIELD_NUMBER = 3;
-    private int iTicketTypeID_;
-    /**
-     * <code>required int32 iTicketTypeID = 3;</code>
-     */
-    public boolean hasITicketTypeID() {
-      return ((bitField0_ & 0x00000004) == 0x00000004);
-    }
-    /**
-     * <code>required int32 iTicketTypeID = 3;</code>
-     */
-    public int getITicketTypeID() {
-      return iTicketTypeID_;
-    }
-
-    public static final int INUM_FIELD_NUMBER = 4;
-    private int iNum_;
-    /**
-     * <code>required int32 iNum = 4;</code>
-     *
-     * <pre>
-     *添加数量
-     * </pre>
-     */
-    public boolean hasINum() {
-      return ((bitField0_ & 0x00000008) == 0x00000008);
-    }
-    /**
-     * <code>required int32 iNum = 4;</code>
-     *
-     * <pre>
-     *添加数量
-     * </pre>
-     */
-    public int getINum() {
-      return iNum_;
-    }
-
-    private void initFields() {
-      uuid_ = 0L;
-      lToUuid_ = 0L;
-      iTicketTypeID_ = 0;
-      iNum_ = 0;
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasLToUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasITicketTypeID()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasINum()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt64(1, uuid_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeInt64(2, lToUuid_);
-      }
-      if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeInt32(3, iTicketTypeID_);
-      }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeInt32(4, iNum_);
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(1, uuid_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(2, lToUuid_);
-      }
-      if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(3, iTicketTypeID_);
-      }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(4, iNum_);
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.AddTicketBatchRequest}
-     *
-     * <pre>
-     *OMS给某个用户添加N张门票
-     * </pre>
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.AddTicketBatchRequest)
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequestOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketBatchRequest_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketBatchRequest_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest.class, com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        uuid_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        lToUuid_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000002);
-        iTicketTypeID_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000004);
-        iNum_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000008);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketBatchRequest_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest build() {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest result = new com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.uuid_ = uuid_;
-        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
-          to_bitField0_ |= 0x00000002;
-        }
-        result.lToUuid_ = lToUuid_;
-        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
-          to_bitField0_ |= 0x00000004;
-        }
-        result.iTicketTypeID_ = iTicketTypeID_;
-        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
-          to_bitField0_ |= 0x00000008;
-        }
-        result.iNum_ = iNum_;
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest.getDefaultInstance()) return this;
-        if (other.hasUuid()) {
-          setUuid(other.getUuid());
-        }
-        if (other.hasLToUuid()) {
-          setLToUuid(other.getLToUuid());
-        }
-        if (other.hasITicketTypeID()) {
-          setITicketTypeID(other.getITicketTypeID());
-        }
-        if (other.hasINum()) {
-          setINum(other.getINum());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasUuid()) {
-          
-          return false;
-        }
-        if (!hasLToUuid()) {
-          
-          return false;
-        }
-        if (!hasITicketTypeID()) {
-          
-          return false;
-        }
-        if (!hasINum()) {
-          
-          return false;
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private long uuid_ ;
-      /**
-       * <code>required int64 uuid = 1;</code>
-       */
-      public boolean hasUuid() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       */
-      public long getUuid() {
-        return uuid_;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       */
-      public Builder setUuid(long value) {
-        bitField0_ |= 0x00000001;
-        uuid_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int64 uuid = 1;</code>
-       */
-      public Builder clearUuid() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        uuid_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private long lToUuid_ ;
-      /**
-       * <code>required int64 lToUuid = 2;</code>
-       */
-      public boolean hasLToUuid() {
-        return ((bitField0_ & 0x00000002) == 0x00000002);
-      }
-      /**
-       * <code>required int64 lToUuid = 2;</code>
-       */
-      public long getLToUuid() {
-        return lToUuid_;
-      }
-      /**
-       * <code>required int64 lToUuid = 2;</code>
-       */
-      public Builder setLToUuid(long value) {
-        bitField0_ |= 0x00000002;
-        lToUuid_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int64 lToUuid = 2;</code>
-       */
-      public Builder clearLToUuid() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        lToUuid_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private int iTicketTypeID_ ;
-      /**
-       * <code>required int32 iTicketTypeID = 3;</code>
-       */
-      public boolean hasITicketTypeID() {
-        return ((bitField0_ & 0x00000004) == 0x00000004);
-      }
-      /**
-       * <code>required int32 iTicketTypeID = 3;</code>
-       */
-      public int getITicketTypeID() {
-        return iTicketTypeID_;
-      }
-      /**
-       * <code>required int32 iTicketTypeID = 3;</code>
-       */
-      public Builder setITicketTypeID(int value) {
-        bitField0_ |= 0x00000004;
-        iTicketTypeID_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int32 iTicketTypeID = 3;</code>
-       */
-      public Builder clearITicketTypeID() {
-        bitField0_ = (bitField0_ & ~0x00000004);
-        iTicketTypeID_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private int iNum_ ;
-      /**
-       * <code>required int32 iNum = 4;</code>
-       *
-       * <pre>
-       *添加数量
-       * </pre>
-       */
-      public boolean hasINum() {
-        return ((bitField0_ & 0x00000008) == 0x00000008);
-      }
-      /**
-       * <code>required int32 iNum = 4;</code>
-       *
-       * <pre>
-       *添加数量
-       * </pre>
-       */
-      public int getINum() {
-        return iNum_;
-      }
-      /**
-       * <code>required int32 iNum = 4;</code>
-       *
-       * <pre>
-       *添加数量
-       * </pre>
-       */
-      public Builder setINum(int value) {
-        bitField0_ |= 0x00000008;
-        iNum_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int32 iNum = 4;</code>
-       *
-       * <pre>
-       *添加数量
-       * </pre>
-       */
-      public Builder clearINum() {
-        bitField0_ = (bitField0_ & ~0x00000008);
-        iNum_ = 0;
-        onChanged();
-        return this;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.AddTicketBatchRequest)
-    }
-
-    static {
-      defaultInstance = new AddTicketBatchRequest(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.AddTicketBatchRequest)
-  }
-
-  public interface AddTicketBatchResponseOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.AddTicketBatchResponse)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-     */
-    boolean hasEErrorCode();
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-     */
-    com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode();
-  }
-  /**
-   * Protobuf type {@code texaspoker.AddTicketBatchResponse}
-   */
-  public static final class AddTicketBatchResponse extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.AddTicketBatchResponse)
-      AddTicketBatchResponseOrBuilder {
-    // Use AddTicketBatchResponse.newBuilder() to construct.
-    private AddTicketBatchResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private AddTicketBatchResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final AddTicketBatchResponse defaultInstance;
-    public static AddTicketBatchResponse getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public AddTicketBatchResponse getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private AddTicketBatchResponse(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              int rawValue = input.readEnum();
-              com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.valueOf(rawValue);
-              if (value == null) {
-                unknownFields.mergeVarintField(1, rawValue);
-              } else {
-                bitField0_ |= 0x00000001;
-                eErrorCode_ = value;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketBatchResponse_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketBatchResponse_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse.class, com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<AddTicketBatchResponse> PARSER =
-        new com.google.protobuf.AbstractParser<AddTicketBatchResponse>() {
-      public AddTicketBatchResponse parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new AddTicketBatchResponse(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<AddTicketBatchResponse> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int EERRORCODE_FIELD_NUMBER = 1;
-    private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrorCode_;
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-     */
-    public boolean hasEErrorCode() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-     */
-    public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode() {
-      return eErrorCode_;
-    }
-
-    private void initFields() {
-      eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasEErrorCode()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeEnum(1, eErrorCode_.getNumber());
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(1, eErrorCode_.getNumber());
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.AddTicketBatchResponse}
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.AddTicketBatchResponse)
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponseOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketBatchResponse_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketBatchResponse_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse.class, com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_AddTicketBatchResponse_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse build() {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse result = new com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.eErrorCode_ = eErrorCode_;
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse.getDefaultInstance()) return this;
-        if (other.hasEErrorCode()) {
-          setEErrorCode(other.getEErrorCode());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasEErrorCode()) {
-          
-          return false;
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-       */
-      public boolean hasEErrorCode() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-       */
-      public com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrorCode() {
-        return eErrorCode_;
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-       */
-      public Builder setEErrorCode(com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE value) {
-        if (value == null) {
-          throw new NullPointerException();
-        }
-        bitField0_ |= 0x00000001;
-        eErrorCode_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required .texaspoker.ERROR_CODE_TYPE eErrorCode = 1;</code>
-       */
-      public Builder clearEErrorCode() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        eErrorCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-        onChanged();
-        return this;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.AddTicketBatchResponse)
-    }
-
-    static {
-      defaultInstance = new AddTicketBatchResponse(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.AddTicketBatchResponse)
-  }
-
   public interface GetRemainNumByTypeIDRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:texaspoker.GetRemainNumByTypeIDRequest)
       com.google.protobuf.MessageOrBuilder {
@@ -17271,891 +12808,6 @@ public final class TexasPokerTicketService {
     }
 
     // @@protoc_insertion_point(class_scope:texaspoker.GetRemainNumByTypeIDResponse)
-  }
-
-  public interface TicketTypeInfoOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.TicketTypeInfo)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required int32 iTicketTypeID = 1;</code>
-     *
-     * <pre>
-     *门票类型ID
-     * </pre>
-     */
-    boolean hasITicketTypeID();
-    /**
-     * <code>required int32 iTicketTypeID = 1;</code>
-     *
-     * <pre>
-     *门票类型ID
-     * </pre>
-     */
-    int getITicketTypeID();
-
-    /**
-     * <code>optional int64 lExpirationTime = 2;</code>
-     *
-     * <pre>
-     *门票有效期
-     * </pre>
-     */
-    boolean hasLExpirationTime();
-    /**
-     * <code>optional int64 lExpirationTime = 2;</code>
-     *
-     * <pre>
-     *门票有效期
-     * </pre>
-     */
-    long getLExpirationTime();
-
-    /**
-     * <code>optional int32 iPrizePoolFee = 3;</code>
-     *
-     * <pre>
-     *门票计入奖池费用
-     * </pre>
-     */
-    boolean hasIPrizePoolFee();
-    /**
-     * <code>optional int32 iPrizePoolFee = 3;</code>
-     *
-     * <pre>
-     *门票计入奖池费用
-     * </pre>
-     */
-    int getIPrizePoolFee();
-
-    /**
-     * <code>optional int32 iServiceFee = 4;</code>
-     *
-     * <pre>
-     *门票手续费
-     * </pre>
-     */
-    boolean hasIServiceFee();
-    /**
-     * <code>optional int32 iServiceFee = 4;</code>
-     *
-     * <pre>
-     *门票手续费
-     * </pre>
-     */
-    int getIServiceFee();
-
-    /**
-     * <code>optional int32 iPrice = 5;</code>
-     *
-     * <pre>
-     *门票商城价格
-     * </pre>
-     */
-    boolean hasIPrice();
-    /**
-     * <code>optional int32 iPrice = 5;</code>
-     *
-     * <pre>
-     *门票商城价格
-     * </pre>
-     */
-    int getIPrice();
-  }
-  /**
-   * Protobuf type {@code texaspoker.TicketTypeInfo}
-   *
-   * <pre>
-   *门票种类费用及有效期属性
-   * </pre>
-   */
-  public static final class TicketTypeInfo extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.TicketTypeInfo)
-      TicketTypeInfoOrBuilder {
-    // Use TicketTypeInfo.newBuilder() to construct.
-    private TicketTypeInfo(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private TicketTypeInfo(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final TicketTypeInfo defaultInstance;
-    public static TicketTypeInfo getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public TicketTypeInfo getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private TicketTypeInfo(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              bitField0_ |= 0x00000001;
-              iTicketTypeID_ = input.readInt32();
-              break;
-            }
-            case 16: {
-              bitField0_ |= 0x00000002;
-              lExpirationTime_ = input.readInt64();
-              break;
-            }
-            case 24: {
-              bitField0_ |= 0x00000004;
-              iPrizePoolFee_ = input.readInt32();
-              break;
-            }
-            case 32: {
-              bitField0_ |= 0x00000008;
-              iServiceFee_ = input.readInt32();
-              break;
-            }
-            case 40: {
-              bitField0_ |= 0x00000010;
-              iPrice_ = input.readInt32();
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_TicketTypeInfo_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_TicketTypeInfo_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo.class, com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<TicketTypeInfo> PARSER =
-        new com.google.protobuf.AbstractParser<TicketTypeInfo>() {
-      public TicketTypeInfo parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new TicketTypeInfo(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<TicketTypeInfo> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int ITICKETTYPEID_FIELD_NUMBER = 1;
-    private int iTicketTypeID_;
-    /**
-     * <code>required int32 iTicketTypeID = 1;</code>
-     *
-     * <pre>
-     *门票类型ID
-     * </pre>
-     */
-    public boolean hasITicketTypeID() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required int32 iTicketTypeID = 1;</code>
-     *
-     * <pre>
-     *门票类型ID
-     * </pre>
-     */
-    public int getITicketTypeID() {
-      return iTicketTypeID_;
-    }
-
-    public static final int LEXPIRATIONTIME_FIELD_NUMBER = 2;
-    private long lExpirationTime_;
-    /**
-     * <code>optional int64 lExpirationTime = 2;</code>
-     *
-     * <pre>
-     *门票有效期
-     * </pre>
-     */
-    public boolean hasLExpirationTime() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
-    }
-    /**
-     * <code>optional int64 lExpirationTime = 2;</code>
-     *
-     * <pre>
-     *门票有效期
-     * </pre>
-     */
-    public long getLExpirationTime() {
-      return lExpirationTime_;
-    }
-
-    public static final int IPRIZEPOOLFEE_FIELD_NUMBER = 3;
-    private int iPrizePoolFee_;
-    /**
-     * <code>optional int32 iPrizePoolFee = 3;</code>
-     *
-     * <pre>
-     *门票计入奖池费用
-     * </pre>
-     */
-    public boolean hasIPrizePoolFee() {
-      return ((bitField0_ & 0x00000004) == 0x00000004);
-    }
-    /**
-     * <code>optional int32 iPrizePoolFee = 3;</code>
-     *
-     * <pre>
-     *门票计入奖池费用
-     * </pre>
-     */
-    public int getIPrizePoolFee() {
-      return iPrizePoolFee_;
-    }
-
-    public static final int ISERVICEFEE_FIELD_NUMBER = 4;
-    private int iServiceFee_;
-    /**
-     * <code>optional int32 iServiceFee = 4;</code>
-     *
-     * <pre>
-     *门票手续费
-     * </pre>
-     */
-    public boolean hasIServiceFee() {
-      return ((bitField0_ & 0x00000008) == 0x00000008);
-    }
-    /**
-     * <code>optional int32 iServiceFee = 4;</code>
-     *
-     * <pre>
-     *门票手续费
-     * </pre>
-     */
-    public int getIServiceFee() {
-      return iServiceFee_;
-    }
-
-    public static final int IPRICE_FIELD_NUMBER = 5;
-    private int iPrice_;
-    /**
-     * <code>optional int32 iPrice = 5;</code>
-     *
-     * <pre>
-     *门票商城价格
-     * </pre>
-     */
-    public boolean hasIPrice() {
-      return ((bitField0_ & 0x00000010) == 0x00000010);
-    }
-    /**
-     * <code>optional int32 iPrice = 5;</code>
-     *
-     * <pre>
-     *门票商城价格
-     * </pre>
-     */
-    public int getIPrice() {
-      return iPrice_;
-    }
-
-    private void initFields() {
-      iTicketTypeID_ = 0;
-      lExpirationTime_ = 0L;
-      iPrizePoolFee_ = 0;
-      iServiceFee_ = 0;
-      iPrice_ = 0;
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasITicketTypeID()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(1, iTicketTypeID_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeInt64(2, lExpirationTime_);
-      }
-      if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeInt32(3, iPrizePoolFee_);
-      }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeInt32(4, iServiceFee_);
-      }
-      if (((bitField0_ & 0x00000010) == 0x00000010)) {
-        output.writeInt32(5, iPrice_);
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, iTicketTypeID_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(2, lExpirationTime_);
-      }
-      if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(3, iPrizePoolFee_);
-      }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(4, iServiceFee_);
-      }
-      if (((bitField0_ & 0x00000010) == 0x00000010)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(5, iPrice_);
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.TicketTypeInfo}
-     *
-     * <pre>
-     *门票种类费用及有效期属性
-     * </pre>
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.TicketTypeInfo)
-        com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfoOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_TicketTypeInfo_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_TicketTypeInfo_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo.class, com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        iTicketTypeID_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        lExpirationTime_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000002);
-        iPrizePoolFee_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000004);
-        iServiceFee_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000008);
-        iPrice_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000010);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_TicketTypeInfo_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo build() {
-        com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo buildPartial() {
-        com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo result = new com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.iTicketTypeID_ = iTicketTypeID_;
-        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
-          to_bitField0_ |= 0x00000002;
-        }
-        result.lExpirationTime_ = lExpirationTime_;
-        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
-          to_bitField0_ |= 0x00000004;
-        }
-        result.iPrizePoolFee_ = iPrizePoolFee_;
-        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
-          to_bitField0_ |= 0x00000008;
-        }
-        result.iServiceFee_ = iServiceFee_;
-        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
-          to_bitField0_ |= 0x00000010;
-        }
-        result.iPrice_ = iPrice_;
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo other) {
-        if (other == com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo.getDefaultInstance()) return this;
-        if (other.hasITicketTypeID()) {
-          setITicketTypeID(other.getITicketTypeID());
-        }
-        if (other.hasLExpirationTime()) {
-          setLExpirationTime(other.getLExpirationTime());
-        }
-        if (other.hasIPrizePoolFee()) {
-          setIPrizePoolFee(other.getIPrizePoolFee());
-        }
-        if (other.hasIServiceFee()) {
-          setIServiceFee(other.getIServiceFee());
-        }
-        if (other.hasIPrice()) {
-          setIPrice(other.getIPrice());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasITicketTypeID()) {
-          
-          return false;
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private int iTicketTypeID_ ;
-      /**
-       * <code>required int32 iTicketTypeID = 1;</code>
-       *
-       * <pre>
-       *门票类型ID
-       * </pre>
-       */
-      public boolean hasITicketTypeID() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required int32 iTicketTypeID = 1;</code>
-       *
-       * <pre>
-       *门票类型ID
-       * </pre>
-       */
-      public int getITicketTypeID() {
-        return iTicketTypeID_;
-      }
-      /**
-       * <code>required int32 iTicketTypeID = 1;</code>
-       *
-       * <pre>
-       *门票类型ID
-       * </pre>
-       */
-      public Builder setITicketTypeID(int value) {
-        bitField0_ |= 0x00000001;
-        iTicketTypeID_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int32 iTicketTypeID = 1;</code>
-       *
-       * <pre>
-       *门票类型ID
-       * </pre>
-       */
-      public Builder clearITicketTypeID() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        iTicketTypeID_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private long lExpirationTime_ ;
-      /**
-       * <code>optional int64 lExpirationTime = 2;</code>
-       *
-       * <pre>
-       *门票有效期
-       * </pre>
-       */
-      public boolean hasLExpirationTime() {
-        return ((bitField0_ & 0x00000002) == 0x00000002);
-      }
-      /**
-       * <code>optional int64 lExpirationTime = 2;</code>
-       *
-       * <pre>
-       *门票有效期
-       * </pre>
-       */
-      public long getLExpirationTime() {
-        return lExpirationTime_;
-      }
-      /**
-       * <code>optional int64 lExpirationTime = 2;</code>
-       *
-       * <pre>
-       *门票有效期
-       * </pre>
-       */
-      public Builder setLExpirationTime(long value) {
-        bitField0_ |= 0x00000002;
-        lExpirationTime_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional int64 lExpirationTime = 2;</code>
-       *
-       * <pre>
-       *门票有效期
-       * </pre>
-       */
-      public Builder clearLExpirationTime() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        lExpirationTime_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private int iPrizePoolFee_ ;
-      /**
-       * <code>optional int32 iPrizePoolFee = 3;</code>
-       *
-       * <pre>
-       *门票计入奖池费用
-       * </pre>
-       */
-      public boolean hasIPrizePoolFee() {
-        return ((bitField0_ & 0x00000004) == 0x00000004);
-      }
-      /**
-       * <code>optional int32 iPrizePoolFee = 3;</code>
-       *
-       * <pre>
-       *门票计入奖池费用
-       * </pre>
-       */
-      public int getIPrizePoolFee() {
-        return iPrizePoolFee_;
-      }
-      /**
-       * <code>optional int32 iPrizePoolFee = 3;</code>
-       *
-       * <pre>
-       *门票计入奖池费用
-       * </pre>
-       */
-      public Builder setIPrizePoolFee(int value) {
-        bitField0_ |= 0x00000004;
-        iPrizePoolFee_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional int32 iPrizePoolFee = 3;</code>
-       *
-       * <pre>
-       *门票计入奖池费用
-       * </pre>
-       */
-      public Builder clearIPrizePoolFee() {
-        bitField0_ = (bitField0_ & ~0x00000004);
-        iPrizePoolFee_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private int iServiceFee_ ;
-      /**
-       * <code>optional int32 iServiceFee = 4;</code>
-       *
-       * <pre>
-       *门票手续费
-       * </pre>
-       */
-      public boolean hasIServiceFee() {
-        return ((bitField0_ & 0x00000008) == 0x00000008);
-      }
-      /**
-       * <code>optional int32 iServiceFee = 4;</code>
-       *
-       * <pre>
-       *门票手续费
-       * </pre>
-       */
-      public int getIServiceFee() {
-        return iServiceFee_;
-      }
-      /**
-       * <code>optional int32 iServiceFee = 4;</code>
-       *
-       * <pre>
-       *门票手续费
-       * </pre>
-       */
-      public Builder setIServiceFee(int value) {
-        bitField0_ |= 0x00000008;
-        iServiceFee_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional int32 iServiceFee = 4;</code>
-       *
-       * <pre>
-       *门票手续费
-       * </pre>
-       */
-      public Builder clearIServiceFee() {
-        bitField0_ = (bitField0_ & ~0x00000008);
-        iServiceFee_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private int iPrice_ ;
-      /**
-       * <code>optional int32 iPrice = 5;</code>
-       *
-       * <pre>
-       *门票商城价格
-       * </pre>
-       */
-      public boolean hasIPrice() {
-        return ((bitField0_ & 0x00000010) == 0x00000010);
-      }
-      /**
-       * <code>optional int32 iPrice = 5;</code>
-       *
-       * <pre>
-       *门票商城价格
-       * </pre>
-       */
-      public int getIPrice() {
-        return iPrice_;
-      }
-      /**
-       * <code>optional int32 iPrice = 5;</code>
-       *
-       * <pre>
-       *门票商城价格
-       * </pre>
-       */
-      public Builder setIPrice(int value) {
-        bitField0_ |= 0x00000010;
-        iPrice_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional int32 iPrice = 5;</code>
-       *
-       * <pre>
-       *门票商城价格
-       * </pre>
-       */
-      public Builder clearIPrice() {
-        bitField0_ = (bitField0_ & ~0x00000010);
-        iPrice_ = 0;
-        onChanged();
-        return this;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.TicketTypeInfo)
-    }
-
-    static {
-      defaultInstance = new TicketTypeInfo(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.TicketTypeInfo)
   }
 
   public interface GetTicketInfoByTypeIDRequestOrBuilder extends
@@ -19332,6 +13984,891 @@ public final class TexasPokerTicketService {
     // @@protoc_insertion_point(class_scope:texaspoker.GetTicketInfoByTypeIDResponse)
   }
 
+  public interface TicketTypeInfoOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.TicketTypeInfo)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int32 iTicketTypeID = 1;</code>
+     *
+     * <pre>
+     *门票类型ID
+     * </pre>
+     */
+    boolean hasITicketTypeID();
+    /**
+     * <code>required int32 iTicketTypeID = 1;</code>
+     *
+     * <pre>
+     *门票类型ID
+     * </pre>
+     */
+    int getITicketTypeID();
+
+    /**
+     * <code>optional int64 lExpirationTime = 2;</code>
+     *
+     * <pre>
+     *门票有效期
+     * </pre>
+     */
+    boolean hasLExpirationTime();
+    /**
+     * <code>optional int64 lExpirationTime = 2;</code>
+     *
+     * <pre>
+     *门票有效期
+     * </pre>
+     */
+    long getLExpirationTime();
+
+    /**
+     * <code>optional int32 iPrizePoolFee = 3;</code>
+     *
+     * <pre>
+     *门票计入奖池费用
+     * </pre>
+     */
+    boolean hasIPrizePoolFee();
+    /**
+     * <code>optional int32 iPrizePoolFee = 3;</code>
+     *
+     * <pre>
+     *门票计入奖池费用
+     * </pre>
+     */
+    int getIPrizePoolFee();
+
+    /**
+     * <code>optional int32 iServiceFee = 4;</code>
+     *
+     * <pre>
+     *门票手续费
+     * </pre>
+     */
+    boolean hasIServiceFee();
+    /**
+     * <code>optional int32 iServiceFee = 4;</code>
+     *
+     * <pre>
+     *门票手续费
+     * </pre>
+     */
+    int getIServiceFee();
+
+    /**
+     * <code>optional int32 iPrice = 5;</code>
+     *
+     * <pre>
+     *门票商城价格
+     * </pre>
+     */
+    boolean hasIPrice();
+    /**
+     * <code>optional int32 iPrice = 5;</code>
+     *
+     * <pre>
+     *门票商城价格
+     * </pre>
+     */
+    int getIPrice();
+  }
+  /**
+   * Protobuf type {@code texaspoker.TicketTypeInfo}
+   *
+   * <pre>
+   *门票种类费用及有效期属性
+   * </pre>
+   */
+  public static final class TicketTypeInfo extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.TicketTypeInfo)
+      TicketTypeInfoOrBuilder {
+    // Use TicketTypeInfo.newBuilder() to construct.
+    private TicketTypeInfo(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private TicketTypeInfo(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final TicketTypeInfo defaultInstance;
+    public static TicketTypeInfo getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public TicketTypeInfo getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private TicketTypeInfo(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              iTicketTypeID_ = input.readInt32();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              lExpirationTime_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              iPrizePoolFee_ = input.readInt32();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              iServiceFee_ = input.readInt32();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              iPrice_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_TicketTypeInfo_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_TicketTypeInfo_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo.class, com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<TicketTypeInfo> PARSER =
+        new com.google.protobuf.AbstractParser<TicketTypeInfo>() {
+      public TicketTypeInfo parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new TicketTypeInfo(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<TicketTypeInfo> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int ITICKETTYPEID_FIELD_NUMBER = 1;
+    private int iTicketTypeID_;
+    /**
+     * <code>required int32 iTicketTypeID = 1;</code>
+     *
+     * <pre>
+     *门票类型ID
+     * </pre>
+     */
+    public boolean hasITicketTypeID() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 iTicketTypeID = 1;</code>
+     *
+     * <pre>
+     *门票类型ID
+     * </pre>
+     */
+    public int getITicketTypeID() {
+      return iTicketTypeID_;
+    }
+
+    public static final int LEXPIRATIONTIME_FIELD_NUMBER = 2;
+    private long lExpirationTime_;
+    /**
+     * <code>optional int64 lExpirationTime = 2;</code>
+     *
+     * <pre>
+     *门票有效期
+     * </pre>
+     */
+    public boolean hasLExpirationTime() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int64 lExpirationTime = 2;</code>
+     *
+     * <pre>
+     *门票有效期
+     * </pre>
+     */
+    public long getLExpirationTime() {
+      return lExpirationTime_;
+    }
+
+    public static final int IPRIZEPOOLFEE_FIELD_NUMBER = 3;
+    private int iPrizePoolFee_;
+    /**
+     * <code>optional int32 iPrizePoolFee = 3;</code>
+     *
+     * <pre>
+     *门票计入奖池费用
+     * </pre>
+     */
+    public boolean hasIPrizePoolFee() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 iPrizePoolFee = 3;</code>
+     *
+     * <pre>
+     *门票计入奖池费用
+     * </pre>
+     */
+    public int getIPrizePoolFee() {
+      return iPrizePoolFee_;
+    }
+
+    public static final int ISERVICEFEE_FIELD_NUMBER = 4;
+    private int iServiceFee_;
+    /**
+     * <code>optional int32 iServiceFee = 4;</code>
+     *
+     * <pre>
+     *门票手续费
+     * </pre>
+     */
+    public boolean hasIServiceFee() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int32 iServiceFee = 4;</code>
+     *
+     * <pre>
+     *门票手续费
+     * </pre>
+     */
+    public int getIServiceFee() {
+      return iServiceFee_;
+    }
+
+    public static final int IPRICE_FIELD_NUMBER = 5;
+    private int iPrice_;
+    /**
+     * <code>optional int32 iPrice = 5;</code>
+     *
+     * <pre>
+     *门票商城价格
+     * </pre>
+     */
+    public boolean hasIPrice() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional int32 iPrice = 5;</code>
+     *
+     * <pre>
+     *门票商城价格
+     * </pre>
+     */
+    public int getIPrice() {
+      return iPrice_;
+    }
+
+    private void initFields() {
+      iTicketTypeID_ = 0;
+      lExpirationTime_ = 0L;
+      iPrizePoolFee_ = 0;
+      iServiceFee_ = 0;
+      iPrice_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasITicketTypeID()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, iTicketTypeID_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, lExpirationTime_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, iPrizePoolFee_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt32(4, iServiceFee_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt32(5, iPrice_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, iTicketTypeID_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, lExpirationTime_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, iPrizePoolFee_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, iServiceFee_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(5, iPrice_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.TicketTypeInfo}
+     *
+     * <pre>
+     *门票种类费用及有效期属性
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.TicketTypeInfo)
+        com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfoOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_TicketTypeInfo_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_TicketTypeInfo_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo.class, com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        iTicketTypeID_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lExpirationTime_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        iPrizePoolFee_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        iServiceFee_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        iPrice_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerTicketService.internal_static_texaspoker_TicketTypeInfo_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo build() {
+        com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo buildPartial() {
+        com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo result = new com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.iTicketTypeID_ = iTicketTypeID_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.lExpirationTime_ = lExpirationTime_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.iPrizePoolFee_ = iPrizePoolFee_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.iServiceFee_ = iServiceFee_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.iPrice_ = iPrice_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo other) {
+        if (other == com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo.getDefaultInstance()) return this;
+        if (other.hasITicketTypeID()) {
+          setITicketTypeID(other.getITicketTypeID());
+        }
+        if (other.hasLExpirationTime()) {
+          setLExpirationTime(other.getLExpirationTime());
+        }
+        if (other.hasIPrizePoolFee()) {
+          setIPrizePoolFee(other.getIPrizePoolFee());
+        }
+        if (other.hasIServiceFee()) {
+          setIServiceFee(other.getIServiceFee());
+        }
+        if (other.hasIPrice()) {
+          setIPrice(other.getIPrice());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasITicketTypeID()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerTicketService.TicketTypeInfo) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int iTicketTypeID_ ;
+      /**
+       * <code>required int32 iTicketTypeID = 1;</code>
+       *
+       * <pre>
+       *门票类型ID
+       * </pre>
+       */
+      public boolean hasITicketTypeID() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int32 iTicketTypeID = 1;</code>
+       *
+       * <pre>
+       *门票类型ID
+       * </pre>
+       */
+      public int getITicketTypeID() {
+        return iTicketTypeID_;
+      }
+      /**
+       * <code>required int32 iTicketTypeID = 1;</code>
+       *
+       * <pre>
+       *门票类型ID
+       * </pre>
+       */
+      public Builder setITicketTypeID(int value) {
+        bitField0_ |= 0x00000001;
+        iTicketTypeID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 iTicketTypeID = 1;</code>
+       *
+       * <pre>
+       *门票类型ID
+       * </pre>
+       */
+      public Builder clearITicketTypeID() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iTicketTypeID_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private long lExpirationTime_ ;
+      /**
+       * <code>optional int64 lExpirationTime = 2;</code>
+       *
+       * <pre>
+       *门票有效期
+       * </pre>
+       */
+      public boolean hasLExpirationTime() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int64 lExpirationTime = 2;</code>
+       *
+       * <pre>
+       *门票有效期
+       * </pre>
+       */
+      public long getLExpirationTime() {
+        return lExpirationTime_;
+      }
+      /**
+       * <code>optional int64 lExpirationTime = 2;</code>
+       *
+       * <pre>
+       *门票有效期
+       * </pre>
+       */
+      public Builder setLExpirationTime(long value) {
+        bitField0_ |= 0x00000002;
+        lExpirationTime_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lExpirationTime = 2;</code>
+       *
+       * <pre>
+       *门票有效期
+       * </pre>
+       */
+      public Builder clearLExpirationTime() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lExpirationTime_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int iPrizePoolFee_ ;
+      /**
+       * <code>optional int32 iPrizePoolFee = 3;</code>
+       *
+       * <pre>
+       *门票计入奖池费用
+       * </pre>
+       */
+      public boolean hasIPrizePoolFee() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 iPrizePoolFee = 3;</code>
+       *
+       * <pre>
+       *门票计入奖池费用
+       * </pre>
+       */
+      public int getIPrizePoolFee() {
+        return iPrizePoolFee_;
+      }
+      /**
+       * <code>optional int32 iPrizePoolFee = 3;</code>
+       *
+       * <pre>
+       *门票计入奖池费用
+       * </pre>
+       */
+      public Builder setIPrizePoolFee(int value) {
+        bitField0_ |= 0x00000004;
+        iPrizePoolFee_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iPrizePoolFee = 3;</code>
+       *
+       * <pre>
+       *门票计入奖池费用
+       * </pre>
+       */
+      public Builder clearIPrizePoolFee() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        iPrizePoolFee_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int iServiceFee_ ;
+      /**
+       * <code>optional int32 iServiceFee = 4;</code>
+       *
+       * <pre>
+       *门票手续费
+       * </pre>
+       */
+      public boolean hasIServiceFee() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int32 iServiceFee = 4;</code>
+       *
+       * <pre>
+       *门票手续费
+       * </pre>
+       */
+      public int getIServiceFee() {
+        return iServiceFee_;
+      }
+      /**
+       * <code>optional int32 iServiceFee = 4;</code>
+       *
+       * <pre>
+       *门票手续费
+       * </pre>
+       */
+      public Builder setIServiceFee(int value) {
+        bitField0_ |= 0x00000008;
+        iServiceFee_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iServiceFee = 4;</code>
+       *
+       * <pre>
+       *门票手续费
+       * </pre>
+       */
+      public Builder clearIServiceFee() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        iServiceFee_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int iPrice_ ;
+      /**
+       * <code>optional int32 iPrice = 5;</code>
+       *
+       * <pre>
+       *门票商城价格
+       * </pre>
+       */
+      public boolean hasIPrice() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional int32 iPrice = 5;</code>
+       *
+       * <pre>
+       *门票商城价格
+       * </pre>
+       */
+      public int getIPrice() {
+        return iPrice_;
+      }
+      /**
+       * <code>optional int32 iPrice = 5;</code>
+       *
+       * <pre>
+       *门票商城价格
+       * </pre>
+       */
+      public Builder setIPrice(int value) {
+        bitField0_ |= 0x00000010;
+        iPrice_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iPrice = 5;</code>
+       *
+       * <pre>
+       *门票商城价格
+       * </pre>
+       */
+      public Builder clearIPrice() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        iPrice_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.TicketTypeInfo)
+    }
+
+    static {
+      defaultInstance = new TicketTypeInfo(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.TicketTypeInfo)
+  }
+
   /**
    * Protobuf service {@code texaspoker.TicketService}
    */
@@ -19349,12 +14886,28 @@ public final class TexasPokerTicketService {
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.UseTicketResponse> done);
 
       /**
-       * <code>rpc addTicket(.texaspoker.AddTicketRequest) returns (.texaspoker.AddTicketResponse);</code>
+       * <code>rpc ckeckTicket(.texaspoker.CheckTicketRequest) returns (.texaspoker.CheckTicketResponse);</code>
        */
-      public abstract void addTicket(
+      public abstract void ckeckTicket(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse> done);
+          com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse> done);
+
+      /**
+       * <code>rpc refundTicketByTicketID(.texaspoker.RefundTicketByTicketIDRequest) returns (.texaspoker.RefundTicketByTicketIDResponse);</code>
+       */
+      public abstract void refundTicketByTicketID(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse> done);
+
+      /**
+       * <code>rpc getAvailableTicketsNum(.texaspoker.GetAvailableTicketsNumRequest) returns (.texaspoker.GetAvailableTicketsNumResponse);</code>
+       */
+      public abstract void getAvailableTicketsNum(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse> done);
 
       /**
        * <code>rpc giveTicket(.texaspoker.GiveTicketRequest) returns (.texaspoker.GiveTicketResponse);</code>
@@ -19365,6 +14918,14 @@ public final class TexasPokerTicketService {
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GiveTicketResponse> done);
 
       /**
+       * <code>rpc createTicket(.texaspoker.CreateTicketRequest) returns (.texaspoker.CreateTicketResponse);</code>
+       */
+      public abstract void createTicket(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse> done);
+
+      /**
        * <code>rpc getUserTickets(.texaspoker.GetUserTicketsRequest) returns (.texaspoker.GetUserTicketsResponse);</code>
        */
       public abstract void getUserTickets(
@@ -19373,76 +14934,12 @@ public final class TexasPokerTicketService {
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsResponse> done);
 
       /**
-       * <code>rpc addTicketByTicketID(.texaspoker.AddTicketByTicketIDRequest) returns (.texaspoker.AddTicketByTicketIDResponse);</code>
-       */
-      public abstract void addTicketByTicketID(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse> done);
-
-      /**
        * <code>rpc getTicketHistory(.texaspoker.GetTicketHistoryRequest) returns (.texaspoker.GetTicketHistoryResponse);</code>
        */
       public abstract void getTicketHistory(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryResponse> done);
-
-      /**
-       * <code>rpc getTicketShopItemByTypeId(.texaspoker.getTicketShopItemByTypeIdRequest) returns (.texaspoker.getTicketShopItemByTypeIdResponse);</code>
-       */
-      public abstract void getTicketShopItemByTypeId(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse> done);
-
-      /**
-       * <code>rpc getTicketShop(.texaspoker.GetTicketShopRequest) returns (.texaspoker.GetTicketShopResponse);</code>
-       */
-      public abstract void getTicketShop(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse> done);
-
-      /**
-       * <code>rpc reloadTicketType(.texaspoker.ReloadTicketTypeRequest) returns (.texaspoker.ReloadTicketTypeResponse);</code>
-       */
-      public abstract void reloadTicketType(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse> done);
-
-      /**
-       * <code>rpc exchangeTicket(.texaspoker.ExchangeTicketRequest) returns (.texaspoker.ExchangeTicketResponse);</code>
-       */
-      public abstract void exchangeTicket(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse> done);
-
-      /**
-       * <code>rpc getTicketType(.texaspoker.GetTicketTypeRequest) returns (.texaspoker.GetTicketTypeResponse);</code>
-       */
-      public abstract void getTicketType(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse> done);
-
-      /**
-       * <code>rpc cmsRecharge(.texaspoker.CmsRechargeRequest) returns (.texaspoker.CmsRechargeResponse);</code>
-       */
-      public abstract void cmsRecharge(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse> done);
-
-      /**
-       * <code>rpc addTicketBatch(.texaspoker.AddTicketBatchRequest) returns (.texaspoker.AddTicketBatchResponse);</code>
-       */
-      public abstract void addTicketBatch(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse> done);
 
       /**
        * <code>rpc getRemainNumByTypeID(.texaspoker.GetRemainNumByTypeIDRequest) returns (.texaspoker.GetRemainNumByTypeIDResponse);</code>
@@ -19474,11 +14971,27 @@ public final class TexasPokerTicketService {
         }
 
         @java.lang.Override
-        public  void addTicket(
+        public  void ckeckTicket(
             com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse> done) {
-          impl.addTicket(controller, request, done);
+            com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse> done) {
+          impl.ckeckTicket(controller, request, done);
+        }
+
+        @java.lang.Override
+        public  void refundTicketByTicketID(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse> done) {
+          impl.refundTicketByTicketID(controller, request, done);
+        }
+
+        @java.lang.Override
+        public  void getAvailableTicketsNum(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse> done) {
+          impl.getAvailableTicketsNum(controller, request, done);
         }
 
         @java.lang.Override
@@ -19490,6 +15003,14 @@ public final class TexasPokerTicketService {
         }
 
         @java.lang.Override
+        public  void createTicket(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse> done) {
+          impl.createTicket(controller, request, done);
+        }
+
+        @java.lang.Override
         public  void getUserTickets(
             com.google.protobuf.RpcController controller,
             com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsRequest request,
@@ -19498,75 +15019,11 @@ public final class TexasPokerTicketService {
         }
 
         @java.lang.Override
-        public  void addTicketByTicketID(
-            com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse> done) {
-          impl.addTicketByTicketID(controller, request, done);
-        }
-
-        @java.lang.Override
         public  void getTicketHistory(
             com.google.protobuf.RpcController controller,
             com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryRequest request,
             com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryResponse> done) {
           impl.getTicketHistory(controller, request, done);
-        }
-
-        @java.lang.Override
-        public  void getTicketShopItemByTypeId(
-            com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse> done) {
-          impl.getTicketShopItemByTypeId(controller, request, done);
-        }
-
-        @java.lang.Override
-        public  void getTicketShop(
-            com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse> done) {
-          impl.getTicketShop(controller, request, done);
-        }
-
-        @java.lang.Override
-        public  void reloadTicketType(
-            com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse> done) {
-          impl.reloadTicketType(controller, request, done);
-        }
-
-        @java.lang.Override
-        public  void exchangeTicket(
-            com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse> done) {
-          impl.exchangeTicket(controller, request, done);
-        }
-
-        @java.lang.Override
-        public  void getTicketType(
-            com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse> done) {
-          impl.getTicketType(controller, request, done);
-        }
-
-        @java.lang.Override
-        public  void cmsRecharge(
-            com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse> done) {
-          impl.cmsRecharge(controller, request, done);
-        }
-
-        @java.lang.Override
-        public  void addTicketBatch(
-            com.google.protobuf.RpcController controller,
-            com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse> done) {
-          impl.addTicketBatch(controller, request, done);
         }
 
         @java.lang.Override
@@ -19610,32 +15067,22 @@ public final class TexasPokerTicketService {
             case 0:
               return impl.useTicket(controller, (com.texaspoker.moment.TexasPokerTicketService.UseTicketRequest)request);
             case 1:
-              return impl.addTicket(controller, (com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest)request);
+              return impl.ckeckTicket(controller, (com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest)request);
             case 2:
-              return impl.giveTicket(controller, (com.texaspoker.moment.TexasPokerTicketService.GiveTicketRequest)request);
+              return impl.refundTicketByTicketID(controller, (com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest)request);
             case 3:
-              return impl.getUserTickets(controller, (com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsRequest)request);
+              return impl.getAvailableTicketsNum(controller, (com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest)request);
             case 4:
-              return impl.addTicketByTicketID(controller, (com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest)request);
+              return impl.giveTicket(controller, (com.texaspoker.moment.TexasPokerTicketService.GiveTicketRequest)request);
             case 5:
-              return impl.getTicketHistory(controller, (com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryRequest)request);
+              return impl.createTicket(controller, (com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest)request);
             case 6:
-              return impl.getTicketShopItemByTypeId(controller, (com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest)request);
+              return impl.getUserTickets(controller, (com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsRequest)request);
             case 7:
-              return impl.getTicketShop(controller, (com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest)request);
+              return impl.getTicketHistory(controller, (com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryRequest)request);
             case 8:
-              return impl.reloadTicketType(controller, (com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest)request);
-            case 9:
-              return impl.exchangeTicket(controller, (com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest)request);
-            case 10:
-              return impl.getTicketType(controller, (com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest)request);
-            case 11:
-              return impl.cmsRecharge(controller, (com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest)request);
-            case 12:
-              return impl.addTicketBatch(controller, (com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest)request);
-            case 13:
               return impl.getRemainNumByTypeID(controller, (com.texaspoker.moment.TexasPokerTicketService.GetRemainNumByTypeIDRequest)request);
-            case 14:
+            case 9:
               return impl.getTicketInfoByTypeID(controller, (com.texaspoker.moment.TexasPokerTicketService.GetTicketInfoByTypeIDRequest)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
@@ -19654,32 +15101,22 @@ public final class TexasPokerTicketService {
             case 0:
               return com.texaspoker.moment.TexasPokerTicketService.UseTicketRequest.getDefaultInstance();
             case 1:
-              return com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest.getDefaultInstance();
             case 2:
-              return com.texaspoker.moment.TexasPokerTicketService.GiveTicketRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest.getDefaultInstance();
             case 3:
-              return com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest.getDefaultInstance();
             case 4:
-              return com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerTicketService.GiveTicketRequest.getDefaultInstance();
             case 5:
-              return com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest.getDefaultInstance();
             case 6:
-              return com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsRequest.getDefaultInstance();
             case 7:
-              return com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryRequest.getDefaultInstance();
             case 8:
-              return com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest.getDefaultInstance();
-            case 9:
-              return com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest.getDefaultInstance();
-            case 10:
-              return com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest.getDefaultInstance();
-            case 11:
-              return com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest.getDefaultInstance();
-            case 12:
-              return com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest.getDefaultInstance();
-            case 13:
               return com.texaspoker.moment.TexasPokerTicketService.GetRemainNumByTypeIDRequest.getDefaultInstance();
-            case 14:
+            case 9:
               return com.texaspoker.moment.TexasPokerTicketService.GetTicketInfoByTypeIDRequest.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
@@ -19698,32 +15135,22 @@ public final class TexasPokerTicketService {
             case 0:
               return com.texaspoker.moment.TexasPokerTicketService.UseTicketResponse.getDefaultInstance();
             case 1:
-              return com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse.getDefaultInstance();
             case 2:
-              return com.texaspoker.moment.TexasPokerTicketService.GiveTicketResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse.getDefaultInstance();
             case 3:
-              return com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse.getDefaultInstance();
             case 4:
-              return com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerTicketService.GiveTicketResponse.getDefaultInstance();
             case 5:
-              return com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse.getDefaultInstance();
             case 6:
-              return com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsResponse.getDefaultInstance();
             case 7:
-              return com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryResponse.getDefaultInstance();
             case 8:
-              return com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse.getDefaultInstance();
-            case 9:
-              return com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse.getDefaultInstance();
-            case 10:
-              return com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse.getDefaultInstance();
-            case 11:
-              return com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse.getDefaultInstance();
-            case 12:
-              return com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse.getDefaultInstance();
-            case 13:
               return com.texaspoker.moment.TexasPokerTicketService.GetRemainNumByTypeIDResponse.getDefaultInstance();
-            case 14:
+            case 9:
               return com.texaspoker.moment.TexasPokerTicketService.GetTicketInfoByTypeIDResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
@@ -19742,12 +15169,28 @@ public final class TexasPokerTicketService {
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.UseTicketResponse> done);
 
     /**
-     * <code>rpc addTicket(.texaspoker.AddTicketRequest) returns (.texaspoker.AddTicketResponse);</code>
+     * <code>rpc ckeckTicket(.texaspoker.CheckTicketRequest) returns (.texaspoker.CheckTicketResponse);</code>
      */
-    public abstract void addTicket(
+    public abstract void ckeckTicket(
         com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse> done);
+        com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse> done);
+
+    /**
+     * <code>rpc refundTicketByTicketID(.texaspoker.RefundTicketByTicketIDRequest) returns (.texaspoker.RefundTicketByTicketIDResponse);</code>
+     */
+    public abstract void refundTicketByTicketID(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse> done);
+
+    /**
+     * <code>rpc getAvailableTicketsNum(.texaspoker.GetAvailableTicketsNumRequest) returns (.texaspoker.GetAvailableTicketsNumResponse);</code>
+     */
+    public abstract void getAvailableTicketsNum(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse> done);
 
     /**
      * <code>rpc giveTicket(.texaspoker.GiveTicketRequest) returns (.texaspoker.GiveTicketResponse);</code>
@@ -19758,6 +15201,14 @@ public final class TexasPokerTicketService {
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GiveTicketResponse> done);
 
     /**
+     * <code>rpc createTicket(.texaspoker.CreateTicketRequest) returns (.texaspoker.CreateTicketResponse);</code>
+     */
+    public abstract void createTicket(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse> done);
+
+    /**
      * <code>rpc getUserTickets(.texaspoker.GetUserTicketsRequest) returns (.texaspoker.GetUserTicketsResponse);</code>
      */
     public abstract void getUserTickets(
@@ -19766,76 +15217,12 @@ public final class TexasPokerTicketService {
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsResponse> done);
 
     /**
-     * <code>rpc addTicketByTicketID(.texaspoker.AddTicketByTicketIDRequest) returns (.texaspoker.AddTicketByTicketIDResponse);</code>
-     */
-    public abstract void addTicketByTicketID(
-        com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse> done);
-
-    /**
      * <code>rpc getTicketHistory(.texaspoker.GetTicketHistoryRequest) returns (.texaspoker.GetTicketHistoryResponse);</code>
      */
     public abstract void getTicketHistory(
         com.google.protobuf.RpcController controller,
         com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryRequest request,
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryResponse> done);
-
-    /**
-     * <code>rpc getTicketShopItemByTypeId(.texaspoker.getTicketShopItemByTypeIdRequest) returns (.texaspoker.getTicketShopItemByTypeIdResponse);</code>
-     */
-    public abstract void getTicketShopItemByTypeId(
-        com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse> done);
-
-    /**
-     * <code>rpc getTicketShop(.texaspoker.GetTicketShopRequest) returns (.texaspoker.GetTicketShopResponse);</code>
-     */
-    public abstract void getTicketShop(
-        com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse> done);
-
-    /**
-     * <code>rpc reloadTicketType(.texaspoker.ReloadTicketTypeRequest) returns (.texaspoker.ReloadTicketTypeResponse);</code>
-     */
-    public abstract void reloadTicketType(
-        com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse> done);
-
-    /**
-     * <code>rpc exchangeTicket(.texaspoker.ExchangeTicketRequest) returns (.texaspoker.ExchangeTicketResponse);</code>
-     */
-    public abstract void exchangeTicket(
-        com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse> done);
-
-    /**
-     * <code>rpc getTicketType(.texaspoker.GetTicketTypeRequest) returns (.texaspoker.GetTicketTypeResponse);</code>
-     */
-    public abstract void getTicketType(
-        com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse> done);
-
-    /**
-     * <code>rpc cmsRecharge(.texaspoker.CmsRechargeRequest) returns (.texaspoker.CmsRechargeResponse);</code>
-     */
-    public abstract void cmsRecharge(
-        com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse> done);
-
-    /**
-     * <code>rpc addTicketBatch(.texaspoker.AddTicketBatchRequest) returns (.texaspoker.AddTicketBatchResponse);</code>
-     */
-    public abstract void addTicketBatch(
-        com.google.protobuf.RpcController controller,
-        com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse> done);
 
     /**
      * <code>rpc getRemainNumByTypeID(.texaspoker.GetRemainNumByTypeIDRequest) returns (.texaspoker.GetRemainNumByTypeIDResponse);</code>
@@ -19881,71 +15268,46 @@ public final class TexasPokerTicketService {
               done));
           return;
         case 1:
-          this.addTicket(controller, (com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse>specializeCallback(
+          this.ckeckTicket(controller, (com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse>specializeCallback(
               done));
           return;
         case 2:
+          this.refundTicketByTicketID(controller, (com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse>specializeCallback(
+              done));
+          return;
+        case 3:
+          this.getAvailableTicketsNum(controller, (com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse>specializeCallback(
+              done));
+          return;
+        case 4:
           this.giveTicket(controller, (com.texaspoker.moment.TexasPokerTicketService.GiveTicketRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.GiveTicketResponse>specializeCallback(
               done));
           return;
-        case 3:
+        case 5:
+          this.createTicket(controller, (com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse>specializeCallback(
+              done));
+          return;
+        case 6:
           this.getUserTickets(controller, (com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsResponse>specializeCallback(
               done));
           return;
-        case 4:
-          this.addTicketByTicketID(controller, (com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse>specializeCallback(
-              done));
-          return;
-        case 5:
+        case 7:
           this.getTicketHistory(controller, (com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryResponse>specializeCallback(
               done));
           return;
-        case 6:
-          this.getTicketShopItemByTypeId(controller, (com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse>specializeCallback(
-              done));
-          return;
-        case 7:
-          this.getTicketShop(controller, (com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse>specializeCallback(
-              done));
-          return;
         case 8:
-          this.reloadTicketType(controller, (com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse>specializeCallback(
-              done));
-          return;
-        case 9:
-          this.exchangeTicket(controller, (com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse>specializeCallback(
-              done));
-          return;
-        case 10:
-          this.getTicketType(controller, (com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse>specializeCallback(
-              done));
-          return;
-        case 11:
-          this.cmsRecharge(controller, (com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse>specializeCallback(
-              done));
-          return;
-        case 12:
-          this.addTicketBatch(controller, (com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse>specializeCallback(
-              done));
-          return;
-        case 13:
           this.getRemainNumByTypeID(controller, (com.texaspoker.moment.TexasPokerTicketService.GetRemainNumByTypeIDRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.GetRemainNumByTypeIDResponse>specializeCallback(
               done));
           return;
-        case 14:
+        case 9:
           this.getTicketInfoByTypeID(controller, (com.texaspoker.moment.TexasPokerTicketService.GetTicketInfoByTypeIDRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerTicketService.GetTicketInfoByTypeIDResponse>specializeCallback(
               done));
@@ -19967,32 +15329,22 @@ public final class TexasPokerTicketService {
         case 0:
           return com.texaspoker.moment.TexasPokerTicketService.UseTicketRequest.getDefaultInstance();
         case 1:
-          return com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest.getDefaultInstance();
         case 2:
-          return com.texaspoker.moment.TexasPokerTicketService.GiveTicketRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest.getDefaultInstance();
         case 3:
-          return com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest.getDefaultInstance();
         case 4:
-          return com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerTicketService.GiveTicketRequest.getDefaultInstance();
         case 5:
-          return com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest.getDefaultInstance();
         case 6:
-          return com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsRequest.getDefaultInstance();
         case 7:
-          return com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryRequest.getDefaultInstance();
         case 8:
-          return com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest.getDefaultInstance();
-        case 9:
-          return com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest.getDefaultInstance();
-        case 10:
-          return com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest.getDefaultInstance();
-        case 11:
-          return com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest.getDefaultInstance();
-        case 12:
-          return com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest.getDefaultInstance();
-        case 13:
           return com.texaspoker.moment.TexasPokerTicketService.GetRemainNumByTypeIDRequest.getDefaultInstance();
-        case 14:
+        case 9:
           return com.texaspoker.moment.TexasPokerTicketService.GetTicketInfoByTypeIDRequest.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
@@ -20011,32 +15363,22 @@ public final class TexasPokerTicketService {
         case 0:
           return com.texaspoker.moment.TexasPokerTicketService.UseTicketResponse.getDefaultInstance();
         case 1:
-          return com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse.getDefaultInstance();
         case 2:
-          return com.texaspoker.moment.TexasPokerTicketService.GiveTicketResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse.getDefaultInstance();
         case 3:
-          return com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse.getDefaultInstance();
         case 4:
-          return com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerTicketService.GiveTicketResponse.getDefaultInstance();
         case 5:
-          return com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse.getDefaultInstance();
         case 6:
-          return com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsResponse.getDefaultInstance();
         case 7:
-          return com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryResponse.getDefaultInstance();
         case 8:
-          return com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse.getDefaultInstance();
-        case 9:
-          return com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse.getDefaultInstance();
-        case 10:
-          return com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse.getDefaultInstance();
-        case 11:
-          return com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse.getDefaultInstance();
-        case 12:
-          return com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse.getDefaultInstance();
-        case 13:
           return com.texaspoker.moment.TexasPokerTicketService.GetRemainNumByTypeIDResponse.getDefaultInstance();
-        case 14:
+        case 9:
           return com.texaspoker.moment.TexasPokerTicketService.GetTicketInfoByTypeIDResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
@@ -20074,19 +15416,49 @@ public final class TexasPokerTicketService {
             com.texaspoker.moment.TexasPokerTicketService.UseTicketResponse.getDefaultInstance()));
       }
 
-      public  void addTicket(
+      public  void ckeckTicket(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse> done) {
+          com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(1),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse.class,
-            com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse.class,
+            com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse.getDefaultInstance()));
+      }
+
+      public  void refundTicketByTicketID(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(2),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse.class,
+            com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse.getDefaultInstance()));
+      }
+
+      public  void getAvailableTicketsNum(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(3),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse.class,
+            com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse.getDefaultInstance()));
       }
 
       public  void giveTicket(
@@ -20094,7 +15466,7 @@ public final class TexasPokerTicketService {
           com.texaspoker.moment.TexasPokerTicketService.GiveTicketRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GiveTicketResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(2),
+          getDescriptor().getMethods().get(4),
           controller,
           request,
           com.texaspoker.moment.TexasPokerTicketService.GiveTicketResponse.getDefaultInstance(),
@@ -20104,12 +15476,27 @@ public final class TexasPokerTicketService {
             com.texaspoker.moment.TexasPokerTicketService.GiveTicketResponse.getDefaultInstance()));
       }
 
+      public  void createTicket(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(5),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse.class,
+            com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse.getDefaultInstance()));
+      }
+
       public  void getUserTickets(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(3),
+          getDescriptor().getMethods().get(6),
           controller,
           request,
           com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsResponse.getDefaultInstance(),
@@ -20119,27 +15506,12 @@ public final class TexasPokerTicketService {
             com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsResponse.getDefaultInstance()));
       }
 
-      public  void addTicketByTicketID(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse> done) {
-        channel.callMethod(
-          getDescriptor().getMethods().get(4),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse.getDefaultInstance(),
-          com.google.protobuf.RpcUtil.generalizeCallback(
-            done,
-            com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse.class,
-            com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse.getDefaultInstance()));
-      }
-
       public  void getTicketHistory(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(5),
+          getDescriptor().getMethods().get(7),
           controller,
           request,
           com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryResponse.getDefaultInstance(),
@@ -20149,117 +15521,12 @@ public final class TexasPokerTicketService {
             com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryResponse.getDefaultInstance()));
       }
 
-      public  void getTicketShopItemByTypeId(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse> done) {
-        channel.callMethod(
-          getDescriptor().getMethods().get(6),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse.getDefaultInstance(),
-          com.google.protobuf.RpcUtil.generalizeCallback(
-            done,
-            com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse.class,
-            com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse.getDefaultInstance()));
-      }
-
-      public  void getTicketShop(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse> done) {
-        channel.callMethod(
-          getDescriptor().getMethods().get(7),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse.getDefaultInstance(),
-          com.google.protobuf.RpcUtil.generalizeCallback(
-            done,
-            com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse.class,
-            com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse.getDefaultInstance()));
-      }
-
-      public  void reloadTicketType(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse> done) {
-        channel.callMethod(
-          getDescriptor().getMethods().get(8),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse.getDefaultInstance(),
-          com.google.protobuf.RpcUtil.generalizeCallback(
-            done,
-            com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse.class,
-            com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse.getDefaultInstance()));
-      }
-
-      public  void exchangeTicket(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse> done) {
-        channel.callMethod(
-          getDescriptor().getMethods().get(9),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse.getDefaultInstance(),
-          com.google.protobuf.RpcUtil.generalizeCallback(
-            done,
-            com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse.class,
-            com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse.getDefaultInstance()));
-      }
-
-      public  void getTicketType(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse> done) {
-        channel.callMethod(
-          getDescriptor().getMethods().get(10),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse.getDefaultInstance(),
-          com.google.protobuf.RpcUtil.generalizeCallback(
-            done,
-            com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse.class,
-            com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse.getDefaultInstance()));
-      }
-
-      public  void cmsRecharge(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse> done) {
-        channel.callMethod(
-          getDescriptor().getMethods().get(11),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse.getDefaultInstance(),
-          com.google.protobuf.RpcUtil.generalizeCallback(
-            done,
-            com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse.class,
-            com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse.getDefaultInstance()));
-      }
-
-      public  void addTicketBatch(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse> done) {
-        channel.callMethod(
-          getDescriptor().getMethods().get(12),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse.getDefaultInstance(),
-          com.google.protobuf.RpcUtil.generalizeCallback(
-            done,
-            com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse.class,
-            com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse.getDefaultInstance()));
-      }
-
       public  void getRemainNumByTypeID(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerTicketService.GetRemainNumByTypeIDRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetRemainNumByTypeIDResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(13),
+          getDescriptor().getMethods().get(8),
           controller,
           request,
           com.texaspoker.moment.TexasPokerTicketService.GetRemainNumByTypeIDResponse.getDefaultInstance(),
@@ -20274,7 +15541,7 @@ public final class TexasPokerTicketService {
           com.texaspoker.moment.TexasPokerTicketService.GetTicketInfoByTypeIDRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerTicketService.GetTicketInfoByTypeIDResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(14),
+          getDescriptor().getMethods().get(9),
           controller,
           request,
           com.texaspoker.moment.TexasPokerTicketService.GetTicketInfoByTypeIDResponse.getDefaultInstance(),
@@ -20296,9 +15563,19 @@ public final class TexasPokerTicketService {
           com.texaspoker.moment.TexasPokerTicketService.UseTicketRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse addTicket(
+      public com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse ckeckTicket(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest request)
+          com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse refundTicketByTicketID(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse getAvailableTicketsNum(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest request)
           throws com.google.protobuf.ServiceException;
 
       public com.texaspoker.moment.TexasPokerTicketService.GiveTicketResponse giveTicket(
@@ -20306,54 +15583,19 @@ public final class TexasPokerTicketService {
           com.texaspoker.moment.TexasPokerTicketService.GiveTicketRequest request)
           throws com.google.protobuf.ServiceException;
 
+      public com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse createTicket(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest request)
+          throws com.google.protobuf.ServiceException;
+
       public com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsResponse getUserTickets(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse addTicketByTicketID(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest request)
-          throws com.google.protobuf.ServiceException;
-
       public com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryResponse getTicketHistory(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryRequest request)
-          throws com.google.protobuf.ServiceException;
-
-      public com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse getTicketShopItemByTypeId(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest request)
-          throws com.google.protobuf.ServiceException;
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse getTicketShop(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest request)
-          throws com.google.protobuf.ServiceException;
-
-      public com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse reloadTicketType(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest request)
-          throws com.google.protobuf.ServiceException;
-
-      public com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse exchangeTicket(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest request)
-          throws com.google.protobuf.ServiceException;
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse getTicketType(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest request)
-          throws com.google.protobuf.ServiceException;
-
-      public com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse cmsRecharge(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest request)
-          throws com.google.protobuf.ServiceException;
-
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse addTicketBatch(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest request)
           throws com.google.protobuf.ServiceException;
 
       public com.texaspoker.moment.TexasPokerTicketService.GetRemainNumByTypeIDResponse getRemainNumByTypeID(
@@ -20386,15 +15628,39 @@ public final class TexasPokerTicketService {
       }
 
 
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse addTicket(
+      public com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse ckeckTicket(
           com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketRequest request)
+          com.texaspoker.moment.TexasPokerTicketService.CheckTicketRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(1),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketResponse.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerTicketService.CheckTicketResponse.getDefaultInstance());
+      }
+
+
+      public com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse refundTicketByTicketID(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(2),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerTicketService.RefundTicketByTicketIDResponse.getDefaultInstance());
+      }
+
+
+      public com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse getAvailableTicketsNum(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(3),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerTicketService.GetAvailableTicketsNumResponse.getDefaultInstance());
       }
 
 
@@ -20403,10 +15669,22 @@ public final class TexasPokerTicketService {
           com.texaspoker.moment.TexasPokerTicketService.GiveTicketRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerTicketService.GiveTicketResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(2),
+          getDescriptor().getMethods().get(4),
           controller,
           request,
           com.texaspoker.moment.TexasPokerTicketService.GiveTicketResponse.getDefaultInstance());
+      }
+
+
+      public com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse createTicket(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerTicketService.CreateTicketRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(5),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerTicketService.CreateTicketResponse.getDefaultInstance());
       }
 
 
@@ -20415,22 +15693,10 @@ public final class TexasPokerTicketService {
           com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(3),
+          getDescriptor().getMethods().get(6),
           controller,
           request,
           com.texaspoker.moment.TexasPokerTicketService.GetUserTicketsResponse.getDefaultInstance());
-      }
-
-
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse addTicketByTicketID(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDRequest request)
-          throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(4),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketByTicketIDResponse.getDefaultInstance());
       }
 
 
@@ -20439,94 +15705,10 @@ public final class TexasPokerTicketService {
           com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(5),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryResponse.getDefaultInstance());
-      }
-
-
-      public com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse getTicketShopItemByTypeId(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdRequest request)
-          throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(6),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.getTicketShopItemByTypeIdResponse.getDefaultInstance());
-      }
-
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse getTicketShop(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.GetTicketShopRequest request)
-          throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(7),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerTicketService.GetTicketShopResponse.getDefaultInstance());
-      }
-
-
-      public com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse reloadTicketType(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeRequest request)
-          throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(8),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.ReloadTicketTypeResponse.getDefaultInstance());
-      }
-
-
-      public com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse exchangeTicket(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketRequest request)
-          throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(9),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.ExchangeTicketResponse.getDefaultInstance());
-      }
-
-
-      public com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse getTicketType(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeRequest request)
-          throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(10),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.GetTicketTypeResponse.getDefaultInstance());
-      }
-
-
-      public com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse cmsRecharge(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.CmsRechargeRequest request)
-          throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(11),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.CmsRechargeResponse.getDefaultInstance());
-      }
-
-
-      public com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse addTicketBatch(
-          com.google.protobuf.RpcController controller,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchRequest request)
-          throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(12),
-          controller,
-          request,
-          com.texaspoker.moment.TexasPokerTicketService.AddTicketBatchResponse.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerTicketService.GetTicketHistoryResponse.getDefaultInstance());
       }
 
 
@@ -20535,7 +15717,7 @@ public final class TexasPokerTicketService {
           com.texaspoker.moment.TexasPokerTicketService.GetRemainNumByTypeIDRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerTicketService.GetRemainNumByTypeIDResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(13),
+          getDescriptor().getMethods().get(8),
           controller,
           request,
           com.texaspoker.moment.TexasPokerTicketService.GetRemainNumByTypeIDResponse.getDefaultInstance());
@@ -20547,7 +15729,7 @@ public final class TexasPokerTicketService {
           com.texaspoker.moment.TexasPokerTicketService.GetTicketInfoByTypeIDRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerTicketService.GetTicketInfoByTypeIDResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(14),
+          getDescriptor().getMethods().get(9),
           controller,
           request,
           com.texaspoker.moment.TexasPokerTicketService.GetTicketInfoByTypeIDResponse.getDefaultInstance());
@@ -20569,25 +15751,35 @@ public final class TexasPokerTicketService {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_UseTicketResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_AddTicketRequest_descriptor;
+    internal_static_texaspoker_CheckTicketRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_AddTicketRequest_fieldAccessorTable;
+      internal_static_texaspoker_CheckTicketRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_AddTicketResponse_descriptor;
+    internal_static_texaspoker_CheckTicketResponse_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_AddTicketResponse_fieldAccessorTable;
+      internal_static_texaspoker_CheckTicketResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_AddTicketByTicketIDRequest_descriptor;
+    internal_static_texaspoker_RefundTicketByTicketIDRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_AddTicketByTicketIDRequest_fieldAccessorTable;
+      internal_static_texaspoker_RefundTicketByTicketIDRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_AddTicketByTicketIDResponse_descriptor;
+    internal_static_texaspoker_RefundTicketByTicketIDResponse_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_AddTicketByTicketIDResponse_fieldAccessorTable;
+      internal_static_texaspoker_RefundTicketByTicketIDResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_GetAvailableTicketsNumRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_GetAvailableTicketsNumRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_GetAvailableTicketsNumResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_GetAvailableTicketsNumResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_GiveTicketRequest_descriptor;
   private static
@@ -20598,6 +15790,16 @@ public final class TexasPokerTicketService {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_GiveTicketResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_CreateTicketRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_CreateTicketRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_CreateTicketResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_CreateTicketResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_GetUserTicketsRequest_descriptor;
   private static
@@ -20619,76 +15821,6 @@ public final class TexasPokerTicketService {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_GetTicketHistoryResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_getTicketShopItemByTypeIdRequest_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_getTicketShopItemByTypeIdRequest_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_getTicketShopItemByTypeIdResponse_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_getTicketShopItemByTypeIdResponse_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_GetTicketShopRequest_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_GetTicketShopRequest_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_GetTicketShopResponse_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_GetTicketShopResponse_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_ReloadTicketTypeRequest_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_ReloadTicketTypeRequest_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_ReloadTicketTypeResponse_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_ReloadTicketTypeResponse_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_ExchangeTicketRequest_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_ExchangeTicketRequest_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_ExchangeTicketResponse_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_ExchangeTicketResponse_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_GetTicketTypeRequest_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_GetTicketTypeRequest_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_GetTicketTypeResponse_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_GetTicketTypeResponse_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_CmsRechargeRequest_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_CmsRechargeRequest_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_CmsRechargeResponse_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_CmsRechargeResponse_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_AddTicketBatchRequest_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_AddTicketBatchRequest_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_AddTicketBatchResponse_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_AddTicketBatchResponse_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_GetRemainNumByTypeIDRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -20699,11 +15831,6 @@ public final class TexasPokerTicketService {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_GetRemainNumByTypeIDResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_TicketTypeInfo_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_TicketTypeInfo_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_GetTicketInfoByTypeIDRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -20713,6 +15840,11 @@ public final class TexasPokerTicketService {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_GetTicketInfoByTypeIDResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_TicketTypeInfo_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_TicketTypeInfo_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -20727,107 +15859,77 @@ public final class TexasPokerTicketService {
       "rCommon.proto\032%client_proto/TexasPokerHt" +
       "tpUser.proto\032!client_proto/TexasPokerHtt" +
       "p.proto\032(server_proto/TexasPokerServiceD" +
-      "ata.proto\"8\n\020UseTicketRequest\022\014\n\004uuid\030\001 " +
-      "\002(\003\022\026\n\016vTicketTypeIDs\030\002 \003(\005\"\202\001\n\021UseTicke" +
-      "tResponse\022/\n\neErrorCode\030\001 \002(\0162\033.texaspok" +
-      "er.ERROR_CODE_TYPE\022\021\n\tsTicketID\030\002 \001(\t\022\025\n" +
-      "\riTicketTypeID\030\003 \001(\005\022\022\n\niRemainNum\030\004 \001(\005",
-      "\"7\n\020AddTicketRequest\022\014\n\004uuid\030\001 \002(\003\022\025\n\riT" +
-      "icketTypeID\030\002 \003(\005\"D\n\021AddTicketResponse\022/" +
-      "\n\neErrorCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
-      "DE_TYPE\"=\n\032AddTicketByTicketIDRequest\022\014\n" +
-      "\004uuid\030\001 \002(\003\022\021\n\tsTicketID\030\002 \001(\t\"y\n\033AddTic" +
-      "ketByTicketIDResponse\022/\n\neErrorCode\030\001 \002(" +
-      "\0162\033.texaspoker.ERROR_CODE_TYPE\022\025\n\riTicke" +
-      "tTypeID\030\002 \001(\005\022\022\n\niRemainNum\030\003 \001(\005\"s\n\021Giv" +
-      "eTicketRequest\022\021\n\tlFromUuid\030\001 \002(\003\022\017\n\007lTo" +
-      "Uuid\030\002 \002(\003\022,\n\014stTicketInfo\030\003 \001(\0132\026.texas",
-      "poker.TicketInfo\022\014\n\004iNum\030\004 \001(\005\"E\n\022GiveTi" +
-      "cketResponse\022/\n\neErrorCode\030\001 \002(\0162\033.texas" +
-      "poker.ERROR_CODE_TYPE\"%\n\025GetUserTicketsR" +
-      "equest\022\014\n\004uuid\030\001 \002(\003\"y\n\026GetUserTicketsRe" +
-      "sponse\022/\n\neErrorCode\030\001 \002(\0162\033.texaspoker." +
-      "ERROR_CODE_TYPE\022.\n\rstItemPackage\030\002 \001(\0132\027" +
-      ".texaspoker.ItemPackage\"F\n\027GetTicketHist" +
-      "oryRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007iOffset\030\002 \002(" +
-      "\005\022\014\n\004iNum\030\003 \002(\005\"\241\001\n\030GetTicketHistoryResp" +
-      "onse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO",
-      "R_CODE_TYPE\0222\n\017vTicketHistorys\030\002 \003(\0132\031.t" +
-      "exaspoker.TicketHistory\022\017\n\007iOffset\030\003 \002(\005" +
-      "\022\021\n\tiTotalNum\030\004 \001(\005\"H\n getTicketShopItem" +
-      "ByTypeIdRequest\022\014\n\004uuid\030\001 \002(\003\022\026\n\016iTicket" +
-      "TypeIDs\030\002 \002(\005\"\210\001\n!getTicketShopItemByTyp" +
-      "eIdResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspok" +
-      "er.ERROR_CODE_TYPE\0224\n\020stTicketShopItem\030\002" +
-      " \001(\0132\032.texaspoker.TicketShopItem\"$\n\024GetT" +
-      "icketShopRequest\022\014\n\004uuid\030\001 \002(\003\"|\n\025GetTic" +
-      "ketShopResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texa",
-      "spoker.ERROR_CODE_TYPE\0224\n\020vTicketShopIte" +
-      "ms\030\002 \003(\0132\032.texaspoker.TicketShopItem\"\'\n\027" +
-      "ReloadTicketTypeRequest\022\014\n\004uuid\030\001 \002(\003\"I\n" +
-      "\030ReloadTicketTypeResponse\022-\n\010eErrCode\030\001 " +
-      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\":\n\025Exch" +
-      "angeTicketRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013sRede" +
-      "emCode\030\002 \002(\t\"v\n\026ExchangeTicketResponse\022-" +
-      "\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE" +
-      "_TYPE\022-\n\rstTicketInfos\030\002 \001(\0132\026.texaspoke" +
-      "r.TicketInfo\"v\n\024GetTicketTypeRequest\022\014\n\004",
-      "uuid\030\001 \002(\003\022\026\n\016iTicketTypeIDs\030\002 \002(\005\0228\n\reL" +
-      "anguageType\030\003 \001(\0162!.texaspoker.SERVICE_L" +
-      "ANGUAGE_TYPE\"v\n\025GetTicketTypeResponse\022/\n" +
-      "\neErrorCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
-      "E_TYPE\022,\n\014stTicketInfo\030\002 \001(\0132\026.texaspoke" +
-      "r.TicketInfo\"m\n\022CmsRechargeRequest\022\014\n\004uu" +
-      "id\030\001 \002(\003\022\017\n\007lToUuid\030\002 \002(\003\022\025\n\riTicketType" +
-      "ID\030\003 \002(\005\022\014\n\004iNum\030\004 \002(\005\022\023\n\013iTotalPrice\030\005 " +
-      "\002(\005\"F\n\023CmsRechargeResponse\022/\n\neErrorCode" +
-      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"[\n\025A",
-      "ddTicketBatchRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lT" +
-      "oUuid\030\002 \002(\003\022\025\n\riTicketTypeID\030\003 \002(\005\022\014\n\004iN" +
-      "um\030\004 \002(\005\"I\n\026AddTicketBatchResponse\022/\n\neE" +
-      "rrorCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
-      "YPE\"B\n\033GetRemainNumByTypeIDRequest\022\014\n\004uu" +
-      "id\030\001 \002(\003\022\025\n\riTicketTypeID\030\002 \002(\005\"c\n\034GetRe" +
-      "mainNumByTypeIDResponse\022/\n\neErrorCode\030\001 " +
-      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\022\n\niRem" +
-      "ainNum\030\002 \001(\005\"|\n\016TicketTypeInfo\022\025\n\riTicke" +
-      "tTypeID\030\001 \002(\005\022\027\n\017lExpirationTime\030\002 \001(\003\022\025",
-      "\n\riPrizePoolFee\030\003 \001(\005\022\023\n\013iServiceFee\030\004 \001" +
-      "(\005\022\016\n\006iPrice\030\005 \001(\005\"C\n\034GetTicketInfoByTyp" +
-      "eIDRequest\022\014\n\004uuid\030\001 \002(\003\022\025\n\riTicketTypeI" +
-      "D\030\002 \002(\005\"\206\001\n\035GetTicketInfoByTypeIDRespons" +
-      "e\022/\n\neErrorCode\030\001 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\0224\n\020stTicketTypeInfo\030\002 \001(\0132\032.t" +
-      "exaspoker.TicketTypeInfo2\360\n\n\rTicketServi" +
-      "ce\022H\n\tuseTicket\022\034.texaspoker.UseTicketRe" +
-      "quest\032\035.texaspoker.UseTicketResponse\022H\n\t" +
-      "addTicket\022\034.texaspoker.AddTicketRequest\032",
-      "\035.texaspoker.AddTicketResponse\022K\n\ngiveTi" +
-      "cket\022\035.texaspoker.GiveTicketRequest\032\036.te" +
-      "xaspoker.GiveTicketResponse\022W\n\016getUserTi" +
-      "ckets\022!.texaspoker.GetUserTicketsRequest" +
-      "\032\".texaspoker.GetUserTicketsResponse\022f\n\023" +
-      "addTicketByTicketID\022&.texaspoker.AddTick" +
-      "etByTicketIDRequest\032\'.texaspoker.AddTick" +
-      "etByTicketIDResponse\022]\n\020getTicketHistory" +
-      "\022#.texaspoker.GetTicketHistoryRequest\032$." +
-      "texaspoker.GetTicketHistoryResponse\022x\n\031g",
-      "etTicketShopItemByTypeId\022,.texaspoker.ge" +
-      "tTicketShopItemByTypeIdRequest\032-.texaspo" +
-      "ker.getTicketShopItemByTypeIdResponse\022T\n" +
-      "\rgetTicketShop\022 .texaspoker.GetTicketSho" +
-      "pRequest\032!.texaspoker.GetTicketShopRespo" +
-      "nse\022]\n\020reloadTicketType\022#.texaspoker.Rel" +
-      "oadTicketTypeRequest\032$.texaspoker.Reload" +
-      "TicketTypeResponse\022W\n\016exchangeTicket\022!.t" +
-      "exaspoker.ExchangeTicketRequest\032\".texasp" +
-      "oker.ExchangeTicketResponse\022T\n\rgetTicket",
-      "Type\022 .texaspoker.GetTicketTypeRequest\032!" +
-      ".texaspoker.GetTicketTypeResponse\022N\n\013cms" +
-      "Recharge\022\036.texaspoker.CmsRechargeRequest" +
-      "\032\037.texaspoker.CmsRechargeResponse\022W\n\016add" +
-      "TicketBatch\022!.texaspoker.AddTicketBatchR" +
-      "equest\032\".texaspoker.AddTicketBatchRespon" +
+      "ata.proto\"o\n\020UseTicketRequest\022\014\n\004uuid\030\001 " +
+      "\002(\003\022\020\n\010leagueid\030\002 \001(\003\022\023\n\013currentTime\030\003 \001" +
+      "(\003\022\022\n\nvTicketIDs\030\004 \003(\t\022\022\n\ncreateMark\030\005 \001" +
+      "(\t\"l\n\021UseTicketResponse\022/\n\neErrorCode\030\001 " +
+      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\022\n\ncrea",
+      "teMark\030\002 \001(\t\022\022\n\niRemainNum\030\003 \001(\005\"]\n\022Chec" +
+      "kTicketRequest\022\014\n\004uuid\030\001 \002(\003\022\020\n\010leagueid" +
+      "\030\002 \001(\003\022\023\n\013currentTime\030\003 \001(\003\022\022\n\nvTicketID" +
+      "s\030\004 \003(\t\"F\n\023CheckTicketResponse\022/\n\neError" +
+      "Code\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"" +
+      "2\n\035RefundTicketByTicketIDRequest\022\021\n\tsTic" +
+      "ketID\030\003 \002(\t\"|\n\036RefundTicketByTicketIDRes" +
+      "ponse\022/\n\neErrorCode\030\001 \002(\0162\033.texaspoker.E" +
+      "RROR_CODE_TYPE\022\025\n\riTicketTypeID\030\002 \001(\005\022\022\n" +
+      "\niRemainNum\030\003 \001(\005\"j\n\035GetAvailableTickets",
+      "NumRequest\022\014\n\004uuid\030\001 \002(\003\022\020\n\010leagueid\030\002 \001" +
+      "(\003\022\023\n\013currentTime\030\003 \001(\003\022\024\n\014ticketTypeId\030" +
+      "\004 \001(\005\"^\n\036GetAvailableTicketsNumResponse\022" +
+      "/\n\neErrorCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
+      "ODE_TYPE\022\013\n\003num\030\002 \001(\005\"Y\n\021GiveTicketReque" +
+      "st\022\021\n\tlFromUuid\030\001 \002(\003\022\017\n\007lToUuid\030\002 \002(\003\022\022" +
+      "\n\ncreatemark\030\003 \001(\t\022\014\n\004iNum\030\004 \001(\005\"E\n\022Give" +
+      "TicketResponse\022/\n\neErrorCode\030\001 \002(\0162\033.tex" +
+      "aspoker.ERROR_CODE_TYPE\"\266\001\n\023CreateTicket" +
+      "Request\022\020\n\010leagueid\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\022",
+      "\017\n\007logoUrl\030\003 \001(\t\022\016\n\006typeId\030\004 \001(\005\022\026\n\016tick" +
+      "etTypeName\030\005 \001(\t\022\022\n\nticketName\030\006 \001(\t\022\022\n\n" +
+      "ticketDesc\030\007 \001(\t\022\013\n\003num\030\010 \001(\005\022\021\n\tvalidDa" +
+      "ys\030\t \001(\005\"G\n\024CreateTicketResponse\022/\n\neErr" +
+      "orCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
+      "E\"%\n\025GetUserTicketsRequest\022\014\n\004uuid\030\001 \002(\003" +
+      "\"y\n\026GetUserTicketsResponse\022/\n\neErrorCode" +
+      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022.\n\rs" +
+      "tItemPackage\030\002 \001(\0132\027.texaspoker.ItemPack" +
+      "age\"F\n\027GetTicketHistoryRequest\022\014\n\004uuid\030\001",
+      " \002(\003\022\017\n\007iOffset\030\002 \002(\005\022\014\n\004iNum\030\003 \002(\005\"\241\001\n\030" +
+      "GetTicketHistoryResponse\022-\n\010eErrCode\030\001 \002" +
+      "(\0162\033.texaspoker.ERROR_CODE_TYPE\0222\n\017vTick" +
+      "etHistorys\030\002 \003(\0132\031.texaspoker.TicketHist" +
+      "ory\022\017\n\007iOffset\030\003 \002(\005\022\021\n\tiTotalNum\030\004 \001(\005\"" +
+      "B\n\033GetRemainNumByTypeIDRequest\022\014\n\004uuid\030\001" +
+      " \002(\003\022\025\n\riTicketTypeID\030\002 \002(\005\"c\n\034GetRemain" +
+      "NumByTypeIDResponse\022/\n\neErrorCode\030\001 \002(\0162" +
+      "\033.texaspoker.ERROR_CODE_TYPE\022\022\n\niRemainN" +
+      "um\030\002 \001(\005\"C\n\034GetTicketInfoByTypeIDRequest",
+      "\022\014\n\004uuid\030\001 \002(\003\022\025\n\riTicketTypeID\030\002 \002(\005\"\206\001" +
+      "\n\035GetTicketInfoByTypeIDResponse\022/\n\neErro" +
+      "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
+      "\0224\n\020stTicketTypeInfo\030\002 \001(\0132\032.texaspoker." +
+      "TicketTypeInfo\"|\n\016TicketTypeInfo\022\025\n\riTic" +
+      "ketTypeID\030\001 \002(\005\022\027\n\017lExpirationTime\030\002 \001(\003" +
+      "\022\025\n\riPrizePoolFee\030\003 \001(\005\022\023\n\013iServiceFee\030\004" +
+      " \001(\005\022\016\n\006iPrice\030\005 \001(\0052\274\007\n\rTicketService\022H" +
+      "\n\tuseTicket\022\034.texaspoker.UseTicketReques" +
+      "t\032\035.texaspoker.UseTicketResponse\022N\n\013ckec",
+      "kTicket\022\036.texaspoker.CheckTicketRequest\032" +
+      "\037.texaspoker.CheckTicketResponse\022o\n\026refu" +
+      "ndTicketByTicketID\022).texaspoker.RefundTi" +
+      "cketByTicketIDRequest\032*.texaspoker.Refun" +
+      "dTicketByTicketIDResponse\022o\n\026getAvailabl" +
+      "eTicketsNum\022).texaspoker.GetAvailableTic" +
+      "ketsNumRequest\032*.texaspoker.GetAvailable" +
+      "TicketsNumResponse\022K\n\ngiveTicket\022\035.texas" +
+      "poker.GiveTicketRequest\032\036.texaspoker.Giv" +
+      "eTicketResponse\022Q\n\014createTicket\022\037.texasp",
+      "oker.CreateTicketRequest\032 .texaspoker.Cr" +
+      "eateTicketResponse\022W\n\016getUserTickets\022!.t" +
+      "exaspoker.GetUserTicketsRequest\032\".texasp" +
+      "oker.GetUserTicketsResponse\022]\n\020getTicket" +
+      "History\022#.texaspoker.GetTicketHistoryReq" +
+      "uest\032$.texaspoker.GetTicketHistoryRespon" +
       "se\022i\n\024getRemainNumByTypeID\022\'.texaspoker." +
       "GetRemainNumByTypeIDRequest\032(.texaspoker" +
       ".GetRemainNumByTypeIDResponse\022l\n\025getTick" +
@@ -20857,187 +15959,127 @@ public final class TexasPokerTicketService {
     internal_static_texaspoker_UseTicketRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_UseTicketRequest_descriptor,
-        new java.lang.String[] { "Uuid", "VTicketTypeIDs", });
+        new java.lang.String[] { "Uuid", "Leagueid", "CurrentTime", "VTicketIDs", "CreateMark", });
     internal_static_texaspoker_UseTicketResponse_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_texaspoker_UseTicketResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_UseTicketResponse_descriptor,
-        new java.lang.String[] { "EErrorCode", "STicketID", "ITicketTypeID", "IRemainNum", });
-    internal_static_texaspoker_AddTicketRequest_descriptor =
+        new java.lang.String[] { "EErrorCode", "CreateMark", "IRemainNum", });
+    internal_static_texaspoker_CheckTicketRequest_descriptor =
       getDescriptor().getMessageTypes().get(2);
-    internal_static_texaspoker_AddTicketRequest_fieldAccessorTable = new
+    internal_static_texaspoker_CheckTicketRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_AddTicketRequest_descriptor,
-        new java.lang.String[] { "Uuid", "ITicketTypeID", });
-    internal_static_texaspoker_AddTicketResponse_descriptor =
+        internal_static_texaspoker_CheckTicketRequest_descriptor,
+        new java.lang.String[] { "Uuid", "Leagueid", "CurrentTime", "VTicketIDs", });
+    internal_static_texaspoker_CheckTicketResponse_descriptor =
       getDescriptor().getMessageTypes().get(3);
-    internal_static_texaspoker_AddTicketResponse_fieldAccessorTable = new
+    internal_static_texaspoker_CheckTicketResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_AddTicketResponse_descriptor,
+        internal_static_texaspoker_CheckTicketResponse_descriptor,
         new java.lang.String[] { "EErrorCode", });
-    internal_static_texaspoker_AddTicketByTicketIDRequest_descriptor =
+    internal_static_texaspoker_RefundTicketByTicketIDRequest_descriptor =
       getDescriptor().getMessageTypes().get(4);
-    internal_static_texaspoker_AddTicketByTicketIDRequest_fieldAccessorTable = new
+    internal_static_texaspoker_RefundTicketByTicketIDRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_AddTicketByTicketIDRequest_descriptor,
-        new java.lang.String[] { "Uuid", "STicketID", });
-    internal_static_texaspoker_AddTicketByTicketIDResponse_descriptor =
+        internal_static_texaspoker_RefundTicketByTicketIDRequest_descriptor,
+        new java.lang.String[] { "STicketID", });
+    internal_static_texaspoker_RefundTicketByTicketIDResponse_descriptor =
       getDescriptor().getMessageTypes().get(5);
-    internal_static_texaspoker_AddTicketByTicketIDResponse_fieldAccessorTable = new
+    internal_static_texaspoker_RefundTicketByTicketIDResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_AddTicketByTicketIDResponse_descriptor,
+        internal_static_texaspoker_RefundTicketByTicketIDResponse_descriptor,
         new java.lang.String[] { "EErrorCode", "ITicketTypeID", "IRemainNum", });
-    internal_static_texaspoker_GiveTicketRequest_descriptor =
+    internal_static_texaspoker_GetAvailableTicketsNumRequest_descriptor =
       getDescriptor().getMessageTypes().get(6);
+    internal_static_texaspoker_GetAvailableTicketsNumRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_GetAvailableTicketsNumRequest_descriptor,
+        new java.lang.String[] { "Uuid", "Leagueid", "CurrentTime", "TicketTypeId", });
+    internal_static_texaspoker_GetAvailableTicketsNumResponse_descriptor =
+      getDescriptor().getMessageTypes().get(7);
+    internal_static_texaspoker_GetAvailableTicketsNumResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_GetAvailableTicketsNumResponse_descriptor,
+        new java.lang.String[] { "EErrorCode", "Num", });
+    internal_static_texaspoker_GiveTicketRequest_descriptor =
+      getDescriptor().getMessageTypes().get(8);
     internal_static_texaspoker_GiveTicketRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GiveTicketRequest_descriptor,
-        new java.lang.String[] { "LFromUuid", "LToUuid", "StTicketInfo", "INum", });
+        new java.lang.String[] { "LFromUuid", "LToUuid", "Createmark", "INum", });
     internal_static_texaspoker_GiveTicketResponse_descriptor =
-      getDescriptor().getMessageTypes().get(7);
+      getDescriptor().getMessageTypes().get(9);
     internal_static_texaspoker_GiveTicketResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GiveTicketResponse_descriptor,
         new java.lang.String[] { "EErrorCode", });
+    internal_static_texaspoker_CreateTicketRequest_descriptor =
+      getDescriptor().getMessageTypes().get(10);
+    internal_static_texaspoker_CreateTicketRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_CreateTicketRequest_descriptor,
+        new java.lang.String[] { "Leagueid", "Uuid", "LogoUrl", "TypeId", "TicketTypeName", "TicketName", "TicketDesc", "Num", "ValidDays", });
+    internal_static_texaspoker_CreateTicketResponse_descriptor =
+      getDescriptor().getMessageTypes().get(11);
+    internal_static_texaspoker_CreateTicketResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_CreateTicketResponse_descriptor,
+        new java.lang.String[] { "EErrorCode", });
     internal_static_texaspoker_GetUserTicketsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(8);
+      getDescriptor().getMessageTypes().get(12);
     internal_static_texaspoker_GetUserTicketsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetUserTicketsRequest_descriptor,
         new java.lang.String[] { "Uuid", });
     internal_static_texaspoker_GetUserTicketsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(9);
+      getDescriptor().getMessageTypes().get(13);
     internal_static_texaspoker_GetUserTicketsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetUserTicketsResponse_descriptor,
         new java.lang.String[] { "EErrorCode", "StItemPackage", });
     internal_static_texaspoker_GetTicketHistoryRequest_descriptor =
-      getDescriptor().getMessageTypes().get(10);
+      getDescriptor().getMessageTypes().get(14);
     internal_static_texaspoker_GetTicketHistoryRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetTicketHistoryRequest_descriptor,
         new java.lang.String[] { "Uuid", "IOffset", "INum", });
     internal_static_texaspoker_GetTicketHistoryResponse_descriptor =
-      getDescriptor().getMessageTypes().get(11);
+      getDescriptor().getMessageTypes().get(15);
     internal_static_texaspoker_GetTicketHistoryResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetTicketHistoryResponse_descriptor,
         new java.lang.String[] { "EErrCode", "VTicketHistorys", "IOffset", "ITotalNum", });
-    internal_static_texaspoker_getTicketShopItemByTypeIdRequest_descriptor =
-      getDescriptor().getMessageTypes().get(12);
-    internal_static_texaspoker_getTicketShopItemByTypeIdRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_getTicketShopItemByTypeIdRequest_descriptor,
-        new java.lang.String[] { "Uuid", "ITicketTypeIDs", });
-    internal_static_texaspoker_getTicketShopItemByTypeIdResponse_descriptor =
-      getDescriptor().getMessageTypes().get(13);
-    internal_static_texaspoker_getTicketShopItemByTypeIdResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_getTicketShopItemByTypeIdResponse_descriptor,
-        new java.lang.String[] { "EErrCode", "StTicketShopItem", });
-    internal_static_texaspoker_GetTicketShopRequest_descriptor =
-      getDescriptor().getMessageTypes().get(14);
-    internal_static_texaspoker_GetTicketShopRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_GetTicketShopRequest_descriptor,
-        new java.lang.String[] { "Uuid", });
-    internal_static_texaspoker_GetTicketShopResponse_descriptor =
-      getDescriptor().getMessageTypes().get(15);
-    internal_static_texaspoker_GetTicketShopResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_GetTicketShopResponse_descriptor,
-        new java.lang.String[] { "EErrCode", "VTicketShopItems", });
-    internal_static_texaspoker_ReloadTicketTypeRequest_descriptor =
-      getDescriptor().getMessageTypes().get(16);
-    internal_static_texaspoker_ReloadTicketTypeRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_ReloadTicketTypeRequest_descriptor,
-        new java.lang.String[] { "Uuid", });
-    internal_static_texaspoker_ReloadTicketTypeResponse_descriptor =
-      getDescriptor().getMessageTypes().get(17);
-    internal_static_texaspoker_ReloadTicketTypeResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_ReloadTicketTypeResponse_descriptor,
-        new java.lang.String[] { "EErrCode", });
-    internal_static_texaspoker_ExchangeTicketRequest_descriptor =
-      getDescriptor().getMessageTypes().get(18);
-    internal_static_texaspoker_ExchangeTicketRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_ExchangeTicketRequest_descriptor,
-        new java.lang.String[] { "Uuid", "SRedeemCode", });
-    internal_static_texaspoker_ExchangeTicketResponse_descriptor =
-      getDescriptor().getMessageTypes().get(19);
-    internal_static_texaspoker_ExchangeTicketResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_ExchangeTicketResponse_descriptor,
-        new java.lang.String[] { "EErrCode", "StTicketInfos", });
-    internal_static_texaspoker_GetTicketTypeRequest_descriptor =
-      getDescriptor().getMessageTypes().get(20);
-    internal_static_texaspoker_GetTicketTypeRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_GetTicketTypeRequest_descriptor,
-        new java.lang.String[] { "Uuid", "ITicketTypeIDs", "ELanguageType", });
-    internal_static_texaspoker_GetTicketTypeResponse_descriptor =
-      getDescriptor().getMessageTypes().get(21);
-    internal_static_texaspoker_GetTicketTypeResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_GetTicketTypeResponse_descriptor,
-        new java.lang.String[] { "EErrorCode", "StTicketInfo", });
-    internal_static_texaspoker_CmsRechargeRequest_descriptor =
-      getDescriptor().getMessageTypes().get(22);
-    internal_static_texaspoker_CmsRechargeRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_CmsRechargeRequest_descriptor,
-        new java.lang.String[] { "Uuid", "LToUuid", "ITicketTypeID", "INum", "ITotalPrice", });
-    internal_static_texaspoker_CmsRechargeResponse_descriptor =
-      getDescriptor().getMessageTypes().get(23);
-    internal_static_texaspoker_CmsRechargeResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_CmsRechargeResponse_descriptor,
-        new java.lang.String[] { "EErrorCode", });
-    internal_static_texaspoker_AddTicketBatchRequest_descriptor =
-      getDescriptor().getMessageTypes().get(24);
-    internal_static_texaspoker_AddTicketBatchRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_AddTicketBatchRequest_descriptor,
-        new java.lang.String[] { "Uuid", "LToUuid", "ITicketTypeID", "INum", });
-    internal_static_texaspoker_AddTicketBatchResponse_descriptor =
-      getDescriptor().getMessageTypes().get(25);
-    internal_static_texaspoker_AddTicketBatchResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_AddTicketBatchResponse_descriptor,
-        new java.lang.String[] { "EErrorCode", });
     internal_static_texaspoker_GetRemainNumByTypeIDRequest_descriptor =
-      getDescriptor().getMessageTypes().get(26);
+      getDescriptor().getMessageTypes().get(16);
     internal_static_texaspoker_GetRemainNumByTypeIDRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetRemainNumByTypeIDRequest_descriptor,
         new java.lang.String[] { "Uuid", "ITicketTypeID", });
     internal_static_texaspoker_GetRemainNumByTypeIDResponse_descriptor =
-      getDescriptor().getMessageTypes().get(27);
+      getDescriptor().getMessageTypes().get(17);
     internal_static_texaspoker_GetRemainNumByTypeIDResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetRemainNumByTypeIDResponse_descriptor,
         new java.lang.String[] { "EErrorCode", "IRemainNum", });
-    internal_static_texaspoker_TicketTypeInfo_descriptor =
-      getDescriptor().getMessageTypes().get(28);
-    internal_static_texaspoker_TicketTypeInfo_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_TicketTypeInfo_descriptor,
-        new java.lang.String[] { "ITicketTypeID", "LExpirationTime", "IPrizePoolFee", "IServiceFee", "IPrice", });
     internal_static_texaspoker_GetTicketInfoByTypeIDRequest_descriptor =
-      getDescriptor().getMessageTypes().get(29);
+      getDescriptor().getMessageTypes().get(18);
     internal_static_texaspoker_GetTicketInfoByTypeIDRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetTicketInfoByTypeIDRequest_descriptor,
         new java.lang.String[] { "Uuid", "ITicketTypeID", });
     internal_static_texaspoker_GetTicketInfoByTypeIDResponse_descriptor =
-      getDescriptor().getMessageTypes().get(30);
+      getDescriptor().getMessageTypes().get(19);
     internal_static_texaspoker_GetTicketInfoByTypeIDResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetTicketInfoByTypeIDResponse_descriptor,
         new java.lang.String[] { "EErrorCode", "StTicketTypeInfo", });
+    internal_static_texaspoker_TicketTypeInfo_descriptor =
+      getDescriptor().getMessageTypes().get(20);
+    internal_static_texaspoker_TicketTypeInfo_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_TicketTypeInfo_descriptor,
+        new java.lang.String[] { "ITicketTypeID", "LExpirationTime", "IPrizePoolFee", "IServiceFee", "IPrice", });
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
     com.texaspoker.moment.TexasPokerHttpUser.getDescriptor();
     com.texaspoker.moment.TexasPokerHttp.getDescriptor();
