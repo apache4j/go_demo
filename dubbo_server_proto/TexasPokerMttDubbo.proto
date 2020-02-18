@@ -75,6 +75,8 @@ service MttService {
     rpc cancelCmsEvent(CancelCmsEventRequest)returns(CancelCmsEventResponse);
     //拉取玩家比赛信息（查看排名）
     rpc getUserRankInfoByPage(GetUserRankInfoByPageRequest)returns(GetUserRankInfoByPageResponse);
+    //创建门票
+    rpc createTicket(CreateTicketRequest) returns(CreateTicketResponse);
 }
 
 option java_generic_services = true;
