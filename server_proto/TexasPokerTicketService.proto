@@ -11,54 +11,84 @@ option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerTicketService";
 
 
-//使用所传类型中的一张门票，按照顺序来选择
+//使用门票
 message UseTicketRequest{
     required int64 uuid=1;
-    repeated int32 vTicketTypeIDs=2;
+    optional int64 leagueid = 2;                //当前用户所在联盟Id
+    optional int64 currentTime = 3;             //当前时间戳
+    repeated string vTicketIDs= 4;              //门票Id
+    optional string createMark = 5;             //所使用门票标识
 };
-
 message UseTicketResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;
-    optional string sTicketID=2;
-    optional int32 iTicketTypeID=3;                //所使用门票门票类型ID
-    optional int32 iRemainNum=4;                   //门票剩余数量
+    optional string createMark = 2;                  //所使用门票标识
+    optional int32 iRemainNum = 3;                   //门票剩余数量
 };
 
-//给某个用户添加一张门票
-message AddTicketRequest{
+//检查门票是否可用
+message CheckTicketRequest{
     required int64 uuid=1;
-    repeated int32 iTicketTypeID=2;
-};
+    optional int64 leagueid = 2;                 //当前用户所在联盟Id
+    optional int64 currentTime = 3;             //当前时间戳
+    repeated string vTicketIDs= 4;              //门票Id
 
-message AddTicketResponse{
+};
+message CheckTicketResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;
 };
 
-//给某个用户添加一张门票
-message AddTicketByTicketIDRequest{
-    required int64 uuid=1;
-    optional string sTicketID=2;
+//门票退回
+message RefundTicketByTicketIDRequest{
+    required string sTicketID=3;                    //门票ID
 };
 
-message AddTicketByTicketIDResponse{
-    required ERROR_CODE_TYPE eErrorCode = 1;
-    optional int32 iTicketTypeID=2;                //所使用门票门票类型ID
+message RefundTicketByTicketIDResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;       //1,成功   0,失败
+    optional int32 iTicketTypeID=2;                //门票类型ID
     optional int32 iRemainNum=3;                   //门票剩余数量
+};
+
+//比赛报名弹框显示可用门票数量
+message GetAvailableTicketsNumRequest{
+    required int64 uuid=1;
+    optional int64 leagueid = 2;                //当前用户所在联盟Id
+    optional int64 currentTime = 3;             //当前时间戳
+    optional int32 ticketTypeId = 4;
+};
+message GetAvailableTicketsNumResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;
+    optional int32 num = 2;                     //可用门票数量
 };
 
 //转赠门票
 message GiveTicketRequest{
     required int64 lFromUuid=1;                     //赠送人的uuid
     required int64 lToUuid=2;                       //被增送人的uuid
-    optional TicketInfo stTicketInfo=3;             //赠送门票的类别
+    optional string createmark=3;                   //赠送门票的类别
     optional int32 iNum=4;                          //赠送的数量
 };
 
 message GiveTicketResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;
 };
+//cms创建门票
+message CreateTicketRequest{
+    required int64 leagueid = 1;
+    required int64 uuid = 2;
+    optional string logoUrl =3;         //图片LogoUrl
+    optional int32 typeId = 4;			//门票类型Id
+    optional string ticketTypeName = 5;	//门票类型名称
+    optional string ticketName = 6;		//门票名称
+    optional string ticketDesc = 7;		//门票描述
+    optional int32 num = 8;				//门票数量
+    optional int32 validDays = 9;		//有效期
+};
 
-//获取用户的门票信息
+message CreateTicketResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;
+};
+
+//获取用户的门票信息(背包)
 message GetUserTicketsRequest{
     required int64 uuid=1;                     //用户的uuid
 };
@@ -82,85 +112,6 @@ message GetTicketHistoryResponse{
     optional int32 iTotalNum = 4;                                              //赠送和兑换记录总条数
 };
 
-//获取一种类型门票的基本信息
-message getTicketShopItemByTypeIdRequest{
-    required int64 uuid=1;
-    required int32 iTicketTypeIDs=2;
-};
-
-message getTicketShopItemByTypeIdResponse{
-    required ERROR_CODE_TYPE eErrCode=1;
-    optional TicketShopItem stTicketShopItem =2;             //门票商城价格
-};
-
-//获取门票商城列表
-message GetTicketShopRequest{
-    required int64 uuid=1;                                                      //操作的用户的uuid
-};
-
-message GetTicketShopResponse{
-    required ERROR_CODE_TYPE eErrCode=1;
-    repeated TicketShopItem vTicketShopItems=2;                                 //返回所有可购买的门票信息
-};
-
-//刷新门票类型reload
-message ReloadTicketTypeRequest{
-    required int64 uuid=1;                                                      //操作的用户的uuid
-};
-
-message ReloadTicketTypeResponse{
-    required ERROR_CODE_TYPE eErrCode=1;
-};
-
-//用户兑换门票
-message ExchangeTicketRequest{
-    required int64 uuid=1;                                                      //操作的用户的uuid
-    required string sRedeemCode=2;                                              //兑换码16位字母数字组合，不区分大小写
-};
-
-message ExchangeTicketResponse{
-    required ERROR_CODE_TYPE eErrCode=1;
-    optional TicketInfo stTicketInfos=2;                                         //兑换成功后，门票的基本类型
-};
-
-//通过TypeID获取门票详情
-message GetTicketTypeRequest{
-    required int64 uuid=1;
-    required int32 iTicketTypeIDs=2;                                            //门票的typeID   
-    optional SERVICE_LANGUAGE_TYPE eLanguageType=3;                                     //语言类型
-};
-
-message GetTicketTypeResponse{
-    required ERROR_CODE_TYPE eErrorCode =1;
-    optional TicketInfo stTicketInfo=2;                                         //获取门票的类别信息
-};
-
-
-//CMS兑换门票
-message CmsRechargeRequest{
-    required int64 uuid=1;                           //操作人UUID
-    required int64 lToUuid=2;                       //兑换人UUID
-    required int32 iTicketTypeID =3;                //兑换门票TYPEID
-    required int32 iNum=4;                          //兑换数量
-    required int32 iTotalPrice=5;                   //总扣除德扑币
-};
-
-message CmsRechargeResponse{
-    required ERROR_CODE_TYPE eErrorCode = 1;
-};
-
-//OMS给某个用户添加N张门票
-message AddTicketBatchRequest{
-    required int64 uuid=1;
-    required int64 lToUuid =2;
-    required int32 iTicketTypeID=3;
-    required int32 iNum=4;                         //添加数量
-};
-
-message AddTicketBatchResponse{
-    required ERROR_CODE_TYPE eErrorCode = 1;
-};
-
 //日志需求，获取玩家某种门票数量
 message GetRemainNumByTypeIDRequest{
     required int64 uuid=1;
@@ -173,15 +124,6 @@ message GetRemainNumByTypeIDResponse{
 };
 
 
-//门票种类费用及有效期属性
-message TicketTypeInfo{
-    required int32 iTicketTypeID=1;                                                                  //门票类型ID
-    optional int64 lExpirationTime = 2;                                                              //门票有效期
-    optional int32 iPrizePoolFee=3;                                                                  //门票计入奖池费用
-    optional int32 iServiceFee=4;                                                                    //门票手续费
-    optional int32 iPrice=5;                                                                         //门票商城价格
-};
-
 //日志需求，根据门票TypeID获取门票计入奖池费用和服务费用
 message GetTicketInfoByTypeIDRequest{
     required int64 uuid=1;
@@ -193,23 +135,138 @@ message GetTicketInfoByTypeIDResponse{
     optional TicketTypeInfo stTicketTypeInfo =2;                                                     //门票类型信息
 };
 
+//门票种类费用及有效期属性
+message TicketTypeInfo{
+    required int32 iTicketTypeID=1;                                                                  //门票类型ID
+    optional int64 lExpirationTime = 2;                                                              //门票有效期
+    optional int32 iPrizePoolFee=3;                                                                  //门票计入奖池费用
+    optional int32 iServiceFee=4;                                                                    //门票手续费
+    optional int32 iPrice=5;                                                                         //门票商城价格
+};
 
 service TicketService {
     rpc useTicket(UseTicketRequest) returns(UseTicketResponse);
-    rpc addTicket(AddTicketRequest) returns(AddTicketResponse);
+    rpc ckeckTicket(CheckTicketRequest) returns(CheckTicketResponse);
+    rpc refundTicketByTicketID(RefundTicketByTicketIDRequest) returns(RefundTicketByTicketIDResponse);
+    rpc getAvailableTicketsNum(GetAvailableTicketsNumRequest) returns(GetAvailableTicketsNumResponse);
     rpc giveTicket(GiveTicketRequest) returns(GiveTicketResponse);
+    rpc createTicket(CreateTicketRequest) returns(CreateTicketResponse);
     rpc getUserTickets(GetUserTicketsRequest) returns(GetUserTicketsResponse);
-    rpc addTicketByTicketID(AddTicketByTicketIDRequest) returns(AddTicketByTicketIDResponse);
     rpc getTicketHistory(GetTicketHistoryRequest) returns(GetTicketHistoryResponse);
-    rpc getTicketShopItemByTypeId(getTicketShopItemByTypeIdRequest) returns(getTicketShopItemByTypeIdResponse);
-    rpc getTicketShop(GetTicketShopRequest) returns (GetTicketShopResponse);
-    rpc reloadTicketType(ReloadTicketTypeRequest) returns(ReloadTicketTypeResponse);
-    rpc exchangeTicket(ExchangeTicketRequest) returns (ExchangeTicketResponse);
-    rpc getTicketType(GetTicketTypeRequest) returns (GetTicketTypeResponse);
-    rpc cmsRecharge(CmsRechargeRequest) returns (CmsRechargeResponse);
-    rpc addTicketBatch(AddTicketBatchRequest) returns(AddTicketBatchResponse);
     rpc getRemainNumByTypeID(GetRemainNumByTypeIDRequest) returns(GetRemainNumByTypeIDResponse);
     rpc getTicketInfoByTypeID(GetTicketInfoByTypeIDRequest) returns(GetTicketInfoByTypeIDResponse);
 }
+
+////给某个用户添加一张门票
+//message AddTicketRequest{
+//    required int64 uuid=1;
+//    repeated int32 iTicketTypeID=2;
+//
+//};
+//
+//message AddTicketResponse{
+//    required ERROR_CODE_TYPE eErrorCode = 1;
+//};
+
+
+
+//获取一种类型门票的基本信息
+//message getTicketShopItemByTypeIdRequest{
+//    required int64 uuid=1;
+//    required int32 iTicketTypeIDs=2;
+//};
+//
+//message getTicketShopItemByTypeIdResponse{
+//    required ERROR_CODE_TYPE eErrCode=1;
+//    optional TicketShopItem stTicketShopItem =2;             //门票商城价格
+//};
+
+////获取门票商城列表
+//message GetTicketShopRequest{
+//    required int64 uuid=1;                                                      //操作的用户的uuid
+//};
+//
+//message GetTicketShopResponse{
+//    required ERROR_CODE_TYPE eErrCode=1;
+//    repeated TicketShopItem vTicketShopItems=2;                                 //返回所有可购买的门票信息
+//};
+//
+////刷新门票类型reload
+//message ReloadTicketTypeRequest{
+//    required int64 uuid=1;                                                      //操作的用户的uuid
+//};
+//
+//message ReloadTicketTypeResponse{
+//    required ERROR_CODE_TYPE eErrCode=1;
+//};
+//
+////用户兑换门票
+//message ExchangeTicketRequest{
+//    required int64 uuid=1;                                                      //操作的用户的uuid
+//    required string sRedeemCode=2;                                              //兑换码16位字母数字组合，不区分大小写
+//};
+//
+//message ExchangeTicketResponse{
+//    required ERROR_CODE_TYPE eErrCode=1;
+//    optional TicketInfo stTicketInfos=2;                                         //兑换成功后，门票的基本类型
+//};
+//
+////通过TypeID获取门票详情
+//message GetTicketTypeRequest{
+//    required int64 uuid=1;
+//    required int32 iTicketTypeIDs=2;                                            //门票的typeID
+//    optional SERVICE_LANGUAGE_TYPE eLanguageType=3;                                     //语言类型
+//};
+//
+//message GetTicketTypeResponse{
+//    required ERROR_CODE_TYPE eErrorCode =1;
+//    optional TicketInfo stTicketInfo=2;                                         //获取门票的类别信息
+//};
+//
+//
+////CMS兑换门票
+//message CmsRechargeRequest{
+//    required int64 uuid=1;                           //操作人UUID
+//    required int64 lToUuid=2;                       //兑换人UUID
+//    required int32 iTicketTypeID =3;                //兑换门票TYPEID
+//    required int32 iNum=4;                          //兑换数量
+//    required int32 iTotalPrice=5;                   //总扣除德扑币
+//};
+//
+//message CmsRechargeResponse{
+//    required ERROR_CODE_TYPE eErrorCode = 1;
+//};
+
+////OMS给某个用户添加N张门票
+//message AddTicketBatchRequest{
+//    required int64 uuid=1;
+//    required int64 lToUuid =2;
+//    required int32 iTicketTypeID=3;
+//    required int32 iNum=4;                         //添加数量
+//};
+//
+//message AddTicketBatchResponse{
+//    required ERROR_CODE_TYPE eErrorCode = 1;
+//};
+
+
+
+//service TicketService {
+//    rpc useTicket(UseTicketRequest) returns(UseTicketResponse);
+//    rpc addTicket(AddTicketRequest) returns(AddTicketResponse);
+//    rpc giveTicket(GiveTicketRequest) returns(GiveTicketResponse);
+//    rpc getUserTickets(GetUserTicketsRequest) returns(GetUserTicketsResponse);
+//    rpc addTicketByTicketID(AddTicketByTicketIDRequest) returns(AddTicketByTicketIDResponse);
+//    rpc getTicketHistory(GetTicketHistoryRequest) returns(GetTicketHistoryResponse);
+//    rpc getTicketShopItemByTypeId(getTicketShopItemByTypeIdRequest) returns(getTicketShopItemByTypeIdResponse);
+//    rpc getTicketShop(GetTicketShopRequest) returns (GetTicketShopResponse);
+//    rpc reloadTicketType(ReloadTicketTypeRequest) returns(ReloadTicketTypeResponse);
+//    rpc exchangeTicket(ExchangeTicketRequest) returns (ExchangeTicketResponse);
+//    rpc getTicketType(GetTicketTypeRequest) returns (GetTicketTypeResponse);
+//    rpc cmsRecharge(CmsRechargeRequest) returns (CmsRechargeResponse);
+//    rpc addTicketBatch(AddTicketBatchRequest) returns(AddTicketBatchResponse);
+//    rpc getRemainNumByTypeID(GetRemainNumByTypeIDRequest) returns(GetRemainNumByTypeIDResponse);
+//    rpc getTicketInfoByTypeID(GetTicketInfoByTypeIDRequest) returns(GetTicketInfoByTypeIDResponse);
+//}
 
 option java_generic_services = true;
