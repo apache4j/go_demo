@@ -495,6 +495,7 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_BEYOND_THE_LIMIT=192;                   //下注区域超出上限
     ERROR_CODE_TYPE_THE_ILLEGAL_BUYING=193;                 //非法买入(只能从一个俱乐部买入,玩家之前已经在某个俱乐部买过)
 
+    ERROR_CODE_TYPE_TRANSFER_LIMIT = 194;                   //门票流转次数达到上限
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
     ERROR_CODE_TYPE_MINI_GAME_NO_MONEY = 9002;              //余额不足
