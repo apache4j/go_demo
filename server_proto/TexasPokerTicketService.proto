@@ -21,8 +21,7 @@ message UseTicketRequest{
 };
 message UseTicketResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;
-    optional string createMark = 2;                  //所使用门票标识
-    optional int32 iRemainNum = 3;                   //门票剩余数量
+    optional int32 iRemainNum = 2;                   //门票剩余数量
 };
 
 //检查门票是否可用
@@ -43,7 +42,7 @@ message RefundTicketByTicketIDRequest{
 };
 
 message RefundTicketByTicketIDResponse{
-    required ERROR_CODE_TYPE eErrorCode = 1;       //1,成功   0,失败
+    required ERROR_CODE_TYPE eErrorCode = 1;
     optional int32 iTicketTypeID=2;                //门票类型ID
     optional int32 iRemainNum=3;                   //门票剩余数量
 };
@@ -100,9 +99,10 @@ message GetUserTicketsResponse{
 
 //门票记录
 message GetTicketHistoryRequest{
-    required int64 uuid=1;                                                      //操作的用户的uuid
-    required int32 iOffset=2;                                                   //偏移量
-    required int32 iNum=3;                                                      //数量
+    required string ticketId = 1;
+    required int64 uuid=2;                                                      //操作的用户的uuid
+    required int32 iOffset=3;                                                   //偏移量
+    required int32 iNum=4;                                                      //数量
 };
 
 message GetTicketHistoryResponse{
