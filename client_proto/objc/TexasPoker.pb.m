@@ -117296,7 +117296,7 @@ static CSGetPortal2ndDomain* defaultCSGetPortal2ndDomainInstance = nil;
     [output writeInt64:1 value:self.uuid];
   }
   if (self.hasIDeviceType) {
-    [output writeInt32:10 value:self.iDeviceType];
+    [output writeInt32:2 value:self.iDeviceType];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -117311,7 +117311,7 @@ static CSGetPortal2ndDomain* defaultCSGetPortal2ndDomainInstance = nil;
     size_ += computeInt64Size(1, self.uuid);
   }
   if (self.hasIDeviceType) {
-    size_ += computeInt32Size(10, self.iDeviceType);
+    size_ += computeInt32Size(2, self.iDeviceType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -117453,7 +117453,7 @@ static CSGetPortal2ndDomain* defaultCSGetPortal2ndDomainInstance = nil;
         [self setUuid:[input readInt64]];
         break;
       }
-      case 80: {
+      case 16: {
         [self setIDeviceType:[input readInt32]];
         break;
       }

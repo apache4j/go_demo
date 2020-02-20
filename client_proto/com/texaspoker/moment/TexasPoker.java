@@ -312061,7 +312061,7 @@ public final class TexasPoker {
     long getUuid();
 
     /**
-     * <code>optional int32 iDeviceType = 10;</code>
+     * <code>optional int32 iDeviceType = 2;</code>
      *
      * <pre>
      *设备类型0-IOS，1-Android
@@ -312069,7 +312069,7 @@ public final class TexasPoker {
      */
     boolean hasIDeviceType();
     /**
-     * <code>optional int32 iDeviceType = 10;</code>
+     * <code>optional int32 iDeviceType = 2;</code>
      *
      * <pre>
      *设备类型0-IOS，1-Android
@@ -312138,7 +312138,7 @@ public final class TexasPoker {
               uuid_ = input.readInt64();
               break;
             }
-            case 80: {
+            case 16: {
               bitField0_ |= 0x00000002;
               iDeviceType_ = input.readInt32();
               break;
@@ -312206,10 +312206,10 @@ public final class TexasPoker {
       return uuid_;
     }
 
-    public static final int IDEVICETYPE_FIELD_NUMBER = 10;
+    public static final int IDEVICETYPE_FIELD_NUMBER = 2;
     private int iDeviceType_;
     /**
-     * <code>optional int32 iDeviceType = 10;</code>
+     * <code>optional int32 iDeviceType = 2;</code>
      *
      * <pre>
      *设备类型0-IOS，1-Android
@@ -312219,7 +312219,7 @@ public final class TexasPoker {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>optional int32 iDeviceType = 10;</code>
+     * <code>optional int32 iDeviceType = 2;</code>
      *
      * <pre>
      *设备类型0-IOS，1-Android
@@ -312254,7 +312254,7 @@ public final class TexasPoker {
         output.writeInt64(1, uuid_);
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeInt32(10, iDeviceType_);
+        output.writeInt32(2, iDeviceType_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -312271,7 +312271,7 @@ public final class TexasPoker {
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(10, iDeviceType_);
+          .computeInt32Size(2, iDeviceType_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -312537,7 +312537,7 @@ public final class TexasPoker {
 
       private int iDeviceType_ ;
       /**
-       * <code>optional int32 iDeviceType = 10;</code>
+       * <code>optional int32 iDeviceType = 2;</code>
        *
        * <pre>
        *设备类型0-IOS，1-Android
@@ -312547,7 +312547,7 @@ public final class TexasPoker {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>optional int32 iDeviceType = 10;</code>
+       * <code>optional int32 iDeviceType = 2;</code>
        *
        * <pre>
        *设备类型0-IOS，1-Android
@@ -312557,7 +312557,7 @@ public final class TexasPoker {
         return iDeviceType_;
       }
       /**
-       * <code>optional int32 iDeviceType = 10;</code>
+       * <code>optional int32 iDeviceType = 2;</code>
        *
        * <pre>
        *设备类型0-IOS，1-Android
@@ -312570,7 +312570,7 @@ public final class TexasPoker {
         return this;
       }
       /**
-       * <code>optional int32 iDeviceType = 10;</code>
+       * <code>optional int32 iDeviceType = 2;</code>
        *
        * <pre>
        *设备类型0-IOS，1-Android
@@ -316402,7 +316402,7 @@ public final class TexasPoker {
       "\022\017\n\007lClubid\030\002 \001(\003\022\026\n\016lCreditBalance\030\003 \001(" +
       "\003\022\017\n\007lStacks\030\004 \001(\003\"\037\n\017CSUserStacksMsg\022\014\n" +
       "\004uuid\030\001 \002(\003\"9\n\024CSGetPortal2ndDomain\022\014\n\004u" +
-      "uid\030\001 \002(\003\022\023\n\013iDeviceType\030\n \001(\005\"\200\001\n\027SCGet",
+      "uid\030\001 \002(\003\022\023\n\013iDeviceType\030\002 \001(\005\"\200\001\n\027SCGet",
       "Portal2ndDomainRsp\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
       "exaspoker.ERROR_CODE_TYPE\022\022\n\nv2ndDomain\030" +
       "\002 \003(\t\022\022\n\nv3ndDomain\030\003 \003(\t\022\016\n\006vPorts\030\004 \003(" +
