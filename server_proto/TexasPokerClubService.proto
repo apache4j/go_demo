@@ -1842,6 +1842,29 @@ message UpdateLeagueCreditResponse{
 }
 
 
+
+//mtt授信分成
+message MttDispatchRequest{
+    optional int64 lLeagueID= 1;
+    optional int64 lRoomID= 2;
+    optional string sRoomName = 3;
+    repeated DrawUserCreditInfo vDrawUserCreditInfos= 4;
+    optional int32 iGameRoomType = 5;                               //游戏类型，和common协议中GAME_ROOM_TYPE枚举对应
+}
+
+message MttDispatchResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;                           //错误码
+    repeated DrawUserCreditInfo vDrawUserCreditInfos=2;
+}
+
+
+
+
+
+
+
+
+
 service ClubService {
     //俱乐部相关接口
     rpc getClubInfo(GetClubInfoRequest) returns (GetClubInfoResponse);
@@ -2003,6 +2026,9 @@ service ClubService {
 
     //授信联盟
     rpc updateLeagueCredit(UpdateLeagueCreditRequest) returns(UpdateLeagueCreditResponse);
+
+    //mtt
+    rpc mttDispatch(MttDispatchRequest) returns(MttDispatchResponse);
 
 
 
