@@ -28,11 +28,7 @@ message CreateTicketResponse{
 //cms创建俱乐部MTT牌局，加入定时任务，扣除保证金
 message CreateCmsEventRequest{
     required int64 uuid=1;
-    required int64 lLeagueID= 2;
-    optional int64 lClubID= 3;                                      //创建者uuid
-    optional int64 lDcredit = 4;                                    //授信变化值
     required int64 lCreateId= 5;                                    //赛事Id
-    optional int64 ctime = 6;                                       //发布时间
 };
 message CreateCmsEventResponse{
     required int32 iErrorCode =1;                                                                  //1调用成功
@@ -41,9 +37,6 @@ message CreateCmsEventResponse{
 //cms取消赛事，取消定时任务，返还保证金
 message CancelCmsEventRequest{
     required int64 uuid=1;
-    required int64 lLeagueID= 2;
-    optional int64 lClubID= 3;                                       //创建者uuid
-    optional int64 lDcredit = 4;                                    //授信变化值
     required int64 lCreateId= 5;                                    //赛事Id
 }
 
