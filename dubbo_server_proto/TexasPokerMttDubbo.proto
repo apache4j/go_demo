@@ -7,20 +7,6 @@ option java_outer_classname = "TexasPokerMttDubbo";
 ////////////////////////////////////////////////////////////////////////////
 // MTT创建
 ////////////////////////////////////////////////////////////////////////////
-//更新联盟授信值
-message UpdateLeagueCreditRequest{
-    required int64 uuid= 1;
-    required int64 lLeagueID= 2;
-    optional int64 lClubID= 3;
-    optional int64 lDcredit = 4;                                    //授信变化值
-    optional int32 eventPrimaryKey = 5;                             //赛事数据库主键
-    optional int64  startTime = 6;                                  //赛事开始时间
-}
-
-message UpdateLeagueCreditResponse{
-    required ERROR_CODE_TYPE eErrorCode = 1;                            //错误码  1成功 0失败
-
-}
 
 //cms创建门票
 message CreateTicketRequest{
@@ -82,6 +68,7 @@ message GetUserRankInfoByPageRequest{
     required int64 lMTTGameRoomID=2;                                                                //MTT RoomID
     optional int32 iOffset=3;                                                                       //获取用户的偏移量，从第几个用户开始获取
     optional int32 iNum=4;                                                                          //获取单页玩家的数量
+    optional int64 leagueid = 5;
 
 }
 
