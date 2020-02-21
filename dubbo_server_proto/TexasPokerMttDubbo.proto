@@ -22,7 +22,7 @@ message UpdateLeagueCreditResponse{
 
 }
 
-//cms创建门票,更新联盟授信值
+//cms创建门票
 message CreateTicketRequest{
     required int64 leagueid = 1;
     required int64 uuid = 2;
@@ -41,9 +41,12 @@ message CreateTicketResponse{
 };
 //cms创建俱乐部MTT牌局，加入定时任务，扣除保证金
 message CreateCmsEventRequest{
-    required int64 uuid=1;                                           //创建者uuid
-    required int64 lCreateId=2;                                     //比赛创建ID
-    optional int64 ctime = 3;                                            //发布时间
+    required int64 uuid=1;
+    required int64 lLeagueID= 2;
+    optional int64 lClubID= 3;                                      //创建者uuid
+    optional int64 lDcredit = 4;                                    //授信变化值
+    required int64 lCreateId= 5;                                    //赛事Id
+    optional int64 ctime = 6;                                       //发布时间
 };
 message CreateCmsEventResponse{
     required int32 iErrorCode =1;                                                                  //1调用成功
@@ -51,8 +54,11 @@ message CreateCmsEventResponse{
 
 //cms取消赛事，取消定时任务，返还保证金
 message CancelCmsEventRequest{
-    required int64 uuid=1;                                                                         //操作人uuid
-    required int64 lCreateId=2;                                                                    //比赛创建ID
+    required int64 uuid=1;
+    required int64 lLeagueID= 2;
+    optional int64 lClubID= 3;                                       //创建者uuid
+    optional int64 lDcredit = 4;                                    //授信变化值
+    required int64 lCreateId= 5;                                    //赛事Id
 }
 
 message CancelCmsEventResponse{
@@ -67,6 +73,7 @@ message  EventUserRankInfo{
     optional int64 lClubID=5;                               //账单玩家属于那个俱乐部的id
     optional string sClubName=6;                            //账单玩家属于那个俱乐部的名称
     optional int64 lRemainStacks=7;                         //剩余的记分牌
+    optional int64 leagueid = 8;
 };
 
 //分页获取未结束牌局信息的名次奖励信息
@@ -75,6 +82,7 @@ message GetUserRankInfoByPageRequest{
     required int64 lMTTGameRoomID=2;                                                                //MTT RoomID
     optional int32 iOffset=3;                                                                       //获取用户的偏移量，从第几个用户开始获取
     optional int32 iNum=4;                                                                          //获取单页玩家的数量
+
 }
 
 message GetUserRankInfoByPageResponse{
