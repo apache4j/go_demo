@@ -968,6 +968,9 @@ static MTTBonusLevelInfo* defaultMTTBonusLevelInfoInstance = nil;
 @property SInt64 lRemainStacks;
 @property SInt32 bPlaying;
 @property SInt32 iTableIndex;
+@property SInt64 lClubId;
+@property (strong) NSString* sClubName;
+@property (strong) NSString* sBonus;
 @end
 
 @implementation MTTUserInfo
@@ -1014,6 +1017,27 @@ static MTTBonusLevelInfo* defaultMTTBonusLevelInfoInstance = nil;
   hasITableIndex_ = !!value_;
 }
 @synthesize iTableIndex;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
+- (BOOL) hasSClubName {
+  return !!hasSClubName_;
+}
+- (void) setHasSClubName:(BOOL) value_ {
+  hasSClubName_ = !!value_;
+}
+@synthesize sClubName;
+- (BOOL) hasSBonus {
+  return !!hasSBonus_;
+}
+- (void) setHasSBonus:(BOOL) value_ {
+  hasSBonus_ = !!value_;
+}
+@synthesize sBonus;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -1022,6 +1046,9 @@ static MTTBonusLevelInfo* defaultMTTBonusLevelInfoInstance = nil;
     self.lRemainStacks = 0L;
     self.bPlaying = 0;
     self.iTableIndex = 0;
+    self.lClubId = 0L;
+    self.sClubName = @"";
+    self.sBonus = @"";
   }
   return self;
 }
@@ -1074,6 +1101,15 @@ static MTTUserInfo* defaultMTTUserInfoInstance = nil;
   if (self.hasITableIndex) {
     [output writeInt32:6 value:self.iTableIndex];
   }
+  if (self.hasLClubId) {
+    [output writeInt64:7 value:self.lClubId];
+  }
+  if (self.hasSClubName) {
+    [output writeString:8 value:self.sClubName];
+  }
+  if (self.hasSBonus) {
+    [output writeString:9 value:self.sBonus];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1100,6 +1136,15 @@ static MTTUserInfo* defaultMTTUserInfoInstance = nil;
   }
   if (self.hasITableIndex) {
     size_ += computeInt32Size(6, self.iTableIndex);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(7, self.lClubId);
+  }
+  if (self.hasSClubName) {
+    size_ += computeStringSize(8, self.sClubName);
+  }
+  if (self.hasSBonus) {
+    size_ += computeStringSize(9, self.sBonus);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1154,6 +1199,15 @@ static MTTUserInfo* defaultMTTUserInfoInstance = nil;
   if (self.hasITableIndex) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iTableIndex", [NSNumber numberWithInteger:self.iTableIndex]];
   }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
+  if (self.hasSClubName) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sClubName", self.sClubName];
+  }
+  if (self.hasSBonus) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sBonus", self.sBonus];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1177,6 +1231,12 @@ static MTTUserInfo* defaultMTTUserInfoInstance = nil;
       (!self.hasBPlaying || self.bPlaying == otherMessage.bPlaying) &&
       self.hasITableIndex == otherMessage.hasITableIndex &&
       (!self.hasITableIndex || self.iTableIndex == otherMessage.iTableIndex) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
+      self.hasSClubName == otherMessage.hasSClubName &&
+      (!self.hasSClubName || [self.sClubName isEqual:otherMessage.sClubName]) &&
+      self.hasSBonus == otherMessage.hasSBonus &&
+      (!self.hasSBonus || [self.sBonus isEqual:otherMessage.sBonus]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1198,6 +1258,15 @@ static MTTUserInfo* defaultMTTUserInfoInstance = nil;
   }
   if (self.hasITableIndex) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iTableIndex] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
+  }
+  if (self.hasSClubName) {
+    hashCode = hashCode * 31 + [self.sClubName hash];
+  }
+  if (self.hasSBonus) {
+    hashCode = hashCode * 31 + [self.sBonus hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1260,6 +1329,15 @@ static MTTUserInfo* defaultMTTUserInfoInstance = nil;
   if (other.hasITableIndex) {
     [self setITableIndex:other.iTableIndex];
   }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
+  if (other.hasSClubName) {
+    [self setSClubName:other.sClubName];
+  }
+  if (other.hasSBonus) {
+    [self setSBonus:other.sBonus];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1303,6 +1381,18 @@ static MTTUserInfo* defaultMTTUserInfoInstance = nil;
       }
       case 48: {
         [self setITableIndex:[input readInt32]];
+        break;
+      }
+      case 56: {
+        [self setLClubId:[input readInt64]];
+        break;
+      }
+      case 66: {
+        [self setSClubName:[input readString]];
+        break;
+      }
+      case 74: {
+        [self setSBonus:[input readString]];
         break;
       }
     }
@@ -1402,6 +1492,54 @@ static MTTUserInfo* defaultMTTUserInfoInstance = nil;
 - (MTTUserInfoBuilder*) clearITableIndex {
   result.hasITableIndex = NO;
   result.iTableIndex = 0;
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (MTTUserInfoBuilder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (MTTUserInfoBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
+  return self;
+}
+- (BOOL) hasSClubName {
+  return result.hasSClubName;
+}
+- (NSString*) sClubName {
+  return result.sClubName;
+}
+- (MTTUserInfoBuilder*) setSClubName:(NSString*) value {
+  result.hasSClubName = YES;
+  result.sClubName = value;
+  return self;
+}
+- (MTTUserInfoBuilder*) clearSClubName {
+  result.hasSClubName = NO;
+  result.sClubName = @"";
+  return self;
+}
+- (BOOL) hasSBonus {
+  return result.hasSBonus;
+}
+- (NSString*) sBonus {
+  return result.sBonus;
+}
+- (MTTUserInfoBuilder*) setSBonus:(NSString*) value {
+  result.hasSBonus = YES;
+  result.sBonus = value;
+  return self;
+}
+- (MTTUserInfoBuilder*) clearSBonus {
+  result.hasSBonus = NO;
+  result.sBonus = @"";
   return self;
 }
 @end
@@ -18409,6 +18547,955 @@ static SCGetMTTGameNumsRsp* defaultSCGetMTTGameNumsRspInstance = nil;
 - (SCGetMTTGameNumsRspBuilder*) clearIGameNums {
   result.hasIGameNums = NO;
   result.iGameNums = 0;
+  return self;
+}
+@end
+
+@interface UserClubCreditCoinAndTicket ()
+@property SInt64 uuid;
+@property SInt64 lClubId;
+@property (strong) NSString* sClubName;
+@property SInt64 lCreditCoin;
+@property SInt32 iTicketNum;
+@end
+
+@implementation UserClubCreditCoinAndTicket
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLClubId {
+  return !!hasLClubId_;
+}
+- (void) setHasLClubId:(BOOL) value_ {
+  hasLClubId_ = !!value_;
+}
+@synthesize lClubId;
+- (BOOL) hasSClubName {
+  return !!hasSClubName_;
+}
+- (void) setHasSClubName:(BOOL) value_ {
+  hasSClubName_ = !!value_;
+}
+@synthesize sClubName;
+- (BOOL) hasLCreditCoin {
+  return !!hasLCreditCoin_;
+}
+- (void) setHasLCreditCoin:(BOOL) value_ {
+  hasLCreditCoin_ = !!value_;
+}
+@synthesize lCreditCoin;
+- (BOOL) hasITicketNum {
+  return !!hasITicketNum_;
+}
+- (void) setHasITicketNum:(BOOL) value_ {
+  hasITicketNum_ = !!value_;
+}
+@synthesize iTicketNum;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lClubId = 0L;
+    self.sClubName = @"";
+    self.lCreditCoin = 0L;
+    self.iTicketNum = 0;
+  }
+  return self;
+}
+static UserClubCreditCoinAndTicket* defaultUserClubCreditCoinAndTicketInstance = nil;
++ (void) initialize {
+  if (self == [UserClubCreditCoinAndTicket class]) {
+    defaultUserClubCreditCoinAndTicketInstance = [[UserClubCreditCoinAndTicket alloc] init];
+  }
+}
++ (UserClubCreditCoinAndTicket*) defaultInstance {
+  return defaultUserClubCreditCoinAndTicketInstance;
+}
+- (UserClubCreditCoinAndTicket*) defaultInstance {
+  return defaultUserClubCreditCoinAndTicketInstance;
+}
+- (BOOL) isInitialized {
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLClubId) {
+    [output writeInt64:2 value:self.lClubId];
+  }
+  if (self.hasSClubName) {
+    [output writeString:3 value:self.sClubName];
+  }
+  if (self.hasLCreditCoin) {
+    [output writeInt64:4 value:self.lCreditCoin];
+  }
+  if (self.hasITicketNum) {
+    [output writeInt32:5 value:self.iTicketNum];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLClubId) {
+    size_ += computeInt64Size(2, self.lClubId);
+  }
+  if (self.hasSClubName) {
+    size_ += computeStringSize(3, self.sClubName);
+  }
+  if (self.hasLCreditCoin) {
+    size_ += computeInt64Size(4, self.lCreditCoin);
+  }
+  if (self.hasITicketNum) {
+    size_ += computeInt32Size(5, self.iTicketNum);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (UserClubCreditCoinAndTicket*) parseFromData:(NSData*) data {
+  return (UserClubCreditCoinAndTicket*)[[[UserClubCreditCoinAndTicket builder] mergeFromData:data] build];
+}
++ (UserClubCreditCoinAndTicket*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (UserClubCreditCoinAndTicket*)[[[UserClubCreditCoinAndTicket builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (UserClubCreditCoinAndTicket*) parseFromInputStream:(NSInputStream*) input {
+  return (UserClubCreditCoinAndTicket*)[[[UserClubCreditCoinAndTicket builder] mergeFromInputStream:input] build];
+}
++ (UserClubCreditCoinAndTicket*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (UserClubCreditCoinAndTicket*)[[[UserClubCreditCoinAndTicket builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (UserClubCreditCoinAndTicket*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (UserClubCreditCoinAndTicket*)[[[UserClubCreditCoinAndTicket builder] mergeFromCodedInputStream:input] build];
+}
++ (UserClubCreditCoinAndTicket*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (UserClubCreditCoinAndTicket*)[[[UserClubCreditCoinAndTicket builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (UserClubCreditCoinAndTicketBuilder*) builder {
+  return [[UserClubCreditCoinAndTicketBuilder alloc] init];
+}
++ (UserClubCreditCoinAndTicketBuilder*) builderWithPrototype:(UserClubCreditCoinAndTicket*) prototype {
+  return [[UserClubCreditCoinAndTicket builder] mergeFrom:prototype];
+}
+- (UserClubCreditCoinAndTicketBuilder*) builder {
+  return [UserClubCreditCoinAndTicket builder];
+}
+- (UserClubCreditCoinAndTicketBuilder*) toBuilder {
+  return [UserClubCreditCoinAndTicket builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lClubId", [NSNumber numberWithLongLong:self.lClubId]];
+  }
+  if (self.hasSClubName) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sClubName", self.sClubName];
+  }
+  if (self.hasLCreditCoin) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCreditCoin", [NSNumber numberWithLongLong:self.lCreditCoin]];
+  }
+  if (self.hasITicketNum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iTicketNum", [NSNumber numberWithInteger:self.iTicketNum]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[UserClubCreditCoinAndTicket class]]) {
+    return NO;
+  }
+  UserClubCreditCoinAndTicket *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLClubId == otherMessage.hasLClubId &&
+      (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
+      self.hasSClubName == otherMessage.hasSClubName &&
+      (!self.hasSClubName || [self.sClubName isEqual:otherMessage.sClubName]) &&
+      self.hasLCreditCoin == otherMessage.hasLCreditCoin &&
+      (!self.hasLCreditCoin || self.lCreditCoin == otherMessage.lCreditCoin) &&
+      self.hasITicketNum == otherMessage.hasITicketNum &&
+      (!self.hasITicketNum || self.iTicketNum == otherMessage.iTicketNum) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lClubId] hash];
+  }
+  if (self.hasSClubName) {
+    hashCode = hashCode * 31 + [self.sClubName hash];
+  }
+  if (self.hasLCreditCoin) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreditCoin] hash];
+  }
+  if (self.hasITicketNum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iTicketNum] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface UserClubCreditCoinAndTicketBuilder()
+@property (strong) UserClubCreditCoinAndTicket* result;
+@end
+
+@implementation UserClubCreditCoinAndTicketBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[UserClubCreditCoinAndTicket alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (UserClubCreditCoinAndTicketBuilder*) clear {
+  self.result = [[UserClubCreditCoinAndTicket alloc] init];
+  return self;
+}
+- (UserClubCreditCoinAndTicketBuilder*) clone {
+  return [UserClubCreditCoinAndTicket builderWithPrototype:result];
+}
+- (UserClubCreditCoinAndTicket*) defaultInstance {
+  return [UserClubCreditCoinAndTicket defaultInstance];
+}
+- (UserClubCreditCoinAndTicket*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (UserClubCreditCoinAndTicket*) buildPartial {
+  UserClubCreditCoinAndTicket* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (UserClubCreditCoinAndTicketBuilder*) mergeFrom:(UserClubCreditCoinAndTicket*) other {
+  if (other == [UserClubCreditCoinAndTicket defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLClubId) {
+    [self setLClubId:other.lClubId];
+  }
+  if (other.hasSClubName) {
+    [self setSClubName:other.sClubName];
+  }
+  if (other.hasLCreditCoin) {
+    [self setLCreditCoin:other.lCreditCoin];
+  }
+  if (other.hasITicketNum) {
+    [self setITicketNum:other.iTicketNum];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (UserClubCreditCoinAndTicketBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (UserClubCreditCoinAndTicketBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLClubId:[input readInt64]];
+        break;
+      }
+      case 26: {
+        [self setSClubName:[input readString]];
+        break;
+      }
+      case 32: {
+        [self setLCreditCoin:[input readInt64]];
+        break;
+      }
+      case 40: {
+        [self setITicketNum:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (UserClubCreditCoinAndTicketBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (UserClubCreditCoinAndTicketBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLClubId {
+  return result.hasLClubId;
+}
+- (SInt64) lClubId {
+  return result.lClubId;
+}
+- (UserClubCreditCoinAndTicketBuilder*) setLClubId:(SInt64) value {
+  result.hasLClubId = YES;
+  result.lClubId = value;
+  return self;
+}
+- (UserClubCreditCoinAndTicketBuilder*) clearLClubId {
+  result.hasLClubId = NO;
+  result.lClubId = 0L;
+  return self;
+}
+- (BOOL) hasSClubName {
+  return result.hasSClubName;
+}
+- (NSString*) sClubName {
+  return result.sClubName;
+}
+- (UserClubCreditCoinAndTicketBuilder*) setSClubName:(NSString*) value {
+  result.hasSClubName = YES;
+  result.sClubName = value;
+  return self;
+}
+- (UserClubCreditCoinAndTicketBuilder*) clearSClubName {
+  result.hasSClubName = NO;
+  result.sClubName = @"";
+  return self;
+}
+- (BOOL) hasLCreditCoin {
+  return result.hasLCreditCoin;
+}
+- (SInt64) lCreditCoin {
+  return result.lCreditCoin;
+}
+- (UserClubCreditCoinAndTicketBuilder*) setLCreditCoin:(SInt64) value {
+  result.hasLCreditCoin = YES;
+  result.lCreditCoin = value;
+  return self;
+}
+- (UserClubCreditCoinAndTicketBuilder*) clearLCreditCoin {
+  result.hasLCreditCoin = NO;
+  result.lCreditCoin = 0L;
+  return self;
+}
+- (BOOL) hasITicketNum {
+  return result.hasITicketNum;
+}
+- (SInt32) iTicketNum {
+  return result.iTicketNum;
+}
+- (UserClubCreditCoinAndTicketBuilder*) setITicketNum:(SInt32) value {
+  result.hasITicketNum = YES;
+  result.iTicketNum = value;
+  return self;
+}
+- (UserClubCreditCoinAndTicketBuilder*) clearITicketNum {
+  result.hasITicketNum = NO;
+  result.iTicketNum = 0;
+  return self;
+}
+@end
+
+@interface CSPrepareSignUpMatchGameRoom ()
+@property SInt64 uuid;
+@property SInt64 lGameRoomId;
+@end
+
+@implementation CSPrepareSignUpMatchGameRoom
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lGameRoomId = 0L;
+  }
+  return self;
+}
+static CSPrepareSignUpMatchGameRoom* defaultCSPrepareSignUpMatchGameRoomInstance = nil;
++ (void) initialize {
+  if (self == [CSPrepareSignUpMatchGameRoom class]) {
+    defaultCSPrepareSignUpMatchGameRoomInstance = [[CSPrepareSignUpMatchGameRoom alloc] init];
+  }
+}
++ (CSPrepareSignUpMatchGameRoom*) defaultInstance {
+  return defaultCSPrepareSignUpMatchGameRoomInstance;
+}
+- (CSPrepareSignUpMatchGameRoom*) defaultInstance {
+  return defaultCSPrepareSignUpMatchGameRoomInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasLGameRoomId) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:2 value:self.lGameRoomId];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(2, self.lGameRoomId);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSPrepareSignUpMatchGameRoom*) parseFromData:(NSData*) data {
+  return (CSPrepareSignUpMatchGameRoom*)[[[CSPrepareSignUpMatchGameRoom builder] mergeFromData:data] build];
+}
++ (CSPrepareSignUpMatchGameRoom*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSPrepareSignUpMatchGameRoom*)[[[CSPrepareSignUpMatchGameRoom builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSPrepareSignUpMatchGameRoom*) parseFromInputStream:(NSInputStream*) input {
+  return (CSPrepareSignUpMatchGameRoom*)[[[CSPrepareSignUpMatchGameRoom builder] mergeFromInputStream:input] build];
+}
++ (CSPrepareSignUpMatchGameRoom*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSPrepareSignUpMatchGameRoom*)[[[CSPrepareSignUpMatchGameRoom builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSPrepareSignUpMatchGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSPrepareSignUpMatchGameRoom*)[[[CSPrepareSignUpMatchGameRoom builder] mergeFromCodedInputStream:input] build];
+}
++ (CSPrepareSignUpMatchGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSPrepareSignUpMatchGameRoom*)[[[CSPrepareSignUpMatchGameRoom builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSPrepareSignUpMatchGameRoomBuilder*) builder {
+  return [[CSPrepareSignUpMatchGameRoomBuilder alloc] init];
+}
++ (CSPrepareSignUpMatchGameRoomBuilder*) builderWithPrototype:(CSPrepareSignUpMatchGameRoom*) prototype {
+  return [[CSPrepareSignUpMatchGameRoom builder] mergeFrom:prototype];
+}
+- (CSPrepareSignUpMatchGameRoomBuilder*) builder {
+  return [CSPrepareSignUpMatchGameRoom builder];
+}
+- (CSPrepareSignUpMatchGameRoomBuilder*) toBuilder {
+  return [CSPrepareSignUpMatchGameRoom builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSPrepareSignUpMatchGameRoom class]]) {
+    return NO;
+  }
+  CSPrepareSignUpMatchGameRoom *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSPrepareSignUpMatchGameRoomBuilder()
+@property (strong) CSPrepareSignUpMatchGameRoom* result;
+@end
+
+@implementation CSPrepareSignUpMatchGameRoomBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSPrepareSignUpMatchGameRoom alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSPrepareSignUpMatchGameRoomBuilder*) clear {
+  self.result = [[CSPrepareSignUpMatchGameRoom alloc] init];
+  return self;
+}
+- (CSPrepareSignUpMatchGameRoomBuilder*) clone {
+  return [CSPrepareSignUpMatchGameRoom builderWithPrototype:result];
+}
+- (CSPrepareSignUpMatchGameRoom*) defaultInstance {
+  return [CSPrepareSignUpMatchGameRoom defaultInstance];
+}
+- (CSPrepareSignUpMatchGameRoom*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSPrepareSignUpMatchGameRoom*) buildPartial {
+  CSPrepareSignUpMatchGameRoom* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSPrepareSignUpMatchGameRoomBuilder*) mergeFrom:(CSPrepareSignUpMatchGameRoom*) other {
+  if (other == [CSPrepareSignUpMatchGameRoom defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSPrepareSignUpMatchGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSPrepareSignUpMatchGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSPrepareSignUpMatchGameRoomBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSPrepareSignUpMatchGameRoomBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (CSPrepareSignUpMatchGameRoomBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (CSPrepareSignUpMatchGameRoomBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+@end
+
+@interface SCPrepareSignUpMatchGameRoomRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt64 lGameRoomId;
+@property (strong) NSMutableArray * vUserClubCreditCoinAndTicketArray;
+@end
+
+@implementation SCPrepareSignUpMatchGameRoomRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasLGameRoomId {
+  return !!hasLGameRoomId_;
+}
+- (void) setHasLGameRoomId:(BOOL) value_ {
+  hasLGameRoomId_ = !!value_;
+}
+@synthesize lGameRoomId;
+@synthesize vUserClubCreditCoinAndTicketArray;
+@dynamic vUserClubCreditCoinAndTicket;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lGameRoomId = 0L;
+  }
+  return self;
+}
+static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspInstance = nil;
++ (void) initialize {
+  if (self == [SCPrepareSignUpMatchGameRoomRsp class]) {
+    defaultSCPrepareSignUpMatchGameRoomRspInstance = [[SCPrepareSignUpMatchGameRoomRsp alloc] init];
+  }
+}
++ (SCPrepareSignUpMatchGameRoomRsp*) defaultInstance {
+  return defaultSCPrepareSignUpMatchGameRoomRspInstance;
+}
+- (SCPrepareSignUpMatchGameRoomRsp*) defaultInstance {
+  return defaultSCPrepareSignUpMatchGameRoomRspInstance;
+}
+- (NSArray *)vUserClubCreditCoinAndTicket {
+  return vUserClubCreditCoinAndTicketArray;
+}
+- (UserClubCreditCoinAndTicket*)vUserClubCreditCoinAndTicketAtIndex:(NSUInteger)index {
+  return [vUserClubCreditCoinAndTicketArray objectAtIndex:index];
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasLGameRoomId) {
+    [output writeInt64:2 value:self.lGameRoomId];
+  }
+  [self.vUserClubCreditCoinAndTicketArray enumerateObjectsUsingBlock:^(UserClubCreditCoinAndTicket *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:3 value:element];
+  }];
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasLGameRoomId) {
+    size_ += computeInt64Size(2, self.lGameRoomId);
+  }
+  [self.vUserClubCreditCoinAndTicketArray enumerateObjectsUsingBlock:^(UserClubCreditCoinAndTicket *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(3, element);
+  }];
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCPrepareSignUpMatchGameRoomRsp*) parseFromData:(NSData*) data {
+  return (SCPrepareSignUpMatchGameRoomRsp*)[[[SCPrepareSignUpMatchGameRoomRsp builder] mergeFromData:data] build];
+}
++ (SCPrepareSignUpMatchGameRoomRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCPrepareSignUpMatchGameRoomRsp*)[[[SCPrepareSignUpMatchGameRoomRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCPrepareSignUpMatchGameRoomRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCPrepareSignUpMatchGameRoomRsp*)[[[SCPrepareSignUpMatchGameRoomRsp builder] mergeFromInputStream:input] build];
+}
++ (SCPrepareSignUpMatchGameRoomRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCPrepareSignUpMatchGameRoomRsp*)[[[SCPrepareSignUpMatchGameRoomRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCPrepareSignUpMatchGameRoomRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCPrepareSignUpMatchGameRoomRsp*)[[[SCPrepareSignUpMatchGameRoomRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCPrepareSignUpMatchGameRoomRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCPrepareSignUpMatchGameRoomRsp*)[[[SCPrepareSignUpMatchGameRoomRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCPrepareSignUpMatchGameRoomRspBuilder*) builder {
+  return [[SCPrepareSignUpMatchGameRoomRspBuilder alloc] init];
+}
++ (SCPrepareSignUpMatchGameRoomRspBuilder*) builderWithPrototype:(SCPrepareSignUpMatchGameRoomRsp*) prototype {
+  return [[SCPrepareSignUpMatchGameRoomRsp builder] mergeFrom:prototype];
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) builder {
+  return [SCPrepareSignUpMatchGameRoomRsp builder];
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) toBuilder {
+  return [SCPrepareSignUpMatchGameRoomRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasLGameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  }
+  [self.vUserClubCreditCoinAndTicketArray enumerateObjectsUsingBlock:^(UserClubCreditCoinAndTicket *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vUserClubCreditCoinAndTicket"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCPrepareSignUpMatchGameRoomRsp class]]) {
+    return NO;
+  }
+  SCPrepareSignUpMatchGameRoomRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
+      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      [self.vUserClubCreditCoinAndTicketArray isEqualToArray:otherMessage.vUserClubCreditCoinAndTicketArray] &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasLGameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  }
+  [self.vUserClubCreditCoinAndTicketArray enumerateObjectsUsingBlock:^(UserClubCreditCoinAndTicket *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCPrepareSignUpMatchGameRoomRspBuilder()
+@property (strong) SCPrepareSignUpMatchGameRoomRsp* result;
+@end
+
+@implementation SCPrepareSignUpMatchGameRoomRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCPrepareSignUpMatchGameRoomRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) clear {
+  self.result = [[SCPrepareSignUpMatchGameRoomRsp alloc] init];
+  return self;
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) clone {
+  return [SCPrepareSignUpMatchGameRoomRsp builderWithPrototype:result];
+}
+- (SCPrepareSignUpMatchGameRoomRsp*) defaultInstance {
+  return [SCPrepareSignUpMatchGameRoomRsp defaultInstance];
+}
+- (SCPrepareSignUpMatchGameRoomRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCPrepareSignUpMatchGameRoomRsp*) buildPartial {
+  SCPrepareSignUpMatchGameRoomRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) mergeFrom:(SCPrepareSignUpMatchGameRoomRsp*) other {
+  if (other == [SCPrepareSignUpMatchGameRoomRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasLGameRoomId) {
+    [self setLGameRoomId:other.lGameRoomId];
+  }
+  if (other.vUserClubCreditCoinAndTicketArray.count > 0) {
+    if (result.vUserClubCreditCoinAndTicketArray == nil) {
+      result.vUserClubCreditCoinAndTicketArray = [[NSMutableArray alloc] initWithArray:other.vUserClubCreditCoinAndTicketArray];
+    } else {
+      [result.vUserClubCreditCoinAndTicketArray addObjectsFromArray:other.vUserClubCreditCoinAndTicketArray];
+    }
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setLGameRoomId:[input readInt64]];
+        break;
+      }
+      case 26: {
+        UserClubCreditCoinAndTicketBuilder* subBuilder = [UserClubCreditCoinAndTicket builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVUserClubCreditCoinAndTicket:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasLGameRoomId {
+  return result.hasLGameRoomId;
+}
+- (SInt64) lGameRoomId {
+  return result.lGameRoomId;
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) setLGameRoomId:(SInt64) value {
+  result.hasLGameRoomId = YES;
+  result.lGameRoomId = value;
+  return self;
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) clearLGameRoomId {
+  result.hasLGameRoomId = NO;
+  result.lGameRoomId = 0L;
+  return self;
+}
+- (NSMutableArray *)vUserClubCreditCoinAndTicket {
+  return result.vUserClubCreditCoinAndTicketArray;
+}
+- (UserClubCreditCoinAndTicket*)vUserClubCreditCoinAndTicketAtIndex:(NSUInteger)index {
+  return [result vUserClubCreditCoinAndTicketAtIndex:index];
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder *)addVUserClubCreditCoinAndTicket:(UserClubCreditCoinAndTicket*)value {
+  if (result.vUserClubCreditCoinAndTicketArray == nil) {
+    result.vUserClubCreditCoinAndTicketArray = [[NSMutableArray alloc]init];
+  }
+  [result.vUserClubCreditCoinAndTicketArray addObject:value];
+  return self;
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder *)setVUserClubCreditCoinAndTicketArray:(NSArray *)array {
+  result.vUserClubCreditCoinAndTicketArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder *)clearVUserClubCreditCoinAndTicket {
+  result.vUserClubCreditCoinAndTicketArray = nil;
   return self;
 }
 @end

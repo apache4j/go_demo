@@ -224,6 +224,8 @@
 @class CSOfferRewardsBuilder;
 @class CSPauseGame;
 @class CSPauseGameBuilder;
+@class CSPrepareSignUpMatchGameRoom;
+@class CSPrepareSignUpMatchGameRoomBuilder;
 @class CSPresentItem;
 @class CSPresentItemBuilder;
 @class CSPushClubMessage;
@@ -786,6 +788,8 @@
 @class SCOfferRewardsRspBuilder;
 @class SCPauseGameRsp;
 @class SCPauseGameRspBuilder;
+@class SCPrepareSignUpMatchGameRoomRsp;
+@class SCPrepareSignUpMatchGameRoomRspBuilder;
 @class SCPresentItemRsp;
 @class SCPresentItemRspBuilder;
 @class SCPushClubMessageRsp;
@@ -1019,6 +1023,8 @@
 @class UserBillInfoNet;
 @class UserBillInfoNetBuilder;
 @class UserClubCreditCoin;
+@class UserClubCreditCoinAndTicket;
+@class UserClubCreditCoinAndTicketBuilder;
 @class UserClubCreditCoinBuilder;
 @class UserCrbBillInfoNet;
 @class UserCrbBillInfoNetBuilder;
@@ -1282,16 +1288,22 @@ BOOL MTT_GAME_ROOM_MESSAGE_TYPEIsValidValue(MTT_GAME_ROOM_MESSAGE_TYPE value);
 @private
   BOOL hasUuid_:1;
   BOOL hasLRemainStacks_:1;
+  BOOL hasLClubId_:1;
   BOOL hasIRank_:1;
   BOOL hasBPlaying_:1;
   BOOL hasITableIndex_:1;
   BOOL hasSNickname_:1;
+  BOOL hasSClubName_:1;
+  BOOL hasSBonus_:1;
   SInt64 uuid;
   SInt64 lRemainStacks;
+  SInt64 lClubId;
   SInt32 iRank;
   SInt32 bPlaying;
   SInt32 iTableIndex;
   NSString* sNickname;
+  NSString* sClubName;
+  NSString* sBonus;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasIRank;
@@ -1299,12 +1311,18 @@ BOOL MTT_GAME_ROOM_MESSAGE_TYPEIsValidValue(MTT_GAME_ROOM_MESSAGE_TYPE value);
 - (BOOL) hasLRemainStacks;
 - (BOOL) hasBPlaying;
 - (BOOL) hasITableIndex;
+- (BOOL) hasLClubId;
+- (BOOL) hasSClubName;
+- (BOOL) hasSBonus;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt32 iRank;
 @property (readonly, strong) NSString* sNickname;
 @property (readonly) SInt64 lRemainStacks;
 @property (readonly) SInt32 bPlaying;
 @property (readonly) SInt32 iTableIndex;
+@property (readonly) SInt64 lClubId;
+@property (readonly, strong) NSString* sClubName;
+@property (readonly, strong) NSString* sBonus;
 
 + (MTTUserInfo*) defaultInstance;
 - (MTTUserInfo*) defaultInstance;
@@ -1370,6 +1388,21 @@ BOOL MTT_GAME_ROOM_MESSAGE_TYPEIsValidValue(MTT_GAME_ROOM_MESSAGE_TYPE value);
 - (SInt32) iTableIndex;
 - (MTTUserInfoBuilder*) setITableIndex:(SInt32) value;
 - (MTTUserInfoBuilder*) clearITableIndex;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (MTTUserInfoBuilder*) setLClubId:(SInt64) value;
+- (MTTUserInfoBuilder*) clearLClubId;
+
+- (BOOL) hasSClubName;
+- (NSString*) sClubName;
+- (MTTUserInfoBuilder*) setSClubName:(NSString*) value;
+- (MTTUserInfoBuilder*) clearSClubName;
+
+- (BOOL) hasSBonus;
+- (NSString*) sBonus;
+- (MTTUserInfoBuilder*) setSBonus:(NSString*) value;
+- (MTTUserInfoBuilder*) clearSBonus;
 @end
 
 @interface MTTUserInfos : PBGeneratedMessage {
@@ -5008,6 +5041,216 @@ BOOL MTT_GAME_ROOM_MESSAGE_TYPEIsValidValue(MTT_GAME_ROOM_MESSAGE_TYPE value);
 - (SInt32) iGameNums;
 - (SCGetMTTGameNumsRspBuilder*) setIGameNums:(SInt32) value;
 - (SCGetMTTGameNumsRspBuilder*) clearIGameNums;
+@end
+
+@interface UserClubCreditCoinAndTicket : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLClubId_:1;
+  BOOL hasLCreditCoin_:1;
+  BOOL hasITicketNum_:1;
+  BOOL hasSClubName_:1;
+  SInt64 uuid;
+  SInt64 lClubId;
+  SInt64 lCreditCoin;
+  SInt32 iTicketNum;
+  NSString* sClubName;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLClubId;
+- (BOOL) hasSClubName;
+- (BOOL) hasLCreditCoin;
+- (BOOL) hasITicketNum;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lClubId;
+@property (readonly, strong) NSString* sClubName;
+@property (readonly) SInt64 lCreditCoin;
+@property (readonly) SInt32 iTicketNum;
+
++ (UserClubCreditCoinAndTicket*) defaultInstance;
+- (UserClubCreditCoinAndTicket*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (UserClubCreditCoinAndTicketBuilder*) builder;
++ (UserClubCreditCoinAndTicketBuilder*) builder;
++ (UserClubCreditCoinAndTicketBuilder*) builderWithPrototype:(UserClubCreditCoinAndTicket*) prototype;
+- (UserClubCreditCoinAndTicketBuilder*) toBuilder;
+
++ (UserClubCreditCoinAndTicket*) parseFromData:(NSData*) data;
++ (UserClubCreditCoinAndTicket*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (UserClubCreditCoinAndTicket*) parseFromInputStream:(NSInputStream*) input;
++ (UserClubCreditCoinAndTicket*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (UserClubCreditCoinAndTicket*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (UserClubCreditCoinAndTicket*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface UserClubCreditCoinAndTicketBuilder : PBGeneratedMessageBuilder {
+@private
+  UserClubCreditCoinAndTicket* result;
+}
+
+- (UserClubCreditCoinAndTicket*) defaultInstance;
+
+- (UserClubCreditCoinAndTicketBuilder*) clear;
+- (UserClubCreditCoinAndTicketBuilder*) clone;
+
+- (UserClubCreditCoinAndTicket*) build;
+- (UserClubCreditCoinAndTicket*) buildPartial;
+
+- (UserClubCreditCoinAndTicketBuilder*) mergeFrom:(UserClubCreditCoinAndTicket*) other;
+- (UserClubCreditCoinAndTicketBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (UserClubCreditCoinAndTicketBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (UserClubCreditCoinAndTicketBuilder*) setUuid:(SInt64) value;
+- (UserClubCreditCoinAndTicketBuilder*) clearUuid;
+
+- (BOOL) hasLClubId;
+- (SInt64) lClubId;
+- (UserClubCreditCoinAndTicketBuilder*) setLClubId:(SInt64) value;
+- (UserClubCreditCoinAndTicketBuilder*) clearLClubId;
+
+- (BOOL) hasSClubName;
+- (NSString*) sClubName;
+- (UserClubCreditCoinAndTicketBuilder*) setSClubName:(NSString*) value;
+- (UserClubCreditCoinAndTicketBuilder*) clearSClubName;
+
+- (BOOL) hasLCreditCoin;
+- (SInt64) lCreditCoin;
+- (UserClubCreditCoinAndTicketBuilder*) setLCreditCoin:(SInt64) value;
+- (UserClubCreditCoinAndTicketBuilder*) clearLCreditCoin;
+
+- (BOOL) hasITicketNum;
+- (SInt32) iTicketNum;
+- (UserClubCreditCoinAndTicketBuilder*) setITicketNum:(SInt32) value;
+- (UserClubCreditCoinAndTicketBuilder*) clearITicketNum;
+@end
+
+@interface CSPrepareSignUpMatchGameRoom : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLGameRoomId_:1;
+  SInt64 uuid;
+  SInt64 lGameRoomId;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLGameRoomId;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lGameRoomId;
+
++ (CSPrepareSignUpMatchGameRoom*) defaultInstance;
+- (CSPrepareSignUpMatchGameRoom*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSPrepareSignUpMatchGameRoomBuilder*) builder;
++ (CSPrepareSignUpMatchGameRoomBuilder*) builder;
++ (CSPrepareSignUpMatchGameRoomBuilder*) builderWithPrototype:(CSPrepareSignUpMatchGameRoom*) prototype;
+- (CSPrepareSignUpMatchGameRoomBuilder*) toBuilder;
+
++ (CSPrepareSignUpMatchGameRoom*) parseFromData:(NSData*) data;
++ (CSPrepareSignUpMatchGameRoom*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSPrepareSignUpMatchGameRoom*) parseFromInputStream:(NSInputStream*) input;
++ (CSPrepareSignUpMatchGameRoom*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSPrepareSignUpMatchGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSPrepareSignUpMatchGameRoom*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSPrepareSignUpMatchGameRoomBuilder : PBGeneratedMessageBuilder {
+@private
+  CSPrepareSignUpMatchGameRoom* result;
+}
+
+- (CSPrepareSignUpMatchGameRoom*) defaultInstance;
+
+- (CSPrepareSignUpMatchGameRoomBuilder*) clear;
+- (CSPrepareSignUpMatchGameRoomBuilder*) clone;
+
+- (CSPrepareSignUpMatchGameRoom*) build;
+- (CSPrepareSignUpMatchGameRoom*) buildPartial;
+
+- (CSPrepareSignUpMatchGameRoomBuilder*) mergeFrom:(CSPrepareSignUpMatchGameRoom*) other;
+- (CSPrepareSignUpMatchGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSPrepareSignUpMatchGameRoomBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSPrepareSignUpMatchGameRoomBuilder*) setUuid:(SInt64) value;
+- (CSPrepareSignUpMatchGameRoomBuilder*) clearUuid;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (CSPrepareSignUpMatchGameRoomBuilder*) setLGameRoomId:(SInt64) value;
+- (CSPrepareSignUpMatchGameRoomBuilder*) clearLGameRoomId;
+@end
+
+@interface SCPrepareSignUpMatchGameRoomRsp : PBGeneratedMessage {
+@private
+  BOOL hasLGameRoomId_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lGameRoomId;
+  ERROR_CODE_TYPE eErrCode;
+  NSMutableArray * vUserClubCreditCoinAndTicketArray;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasLGameRoomId;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lGameRoomId;
+@property (readonly, strong) NSArray * vUserClubCreditCoinAndTicket;
+- (UserClubCreditCoinAndTicket*)vUserClubCreditCoinAndTicketAtIndex:(NSUInteger)index;
+
++ (SCPrepareSignUpMatchGameRoomRsp*) defaultInstance;
+- (SCPrepareSignUpMatchGameRoomRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) builder;
++ (SCPrepareSignUpMatchGameRoomRspBuilder*) builder;
++ (SCPrepareSignUpMatchGameRoomRspBuilder*) builderWithPrototype:(SCPrepareSignUpMatchGameRoomRsp*) prototype;
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) toBuilder;
+
++ (SCPrepareSignUpMatchGameRoomRsp*) parseFromData:(NSData*) data;
++ (SCPrepareSignUpMatchGameRoomRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCPrepareSignUpMatchGameRoomRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCPrepareSignUpMatchGameRoomRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCPrepareSignUpMatchGameRoomRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCPrepareSignUpMatchGameRoomRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCPrepareSignUpMatchGameRoomRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCPrepareSignUpMatchGameRoomRsp* result;
+}
+
+- (SCPrepareSignUpMatchGameRoomRsp*) defaultInstance;
+
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) clear;
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) clone;
+
+- (SCPrepareSignUpMatchGameRoomRsp*) build;
+- (SCPrepareSignUpMatchGameRoomRsp*) buildPartial;
+
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) mergeFrom:(SCPrepareSignUpMatchGameRoomRsp*) other;
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLGameRoomId;
+- (SInt64) lGameRoomId;
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) setLGameRoomId:(SInt64) value;
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) clearLGameRoomId;
+
+- (NSMutableArray *)vUserClubCreditCoinAndTicket;
+- (UserClubCreditCoinAndTicket*)vUserClubCreditCoinAndTicketAtIndex:(NSUInteger)index;
+- (SCPrepareSignUpMatchGameRoomRspBuilder *)addVUserClubCreditCoinAndTicket:(UserClubCreditCoinAndTicket*)value;
+- (SCPrepareSignUpMatchGameRoomRspBuilder *)setVUserClubCreditCoinAndTicketArray:(NSArray *)array;
+- (SCPrepareSignUpMatchGameRoomRspBuilder *)clearVUserClubCreditCoinAndTicket;
 @end
 
 

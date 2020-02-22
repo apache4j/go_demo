@@ -327,6 +327,7 @@
   BOOL hasUuid_:1;
   BOOL hasIMttrank_:1;
   BOOL hasLClubId_:1;
+  BOOL hasLRemainStacks_:1;
   BOOL hasIGender_:1;
   BOOL hasSNickName_:1;
   BOOL hasSIcon_:1;
@@ -335,6 +336,7 @@
   SInt64 uuid;
   SInt64 iMttrank;
   SInt64 lClubId;
+  SInt64 lRemainStacks;
   SInt32 iGender;
   NSString* sNickName;
   NSString* sIcon;
@@ -349,6 +351,7 @@
 - (BOOL) hasIGender;
 - (BOOL) hasLClubId;
 - (BOOL) hasSClubName;
+- (BOOL) hasLRemainStacks;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sNickName;
 @property (readonly, strong) NSString* sIcon;
@@ -357,6 +360,7 @@
 @property (readonly) SInt32 iGender;
 @property (readonly) SInt64 lClubId;
 @property (readonly, strong) NSString* sClubName;
+@property (readonly) SInt64 lRemainStacks;
 
 + (MTTUserBillInfoNet*) defaultInstance;
 - (MTTUserBillInfoNet*) defaultInstance;
@@ -432,6 +436,11 @@
 - (NSString*) sClubName;
 - (MTTUserBillInfoNetBuilder*) setSClubName:(NSString*) value;
 - (MTTUserBillInfoNetBuilder*) clearSClubName;
+
+- (BOOL) hasLRemainStacks;
+- (SInt64) lRemainStacks;
+- (MTTUserBillInfoNetBuilder*) setLRemainStacks:(SInt64) value;
+- (MTTUserBillInfoNetBuilder*) clearLRemainStacks;
 @end
 
 @interface MTTBaseBillInfoNet : PBGeneratedMessage {

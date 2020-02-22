@@ -476,6 +476,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsgetFriendStatusV2:
     case TEXAS_CMDCmdCsclearSingleChatMsg:
     case TEXAS_CMDCmdCsgetPortal2NdDomain:
+    case TEXAS_CMDCmdCsprepareSignUpMatchGameRoom:
     case TEXAS_CMDCmdScregisterRsp:
     case TEXAS_CMDCmdScuploadPhoneNumberRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeRsp:
@@ -929,6 +930,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScgetFriendStatusV2Rsp:
     case TEXAS_CMDCmdScclearSingleChatMsgRsp:
     case TEXAS_CMDCmdScgetPortal2NdDomainRsp:
+    case TEXAS_CMDCmdScprepareSignUpMatchGameRoomRsp:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:

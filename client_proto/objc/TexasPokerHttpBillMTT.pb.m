@@ -32,6 +32,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
 @property SInt32 iGender;
 @property SInt64 lClubId;
 @property (strong) NSString* sClubName;
+@property SInt64 lRemainStacks;
 @end
 
 @implementation MTTUserBillInfoNet
@@ -92,6 +93,13 @@ static PBExtensionRegistry* extensionRegistry = nil;
   hasSClubName_ = !!value_;
 }
 @synthesize sClubName;
+- (BOOL) hasLRemainStacks {
+  return !!hasLRemainStacks_;
+}
+- (void) setHasLRemainStacks:(BOOL) value_ {
+  hasLRemainStacks_ = !!value_;
+}
+@synthesize lRemainStacks;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -102,6 +110,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
     self.iGender = 0;
     self.lClubId = 0L;
     self.sClubName = @"";
+    self.lRemainStacks = 0L;
   }
   return self;
 }
@@ -154,6 +163,9 @@ static MTTUserBillInfoNet* defaultMTTUserBillInfoNetInstance = nil;
   if (self.hasSClubName) {
     [output writeString:8 value:self.sClubName];
   }
+  if (self.hasLRemainStacks) {
+    [output writeInt64:9 value:self.lRemainStacks];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -186,6 +198,9 @@ static MTTUserBillInfoNet* defaultMTTUserBillInfoNetInstance = nil;
   }
   if (self.hasSClubName) {
     size_ += computeStringSize(8, self.sClubName);
+  }
+  if (self.hasLRemainStacks) {
+    size_ += computeInt64Size(9, self.lRemainStacks);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -246,6 +261,9 @@ static MTTUserBillInfoNet* defaultMTTUserBillInfoNetInstance = nil;
   if (self.hasSClubName) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sClubName", self.sClubName];
   }
+  if (self.hasLRemainStacks) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRemainStacks", [NSNumber numberWithLongLong:self.lRemainStacks]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -273,6 +291,8 @@ static MTTUserBillInfoNet* defaultMTTUserBillInfoNetInstance = nil;
       (!self.hasLClubId || self.lClubId == otherMessage.lClubId) &&
       self.hasSClubName == otherMessage.hasSClubName &&
       (!self.hasSClubName || [self.sClubName isEqual:otherMessage.sClubName]) &&
+      self.hasLRemainStacks == otherMessage.hasLRemainStacks &&
+      (!self.hasLRemainStacks || self.lRemainStacks == otherMessage.lRemainStacks) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -300,6 +320,9 @@ static MTTUserBillInfoNet* defaultMTTUserBillInfoNetInstance = nil;
   }
   if (self.hasSClubName) {
     hashCode = hashCode * 31 + [self.sClubName hash];
+  }
+  if (self.hasLRemainStacks) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRemainStacks] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -368,6 +391,9 @@ static MTTUserBillInfoNet* defaultMTTUserBillInfoNetInstance = nil;
   if (other.hasSClubName) {
     [self setSClubName:other.sClubName];
   }
+  if (other.hasLRemainStacks) {
+    [self setLRemainStacks:other.lRemainStacks];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -419,6 +445,10 @@ static MTTUserBillInfoNet* defaultMTTUserBillInfoNetInstance = nil;
       }
       case 66: {
         [self setSClubName:[input readString]];
+        break;
+      }
+      case 72: {
+        [self setLRemainStacks:[input readInt64]];
         break;
       }
     }
@@ -550,6 +580,22 @@ static MTTUserBillInfoNet* defaultMTTUserBillInfoNetInstance = nil;
 - (MTTUserBillInfoNetBuilder*) clearSClubName {
   result.hasSClubName = NO;
   result.sClubName = @"";
+  return self;
+}
+- (BOOL) hasLRemainStacks {
+  return result.hasLRemainStacks;
+}
+- (SInt64) lRemainStacks {
+  return result.lRemainStacks;
+}
+- (MTTUserBillInfoNetBuilder*) setLRemainStacks:(SInt64) value {
+  result.hasLRemainStacks = YES;
+  result.lRemainStacks = value;
+  return self;
+}
+- (MTTUserBillInfoNetBuilder*) clearLRemainStacks {
+  result.hasLRemainStacks = NO;
+  result.lRemainStacks = 0L;
   return self;
 }
 @end

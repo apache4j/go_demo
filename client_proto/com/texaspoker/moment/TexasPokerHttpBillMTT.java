@@ -183,6 +183,23 @@ public final class TexasPokerHttpBillMTT {
      */
     com.google.protobuf.ByteString
         getSClubNameBytes();
+
+    /**
+     * <code>optional int64 lRemainStacks = 9;</code>
+     *
+     * <pre>
+     *玩家剩余筹码
+     * </pre>
+     */
+    boolean hasLRemainStacks();
+    /**
+     * <code>optional int64 lRemainStacks = 9;</code>
+     *
+     * <pre>
+     *玩家剩余筹码
+     * </pre>
+     */
+    long getLRemainStacks();
   }
   /**
    * Protobuf type {@code texaspoker.MTTUserBillInfoNet}
@@ -285,6 +302,11 @@ public final class TexasPokerHttpBillMTT {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000080;
               sClubName_ = bs;
+              break;
+            }
+            case 72: {
+              bitField0_ |= 0x00000100;
+              lRemainStacks_ = input.readInt64();
               break;
             }
           }
@@ -635,6 +657,29 @@ public final class TexasPokerHttpBillMTT {
       }
     }
 
+    public static final int LREMAINSTACKS_FIELD_NUMBER = 9;
+    private long lRemainStacks_;
+    /**
+     * <code>optional int64 lRemainStacks = 9;</code>
+     *
+     * <pre>
+     *玩家剩余筹码
+     * </pre>
+     */
+    public boolean hasLRemainStacks() {
+      return ((bitField0_ & 0x00000100) == 0x00000100);
+    }
+    /**
+     * <code>optional int64 lRemainStacks = 9;</code>
+     *
+     * <pre>
+     *玩家剩余筹码
+     * </pre>
+     */
+    public long getLRemainStacks() {
+      return lRemainStacks_;
+    }
+
     private void initFields() {
       uuid_ = 0L;
       sNickName_ = "";
@@ -644,6 +689,7 @@ public final class TexasPokerHttpBillMTT {
       iGender_ = 0;
       lClubID_ = 0L;
       sClubName_ = "";
+      lRemainStacks_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -694,6 +740,9 @@ public final class TexasPokerHttpBillMTT {
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
         output.writeBytes(8, getSClubNameBytes());
       }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        output.writeInt64(9, lRemainStacks_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -734,6 +783,10 @@ public final class TexasPokerHttpBillMTT {
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(8, getSClubNameBytes());
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(9, lRemainStacks_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -875,6 +928,8 @@ public final class TexasPokerHttpBillMTT {
         bitField0_ = (bitField0_ & ~0x00000040);
         sClubName_ = "";
         bitField0_ = (bitField0_ & ~0x00000080);
+        lRemainStacks_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000100);
         return this;
       }
 
@@ -935,6 +990,10 @@ public final class TexasPokerHttpBillMTT {
           to_bitField0_ |= 0x00000080;
         }
         result.sClubName_ = sClubName_;
+        if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
+          to_bitField0_ |= 0x00000100;
+        }
+        result.lRemainStacks_ = lRemainStacks_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -982,6 +1041,9 @@ public final class TexasPokerHttpBillMTT {
           bitField0_ |= 0x00000080;
           sClubName_ = other.sClubName_;
           onChanged();
+        }
+        if (other.hasLRemainStacks()) {
+          setLRemainStacks(other.getLRemainStacks());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -1610,6 +1672,54 @@ public final class TexasPokerHttpBillMTT {
   }
   bitField0_ |= 0x00000080;
         sClubName_ = value;
+        onChanged();
+        return this;
+      }
+
+      private long lRemainStacks_ ;
+      /**
+       * <code>optional int64 lRemainStacks = 9;</code>
+       *
+       * <pre>
+       *玩家剩余筹码
+       * </pre>
+       */
+      public boolean hasLRemainStacks() {
+        return ((bitField0_ & 0x00000100) == 0x00000100);
+      }
+      /**
+       * <code>optional int64 lRemainStacks = 9;</code>
+       *
+       * <pre>
+       *玩家剩余筹码
+       * </pre>
+       */
+      public long getLRemainStacks() {
+        return lRemainStacks_;
+      }
+      /**
+       * <code>optional int64 lRemainStacks = 9;</code>
+       *
+       * <pre>
+       *玩家剩余筹码
+       * </pre>
+       */
+      public Builder setLRemainStacks(long value) {
+        bitField0_ |= 0x00000100;
+        lRemainStacks_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lRemainStacks = 9;</code>
+       *
+       * <pre>
+       *玩家剩余筹码
+       * </pre>
+       */
+      public Builder clearLRemainStacks() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        lRemainStacks_ = 0L;
         onChanged();
         return this;
       }
@@ -12327,52 +12437,53 @@ public final class TexasPokerHttpBillMTT {
       "to\022\ntexaspoker\032#client_proto/TexasPokerC" +
       "ommon.proto\032%client_proto/TexasPokerHttp" +
       "User.proto\032%client_proto/TexasPokerHttpB" +
-      "ill.proto\"\244\001\n\022MTTUserBillInfoNet\022\014\n\004uuid" +
+      "ill.proto\"\273\001\n\022MTTUserBillInfoNet\022\014\n\004uuid" +
       "\030\001 \002(\003\022\021\n\tsNickName\030\002 \002(\t\022\r\n\005sIcon\030\003 \002(\t" +
       "\022\020\n\010iMTTRank\030\004 \001(\003\022\027\n\017sMTTObjectBonus\030\005 " +
       "\001(\t\022\017\n\007iGender\030\006 \001(\005\022\017\n\007lClubID\030\007 \001(\003\022\021\n" +
-      "\tsClubName\030\010 \001(\t\"\372\003\n\022MTTBaseBillInfoNet\022" +
-      "\017\n\007lBillID\030\001 \002(\003\022\025\n\rbOwnerDeleted\030\002 \001(\005\022",
-      "\024\n\014sMTTGameName\030\003 \001(\t\022\023\n\013lCreateTime\030\004 \001" +
-      "(\003\022\024\n\014sTotalBounds\030\005 \001(\t\022\030\n\020iTotalPlayer" +
-      "Nums\030\006 \002(\005\022\023\n\013iBounsLimit\030\007 \002(\005\022\025\n\rlMTTS" +
-      "ignupFee\030\010 \002(\003\022\014\n\004lFee\030\t \002(\003\022&\n\010eMTTType" +
-      "\030\n \002(\0162\024.texaspoker.MTT_TYPE\022\016\n\006bRebuy\030\013" +
-      " \001(\005\022\020\n\010sBillUrl\030\014 \001(\t\022=\n\025stSelfMTTUserB" +
-      "illInfo\030\r \001(\0132\036.texaspoker.MTTUserBillIn" +
-      "foNet\022>\n\026vTopThreeUserBillInfos\030\016 \003(\0132\036." +
-      "texaspoker.MTTUserBillInfoNet\022\022\n\nbSatell" +
-      "ite\030\017 \001(\005\022\017\n\007lClubID\030\020 \001(\003\022\021\n\tsClubName\030",
-      "\021 \001(\t\022\021\n\tlLeagueID\030\022 \001(\003\022\023\n\013sLeagueName\030" +
-      "\023 \001(\t\"\372\001\n\016MTTBillInfoNet\022\017\n\007lBillID\030\001 \002(" +
-      "\003\022=\n\025stSelfMTTUserBillInfo\030\002 \001(\0132\036.texas" +
-      "poker.MTTUserBillInfoNet\0229\n\021vMTTUserBill" +
-      "Infos\030\003 \003(\0132\036.texaspoker.MTTUserBillInfo" +
-      "Net\022J\n\033stGameUserStatisticsInfoNet\030\004 \001(\013" +
-      "2%.texaspoker.GameUserStatisticsInfoNet\022" +
-      "\021\n\tiTotalNum\030\005 \001(\005\"g\n\023ShareMTTBillInfoNe" +
-      "t\022<\n\024stMTTBaseBillInfoNet\030\001 \002(\0132\036.texasp" +
-      "oker.MTTBaseBillInfoNet\022\022\n\nlShareUuid\030\002 ",
-      "\001(\003\"i\n\030CSGetMTTBillInfoByRoomID\022\014\n\004uuid\030" +
-      "\001 \002(\003\022\017\n\007lRoomID\030\002 \001(\003\022\017\n\007iOffset\030\003 \001(\005\022" +
-      "\014\n\004iNum\030\004 \001(\005\022\017\n\007bCashed\030\005 \001(\005\"\223\001\n\033SCGet" +
-      "MTTBillInfoByRoomIDRsp\022-\n\010eErrCode\030\001 \002(\016" +
-      "2\033.texaspoker.ERROR_CODE_TYPE\0224\n\020stMTTBi" +
-      "llInfoNet\030\002 \001(\0132\032.texaspoker.MTTBillInfo" +
-      "Net\022\017\n\007iOffset\030\003 \001(\005\"0\n\017CSRemoveMTTBill\022" +
-      "\017\n\007lBillID\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\"T\n\022SCRemo" +
-      "veMTTBillRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
-      "ker.ERROR_CODE_TYPE\022\017\n\007lBillID\030\002 \001(\003\"Y\n\021",
-      "CSGetMTTBillInfos\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lNewe" +
-      "stTime\030\002 \001(\003\022\014\n\004iNum\030\003 \001(\005\022\023\n\013sTimeZoneI" +
-      "d\030\004 \002(\t\"\206\002\n\024SCGetMTTBillInfosRsp\022-\n\010eErr" +
-      "Code\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022" +
-      "<\n\024vMTTBaseBillInfoNets\030\002 \003(\0132\036.texaspok" +
-      "er.MTTBaseBillInfoNet\022\022\n\niUnReadNum\030\003 \001(" +
-      "\005\022\023\n\013lNewestTime\030\004 \001(\003\022X\n\"stUserStatisti" +
-      "csInfoNetTournaments\030\005 \001(\0132,.texaspoker." +
-      "UserStatisticsInfoNetTournamentsB.\n\025com." +
-      "texaspoker.momentB\025TexasPokerHttpBillMTT"
+      "\tsClubName\030\010 \001(\t\022\025\n\rlRemainStacks\030\t \001(\003\"" +
+      "\372\003\n\022MTTBaseBillInfoNet\022\017\n\007lBillID\030\001 \002(\003\022",
+      "\025\n\rbOwnerDeleted\030\002 \001(\005\022\024\n\014sMTTGameName\030\003" +
+      " \001(\t\022\023\n\013lCreateTime\030\004 \001(\003\022\024\n\014sTotalBound" +
+      "s\030\005 \001(\t\022\030\n\020iTotalPlayerNums\030\006 \002(\005\022\023\n\013iBo" +
+      "unsLimit\030\007 \002(\005\022\025\n\rlMTTSignupFee\030\010 \002(\003\022\014\n" +
+      "\004lFee\030\t \002(\003\022&\n\010eMTTType\030\n \002(\0162\024.texaspok" +
+      "er.MTT_TYPE\022\016\n\006bRebuy\030\013 \001(\005\022\020\n\010sBillUrl\030" +
+      "\014 \001(\t\022=\n\025stSelfMTTUserBillInfo\030\r \001(\0132\036.t" +
+      "exaspoker.MTTUserBillInfoNet\022>\n\026vTopThre" +
+      "eUserBillInfos\030\016 \003(\0132\036.texaspoker.MTTUse" +
+      "rBillInfoNet\022\022\n\nbSatellite\030\017 \001(\005\022\017\n\007lClu",
+      "bID\030\020 \001(\003\022\021\n\tsClubName\030\021 \001(\t\022\021\n\tlLeagueI" +
+      "D\030\022 \001(\003\022\023\n\013sLeagueName\030\023 \001(\t\"\372\001\n\016MTTBill" +
+      "InfoNet\022\017\n\007lBillID\030\001 \002(\003\022=\n\025stSelfMTTUse" +
+      "rBillInfo\030\002 \001(\0132\036.texaspoker.MTTUserBill" +
+      "InfoNet\0229\n\021vMTTUserBillInfos\030\003 \003(\0132\036.tex" +
+      "aspoker.MTTUserBillInfoNet\022J\n\033stGameUser" +
+      "StatisticsInfoNet\030\004 \001(\0132%.texaspoker.Gam" +
+      "eUserStatisticsInfoNet\022\021\n\tiTotalNum\030\005 \001(" +
+      "\005\"g\n\023ShareMTTBillInfoNet\022<\n\024stMTTBaseBil" +
+      "lInfoNet\030\001 \002(\0132\036.texaspoker.MTTBaseBillI",
+      "nfoNet\022\022\n\nlShareUuid\030\002 \001(\003\"i\n\030CSGetMTTBi" +
+      "llInfoByRoomID\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030" +
+      "\002 \001(\003\022\017\n\007iOffset\030\003 \001(\005\022\014\n\004iNum\030\004 \001(\005\022\017\n\007" +
+      "bCashed\030\005 \001(\005\"\223\001\n\033SCGetMTTBillInfoByRoom" +
+      "IDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
+      "OR_CODE_TYPE\0224\n\020stMTTBillInfoNet\030\002 \001(\0132\032" +
+      ".texaspoker.MTTBillInfoNet\022\017\n\007iOffset\030\003 " +
+      "\001(\005\"0\n\017CSRemoveMTTBill\022\017\n\007lBillID\030\001 \002(\003\022" +
+      "\014\n\004uuid\030\002 \002(\003\"T\n\022SCRemoveMTTBillRsp\022-\n\010e" +
+      "ErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY",
+      "PE\022\017\n\007lBillID\030\002 \001(\003\"Y\n\021CSGetMTTBillInfos" +
+      "\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lNewestTime\030\002 \001(\003\022\014\n\004i" +
+      "Num\030\003 \001(\005\022\023\n\013sTimeZoneId\030\004 \002(\t\"\206\002\n\024SCGet" +
+      "MTTBillInfosRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texa" +
+      "spoker.ERROR_CODE_TYPE\022<\n\024vMTTBaseBillIn" +
+      "foNets\030\002 \003(\0132\036.texaspoker.MTTBaseBillInf" +
+      "oNet\022\022\n\niUnReadNum\030\003 \001(\005\022\023\n\013lNewestTime\030" +
+      "\004 \001(\003\022X\n\"stUserStatisticsInfoNetTourname" +
+      "nts\030\005 \001(\0132,.texaspoker.UserStatisticsInf" +
+      "oNetTournamentsB.\n\025com.texaspoker.moment",
+      "B\025TexasPokerHttpBillMTT"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -12394,7 +12505,7 @@ public final class TexasPokerHttpBillMTT {
     internal_static_texaspoker_MTTUserBillInfoNet_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_MTTUserBillInfoNet_descriptor,
-        new java.lang.String[] { "Uuid", "SNickName", "SIcon", "IMTTRank", "SMTTObjectBonus", "IGender", "LClubID", "SClubName", });
+        new java.lang.String[] { "Uuid", "SNickName", "SIcon", "IMTTRank", "SMTTObjectBonus", "IGender", "LClubID", "SClubName", "LRemainStacks", });
     internal_static_texaspoker_MTTBaseBillInfoNet_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_texaspoker_MTTBaseBillInfoNet_fieldAccessorTable = new

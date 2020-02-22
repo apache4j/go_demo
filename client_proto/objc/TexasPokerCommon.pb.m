@@ -15817,6 +15817,7 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
 @property SInt64 lSignUpClubId;
 @property SInt32 iMatchType;
 @property SInt32 iCreditType;
+@property (strong) PBAppendableArray * vTicketIdsArray;
 @end
 
 @implementation MTTGameRoomBaseInfo
@@ -16052,6 +16053,8 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   hasICreditType_ = !!value_;
 }
 @synthesize iCreditType;
+@synthesize vTicketIdsArray;
+@dynamic vTicketIds;
 - (id) init {
   if ((self = [super init])) {
     self.lMttgameRoomId = 0L;
@@ -16101,6 +16104,12 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
 }
 - (MTTGameRoomBaseInfo*) defaultInstance {
   return defaultMTTGameRoomBaseInfoInstance;
+}
+- (PBArray *)vTicketIds {
+  return vTicketIdsArray;
+}
+- (SInt64)vTicketIdsAtIndex:(NSUInteger)index {
+  return [vTicketIdsArray int64AtIndex:index];
 }
 - (BOOL) isInitialized {
   if (!self.hasLMttgameRoomId) {
@@ -16250,6 +16259,13 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   if (self.hasICreditType) {
     [output writeInt32:33 value:self.iCreditType];
   }
+  const NSUInteger vTicketIdsArrayCount = self.vTicketIdsArray.count;
+  if (vTicketIdsArrayCount > 0) {
+    const SInt64 *values = (const SInt64 *)self.vTicketIdsArray.data;
+    for (NSUInteger i = 0; i < vTicketIdsArrayCount; ++i) {
+      [output writeInt64:34 value:values[i]];
+    }
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -16357,6 +16373,16 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   }
   if (self.hasICreditType) {
     size_ += computeInt32Size(33, self.iCreditType);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.vTicketIdsArray.count;
+    const SInt64 *values = (const SInt64 *)self.vTicketIdsArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeInt64SizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(2 * count);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -16492,6 +16518,9 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   if (self.hasICreditType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iCreditType", [NSNumber numberWithInteger:self.iCreditType]];
   }
+  [self.vTicketIdsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vTicketIds", obj];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -16569,6 +16598,7 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
       (!self.hasIMatchType || self.iMatchType == otherMessage.iMatchType) &&
       self.hasICreditType == otherMessage.hasICreditType &&
       (!self.hasICreditType || self.iCreditType == otherMessage.iCreditType) &&
+      [self.vTicketIdsArray isEqualToArray:otherMessage.vTicketIdsArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -16672,6 +16702,9 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   if (self.hasICreditType) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCreditType] hash];
   }
+  [self.vTicketIdsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [obj longValue];
+  }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -16813,6 +16846,13 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   }
   if (other.hasICreditType) {
     [self setICreditType:other.iCreditType];
+  }
+  if (other.vTicketIdsArray.count > 0) {
+    if (result.vTicketIdsArray == nil) {
+      result.vTicketIdsArray = [other.vTicketIdsArray copy];
+    } else {
+      [result.vTicketIdsArray appendArray:other.vTicketIdsArray];
+    }
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -16985,6 +17025,10 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
       }
       case 264: {
         [self setICreditType:[input readInt32]];
+        break;
+      }
+      case 272: {
+        [self addVTicketIds:[input readInt64]];
         break;
       }
     }
@@ -17516,6 +17560,31 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
 - (MTTGameRoomBaseInfoBuilder*) clearICreditType {
   result.hasICreditType = NO;
   result.iCreditType = 0;
+  return self;
+}
+- (PBAppendableArray *)vTicketIds {
+  return result.vTicketIdsArray;
+}
+- (SInt64)vTicketIdsAtIndex:(NSUInteger)index {
+  return [result vTicketIdsAtIndex:index];
+}
+- (MTTGameRoomBaseInfoBuilder *)addVTicketIds:(SInt64)value {
+  if (result.vTicketIdsArray == nil) {
+    result.vTicketIdsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
+  }
+  [result.vTicketIdsArray addInt64:value];
+  return self;
+}
+- (MTTGameRoomBaseInfoBuilder *)setVTicketIdsArray:(NSArray *)array {
+  result.vTicketIdsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
+  return self;
+}
+- (MTTGameRoomBaseInfoBuilder *)setVTicketIdsValues:(const SInt64 *)values count:(NSUInteger)count {
+  result.vTicketIdsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
+  return self;
+}
+- (MTTGameRoomBaseInfoBuilder *)clearVTicketIds {
+  result.vTicketIdsArray = nil;
   return self;
 }
 @end

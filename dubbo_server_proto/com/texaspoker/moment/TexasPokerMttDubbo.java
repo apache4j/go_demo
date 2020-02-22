@@ -4257,15 +4257,6 @@ public final class TexasPokerMttDubbo {
      * </pre>
      */
     long getLRemainStacks();
-
-    /**
-     * <code>optional int64 leagueid = 8;</code>
-     */
-    boolean hasLeagueid();
-    /**
-     * <code>optional int64 leagueid = 8;</code>
-     */
-    long getLeagueid();
   }
   /**
    * Protobuf type {@code texaspoker.EventUserRankInfo}
@@ -4355,11 +4346,6 @@ public final class TexasPokerMttDubbo {
             case 56: {
               bitField0_ |= 0x00000040;
               lRemainStacks_ = input.readInt64();
-              break;
-            }
-            case 64: {
-              bitField0_ |= 0x00000080;
-              leagueid_ = input.readInt64();
               break;
             }
           }
@@ -4656,21 +4642,6 @@ public final class TexasPokerMttDubbo {
       return lRemainStacks_;
     }
 
-    public static final int LEAGUEID_FIELD_NUMBER = 8;
-    private long leagueid_;
-    /**
-     * <code>optional int64 leagueid = 8;</code>
-     */
-    public boolean hasLeagueid() {
-      return ((bitField0_ & 0x00000080) == 0x00000080);
-    }
-    /**
-     * <code>optional int64 leagueid = 8;</code>
-     */
-    public long getLeagueid() {
-      return leagueid_;
-    }
-
     private void initFields() {
       uuid_ = 0L;
       sNickName_ = "";
@@ -4679,7 +4650,6 @@ public final class TexasPokerMttDubbo {
       lClubID_ = 0L;
       sClubName_ = "";
       lRemainStacks_ = 0L;
-      leagueid_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -4719,9 +4689,6 @@ public final class TexasPokerMttDubbo {
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
         output.writeInt64(7, lRemainStacks_);
       }
-      if (((bitField0_ & 0x00000080) == 0x00000080)) {
-        output.writeInt64(8, leagueid_);
-      }
       getUnknownFields().writeTo(output);
     }
 
@@ -4758,10 +4725,6 @@ public final class TexasPokerMttDubbo {
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(7, lRemainStacks_);
-      }
-      if (((bitField0_ & 0x00000080) == 0x00000080)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(8, leagueid_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -4894,8 +4857,6 @@ public final class TexasPokerMttDubbo {
         bitField0_ = (bitField0_ & ~0x00000020);
         lRemainStacks_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000040);
-        leagueid_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000080);
         return this;
       }
 
@@ -4952,10 +4913,6 @@ public final class TexasPokerMttDubbo {
           to_bitField0_ |= 0x00000040;
         }
         result.lRemainStacks_ = lRemainStacks_;
-        if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
-          to_bitField0_ |= 0x00000080;
-        }
-        result.leagueid_ = leagueid_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -4998,9 +4955,6 @@ public final class TexasPokerMttDubbo {
         }
         if (other.hasLRemainStacks()) {
           setLRemainStacks(other.getLRemainStacks());
-        }
-        if (other.hasLeagueid()) {
-          setLeagueid(other.getLeagueid());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -5521,38 +5475,6 @@ public final class TexasPokerMttDubbo {
       public Builder clearLRemainStacks() {
         bitField0_ = (bitField0_ & ~0x00000040);
         lRemainStacks_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private long leagueid_ ;
-      /**
-       * <code>optional int64 leagueid = 8;</code>
-       */
-      public boolean hasLeagueid() {
-        return ((bitField0_ & 0x00000080) == 0x00000080);
-      }
-      /**
-       * <code>optional int64 leagueid = 8;</code>
-       */
-      public long getLeagueid() {
-        return leagueid_;
-      }
-      /**
-       * <code>optional int64 leagueid = 8;</code>
-       */
-      public Builder setLeagueid(long value) {
-        bitField0_ |= 0x00000080;
-        leagueid_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional int64 leagueid = 8;</code>
-       */
-      public Builder clearLeagueid() {
-        bitField0_ = (bitField0_ & ~0x00000080);
-        leagueid_ = 0L;
         onChanged();
         return this;
       }
@@ -8094,41 +8016,40 @@ public final class TexasPokerMttDubbo {
   static {
     java.lang.String[] descriptorData = {
       "\n+dubbo_server_proto/TexasPokerMttDubbo." +
-      "proto\022\ntexaspoker\032#client_proto/TexasPok" +
-      "erCommon.proto\"\307\001\n\023CreateTicketRequest\022\020" +
-      "\n\010leagueid\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\022\017\n\007logoUr" +
-      "l\030\003 \001(\t\022\016\n\006typeId\030\004 \001(\005\022\026\n\016ticketTypeNam" +
-      "e\030\005 \001(\t\022\022\n\nticketName\030\006 \001(\t\022\022\n\nticketDes" +
-      "c\030\007 \001(\t\022\013\n\003num\030\010 \001(\005\022\021\n\tvalidDays\030\t \001(\005\022" +
-      "\017\n\007lClubID\030\n \001(\003\"*\n\024CreateTicketResponse" +
-      "\022\022\n\niErrorCode\030\001 \002(\005\"8\n\025CreateCmsEventRe" +
-      "quest\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlCreateId\030\005 \002(\003\",",
-      "\n\026CreateCmsEventResponse\022\022\n\niErrorCode\030\001" +
-      " \002(\005\"8\n\025CancelCmsEventRequest\022\014\n\004uuid\030\001 " +
-      "\002(\003\022\021\n\tlCreateId\030\005 \002(\003\",\n\026CancelCmsEvent" +
-      "Response\022\022\n\niErrorCode\030\001 \002(\005\"\254\001\n\021EventUs" +
-      "erRankInfo\022\014\n\004uuid\030\001 \002(\003\022\021\n\tsNickName\030\002 " +
-      "\001(\t\022\020\n\010iMTTRank\030\003 \001(\003\022\027\n\017sMTTObjectBonus" +
-      "\030\004 \001(\t\022\017\n\007lClubID\030\005 \001(\003\022\021\n\tsClubName\030\006 \001" +
-      "(\t\022\025\n\rlRemainStacks\030\007 \001(\003\022\020\n\010leagueid\030\010 " +
-      "\001(\003\"u\n\034GetUserRankInfoByPageRequest\022\014\n\004u" +
-      "uid\030\001 \001(\003\022\026\n\016lMTTGameRoomID\030\002 \002(\003\022\017\n\007iOf",
-      "fset\030\003 \001(\005\022\014\n\004iNum\030\004 \001(\005\022\020\n\010leagueid\030\005 \001" +
-      "(\003\"\220\001\n\035GetUserRankInfoByPageResponse\022\022\n\n" +
-      "iErrorCode\030\001 \002(\005\022:\n\023vEventUserRankInfos\030" +
-      "\002 \003(\0132\035.texaspoker.EventUserRankInfo\022\017\n\007" +
-      "iOffset\030\003 \001(\005\022\016\n\006iTotal\030\004 \001(\0052\377\002\n\nMttSer" +
-      "vice\022W\n\016createCmsEvent\022!.texaspoker.Crea" +
-      "teCmsEventRequest\032\".texaspoker.CreateCms" +
-      "EventResponse\022W\n\016cancelCmsEvent\022!.texasp" +
-      "oker.CancelCmsEventRequest\032\".texaspoker." +
-      "CancelCmsEventResponse\022l\n\025getUserRankInf",
-      "oByPage\022(.texaspoker.GetUserRankInfoByPa" +
-      "geRequest\032).texaspoker.GetUserRankInfoBy" +
-      "PageResponse\022Q\n\014createTicket\022\037.texaspoke" +
-      "r.CreateTicketRequest\032 .texaspoker.Creat" +
-      "eTicketResponseB.\n\025com.texaspoker.moment" +
-      "B\022TexasPokerMttDubbo\210\001\001"
+      "proto\022\ntexaspoker\"\307\001\n\023CreateTicketReques" +
+      "t\022\020\n\010leagueid\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\022\017\n\007log" +
+      "oUrl\030\003 \001(\t\022\016\n\006typeId\030\004 \001(\005\022\026\n\016ticketType" +
+      "Name\030\005 \001(\t\022\022\n\nticketName\030\006 \001(\t\022\022\n\nticket" +
+      "Desc\030\007 \001(\t\022\013\n\003num\030\010 \001(\005\022\021\n\tvalidDays\030\t \001" +
+      "(\005\022\017\n\007lClubID\030\n \001(\003\"*\n\024CreateTicketRespo" +
+      "nse\022\022\n\niErrorCode\030\001 \002(\005\"8\n\025CreateCmsEven" +
+      "tRequest\022\014\n\004uuid\030\001 \002(\003\022\021\n\tlCreateId\030\005 \002(" +
+      "\003\",\n\026CreateCmsEventResponse\022\022\n\niErrorCod",
+      "e\030\001 \002(\005\"8\n\025CancelCmsEventRequest\022\014\n\004uuid" +
+      "\030\001 \002(\003\022\021\n\tlCreateId\030\005 \002(\003\",\n\026CancelCmsEv" +
+      "entResponse\022\022\n\niErrorCode\030\001 \002(\005\"\232\001\n\021Even" +
+      "tUserRankInfo\022\014\n\004uuid\030\001 \002(\003\022\021\n\tsNickName" +
+      "\030\002 \001(\t\022\020\n\010iMTTRank\030\003 \001(\003\022\027\n\017sMTTObjectBo" +
+      "nus\030\004 \001(\t\022\017\n\007lClubID\030\005 \001(\003\022\021\n\tsClubName\030" +
+      "\006 \001(\t\022\025\n\rlRemainStacks\030\007 \001(\003\"u\n\034GetUserR" +
+      "ankInfoByPageRequest\022\014\n\004uuid\030\001 \001(\003\022\026\n\016lM" +
+      "TTGameRoomID\030\002 \002(\003\022\017\n\007iOffset\030\003 \001(\005\022\014\n\004i" +
+      "Num\030\004 \001(\005\022\020\n\010leagueid\030\005 \001(\003\"\220\001\n\035GetUserR",
+      "ankInfoByPageResponse\022\022\n\niErrorCode\030\001 \002(" +
+      "\005\022:\n\023vEventUserRankInfos\030\002 \003(\0132\035.texaspo" +
+      "ker.EventUserRankInfo\022\017\n\007iOffset\030\003 \001(\005\022\016" +
+      "\n\006iTotal\030\004 \001(\0052\377\002\n\nMttService\022W\n\016createC" +
+      "msEvent\022!.texaspoker.CreateCmsEventReque" +
+      "st\032\".texaspoker.CreateCmsEventResponse\022W" +
+      "\n\016cancelCmsEvent\022!.texaspoker.CancelCmsE" +
+      "ventRequest\032\".texaspoker.CancelCmsEventR" +
+      "esponse\022l\n\025getUserRankInfoByPage\022(.texas" +
+      "poker.GetUserRankInfoByPageRequest\032).tex",
+      "aspoker.GetUserRankInfoByPageResponse\022Q\n" +
+      "\014createTicket\022\037.texaspoker.CreateTicketR" +
+      "equest\032 .texaspoker.CreateTicketResponse" +
+      "B.\n\025com.texaspoker.momentB\022TexasPokerMtt" +
+      "Dubbo\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -8141,7 +8062,6 @@ public final class TexasPokerMttDubbo {
     com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
-          com.texaspoker.moment.TexasPokerCommon.getDescriptor(),
         }, assigner);
     internal_static_texaspoker_CreateTicketRequest_descriptor =
       getDescriptor().getMessageTypes().get(0);
@@ -8184,7 +8104,7 @@ public final class TexasPokerMttDubbo {
     internal_static_texaspoker_EventUserRankInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_EventUserRankInfo_descriptor,
-        new java.lang.String[] { "Uuid", "SNickName", "IMTTRank", "SMTTObjectBonus", "LClubID", "SClubName", "LRemainStacks", "Leagueid", });
+        new java.lang.String[] { "Uuid", "SNickName", "IMTTRank", "SMTTObjectBonus", "LClubID", "SClubName", "LRemainStacks", });
     internal_static_texaspoker_GetUserRankInfoByPageRequest_descriptor =
       getDescriptor().getMessageTypes().get(7);
     internal_static_texaspoker_GetUserRankInfoByPageRequest_fieldAccessorTable = new
@@ -8197,7 +8117,6 @@ public final class TexasPokerMttDubbo {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetUserRankInfoByPageResponse_descriptor,
         new java.lang.String[] { "IErrorCode", "VEventUserRankInfos", "IOffset", "ITotal", });
-    com.texaspoker.moment.TexasPokerCommon.getDescriptor();
   }
 
   // @@protoc_insertion_point(outer_class_scope)
