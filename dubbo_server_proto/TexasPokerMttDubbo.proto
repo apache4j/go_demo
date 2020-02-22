@@ -18,6 +18,7 @@ message CreateTicketRequest{
     optional int32 num = 8;				//门票数量
     optional int32 validDays = 9;		//有效期
     optional int64 lClubID= 10;
+    optional int32 unitPrice = 11;      //门票单价
 };
 
 message CreateTicketResponse{
@@ -26,7 +27,7 @@ message CreateTicketResponse{
 //cms创建俱乐部MTT牌局，加入定时任务，扣除保证金
 message CreateCmsEventRequest{
     required int64 uuid=1;
-    required int64 lCreateId= 5;                                    //赛事Id
+    required int32 lCreateId= 5;                                    //赛事Id
 };
 message CreateCmsEventResponse{
     required int32 iErrorCode =1;                                                                  //1调用成功
@@ -35,7 +36,7 @@ message CreateCmsEventResponse{
 //cms取消赛事，取消定时任务，返还保证金
 message CancelCmsEventRequest{
     required int64 uuid=1;
-    required int64 lCreateId= 5;                                    //赛事Id
+    required int32 lCreateId= 5;                                    //赛事Id
 }
 
 message CancelCmsEventResponse{
@@ -59,7 +60,7 @@ message GetUserRankInfoByPageRequest{
     optional int32 iOffset=3;                                                                       //获取用户的偏移量，从第几个用户开始获取
     optional int32 iNum=4;                                                                          //获取单页玩家的数量
     optional int64 leagueid = 5;
-
+    optional int32 eventTag = 6 ;                       //1-未结束 0-已结束
 }
 
 message GetUserRankInfoByPageResponse{
