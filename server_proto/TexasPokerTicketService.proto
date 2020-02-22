@@ -14,7 +14,6 @@ message UseTicketRequest{
     repeated int32 vTicketTypeIDs=2;            //门票类型Id
     optional int64 leagueid = 3;                //当前用户所在联盟Id
     optional int64 currentTime = 4;             //当前时间戳
-    optional string createMark = 5;             //所使用门票标识
 };
 
 message UseTicketResponse{
@@ -52,7 +51,7 @@ message GiveTicketRequest{
     required int64 lToUuid=2;                       //被增送人的uuid
     optional TicketInfo stTicketInfo=3;             //赠送门票的类别
     optional int32 iNum=4;                          //赠送的数量
-    optional string sCreatemark=5;                  //赠送门票的类别标记
+    optional int32 iTypeId = 5;                     //门票类型id
 };
 
 message GiveTicketResponse{
