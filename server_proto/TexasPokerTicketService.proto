@@ -200,7 +200,7 @@ message GetAvailableTicketsNumRequest{
     required int64 uuid=1;
     optional int64 leagueid = 2;                //当前用户所在联盟Id
     optional int64 currentTime = 3;             //当前时间戳
-    optional int32 ticketTypeId = 4;
+    repeated int32 vTicketTypeIds = 4;          //门票类型ID集合
 };
 message GetAvailableTicketsNumResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;

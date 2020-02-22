@@ -20,6 +20,7 @@ message  MTTUserBillInfoNet{
     optional int32 iGender = 6;                             //性别 0是女，1是男，好记，你们懂的
     optional int64 lClubID=7;                               //账单玩家属于那个俱乐部的id
     optional string sClubName=8;                            //账单玩家属于那个俱乐部的名称
+    optional int64 lRemainStacks=9;                         //玩家剩余筹码
 };
 
 //MTT基本结构体

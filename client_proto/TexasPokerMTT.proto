@@ -38,6 +38,9 @@ message MTTUserInfo{
     required int64 lRemainStacks=4;                                                                 //剩余的记分牌
     required int32 bPlaying=5;                                                                      //是否正在比赛，1代表正在打牌，0代表淘汰
     optional int32 iTableIndex=6;                                                                   //用户所在桌子编号
+    optional int64 lClubId=7;                                                                       //俱乐部ID
+    optional string sClubName=8;                                                                    //俱乐部名称
+    optional string sBonus=9;                                                                       //奖励情况
 }
 
 //MTT玩家整体情况
@@ -432,4 +435,25 @@ message SCGetMTTGameNumsRsp
 {
     required ERROR_CODE_TYPE eErrCode=1;
     optional int32 iGameNums = 2;                                                                 //可见MTT比赛数量
+};
+
+message UserClubCreditCoinAndTicket
+{
+    optional int64 uuid = 1;                                                                   //uuid
+    optional int64 lClubID = 2;                                                                //俱乐部ID
+    optional string sClubName = 3;                                                             //俱乐部名字
+    optional int64 lCreditCoin = 4;                                                            //联盟币余额
+    optional int32 iTicketNum = 5;                                                             //门票数量（对应比赛ID，无需缓存）
+};
+
+//玩家点击报名时获取玩家所在俱乐部联盟币详情和门票数量详情（点击时调用）
+message CSPrepareSignUpMatchGameRoom{
+    required int64 uuid = 1;                                                                    //用户的uuid
+    required int64 lGameRoomID = 2;                                                             //牌局ID
+};
+
+message SCPrepareSignUpMatchGameRoomRsp {
+    required ERROR_CODE_TYPE eErrCode=1;
+    optional int64 lGameRoomID = 2;                                                             //牌局ID
+    repeated UserClubCreditCoinAndTicket vUserClubCreditCoinAndTicket = 3;                      //玩家所在俱乐部的联盟币数量和该牌局可用的门票数量
 };

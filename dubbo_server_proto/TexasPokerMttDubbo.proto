@@ -1,7 +1,5 @@
 package texaspoker;
 
-import "client_proto/TexasPokerCommon.proto";
-
 option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerMttDubbo";
 ////////////////////////////////////////////////////////////////////////////
@@ -52,7 +50,6 @@ message  EventUserRankInfo{
     optional int64 lClubID=5;                               //账单玩家属于那个俱乐部的id
     optional string sClubName=6;                            //账单玩家属于那个俱乐部的名称
     optional int64 lRemainStacks=7;                         //剩余的记分牌
-    optional int64 leagueid = 8;
 };
 
 //分页获取未结束牌局信息的名次奖励信息
