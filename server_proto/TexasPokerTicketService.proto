@@ -229,6 +229,8 @@ message CreateTicketRequest{
     optional string ticketDesc = 7;		        //门票描述
     optional int32 num = 8;				        //门票数量
     optional int32 validDays = 9;		        //有效期
+    optional int64 clubId = 10;                 //俱乐部id
+    optional int32 unitPrice = 11;              //门票单价
 };
 
 message CreateTicketResponse{
