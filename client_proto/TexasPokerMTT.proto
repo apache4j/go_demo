@@ -449,11 +449,11 @@ message UserClubCreditCoinAndTicket
 //玩家点击报名时获取玩家所在俱乐部联盟币详情和门票数量详情（点击时调用）
 message CSPrepareSignUpMatchGameRoom{
     required int64 uuid = 1;                                                                    //用户的uuid
-    required int64 lGameRoomID = 2;                                                             //牌局ID
+    required int64 lMTTGameRoomID = 2;                                                             //牌局ID
 };
 
 message SCPrepareSignUpMatchGameRoomRsp {
     required ERROR_CODE_TYPE eErrCode=1;
-    optional int64 lGameRoomID = 2;                                                             //牌局ID
+    optional int64 lMTTGameRoomID = 2;                                                             //牌局ID
     repeated UserClubCreditCoinAndTicket vUserClubCreditCoinAndTicket = 3;                      //玩家所在俱乐部的联盟币数量和该牌局可用的门票数量
 };
