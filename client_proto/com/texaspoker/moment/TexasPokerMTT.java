@@ -47587,21 +47587,21 @@ public final class TexasPokerMTT {
     long getUuid();
 
     /**
-     * <code>required int64 lGameRoomID = 2;</code>
+     * <code>required int64 lMTTGameRoomID = 2;</code>
      *
      * <pre>
      *牌局ID
      * </pre>
      */
-    boolean hasLGameRoomID();
+    boolean hasLMTTGameRoomID();
     /**
-     * <code>required int64 lGameRoomID = 2;</code>
+     * <code>required int64 lMTTGameRoomID = 2;</code>
      *
      * <pre>
      *牌局ID
      * </pre>
      */
-    long getLGameRoomID();
+    long getLMTTGameRoomID();
   }
   /**
    * Protobuf type {@code texaspoker.CSPrepareSignUpMatchGameRoom}
@@ -47666,7 +47666,7 @@ public final class TexasPokerMTT {
             }
             case 16: {
               bitField0_ |= 0x00000002;
-              lGameRoomID_ = input.readInt64();
+              lMTTGameRoomID_ = input.readInt64();
               break;
             }
           }
@@ -47732,32 +47732,32 @@ public final class TexasPokerMTT {
       return uuid_;
     }
 
-    public static final int LGAMEROOMID_FIELD_NUMBER = 2;
-    private long lGameRoomID_;
+    public static final int LMTTGAMEROOMID_FIELD_NUMBER = 2;
+    private long lMTTGameRoomID_;
     /**
-     * <code>required int64 lGameRoomID = 2;</code>
+     * <code>required int64 lMTTGameRoomID = 2;</code>
      *
      * <pre>
      *牌局ID
      * </pre>
      */
-    public boolean hasLGameRoomID() {
+    public boolean hasLMTTGameRoomID() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required int64 lGameRoomID = 2;</code>
+     * <code>required int64 lMTTGameRoomID = 2;</code>
      *
      * <pre>
      *牌局ID
      * </pre>
      */
-    public long getLGameRoomID() {
-      return lGameRoomID_;
+    public long getLMTTGameRoomID() {
+      return lMTTGameRoomID_;
     }
 
     private void initFields() {
       uuid_ = 0L;
-      lGameRoomID_ = 0L;
+      lMTTGameRoomID_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -47769,7 +47769,7 @@ public final class TexasPokerMTT {
         memoizedIsInitialized = 0;
         return false;
       }
-      if (!hasLGameRoomID()) {
+      if (!hasLMTTGameRoomID()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -47784,7 +47784,7 @@ public final class TexasPokerMTT {
         output.writeInt64(1, uuid_);
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeInt64(2, lGameRoomID_);
+        output.writeInt64(2, lMTTGameRoomID_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -47801,7 +47801,7 @@ public final class TexasPokerMTT {
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(2, lGameRoomID_);
+          .computeInt64Size(2, lMTTGameRoomID_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -47926,7 +47926,7 @@ public final class TexasPokerMTT {
         super.clear();
         uuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000001);
-        lGameRoomID_ = 0L;
+        lMTTGameRoomID_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
@@ -47963,7 +47963,7 @@ public final class TexasPokerMTT {
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000002;
         }
-        result.lGameRoomID_ = lGameRoomID_;
+        result.lMTTGameRoomID_ = lMTTGameRoomID_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -47983,8 +47983,8 @@ public final class TexasPokerMTT {
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
-        if (other.hasLGameRoomID()) {
-          setLGameRoomID(other.getLGameRoomID());
+        if (other.hasLMTTGameRoomID()) {
+          setLMTTGameRoomID(other.getLMTTGameRoomID());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -47995,7 +47995,7 @@ public final class TexasPokerMTT {
           
           return false;
         }
-        if (!hasLGameRoomID()) {
+        if (!hasLMTTGameRoomID()) {
           
           return false;
         }
@@ -48069,50 +48069,50 @@ public final class TexasPokerMTT {
         return this;
       }
 
-      private long lGameRoomID_ ;
+      private long lMTTGameRoomID_ ;
       /**
-       * <code>required int64 lGameRoomID = 2;</code>
+       * <code>required int64 lMTTGameRoomID = 2;</code>
        *
        * <pre>
        *牌局ID
        * </pre>
        */
-      public boolean hasLGameRoomID() {
+      public boolean hasLMTTGameRoomID() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required int64 lGameRoomID = 2;</code>
+       * <code>required int64 lMTTGameRoomID = 2;</code>
        *
        * <pre>
        *牌局ID
        * </pre>
        */
-      public long getLGameRoomID() {
-        return lGameRoomID_;
+      public long getLMTTGameRoomID() {
+        return lMTTGameRoomID_;
       }
       /**
-       * <code>required int64 lGameRoomID = 2;</code>
+       * <code>required int64 lMTTGameRoomID = 2;</code>
        *
        * <pre>
        *牌局ID
        * </pre>
        */
-      public Builder setLGameRoomID(long value) {
+      public Builder setLMTTGameRoomID(long value) {
         bitField0_ |= 0x00000002;
-        lGameRoomID_ = value;
+        lMTTGameRoomID_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int64 lGameRoomID = 2;</code>
+       * <code>required int64 lMTTGameRoomID = 2;</code>
        *
        * <pre>
        *牌局ID
        * </pre>
        */
-      public Builder clearLGameRoomID() {
+      public Builder clearLMTTGameRoomID() {
         bitField0_ = (bitField0_ & ~0x00000002);
-        lGameRoomID_ = 0L;
+        lMTTGameRoomID_ = 0L;
         onChanged();
         return this;
       }
@@ -48142,21 +48142,21 @@ public final class TexasPokerMTT {
     com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE getEErrCode();
 
     /**
-     * <code>optional int64 lGameRoomID = 2;</code>
+     * <code>optional int64 lMTTGameRoomID = 2;</code>
      *
      * <pre>
      *牌局ID
      * </pre>
      */
-    boolean hasLGameRoomID();
+    boolean hasLMTTGameRoomID();
     /**
-     * <code>optional int64 lGameRoomID = 2;</code>
+     * <code>optional int64 lMTTGameRoomID = 2;</code>
      *
      * <pre>
      *牌局ID
      * </pre>
      */
-    long getLGameRoomID();
+    long getLMTTGameRoomID();
 
     /**
      * <code>repeated .texaspoker.UserClubCreditCoinAndTicket vUserClubCreditCoinAndTicket = 3;</code>
@@ -48267,7 +48267,7 @@ public final class TexasPokerMTT {
             }
             case 16: {
               bitField0_ |= 0x00000002;
-              lGameRoomID_ = input.readInt64();
+              lMTTGameRoomID_ = input.readInt64();
               break;
             }
             case 26: {
@@ -48336,27 +48336,27 @@ public final class TexasPokerMTT {
       return eErrCode_;
     }
 
-    public static final int LGAMEROOMID_FIELD_NUMBER = 2;
-    private long lGameRoomID_;
+    public static final int LMTTGAMEROOMID_FIELD_NUMBER = 2;
+    private long lMTTGameRoomID_;
     /**
-     * <code>optional int64 lGameRoomID = 2;</code>
+     * <code>optional int64 lMTTGameRoomID = 2;</code>
      *
      * <pre>
      *牌局ID
      * </pre>
      */
-    public boolean hasLGameRoomID() {
+    public boolean hasLMTTGameRoomID() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>optional int64 lGameRoomID = 2;</code>
+     * <code>optional int64 lMTTGameRoomID = 2;</code>
      *
      * <pre>
      *牌局ID
      * </pre>
      */
-    public long getLGameRoomID() {
-      return lGameRoomID_;
+    public long getLMTTGameRoomID() {
+      return lMTTGameRoomID_;
     }
 
     public static final int VUSERCLUBCREDITCOINANDTICKET_FIELD_NUMBER = 3;
@@ -48416,7 +48416,7 @@ public final class TexasPokerMTT {
 
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
-      lGameRoomID_ = 0L;
+      lMTTGameRoomID_ = 0L;
       vUserClubCreditCoinAndTicket_ = java.util.Collections.emptyList();
     }
     private byte memoizedIsInitialized = -1;
@@ -48440,7 +48440,7 @@ public final class TexasPokerMTT {
         output.writeEnum(1, eErrCode_.getNumber());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeInt64(2, lGameRoomID_);
+        output.writeInt64(2, lMTTGameRoomID_);
       }
       for (int i = 0; i < vUserClubCreditCoinAndTicket_.size(); i++) {
         output.writeMessage(3, vUserClubCreditCoinAndTicket_.get(i));
@@ -48460,7 +48460,7 @@ public final class TexasPokerMTT {
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(2, lGameRoomID_);
+          .computeInt64Size(2, lMTTGameRoomID_);
       }
       for (int i = 0; i < vUserClubCreditCoinAndTicket_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
@@ -48586,7 +48586,7 @@ public final class TexasPokerMTT {
         super.clear();
         eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
         bitField0_ = (bitField0_ & ~0x00000001);
-        lGameRoomID_ = 0L;
+        lMTTGameRoomID_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
         if (vUserClubCreditCoinAndTicketBuilder_ == null) {
           vUserClubCreditCoinAndTicket_ = java.util.Collections.emptyList();
@@ -48629,7 +48629,7 @@ public final class TexasPokerMTT {
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000002;
         }
-        result.lGameRoomID_ = lGameRoomID_;
+        result.lMTTGameRoomID_ = lMTTGameRoomID_;
         if (vUserClubCreditCoinAndTicketBuilder_ == null) {
           if (((bitField0_ & 0x00000004) == 0x00000004)) {
             vUserClubCreditCoinAndTicket_ = java.util.Collections.unmodifiableList(vUserClubCreditCoinAndTicket_);
@@ -48658,8 +48658,8 @@ public final class TexasPokerMTT {
         if (other.hasEErrCode()) {
           setEErrCode(other.getEErrCode());
         }
-        if (other.hasLGameRoomID()) {
-          setLGameRoomID(other.getLGameRoomID());
+        if (other.hasLMTTGameRoomID()) {
+          setLMTTGameRoomID(other.getLMTTGameRoomID());
         }
         if (vUserClubCreditCoinAndTicketBuilder_ == null) {
           if (!other.vUserClubCreditCoinAndTicket_.isEmpty()) {
@@ -48753,50 +48753,50 @@ public final class TexasPokerMTT {
         return this;
       }
 
-      private long lGameRoomID_ ;
+      private long lMTTGameRoomID_ ;
       /**
-       * <code>optional int64 lGameRoomID = 2;</code>
+       * <code>optional int64 lMTTGameRoomID = 2;</code>
        *
        * <pre>
        *牌局ID
        * </pre>
        */
-      public boolean hasLGameRoomID() {
+      public boolean hasLMTTGameRoomID() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>optional int64 lGameRoomID = 2;</code>
+       * <code>optional int64 lMTTGameRoomID = 2;</code>
        *
        * <pre>
        *牌局ID
        * </pre>
        */
-      public long getLGameRoomID() {
-        return lGameRoomID_;
+      public long getLMTTGameRoomID() {
+        return lMTTGameRoomID_;
       }
       /**
-       * <code>optional int64 lGameRoomID = 2;</code>
+       * <code>optional int64 lMTTGameRoomID = 2;</code>
        *
        * <pre>
        *牌局ID
        * </pre>
        */
-      public Builder setLGameRoomID(long value) {
+      public Builder setLMTTGameRoomID(long value) {
         bitField0_ |= 0x00000002;
-        lGameRoomID_ = value;
+        lMTTGameRoomID_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int64 lGameRoomID = 2;</code>
+       * <code>optional int64 lMTTGameRoomID = 2;</code>
        *
        * <pre>
        *牌局ID
        * </pre>
        */
-      public Builder clearLGameRoomID() {
+      public Builder clearLMTTGameRoomID() {
         bitField0_ = (bitField0_ & ~0x00000002);
-        lGameRoomID_ = 0L;
+        lMTTGameRoomID_ = 0L;
         onChanged();
         return this;
       }
@@ -49600,26 +49600,26 @@ public final class TexasPokerMTT {
       "ameNums\030\002 \001(\005\"x\n\033UserClubCreditCoinAndTi" +
       "cket\022\014\n\004uuid\030\001 \001(\003\022\017\n\007lClubID\030\002 \001(\003\022\021\n\ts" +
       "ClubName\030\003 \001(\t\022\023\n\013lCreditCoin\030\004 \001(\003\022\022\n\ni" +
-      "TicketNum\030\005 \001(\005\"A\n\034CSPrepareSignUpMatchG" +
-      "ameRoom\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002" +
-      "(\003\"\264\001\n\037SCPrepareSignUpMatchGameRoomRsp\022-",
-      "\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE" +
-      "_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\022M\n\034vUserClubC" +
-      "reditCoinAndTicket\030\003 \003(\0132\'.texaspoker.Us" +
-      "erClubCreditCoinAndTicket*\326\003\n\032MTT_GAME_R" +
-      "OOM_MESSAGE_TYPE\022#\n\037MTT_GAME_ROOM_MESSAG" +
-      "E_MTT_START\020\001\022#\n\037MTT_GAME_ROOM_MESSAGE_M" +
-      "TT_BREAK\020\002\022&\n\"MTT_GAME_ROOM_MESSAGE_MTT_" +
-      "SAMETIME\020\003\022\'\n#MTT_GAME_ROOM_MESSAGE_MTT_" +
-      "MOVETABLE\020\004\022)\n%MTT_GAME_ROOM_MESSAGE_MTT" +
-      "_READYTOPLAY\020\005\022%\n!MTT_GAME_ROOM_MESSAGE_",
-      "MTT_BLINDUP\020\006\022$\n MTT_GAME_ROOM_MESSAGE_M" +
-      "TT_CANCEL\020\007\022\"\n\036MTT_GAME_ROOM_MESSAGE_MTT" +
-      "_RANK\020\010\0221\n-MTT_GAME_ROOM_MESSAGE_MTT_AUT" +
-      "O_REENTRY_FAILED\020\t\022*\n&MTT_GAME_ROOM_MESS" +
-      "AGE_MTT_NEED_REENTRY\020\n\022\"\n\036MTT_GAME_ROOM_" +
-      "MESSAGE_MTT_OVER\020\013B&\n\025com.texaspoker.mom" +
-      "entB\rTexasPokerMTT"
+      "TicketNum\030\005 \001(\005\"D\n\034CSPrepareSignUpMatchG" +
+      "ameRoom\022\014\n\004uuid\030\001 \002(\003\022\026\n\016lMTTGameRoomID\030" +
+      "\002 \002(\003\"\267\001\n\037SCPrepareSignUpMatchGameRoomRs",
+      "p\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
+      "ODE_TYPE\022\026\n\016lMTTGameRoomID\030\002 \001(\003\022M\n\034vUse" +
+      "rClubCreditCoinAndTicket\030\003 \003(\0132\'.texaspo" +
+      "ker.UserClubCreditCoinAndTicket*\326\003\n\032MTT_" +
+      "GAME_ROOM_MESSAGE_TYPE\022#\n\037MTT_GAME_ROOM_" +
+      "MESSAGE_MTT_START\020\001\022#\n\037MTT_GAME_ROOM_MES" +
+      "SAGE_MTT_BREAK\020\002\022&\n\"MTT_GAME_ROOM_MESSAG" +
+      "E_MTT_SAMETIME\020\003\022\'\n#MTT_GAME_ROOM_MESSAG" +
+      "E_MTT_MOVETABLE\020\004\022)\n%MTT_GAME_ROOM_MESSA" +
+      "GE_MTT_READYTOPLAY\020\005\022%\n!MTT_GAME_ROOM_ME",
+      "SSAGE_MTT_BLINDUP\020\006\022$\n MTT_GAME_ROOM_MES" +
+      "SAGE_MTT_CANCEL\020\007\022\"\n\036MTT_GAME_ROOM_MESSA" +
+      "GE_MTT_RANK\020\010\0221\n-MTT_GAME_ROOM_MESSAGE_M" +
+      "TT_AUTO_REENTRY_FAILED\020\t\022*\n&MTT_GAME_ROO" +
+      "M_MESSAGE_MTT_NEED_REENTRY\020\n\022\"\n\036MTT_GAME" +
+      "_ROOM_MESSAGE_MTT_OVER\020\013B&\n\025com.texaspok" +
+      "er.momentB\rTexasPokerMTT"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -49964,13 +49964,13 @@ public final class TexasPokerMTT {
     internal_static_texaspoker_CSPrepareSignUpMatchGameRoom_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSPrepareSignUpMatchGameRoom_descriptor,
-        new java.lang.String[] { "Uuid", "LGameRoomID", });
+        new java.lang.String[] { "Uuid", "LMTTGameRoomID", });
     internal_static_texaspoker_SCPrepareSignUpMatchGameRoomRsp_descriptor =
       getDescriptor().getMessageTypes().get(55);
     internal_static_texaspoker_SCPrepareSignUpMatchGameRoomRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCPrepareSignUpMatchGameRoomRsp_descriptor,
-        new java.lang.String[] { "EErrCode", "LGameRoomID", "VUserClubCreditCoinAndTicket", });
+        new java.lang.String[] { "EErrCode", "LMTTGameRoomID", "VUserClubCreditCoinAndTicket", });
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
     com.texaspoker.moment.TexasPoker.getDescriptor();
   }

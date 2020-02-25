@@ -18937,7 +18937,7 @@ static UserClubCreditCoinAndTicket* defaultUserClubCreditCoinAndTicketInstance =
 
 @interface CSPrepareSignUpMatchGameRoom ()
 @property SInt64 uuid;
-@property SInt64 lGameRoomId;
+@property SInt64 lMttgameRoomId;
 @end
 
 @implementation CSPrepareSignUpMatchGameRoom
@@ -18949,17 +18949,17 @@ static UserClubCreditCoinAndTicket* defaultUserClubCreditCoinAndTicketInstance =
   hasUuid_ = !!value_;
 }
 @synthesize uuid;
-- (BOOL) hasLGameRoomId {
-  return !!hasLGameRoomId_;
+- (BOOL) hasLMttgameRoomId {
+  return !!hasLMttgameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
-@synthesize lGameRoomId;
+@synthesize lMttgameRoomId;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
-    self.lGameRoomId = 0L;
+    self.lMttgameRoomId = 0L;
   }
   return self;
 }
@@ -18979,7 +18979,7 @@ static CSPrepareSignUpMatchGameRoom* defaultCSPrepareSignUpMatchGameRoomInstance
   if (!self.hasUuid) {
     return NO;
   }
-  if (!self.hasLGameRoomId) {
+  if (!self.hasLMttgameRoomId) {
     return NO;
   }
   return YES;
@@ -18988,8 +18988,8 @@ static CSPrepareSignUpMatchGameRoom* defaultCSPrepareSignUpMatchGameRoomInstance
   if (self.hasUuid) {
     [output writeInt64:1 value:self.uuid];
   }
-  if (self.hasLGameRoomId) {
-    [output writeInt64:2 value:self.lGameRoomId];
+  if (self.hasLMttgameRoomId) {
+    [output writeInt64:2 value:self.lMttgameRoomId];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -19003,8 +19003,8 @@ static CSPrepareSignUpMatchGameRoom* defaultCSPrepareSignUpMatchGameRoomInstance
   if (self.hasUuid) {
     size_ += computeInt64Size(1, self.uuid);
   }
-  if (self.hasLGameRoomId) {
-    size_ += computeInt64Size(2, self.lGameRoomId);
+  if (self.hasLMttgameRoomId) {
+    size_ += computeInt64Size(2, self.lMttgameRoomId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -19044,8 +19044,8 @@ static CSPrepareSignUpMatchGameRoom* defaultCSPrepareSignUpMatchGameRoomInstance
   if (self.hasUuid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
   }
-  if (self.hasLGameRoomId) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  if (self.hasLMttgameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMttgameRoomId", [NSNumber numberWithLongLong:self.lMttgameRoomId]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -19060,8 +19060,8 @@ static CSPrepareSignUpMatchGameRoom* defaultCSPrepareSignUpMatchGameRoomInstance
   return
       self.hasUuid == otherMessage.hasUuid &&
       (!self.hasUuid || self.uuid == otherMessage.uuid) &&
-      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
-      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      self.hasLMttgameRoomId == otherMessage.hasLMttgameRoomId &&
+      (!self.hasLMttgameRoomId || self.lMttgameRoomId == otherMessage.lMttgameRoomId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -19069,8 +19069,8 @@ static CSPrepareSignUpMatchGameRoom* defaultCSPrepareSignUpMatchGameRoomInstance
   if (self.hasUuid) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
   }
-  if (self.hasLGameRoomId) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  if (self.hasLMttgameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMttgameRoomId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -19118,8 +19118,8 @@ static CSPrepareSignUpMatchGameRoom* defaultCSPrepareSignUpMatchGameRoomInstance
   if (other.hasUuid) {
     [self setUuid:other.uuid];
   }
-  if (other.hasLGameRoomId) {
-    [self setLGameRoomId:other.lGameRoomId];
+  if (other.hasLMttgameRoomId) {
+    [self setLMttgameRoomId:other.lMttgameRoomId];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -19147,7 +19147,7 @@ static CSPrepareSignUpMatchGameRoom* defaultCSPrepareSignUpMatchGameRoomInstance
         break;
       }
       case 16: {
-        [self setLGameRoomId:[input readInt64]];
+        [self setLMttgameRoomId:[input readInt64]];
         break;
       }
     }
@@ -19169,27 +19169,27 @@ static CSPrepareSignUpMatchGameRoom* defaultCSPrepareSignUpMatchGameRoomInstance
   result.uuid = 0L;
   return self;
 }
-- (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+- (BOOL) hasLMttgameRoomId {
+  return result.hasLMttgameRoomId;
 }
-- (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+- (SInt64) lMttgameRoomId {
+  return result.lMttgameRoomId;
 }
-- (CSPrepareSignUpMatchGameRoomBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+- (CSPrepareSignUpMatchGameRoomBuilder*) setLMttgameRoomId:(SInt64) value {
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
-- (CSPrepareSignUpMatchGameRoomBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+- (CSPrepareSignUpMatchGameRoomBuilder*) clearLMttgameRoomId {
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 @end
 
 @interface SCPrepareSignUpMatchGameRoomRsp ()
 @property ERROR_CODE_TYPE eErrCode;
-@property SInt64 lGameRoomId;
+@property SInt64 lMttgameRoomId;
 @property (strong) NSMutableArray * vUserClubCreditCoinAndTicketArray;
 @end
 
@@ -19202,19 +19202,19 @@ static CSPrepareSignUpMatchGameRoom* defaultCSPrepareSignUpMatchGameRoomInstance
   hasEErrCode_ = !!value_;
 }
 @synthesize eErrCode;
-- (BOOL) hasLGameRoomId {
-  return !!hasLGameRoomId_;
+- (BOOL) hasLMttgameRoomId {
+  return !!hasLMttgameRoomId_;
 }
-- (void) setHasLGameRoomId:(BOOL) value_ {
-  hasLGameRoomId_ = !!value_;
+- (void) setHasLMttgameRoomId:(BOOL) value_ {
+  hasLMttgameRoomId_ = !!value_;
 }
-@synthesize lGameRoomId;
+@synthesize lMttgameRoomId;
 @synthesize vUserClubCreditCoinAndTicketArray;
 @dynamic vUserClubCreditCoinAndTicket;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
-    self.lGameRoomId = 0L;
+    self.lMttgameRoomId = 0L;
   }
   return self;
 }
@@ -19246,8 +19246,8 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
   if (self.hasEErrCode) {
     [output writeEnum:1 value:self.eErrCode];
   }
-  if (self.hasLGameRoomId) {
-    [output writeInt64:2 value:self.lGameRoomId];
+  if (self.hasLMttgameRoomId) {
+    [output writeInt64:2 value:self.lMttgameRoomId];
   }
   [self.vUserClubCreditCoinAndTicketArray enumerateObjectsUsingBlock:^(UserClubCreditCoinAndTicket *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:3 value:element];
@@ -19264,8 +19264,8 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
   if (self.hasEErrCode) {
     size_ += computeEnumSize(1, self.eErrCode);
   }
-  if (self.hasLGameRoomId) {
-    size_ += computeInt64Size(2, self.lGameRoomId);
+  if (self.hasLMttgameRoomId) {
+    size_ += computeInt64Size(2, self.lMttgameRoomId);
   }
   [self.vUserClubCreditCoinAndTicketArray enumerateObjectsUsingBlock:^(UserClubCreditCoinAndTicket *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(3, element);
@@ -19308,8 +19308,8 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
   if (self.hasEErrCode) {
     [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
   }
-  if (self.hasLGameRoomId) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"lGameRoomId", [NSNumber numberWithLongLong:self.lGameRoomId]];
+  if (self.hasLMttgameRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMttgameRoomId", [NSNumber numberWithLongLong:self.lMttgameRoomId]];
   }
   [self.vUserClubCreditCoinAndTicketArray enumerateObjectsUsingBlock:^(UserClubCreditCoinAndTicket *element, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@ {\n", indent, @"vUserClubCreditCoinAndTicket"];
@@ -19330,8 +19330,8 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
   return
       self.hasEErrCode == otherMessage.hasEErrCode &&
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
-      self.hasLGameRoomId == otherMessage.hasLGameRoomId &&
-      (!self.hasLGameRoomId || self.lGameRoomId == otherMessage.lGameRoomId) &&
+      self.hasLMttgameRoomId == otherMessage.hasLMttgameRoomId &&
+      (!self.hasLMttgameRoomId || self.lMttgameRoomId == otherMessage.lMttgameRoomId) &&
       [self.vUserClubCreditCoinAndTicketArray isEqualToArray:otherMessage.vUserClubCreditCoinAndTicketArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
@@ -19340,8 +19340,8 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
   if (self.hasEErrCode) {
     hashCode = hashCode * 31 + self.eErrCode;
   }
-  if (self.hasLGameRoomId) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lGameRoomId] hash];
+  if (self.hasLMttgameRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMttgameRoomId] hash];
   }
   [self.vUserClubCreditCoinAndTicketArray enumerateObjectsUsingBlock:^(UserClubCreditCoinAndTicket *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
@@ -19392,8 +19392,8 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
   if (other.hasEErrCode) {
     [self setEErrCode:other.eErrCode];
   }
-  if (other.hasLGameRoomId) {
-    [self setLGameRoomId:other.lGameRoomId];
+  if (other.hasLMttgameRoomId) {
+    [self setLMttgameRoomId:other.lMttgameRoomId];
   }
   if (other.vUserClubCreditCoinAndTicketArray.count > 0) {
     if (result.vUserClubCreditCoinAndTicketArray == nil) {
@@ -19433,7 +19433,7 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
         break;
       }
       case 16: {
-        [self setLGameRoomId:[input readInt64]];
+        [self setLMttgameRoomId:[input readInt64]];
         break;
       }
       case 26: {
@@ -19461,20 +19461,20 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
   result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
   return self;
 }
-- (BOOL) hasLGameRoomId {
-  return result.hasLGameRoomId;
+- (BOOL) hasLMttgameRoomId {
+  return result.hasLMttgameRoomId;
 }
-- (SInt64) lGameRoomId {
-  return result.lGameRoomId;
+- (SInt64) lMttgameRoomId {
+  return result.lMttgameRoomId;
 }
-- (SCPrepareSignUpMatchGameRoomRspBuilder*) setLGameRoomId:(SInt64) value {
-  result.hasLGameRoomId = YES;
-  result.lGameRoomId = value;
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) setLMttgameRoomId:(SInt64) value {
+  result.hasLMttgameRoomId = YES;
+  result.lMttgameRoomId = value;
   return self;
 }
-- (SCPrepareSignUpMatchGameRoomRspBuilder*) clearLGameRoomId {
-  result.hasLGameRoomId = NO;
-  result.lGameRoomId = 0L;
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) clearLMttgameRoomId {
+  result.hasLMttgameRoomId = NO;
+  result.lMttgameRoomId = 0L;
   return self;
 }
 - (NSMutableArray *)vUserClubCreditCoinAndTicket {

@@ -5131,14 +5131,14 @@ BOOL MTT_GAME_ROOM_MESSAGE_TYPEIsValidValue(MTT_GAME_ROOM_MESSAGE_TYPE value);
 @interface CSPrepareSignUpMatchGameRoom : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
-  BOOL hasLGameRoomId_:1;
+  BOOL hasLMttgameRoomId_:1;
   SInt64 uuid;
-  SInt64 lGameRoomId;
+  SInt64 lMttgameRoomId;
 }
 - (BOOL) hasUuid;
-- (BOOL) hasLGameRoomId;
+- (BOOL) hasLMttgameRoomId;
 @property (readonly) SInt64 uuid;
-@property (readonly) SInt64 lGameRoomId;
+@property (readonly) SInt64 lMttgameRoomId;
 
 + (CSPrepareSignUpMatchGameRoom*) defaultInstance;
 - (CSPrepareSignUpMatchGameRoom*) defaultInstance;
@@ -5180,24 +5180,24 @@ BOOL MTT_GAME_ROOM_MESSAGE_TYPEIsValidValue(MTT_GAME_ROOM_MESSAGE_TYPE value);
 - (CSPrepareSignUpMatchGameRoomBuilder*) setUuid:(SInt64) value;
 - (CSPrepareSignUpMatchGameRoomBuilder*) clearUuid;
 
-- (BOOL) hasLGameRoomId;
-- (SInt64) lGameRoomId;
-- (CSPrepareSignUpMatchGameRoomBuilder*) setLGameRoomId:(SInt64) value;
-- (CSPrepareSignUpMatchGameRoomBuilder*) clearLGameRoomId;
+- (BOOL) hasLMttgameRoomId;
+- (SInt64) lMttgameRoomId;
+- (CSPrepareSignUpMatchGameRoomBuilder*) setLMttgameRoomId:(SInt64) value;
+- (CSPrepareSignUpMatchGameRoomBuilder*) clearLMttgameRoomId;
 @end
 
 @interface SCPrepareSignUpMatchGameRoomRsp : PBGeneratedMessage {
 @private
-  BOOL hasLGameRoomId_:1;
+  BOOL hasLMttgameRoomId_:1;
   BOOL hasEErrCode_:1;
-  SInt64 lGameRoomId;
+  SInt64 lMttgameRoomId;
   ERROR_CODE_TYPE eErrCode;
   NSMutableArray * vUserClubCreditCoinAndTicketArray;
 }
 - (BOOL) hasEErrCode;
-- (BOOL) hasLGameRoomId;
+- (BOOL) hasLMttgameRoomId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
-@property (readonly) SInt64 lGameRoomId;
+@property (readonly) SInt64 lMttgameRoomId;
 @property (readonly, strong) NSArray * vUserClubCreditCoinAndTicket;
 - (UserClubCreditCoinAndTicket*)vUserClubCreditCoinAndTicketAtIndex:(NSUInteger)index;
 
@@ -5241,10 +5241,10 @@ BOOL MTT_GAME_ROOM_MESSAGE_TYPEIsValidValue(MTT_GAME_ROOM_MESSAGE_TYPE value);
 - (SCPrepareSignUpMatchGameRoomRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (SCPrepareSignUpMatchGameRoomRspBuilder*) clearEErrCode;
 
-- (BOOL) hasLGameRoomId;
-- (SInt64) lGameRoomId;
-- (SCPrepareSignUpMatchGameRoomRspBuilder*) setLGameRoomId:(SInt64) value;
-- (SCPrepareSignUpMatchGameRoomRspBuilder*) clearLGameRoomId;
+- (BOOL) hasLMttgameRoomId;
+- (SInt64) lMttgameRoomId;
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) setLMttgameRoomId:(SInt64) value;
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) clearLMttgameRoomId;
 
 - (NSMutableArray *)vUserClubCreditCoinAndTicket;
 - (UserClubCreditCoinAndTicket*)vUserClubCreditCoinAndTicketAtIndex:(NSUInteger)index;
