@@ -1110,6 +1110,49 @@ public final class TexasPokerMttRankService {
      * </pre>
      */
     com.texaspoker.moment.TexasPokerMTTGameService.CMSMTTGameInfoOrBuilder getStCMSMTTGameInfoOrBuilder();
+
+    /**
+     * <code>optional int64 lClubId = 16;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
+     */
+    boolean hasLClubId();
+    /**
+     * <code>optional int64 lClubId = 16;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
+     */
+    long getLClubId();
+
+    /**
+     * <code>optional string sClubName = 17;</code>
+     *
+     * <pre>
+     *俱乐部名称
+     * </pre>
+     */
+    boolean hasSClubName();
+    /**
+     * <code>optional string sClubName = 17;</code>
+     *
+     * <pre>
+     *俱乐部名称
+     * </pre>
+     */
+    java.lang.String getSClubName();
+    /**
+     * <code>optional string sClubName = 17;</code>
+     *
+     * <pre>
+     *俱乐部名称
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSClubNameBytes();
   }
   /**
    * Protobuf type {@code texaspoker.GetMTTRankInfoRequest}
@@ -1259,6 +1302,17 @@ public final class TexasPokerMttRankService {
                 stCMSMTTGameInfo_ = subBuilder.buildPartial();
               }
               bitField0_ |= 0x00002000;
+              break;
+            }
+            case 128: {
+              bitField0_ |= 0x00004000;
+              lClubId_ = input.readInt64();
+              break;
+            }
+            case 138: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00008000;
+              sClubName_ = bs;
               break;
             }
           }
@@ -1939,6 +1993,83 @@ public final class TexasPokerMttRankService {
       return stCMSMTTGameInfo_;
     }
 
+    public static final int LCLUBID_FIELD_NUMBER = 16;
+    private long lClubId_;
+    /**
+     * <code>optional int64 lClubId = 16;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
+     */
+    public boolean hasLClubId() {
+      return ((bitField0_ & 0x00004000) == 0x00004000);
+    }
+    /**
+     * <code>optional int64 lClubId = 16;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
+     */
+    public long getLClubId() {
+      return lClubId_;
+    }
+
+    public static final int SCLUBNAME_FIELD_NUMBER = 17;
+    private java.lang.Object sClubName_;
+    /**
+     * <code>optional string sClubName = 17;</code>
+     *
+     * <pre>
+     *俱乐部名称
+     * </pre>
+     */
+    public boolean hasSClubName() {
+      return ((bitField0_ & 0x00008000) == 0x00008000);
+    }
+    /**
+     * <code>optional string sClubName = 17;</code>
+     *
+     * <pre>
+     *俱乐部名称
+     * </pre>
+     */
+    public java.lang.String getSClubName() {
+      java.lang.Object ref = sClubName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sClubName_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sClubName = 17;</code>
+     *
+     * <pre>
+     *俱乐部名称
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSClubNameBytes() {
+      java.lang.Object ref = sClubName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sClubName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       lRoomID_ = 0L;
       sGameName_ = "";
@@ -1955,6 +2086,8 @@ public final class TexasPokerMttRankService {
       vPlayerRank_ = java.util.Collections.emptyList();
       ilanguage_ = 0;
       stCMSMTTGameInfo_ = com.texaspoker.moment.TexasPokerMTTGameService.CMSMTTGameInfo.getDefaultInstance();
+      lClubId_ = 0L;
+      sClubName_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2030,6 +2163,12 @@ public final class TexasPokerMttRankService {
       if (((bitField0_ & 0x00002000) == 0x00002000)) {
         output.writeMessage(15, stCMSMTTGameInfo_);
       }
+      if (((bitField0_ & 0x00004000) == 0x00004000)) {
+        output.writeInt64(16, lClubId_);
+      }
+      if (((bitField0_ & 0x00008000) == 0x00008000)) {
+        output.writeBytes(17, getSClubNameBytes());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -2098,6 +2237,14 @@ public final class TexasPokerMttRankService {
       if (((bitField0_ & 0x00002000) == 0x00002000)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(15, stCMSMTTGameInfo_);
+      }
+      if (((bitField0_ & 0x00004000) == 0x00004000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(16, lClubId_);
+      }
+      if (((bitField0_ & 0x00008000) == 0x00008000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(17, getSClubNameBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -2260,6 +2407,10 @@ public final class TexasPokerMttRankService {
           stCMSMTTGameInfoBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00004000);
+        lClubId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00008000);
+        sClubName_ = "";
+        bitField0_ = (bitField0_ & ~0x00010000);
         return this;
       }
 
@@ -2357,6 +2508,14 @@ public final class TexasPokerMttRankService {
         } else {
           result.stCMSMTTGameInfo_ = stCMSMTTGameInfoBuilder_.build();
         }
+        if (((from_bitField0_ & 0x00008000) == 0x00008000)) {
+          to_bitField0_ |= 0x00004000;
+        }
+        result.lClubId_ = lClubId_;
+        if (((from_bitField0_ & 0x00010000) == 0x00010000)) {
+          to_bitField0_ |= 0x00008000;
+        }
+        result.sClubName_ = sClubName_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -2456,6 +2615,14 @@ public final class TexasPokerMttRankService {
         }
         if (other.hasStCMSMTTGameInfo()) {
           mergeStCMSMTTGameInfo(other.getStCMSMTTGameInfo());
+        }
+        if (other.hasLClubId()) {
+          setLClubId(other.getLClubId());
+        }
+        if (other.hasSClubName()) {
+          bitField0_ |= 0x00010000;
+          sClubName_ = other.sClubName_;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -4004,6 +4171,154 @@ public final class TexasPokerMttRankService {
         return stCMSMTTGameInfoBuilder_;
       }
 
+      private long lClubId_ ;
+      /**
+       * <code>optional int64 lClubId = 16;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
+       */
+      public boolean hasLClubId() {
+        return ((bitField0_ & 0x00008000) == 0x00008000);
+      }
+      /**
+       * <code>optional int64 lClubId = 16;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
+       */
+      public long getLClubId() {
+        return lClubId_;
+      }
+      /**
+       * <code>optional int64 lClubId = 16;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
+       */
+      public Builder setLClubId(long value) {
+        bitField0_ |= 0x00008000;
+        lClubId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lClubId = 16;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
+       */
+      public Builder clearLClubId() {
+        bitField0_ = (bitField0_ & ~0x00008000);
+        lClubId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sClubName_ = "";
+      /**
+       * <code>optional string sClubName = 17;</code>
+       *
+       * <pre>
+       *俱乐部名称
+       * </pre>
+       */
+      public boolean hasSClubName() {
+        return ((bitField0_ & 0x00010000) == 0x00010000);
+      }
+      /**
+       * <code>optional string sClubName = 17;</code>
+       *
+       * <pre>
+       *俱乐部名称
+       * </pre>
+       */
+      public java.lang.String getSClubName() {
+        java.lang.Object ref = sClubName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sClubName_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sClubName = 17;</code>
+       *
+       * <pre>
+       *俱乐部名称
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSClubNameBytes() {
+        java.lang.Object ref = sClubName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sClubName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sClubName = 17;</code>
+       *
+       * <pre>
+       *俱乐部名称
+       * </pre>
+       */
+      public Builder setSClubName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00010000;
+        sClubName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sClubName = 17;</code>
+       *
+       * <pre>
+       *俱乐部名称
+       * </pre>
+       */
+      public Builder clearSClubName() {
+        bitField0_ = (bitField0_ & ~0x00010000);
+        sClubName_ = getDefaultInstance().getSClubName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sClubName = 17;</code>
+       *
+       * <pre>
+       *俱乐部名称
+       * </pre>
+       */
+      public Builder setSClubNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00010000;
+        sClubName_ = value;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:texaspoker.GetMTTRankInfoRequest)
     }
 
@@ -4917,7 +5232,7 @@ public final class TexasPokerMttRankService {
       "proto\022\ntexaspoker\032+server_proto/TexasPok" +
       "erMTTGameService.proto\"8\n\rMTTPlayerInfo\022" +
       "\027\n\017sPlayerNickname\030\001 \002(\t\022\016\n\006sBonus\030\002 \001(\t" +
-      "\"\365\002\n\025GetMTTRankInfoRequest\022\017\n\007lRoomID\030\001 " +
+      "\"\231\003\n\025GetMTTRankInfoRequest\022\017\n\007lRoomID\030\001 " +
       "\002(\003\022\021\n\tsGameName\030\002 \001(\t\022\021\n\tlGameTime\030\003 \001(" +
       "\003\022\021\n\tsGamePool\030\004 \001(\t\022\022\n\niPlayerNum\030\005 \001(\005" +
       "\022\016\n\006iAward\030\006 \001(\005\022\022\n\nsFirstName\030\007 \001(\t\022\023\n\013" +
@@ -4926,12 +5241,13 @@ public final class TexasPokerMttRankService {
       "sThirdImg\030\014 \001(\t\022.\n\013vPlayerRank\030\r \003(\0132\031.t" +
       "exaspoker.MTTPlayerInfo\022\021\n\tilanguage\030\016 \001" +
       "(\005\0224\n\020stCMSMTTGameInfo\030\017 \001(\0132\032.texaspoke" +
-      "r.CMSMTTGameInfo\"8\n\026GetMTTRankInfoRespon" +
-      "se\022\020\n\010iErrCode\030\001 \002(\005\022\014\n\004sUrl\030\002 \001(\t2i\n\016Mt" +
-      "tRankService\022W\n\016getMTTRankInfo\022!.texaspo" +
-      "ker.GetMTTRankInfoRequest\032\".texaspoker.G" +
-      "etMTTRankInfoResponseB4\n\025com.texaspoker." +
-      "momentB\030TexasPokerMttRankService\210\001\001"
+      "r.CMSMTTGameInfo\022\017\n\007lClubId\030\020 \001(\003\022\021\n\tsCl" +
+      "ubName\030\021 \001(\t\"8\n\026GetMTTRankInfoResponse\022\020" +
+      "\n\010iErrCode\030\001 \002(\005\022\014\n\004sUrl\030\002 \001(\t2i\n\016MttRan" +
+      "kService\022W\n\016getMTTRankInfo\022!.texaspoker." +
+      "GetMTTRankInfoRequest\032\".texaspoker.GetMT" +
+      "TRankInfoResponseB4\n\025com.texaspoker.mome" +
+      "ntB\030TexasPokerMttRankService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -4957,7 +5273,7 @@ public final class TexasPokerMttRankService {
     internal_static_texaspoker_GetMTTRankInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetMTTRankInfoRequest_descriptor,
-        new java.lang.String[] { "LRoomID", "SGameName", "LGameTime", "SGamePool", "IPlayerNum", "IAward", "SFirstName", "SSecondName", "SThirdName", "SFirstImg", "SSecondImg", "SThirdImg", "VPlayerRank", "Ilanguage", "StCMSMTTGameInfo", });
+        new java.lang.String[] { "LRoomID", "SGameName", "LGameTime", "SGamePool", "IPlayerNum", "IAward", "SFirstName", "SSecondName", "SThirdName", "SFirstImg", "SSecondImg", "SThirdImg", "VPlayerRank", "Ilanguage", "StCMSMTTGameInfo", "LClubId", "SClubName", });
     internal_static_texaspoker_GetMTTRankInfoResponse_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_texaspoker_GetMTTRankInfoResponse_fieldAccessorTable = new
