@@ -6,7 +6,7 @@ import "client_proto/TexasPoker.proto";
 package texaspoker;
 
 option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerGetDomain";
+option java_outer_classname = "TexasPokerHttpDomain";
 
 
 // 拉取备用域名列表
@@ -30,7 +30,8 @@ message CSGetPortalDomain {
 
 message SCGetPortalDomainRsp {
     required ERROR_CODE_TYPE eErrCode = 1;// 错误码
-    repeated string v2ndDomain = 2;// 二级域名列表
+    repeated string firstDomain = 2;// 优先二级域名列表
+    repeated string ordinaryDomain = 3;// 普通二级域名列表
     repeated int32 vPorts = 4;//端口号
 };
 
