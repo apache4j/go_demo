@@ -1,0 +1,36 @@
+// See README.txt for information and build instructions.
+
+import "client_proto/TexasPokerCommon.proto";
+import "client_proto/TexasPoker.proto";
+
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerGetDomain";
+
+
+// 拉取备用域名列表
+message CSGetPortalDomain {
+    required string strID = 1;
+    required string strPWD = 2;             //如果是使用自有账号体系登录的用户，登录的时候需要带上密码信息
+    required string strIosToken = 3;
+    optional string strSSOToken = 4;
+    optional string strSysVersion = 5;
+    optional string strPhoneType = 6;
+    optional string strScreenSize = 7;
+    optional DEVICE_TYPE eDeviceType = 8;
+    optional LANGUAGE_TYPE eLanguageType = 9;               //用户使用的语言包
+    optional string sCountryCode=10;                        //用户的国家码
+    optional string sExtra = 11;
+    optional int32 iLanguageType = 12;                      //用户使用的语言包
+    optional int32 iAppType = 13;
+    optional string strPhoneLanguage = 14;                  //系统语言
+    optional string sEmail =15;                             //字段赋值为使用邮箱登录
+};
+
+message SCGetPortalDomainRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;// 错误码
+    repeated string v2ndDomain = 2;// 二级域名列表
+    repeated int32 vPorts = 4;//端口号
+};
+
