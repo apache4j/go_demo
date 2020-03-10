@@ -165,6 +165,10 @@ message finshMttBillInfoResponse{
 message MTTStackInfoNet{
     required int64 uuid =1;                           
     required int64 lStacks = 2;                                 //自己当前筹码情况
+    optional int32 iType = 3;                                   //类型，0是仅写入筹码1是报名2是重进
+    optional int32 iSignUpType = 4;                             //报名类型，1 是门票报名 2 是德扑币报名（联盟币）
+    optional int64 lClubId = 5;								    //俱乐部ID
+    optional string sClubName = 6;								//俱乐部名称
 };
 
 //批量写入用户当前筹码接口
