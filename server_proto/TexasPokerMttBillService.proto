@@ -30,6 +30,7 @@ message CreateBillInfoRequest{
     optional string sENMTTTitle = 4;                              //MTT相关的英文标题
     optional string sZHTMTTTitle = 5;                             //MTT相关的繁体标题
     optional string sJAMTTTitle = 6;                              //MTT相关的日文标题
+    optional int64 lInsuranceBonus = 7;                           //比赛保证金
 };
 
 message CreateBillInfoResponse{
