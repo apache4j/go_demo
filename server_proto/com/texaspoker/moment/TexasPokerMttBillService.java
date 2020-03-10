@@ -1952,6 +1952,23 @@ public final class TexasPokerMttBillService {
      */
     com.google.protobuf.ByteString
         getSJAMTTTitleBytes();
+
+    /**
+     * <code>optional int64 lInsuranceBonus = 7;</code>
+     *
+     * <pre>
+     *比赛保证金
+     * </pre>
+     */
+    boolean hasLInsuranceBonus();
+    /**
+     * <code>optional int64 lInsuranceBonus = 7;</code>
+     *
+     * <pre>
+     *比赛保证金
+     * </pre>
+     */
+    long getLInsuranceBonus();
   }
   /**
    * Protobuf type {@code texaspoker.CreateBillInfoRequest}
@@ -2048,6 +2065,11 @@ public final class TexasPokerMttBillService {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000020;
               sJAMTTTitle_ = bs;
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000040;
+              lInsuranceBonus_ = input.readInt64();
               break;
             }
           }
@@ -2303,6 +2325,29 @@ public final class TexasPokerMttBillService {
       }
     }
 
+    public static final int LINSURANCEBONUS_FIELD_NUMBER = 7;
+    private long lInsuranceBonus_;
+    /**
+     * <code>optional int64 lInsuranceBonus = 7;</code>
+     *
+     * <pre>
+     *比赛保证金
+     * </pre>
+     */
+    public boolean hasLInsuranceBonus() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional int64 lInsuranceBonus = 7;</code>
+     *
+     * <pre>
+     *比赛保证金
+     * </pre>
+     */
+    public long getLInsuranceBonus() {
+      return lInsuranceBonus_;
+    }
+
     private void initFields() {
       uuid_ = 0L;
       lBillID_ = 0L;
@@ -2310,6 +2355,7 @@ public final class TexasPokerMttBillService {
       sENMTTTitle_ = "";
       sZHTMTTTitle_ = "";
       sJAMTTTitle_ = "";
+      lInsuranceBonus_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2356,6 +2402,9 @@ public final class TexasPokerMttBillService {
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         output.writeBytes(6, getSJAMTTTitleBytes());
       }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeInt64(7, lInsuranceBonus_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -2388,6 +2437,10 @@ public final class TexasPokerMttBillService {
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(6, getSJAMTTTitleBytes());
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(7, lInsuranceBonus_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -2527,6 +2580,8 @@ public final class TexasPokerMttBillService {
         bitField0_ = (bitField0_ & ~0x00000010);
         sJAMTTTitle_ = "";
         bitField0_ = (bitField0_ & ~0x00000020);
+        lInsuranceBonus_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000040);
         return this;
       }
 
@@ -2583,6 +2638,10 @@ public final class TexasPokerMttBillService {
           to_bitField0_ |= 0x00000020;
         }
         result.sJAMTTTitle_ = sJAMTTTitle_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.lInsuranceBonus_ = lInsuranceBonus_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -2622,6 +2681,9 @@ public final class TexasPokerMttBillService {
           bitField0_ |= 0x00000020;
           sJAMTTTitle_ = other.sJAMTTTitle_;
           onChanged();
+        }
+        if (other.hasLInsuranceBonus()) {
+          setLInsuranceBonus(other.getLInsuranceBonus());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -3140,6 +3202,54 @@ public final class TexasPokerMttBillService {
   }
   bitField0_ |= 0x00000020;
         sJAMTTTitle_ = value;
+        onChanged();
+        return this;
+      }
+
+      private long lInsuranceBonus_ ;
+      /**
+       * <code>optional int64 lInsuranceBonus = 7;</code>
+       *
+       * <pre>
+       *比赛保证金
+       * </pre>
+       */
+      public boolean hasLInsuranceBonus() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional int64 lInsuranceBonus = 7;</code>
+       *
+       * <pre>
+       *比赛保证金
+       * </pre>
+       */
+      public long getLInsuranceBonus() {
+        return lInsuranceBonus_;
+      }
+      /**
+       * <code>optional int64 lInsuranceBonus = 7;</code>
+       *
+       * <pre>
+       *比赛保证金
+       * </pre>
+       */
+      public Builder setLInsuranceBonus(long value) {
+        bitField0_ |= 0x00000040;
+        lInsuranceBonus_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lInsuranceBonus = 7;</code>
+       *
+       * <pre>
+       *比赛保证金
+       * </pre>
+       */
+      public Builder clearLInsuranceBonus() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        lInsuranceBonus_ = 0L;
         onChanged();
         return this;
       }
@@ -18741,96 +18851,97 @@ public final class TexasPokerMttBillService {
       "TTBillInfoByRoomIDResponse\022-\n\010eErrCode\030\001" +
       " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0224\n\020stM" +
       "TTBillInfoNet\030\002 \001(\0132\032.texaspoker.MTTBill" +
-      "InfoNet\022\021\n\tiTotalNum\030\003 \001(\005\"\266\001\n\025CreateBil",
+      "InfoNet\022\021\n\tiTotalNum\030\003 \001(\005\"\317\001\n\025CreateBil",
       "lInfoRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 " +
       "\002(\003\022>\n\025stMTTGameRoomBaseInfo\030\003 \001(\0132\037.tex" +
       "aspoker.MTTGameRoomBaseInfo\022\023\n\013sENMTTTit" +
       "le\030\004 \001(\t\022\024\n\014sZHTMTTTitle\030\005 \001(\t\022\023\n\013sJAMTT" +
-      "Title\030\006 \001(\t\",\n\026CreateBillInfoResponse\022\022\n" +
-      "\niErrorCode\030\001 \002(\005\"^\n\025BuyStackInRoomReque" +
-      "st\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\017\n\007lBi" +
-      "llID\030\003 \002(\003\022\025\n\rlChangeStacks\030\004 \002(\003\",\n\026Buy" +
-      "StackInRoomResponse\022\022\n\niErrorCode\030\001 \002(\005\"" +
-      "`\n\035SetCurrentStacksInRoomRequest\022\014\n\004uuid",
-      "\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\017\n\007lBillID\030\003 \002(\003" +
-      "\022\017\n\007lStacks\030\004 \002(\003\"4\n\036SetCurrentStacksInR" +
-      "oomResponse\022\022\n\niErrorCode\030\001 \002(\005\"\326\001\n\026SetM" +
-      "TTFinalRankRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoo" +
-      "mID\030\002 \002(\003\022\020\n\010iMTTRank\030\003 \002(\005\0223\n\017eMTT_BONU" +
-      "S_TYPE\030\004 \001(\0162\032.texaspoker.MTT_BONUS_TYPE" +
-      "\022\020\n\010iLevelId\030\005 \001(\005\022\025\n\riTicketTypeID\030\006 \001(" +
-      "\005\022\030\n\020lPopularityBonus\030\007 \001(\003\022\023\n\013iReentryN" +
-      "um\030\010 \001(\005\"-\n\027SetMTTFinalRankResponse\022\022\n\ni" +
-      "ErrorCode\030\001 \002(\005\"\275\001\n\016MTTRankInfoNet\022\014\n\004uu",
-      "id\030\001 \002(\003\022\020\n\010iMTTRank\030\002 \002(\005\0223\n\017eMTT_BONUS" +
-      "_TYPE\030\003 \001(\0162\032.texaspoker.MTT_BONUS_TYPE\022" +
-      "\020\n\010iLevelId\030\004 \001(\005\022\025\n\riTicketTypeID\030\005 \001(\005" +
-      "\022\030\n\020lPopularityBonus\030\006 \001(\003\022\023\n\013iReentryNu" +
-      "m\030\007 \001(\005\"c\n\033SetBatchMTTFinalRankRequest\022\017" +
-      "\n\007lRoomID\030\001 \002(\003\0223\n\017vMTTRankInfoNet\030\002 \003(\013" +
-      "2\032.texaspoker.MTTRankInfoNet\"2\n\034SetBatch" +
-      "MTTFinalRankResponse\022\022\n\niErrorCode\030\001 \002(\005" +
-      "\"O\n\033LoadMttBillIDsByUuidRequest\022\014\n\004uuid\030" +
-      "\001 \002(\003\022\023\n\013lNewestTime\030\002 \002(\003\022\r\n\005iNums\030\003 \002(",
-      "\005\"D\n\034LoadMttBillIDsByUuidResponse\022\022\n\niEr" +
-      "rorCode\030\001 \002(\005\022\020\n\010vRoomIDs\030\002 \003(\003\"B\n!GetMT" +
-      "TBaseBillInfoByBillIDRequest\022\014\n\004uuid\030\001 \002" +
-      "(\003\022\017\n\007lRoomID\030\002 \002(\003\"v\n\"GetMTTBaseBillInf" +
-      "oByBillIDResponse\022\022\n\niErrorCode\030\001 \002(\005\022<\n" +
-      "\024stMTTBaseBillInfoNet\030\002 \001(\0132\036.texaspoker" +
-      ".MTTBaseBillInfoNet\"\370\002\n\027finshMttBillInfo" +
-      "Request\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\023" +
-      "\n\013iBounsLimit\030\003 \001(\005\022\024\n\014sTotalBounds\030\004 \001(" +
-      "\t\022\020\n\010sBillUrl\030\005 \001(\t\022\030\n\020iTotalPlayerNums\030",
-      "\006 \001(\005\022\020\n\010lEndTime\030\007 \001(\003\022:\n\021eCMSMTTGameSt" +
-      "atus\030\010 \001(\0162\037.texaspoker.CMS_MTT_GAME_STA" +
-      "TUS\022\026\n\016sENTotalBounds\030\t \001(\t\022\027\n\017sZHTTotal" +
-      "Bounds\030\n \001(\t\022\022\n\nsENBillUrl\030\013 \001(\t\022\023\n\013sZHT" +
-      "BillUrl\030\014 \001(\t\022\023\n\013iReentryNum\030\r \001(\005\022\026\n\016sJ" +
-      "ATotalBounds\030\016 \001(\t\022\022\n\nsJABillUrl\030\017 \001(\t\"." +
-      "\n\030finshMttBillInfoResponse\022\022\n\niErrorCode" +
-      "\030\001 \002(\005\"x\n\017MTTStackInfoNet\022\014\n\004uuid\030\001 \002(\003\022" +
-      "\017\n\007lStacks\030\002 \002(\003\022\r\n\005iType\030\003 \001(\005\022\023\n\013iSign" +
-      "UpType\030\004 \001(\005\022\017\n\007lClubId\030\005 \001(\003\022\021\n\tsClubNa",
-      "me\030\006 \001(\t\"i\n\037SetMTTCurrentStacksBatchRequ" +
-      "est\022\017\n\007lRoomID\030\001 \002(\003\0225\n\020vMTTStackInfoNet" +
-      "\030\002 \003(\0132\033.texaspoker.MTTStackInfoNet\"6\n S" +
-      "etMTTCurrentStacksBatchResponse\022\022\n\niErro" +
-      "rCode\030\001 \002(\005*e\n\016MTT_BONUS_TYPE\022\031\n\025MTT_BON" +
-      "US_TYPE_OBJECT\020\001\022\031\n\025MTT_BONUS_TYPE_TICKE" +
-      "T\020\002\022\035\n\031MTT_BONUS_TYPE_POPULARITY\020\003*\241\001\n\023C" +
-      "MS_MTT_GAME_STATUS\022\032\n\026CMS_MTT_GAME_NOT_S" +
-      "TART\020\001\022\034\n\030CMS_MTT_GAME_START_ENTRY\020\002\022\027\n\023" +
-      "CMS_MTT_GAME_FINISH\020\003\022\036\n\032CMS_MTT_GAME_ST",
-      "ART_NOENTRY\020\004\022\027\n\023CMS_MTT_GAME_CANCEL\020\0052\251" +
-      "\010\n\016MttBillService\022o\n\026getMTTBillInfoByRoo" +
-      "mID\022).texaspoker.GetMTTBillInfoByRoomIDR" +
-      "equest\032*.texaspoker.GetMTTBillInfoByRoom" +
-      "IDResponse\022W\n\016createBillInfo\022!.texaspoke" +
-      "r.CreateBillInfoRequest\032\".texaspoker.Cre" +
-      "ateBillInfoResponse\022W\n\016buyStackInRoom\022!." +
-      "texaspoker.BuyStackInRoomRequest\032\".texas" +
-      "poker.BuyStackInRoomResponse\022o\n\026setCurre" +
-      "ntStacksInRoom\022).texaspoker.SetCurrentSt",
-      "acksInRoomRequest\032*.texaspoker.SetCurren" +
-      "tStacksInRoomResponse\022Z\n\017setMTTFinalRank" +
-      "\022\".texaspoker.SetMTTFinalRankRequest\032#.t" +
-      "exaspoker.SetMTTFinalRankResponse\022i\n\024set" +
-      "BatchMTTFinalRank\022\'.texaspoker.SetBatchM" +
-      "TTFinalRankRequest\032(.texaspoker.SetBatch" +
-      "MTTFinalRankResponse\022i\n\024loadMttBillIDsBy" +
-      "Uuid\022\'.texaspoker.LoadMttBillIDsByUuidRe" +
-      "quest\032(.texaspoker.LoadMttBillIDsByUuidR" +
-      "esponse\022{\n\032getMTTBaseBillInfoByBillID\022-.",
-      "texaspoker.GetMTTBaseBillInfoByBillIDReq" +
-      "uest\032..texaspoker.GetMTTBaseBillInfoByBi" +
-      "llIDResponse\022]\n\020finshMttBillInfo\022#.texas" +
-      "poker.finshMttBillInfoRequest\032$.texaspok" +
-      "er.finshMttBillInfoResponse\022u\n\030setMTTCur" +
-      "rentStacksBatch\022+.texaspoker.SetMTTCurre" +
-      "ntStacksBatchRequest\032,.texaspoker.SetMTT" +
-      "CurrentStacksBatchResponseB4\n\025com.texasp" +
-      "oker.momentB\030TexasPokerMttBillService\210\001\001"
+      "Title\030\006 \001(\t\022\027\n\017lInsuranceBonus\030\007 \001(\003\",\n\026" +
+      "CreateBillInfoResponse\022\022\n\niErrorCode\030\001 \002" +
+      "(\005\"^\n\025BuyStackInRoomRequest\022\014\n\004uuid\030\001 \002(" +
+      "\003\022\017\n\007lRoomID\030\002 \002(\003\022\017\n\007lBillID\030\003 \002(\003\022\025\n\rl" +
+      "ChangeStacks\030\004 \002(\003\",\n\026BuyStackInRoomResp" +
+      "onse\022\022\n\niErrorCode\030\001 \002(\005\"`\n\035SetCurrentSt",
+      "acksInRoomRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoom" +
+      "ID\030\002 \002(\003\022\017\n\007lBillID\030\003 \002(\003\022\017\n\007lStacks\030\004 \002" +
+      "(\003\"4\n\036SetCurrentStacksInRoomResponse\022\022\n\n" +
+      "iErrorCode\030\001 \002(\005\"\326\001\n\026SetMTTFinalRankRequ" +
+      "est\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\020\n\010iM" +
+      "TTRank\030\003 \002(\005\0223\n\017eMTT_BONUS_TYPE\030\004 \001(\0162\032." +
+      "texaspoker.MTT_BONUS_TYPE\022\020\n\010iLevelId\030\005 " +
+      "\001(\005\022\025\n\riTicketTypeID\030\006 \001(\005\022\030\n\020lPopularit" +
+      "yBonus\030\007 \001(\003\022\023\n\013iReentryNum\030\010 \001(\005\"-\n\027Set" +
+      "MTTFinalRankResponse\022\022\n\niErrorCode\030\001 \002(\005",
+      "\"\275\001\n\016MTTRankInfoNet\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iMT" +
+      "TRank\030\002 \002(\005\0223\n\017eMTT_BONUS_TYPE\030\003 \001(\0162\032.t" +
+      "exaspoker.MTT_BONUS_TYPE\022\020\n\010iLevelId\030\004 \001" +
+      "(\005\022\025\n\riTicketTypeID\030\005 \001(\005\022\030\n\020lPopularity" +
+      "Bonus\030\006 \001(\003\022\023\n\013iReentryNum\030\007 \001(\005\"c\n\033SetB" +
+      "atchMTTFinalRankRequest\022\017\n\007lRoomID\030\001 \002(\003" +
+      "\0223\n\017vMTTRankInfoNet\030\002 \003(\0132\032.texaspoker.M" +
+      "TTRankInfoNet\"2\n\034SetBatchMTTFinalRankRes" +
+      "ponse\022\022\n\niErrorCode\030\001 \002(\005\"O\n\033LoadMttBill" +
+      "IDsByUuidRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lNewes",
+      "tTime\030\002 \002(\003\022\r\n\005iNums\030\003 \002(\005\"D\n\034LoadMttBil" +
+      "lIDsByUuidResponse\022\022\n\niErrorCode\030\001 \002(\005\022\020" +
+      "\n\010vRoomIDs\030\002 \003(\003\"B\n!GetMTTBaseBillInfoBy" +
+      "BillIDRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002" +
+      " \002(\003\"v\n\"GetMTTBaseBillInfoByBillIDRespon" +
+      "se\022\022\n\niErrorCode\030\001 \002(\005\022<\n\024stMTTBaseBillI" +
+      "nfoNet\030\002 \001(\0132\036.texaspoker.MTTBaseBillInf" +
+      "oNet\"\370\002\n\027finshMttBillInfoRequest\022\014\n\004uuid" +
+      "\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\023\n\013iBounsLimit\030\003" +
+      " \001(\005\022\024\n\014sTotalBounds\030\004 \001(\t\022\020\n\010sBillUrl\030\005",
+      " \001(\t\022\030\n\020iTotalPlayerNums\030\006 \001(\005\022\020\n\010lEndTi" +
+      "me\030\007 \001(\003\022:\n\021eCMSMTTGameStatus\030\010 \001(\0162\037.te" +
+      "xaspoker.CMS_MTT_GAME_STATUS\022\026\n\016sENTotal" +
+      "Bounds\030\t \001(\t\022\027\n\017sZHTTotalBounds\030\n \001(\t\022\022\n" +
+      "\nsENBillUrl\030\013 \001(\t\022\023\n\013sZHTBillUrl\030\014 \001(\t\022\023" +
+      "\n\013iReentryNum\030\r \001(\005\022\026\n\016sJATotalBounds\030\016 " +
+      "\001(\t\022\022\n\nsJABillUrl\030\017 \001(\t\".\n\030finshMttBillI" +
+      "nfoResponse\022\022\n\niErrorCode\030\001 \002(\005\"x\n\017MTTSt" +
+      "ackInfoNet\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lStacks\030\002 \002(" +
+      "\003\022\r\n\005iType\030\003 \001(\005\022\023\n\013iSignUpType\030\004 \001(\005\022\017\n",
+      "\007lClubId\030\005 \001(\003\022\021\n\tsClubName\030\006 \001(\t\"i\n\037Set" +
+      "MTTCurrentStacksBatchRequest\022\017\n\007lRoomID\030" +
+      "\001 \002(\003\0225\n\020vMTTStackInfoNet\030\002 \003(\0132\033.texasp" +
+      "oker.MTTStackInfoNet\"6\n SetMTTCurrentSta" +
+      "cksBatchResponse\022\022\n\niErrorCode\030\001 \002(\005*e\n\016" +
+      "MTT_BONUS_TYPE\022\031\n\025MTT_BONUS_TYPE_OBJECT\020" +
+      "\001\022\031\n\025MTT_BONUS_TYPE_TICKET\020\002\022\035\n\031MTT_BONU" +
+      "S_TYPE_POPULARITY\020\003*\241\001\n\023CMS_MTT_GAME_STA" +
+      "TUS\022\032\n\026CMS_MTT_GAME_NOT_START\020\001\022\034\n\030CMS_M" +
+      "TT_GAME_START_ENTRY\020\002\022\027\n\023CMS_MTT_GAME_FI",
+      "NISH\020\003\022\036\n\032CMS_MTT_GAME_START_NOENTRY\020\004\022\027" +
+      "\n\023CMS_MTT_GAME_CANCEL\020\0052\251\010\n\016MttBillServi" +
+      "ce\022o\n\026getMTTBillInfoByRoomID\022).texaspoke" +
+      "r.GetMTTBillInfoByRoomIDRequest\032*.texasp" +
+      "oker.GetMTTBillInfoByRoomIDResponse\022W\n\016c" +
+      "reateBillInfo\022!.texaspoker.CreateBillInf" +
+      "oRequest\032\".texaspoker.CreateBillInfoResp" +
+      "onse\022W\n\016buyStackInRoom\022!.texaspoker.BuyS" +
+      "tackInRoomRequest\032\".texaspoker.BuyStackI" +
+      "nRoomResponse\022o\n\026setCurrentStacksInRoom\022",
+      ").texaspoker.SetCurrentStacksInRoomReque" +
+      "st\032*.texaspoker.SetCurrentStacksInRoomRe" +
+      "sponse\022Z\n\017setMTTFinalRank\022\".texaspoker.S" +
+      "etMTTFinalRankRequest\032#.texaspoker.SetMT" +
+      "TFinalRankResponse\022i\n\024setBatchMTTFinalRa" +
+      "nk\022\'.texaspoker.SetBatchMTTFinalRankRequ" +
+      "est\032(.texaspoker.SetBatchMTTFinalRankRes" +
+      "ponse\022i\n\024loadMttBillIDsByUuid\022\'.texaspok" +
+      "er.LoadMttBillIDsByUuidRequest\032(.texaspo" +
+      "ker.LoadMttBillIDsByUuidResponse\022{\n\032getM",
+      "TTBaseBillInfoByBillID\022-.texaspoker.GetM" +
+      "TTBaseBillInfoByBillIDRequest\032..texaspok" +
+      "er.GetMTTBaseBillInfoByBillIDResponse\022]\n" +
+      "\020finshMttBillInfo\022#.texaspoker.finshMttB" +
+      "illInfoRequest\032$.texaspoker.finshMttBill" +
+      "InfoResponse\022u\n\030setMTTCurrentStacksBatch" +
+      "\022+.texaspoker.SetMTTCurrentStacksBatchRe" +
+      "quest\032,.texaspoker.SetMTTCurrentStacksBa" +
+      "tchResponseB4\n\025com.texaspoker.momentB\030Te" +
+      "xasPokerMttBillService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -18863,7 +18974,7 @@ public final class TexasPokerMttBillService {
     internal_static_texaspoker_CreateBillInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CreateBillInfoRequest_descriptor,
-        new java.lang.String[] { "Uuid", "LBillID", "StMTTGameRoomBaseInfo", "SENMTTTitle", "SZHTMTTTitle", "SJAMTTTitle", });
+        new java.lang.String[] { "Uuid", "LBillID", "StMTTGameRoomBaseInfo", "SENMTTTitle", "SZHTMTTTitle", "SJAMTTTitle", "LInsuranceBonus", });
     internal_static_texaspoker_CreateBillInfoResponse_descriptor =
       getDescriptor().getMessageTypes().get(3);
     internal_static_texaspoker_CreateBillInfoResponse_fieldAccessorTable = new
