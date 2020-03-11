@@ -707,6 +707,8 @@ message MTTGameRoomBaseInfo{
     optional int32 iMatchType=32;                                                                  //比赛类型，0默认MTT，1为SNG
     optional int32 iCreditType=33;                                                                 //货币类型，0默认德扑币1为联盟币
     repeated int64 vTicketIds=34;                                                                  //可报名门票ID列表
+    optional string sFromClubName=35;                                                              //来此俱乐部名称
+    optional UserBaseInfoNet stCreateUserBaseInfo=36;                                              //创建房间的用户，也即房主信息
 };
 
 // 大菠萝(OFC)房间基本属性

@@ -1162,6 +1162,7 @@ message DrawUserCreditInfo{
     optional double dInsurceBonusCredit= 8;                         //保险盈亏
     optional int64 lAgentUuid= 9;                                   //代理ID    （回包时携带）          底池抽水回包携带
     optional int64 lAgentBonus= 10;                                 //代理抽水   （回包时携带）          底池抽水回包携带
+    optional int32 iTotalNum= 11;                                   //抽水次数（MTT用）
 }
 
 //抽水接口
