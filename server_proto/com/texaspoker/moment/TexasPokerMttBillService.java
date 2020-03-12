@@ -1952,6 +1952,23 @@ public final class TexasPokerMttBillService {
      */
     com.google.protobuf.ByteString
         getSJAMTTTitleBytes();
+
+    /**
+     * <code>optional int64 lInsuranceBonus = 7;</code>
+     *
+     * <pre>
+     *比赛保证金
+     * </pre>
+     */
+    boolean hasLInsuranceBonus();
+    /**
+     * <code>optional int64 lInsuranceBonus = 7;</code>
+     *
+     * <pre>
+     *比赛保证金
+     * </pre>
+     */
+    long getLInsuranceBonus();
   }
   /**
    * Protobuf type {@code texaspoker.CreateBillInfoRequest}
@@ -2048,6 +2065,11 @@ public final class TexasPokerMttBillService {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000020;
               sJAMTTTitle_ = bs;
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000040;
+              lInsuranceBonus_ = input.readInt64();
               break;
             }
           }
@@ -2303,6 +2325,29 @@ public final class TexasPokerMttBillService {
       }
     }
 
+    public static final int LINSURANCEBONUS_FIELD_NUMBER = 7;
+    private long lInsuranceBonus_;
+    /**
+     * <code>optional int64 lInsuranceBonus = 7;</code>
+     *
+     * <pre>
+     *比赛保证金
+     * </pre>
+     */
+    public boolean hasLInsuranceBonus() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional int64 lInsuranceBonus = 7;</code>
+     *
+     * <pre>
+     *比赛保证金
+     * </pre>
+     */
+    public long getLInsuranceBonus() {
+      return lInsuranceBonus_;
+    }
+
     private void initFields() {
       uuid_ = 0L;
       lBillID_ = 0L;
@@ -2310,6 +2355,7 @@ public final class TexasPokerMttBillService {
       sENMTTTitle_ = "";
       sZHTMTTTitle_ = "";
       sJAMTTTitle_ = "";
+      lInsuranceBonus_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2356,6 +2402,9 @@ public final class TexasPokerMttBillService {
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         output.writeBytes(6, getSJAMTTTitleBytes());
       }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeInt64(7, lInsuranceBonus_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -2388,6 +2437,10 @@ public final class TexasPokerMttBillService {
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(6, getSJAMTTTitleBytes());
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(7, lInsuranceBonus_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -2527,6 +2580,8 @@ public final class TexasPokerMttBillService {
         bitField0_ = (bitField0_ & ~0x00000010);
         sJAMTTTitle_ = "";
         bitField0_ = (bitField0_ & ~0x00000020);
+        lInsuranceBonus_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000040);
         return this;
       }
 
@@ -2583,6 +2638,10 @@ public final class TexasPokerMttBillService {
           to_bitField0_ |= 0x00000020;
         }
         result.sJAMTTTitle_ = sJAMTTTitle_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.lInsuranceBonus_ = lInsuranceBonus_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -2622,6 +2681,9 @@ public final class TexasPokerMttBillService {
           bitField0_ |= 0x00000020;
           sJAMTTTitle_ = other.sJAMTTTitle_;
           onChanged();
+        }
+        if (other.hasLInsuranceBonus()) {
+          setLInsuranceBonus(other.getLInsuranceBonus());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -3140,6 +3202,54 @@ public final class TexasPokerMttBillService {
   }
   bitField0_ |= 0x00000020;
         sJAMTTTitle_ = value;
+        onChanged();
+        return this;
+      }
+
+      private long lInsuranceBonus_ ;
+      /**
+       * <code>optional int64 lInsuranceBonus = 7;</code>
+       *
+       * <pre>
+       *比赛保证金
+       * </pre>
+       */
+      public boolean hasLInsuranceBonus() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional int64 lInsuranceBonus = 7;</code>
+       *
+       * <pre>
+       *比赛保证金
+       * </pre>
+       */
+      public long getLInsuranceBonus() {
+        return lInsuranceBonus_;
+      }
+      /**
+       * <code>optional int64 lInsuranceBonus = 7;</code>
+       *
+       * <pre>
+       *比赛保证金
+       * </pre>
+       */
+      public Builder setLInsuranceBonus(long value) {
+        bitField0_ |= 0x00000040;
+        lInsuranceBonus_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lInsuranceBonus = 7;</code>
+       *
+       * <pre>
+       *比赛保证金
+       * </pre>
+       */
+      public Builder clearLInsuranceBonus() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        lInsuranceBonus_ = 0L;
         onChanged();
         return this;
       }
@@ -15371,6 +15481,83 @@ public final class TexasPokerMttBillService {
      * </pre>
      */
     long getLStacks();
+
+    /**
+     * <code>optional int32 iType = 3;</code>
+     *
+     * <pre>
+     *类型，0是仅写入筹码1是报名2是重进
+     * </pre>
+     */
+    boolean hasIType();
+    /**
+     * <code>optional int32 iType = 3;</code>
+     *
+     * <pre>
+     *类型，0是仅写入筹码1是报名2是重进
+     * </pre>
+     */
+    int getIType();
+
+    /**
+     * <code>optional int32 iSignUpType = 4;</code>
+     *
+     * <pre>
+     *报名类型，1 是门票报名 2 是德扑币报名（联盟币）
+     * </pre>
+     */
+    boolean hasISignUpType();
+    /**
+     * <code>optional int32 iSignUpType = 4;</code>
+     *
+     * <pre>
+     *报名类型，1 是门票报名 2 是德扑币报名（联盟币）
+     * </pre>
+     */
+    int getISignUpType();
+
+    /**
+     * <code>optional int64 lClubId = 5;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
+     */
+    boolean hasLClubId();
+    /**
+     * <code>optional int64 lClubId = 5;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
+     */
+    long getLClubId();
+
+    /**
+     * <code>optional string sClubName = 6;</code>
+     *
+     * <pre>
+     *俱乐部名称
+     * </pre>
+     */
+    boolean hasSClubName();
+    /**
+     * <code>optional string sClubName = 6;</code>
+     *
+     * <pre>
+     *俱乐部名称
+     * </pre>
+     */
+    java.lang.String getSClubName();
+    /**
+     * <code>optional string sClubName = 6;</code>
+     *
+     * <pre>
+     *俱乐部名称
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSClubNameBytes();
   }
   /**
    * Protobuf type {@code texaspoker.MTTStackInfoNet}
@@ -15436,6 +15623,27 @@ public final class TexasPokerMttBillService {
             case 16: {
               bitField0_ |= 0x00000002;
               lStacks_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              iType_ = input.readInt32();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              iSignUpType_ = input.readInt32();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              lClubId_ = input.readInt64();
+              break;
+            }
+            case 50: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000020;
+              sClubName_ = bs;
               break;
             }
           }
@@ -15516,9 +15724,136 @@ public final class TexasPokerMttBillService {
       return lStacks_;
     }
 
+    public static final int ITYPE_FIELD_NUMBER = 3;
+    private int iType_;
+    /**
+     * <code>optional int32 iType = 3;</code>
+     *
+     * <pre>
+     *类型，0是仅写入筹码1是报名2是重进
+     * </pre>
+     */
+    public boolean hasIType() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 iType = 3;</code>
+     *
+     * <pre>
+     *类型，0是仅写入筹码1是报名2是重进
+     * </pre>
+     */
+    public int getIType() {
+      return iType_;
+    }
+
+    public static final int ISIGNUPTYPE_FIELD_NUMBER = 4;
+    private int iSignUpType_;
+    /**
+     * <code>optional int32 iSignUpType = 4;</code>
+     *
+     * <pre>
+     *报名类型，1 是门票报名 2 是德扑币报名（联盟币）
+     * </pre>
+     */
+    public boolean hasISignUpType() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int32 iSignUpType = 4;</code>
+     *
+     * <pre>
+     *报名类型，1 是门票报名 2 是德扑币报名（联盟币）
+     * </pre>
+     */
+    public int getISignUpType() {
+      return iSignUpType_;
+    }
+
+    public static final int LCLUBID_FIELD_NUMBER = 5;
+    private long lClubId_;
+    /**
+     * <code>optional int64 lClubId = 5;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
+     */
+    public boolean hasLClubId() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional int64 lClubId = 5;</code>
+     *
+     * <pre>
+     *俱乐部ID
+     * </pre>
+     */
+    public long getLClubId() {
+      return lClubId_;
+    }
+
+    public static final int SCLUBNAME_FIELD_NUMBER = 6;
+    private java.lang.Object sClubName_;
+    /**
+     * <code>optional string sClubName = 6;</code>
+     *
+     * <pre>
+     *俱乐部名称
+     * </pre>
+     */
+    public boolean hasSClubName() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional string sClubName = 6;</code>
+     *
+     * <pre>
+     *俱乐部名称
+     * </pre>
+     */
+    public java.lang.String getSClubName() {
+      java.lang.Object ref = sClubName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sClubName_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sClubName = 6;</code>
+     *
+     * <pre>
+     *俱乐部名称
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSClubNameBytes() {
+      java.lang.Object ref = sClubName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sClubName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       uuid_ = 0L;
       lStacks_ = 0L;
+      iType_ = 0;
+      iSignUpType_ = 0;
+      lClubId_ = 0L;
+      sClubName_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -15547,6 +15882,18 @@ public final class TexasPokerMttBillService {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeInt64(2, lStacks_);
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, iType_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt32(4, iSignUpType_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt64(5, lClubId_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeBytes(6, getSClubNameBytes());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -15563,6 +15910,22 @@ public final class TexasPokerMttBillService {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(2, lStacks_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, iType_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, iSignUpType_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(5, lClubId_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(6, getSClubNameBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -15689,6 +16052,14 @@ public final class TexasPokerMttBillService {
         bitField0_ = (bitField0_ & ~0x00000001);
         lStacks_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000002);
+        iType_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        iSignUpType_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        lClubId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        sClubName_ = "";
+        bitField0_ = (bitField0_ & ~0x00000020);
         return this;
       }
 
@@ -15725,6 +16096,22 @@ public final class TexasPokerMttBillService {
           to_bitField0_ |= 0x00000002;
         }
         result.lStacks_ = lStacks_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.iType_ = iType_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.iSignUpType_ = iSignUpType_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.lClubId_ = lClubId_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.sClubName_ = sClubName_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -15746,6 +16133,20 @@ public final class TexasPokerMttBillService {
         }
         if (other.hasLStacks()) {
           setLStacks(other.getLStacks());
+        }
+        if (other.hasIType()) {
+          setIType(other.getIType());
+        }
+        if (other.hasISignUpType()) {
+          setISignUpType(other.getISignUpType());
+        }
+        if (other.hasLClubId()) {
+          setLClubId(other.getLClubId());
+        }
+        if (other.hasSClubName()) {
+          bitField0_ |= 0x00000020;
+          sClubName_ = other.sClubName_;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -15858,6 +16259,250 @@ public final class TexasPokerMttBillService {
       public Builder clearLStacks() {
         bitField0_ = (bitField0_ & ~0x00000002);
         lStacks_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int iType_ ;
+      /**
+       * <code>optional int32 iType = 3;</code>
+       *
+       * <pre>
+       *类型，0是仅写入筹码1是报名2是重进
+       * </pre>
+       */
+      public boolean hasIType() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 iType = 3;</code>
+       *
+       * <pre>
+       *类型，0是仅写入筹码1是报名2是重进
+       * </pre>
+       */
+      public int getIType() {
+        return iType_;
+      }
+      /**
+       * <code>optional int32 iType = 3;</code>
+       *
+       * <pre>
+       *类型，0是仅写入筹码1是报名2是重进
+       * </pre>
+       */
+      public Builder setIType(int value) {
+        bitField0_ |= 0x00000004;
+        iType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iType = 3;</code>
+       *
+       * <pre>
+       *类型，0是仅写入筹码1是报名2是重进
+       * </pre>
+       */
+      public Builder clearIType() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        iType_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int iSignUpType_ ;
+      /**
+       * <code>optional int32 iSignUpType = 4;</code>
+       *
+       * <pre>
+       *报名类型，1 是门票报名 2 是德扑币报名（联盟币）
+       * </pre>
+       */
+      public boolean hasISignUpType() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int32 iSignUpType = 4;</code>
+       *
+       * <pre>
+       *报名类型，1 是门票报名 2 是德扑币报名（联盟币）
+       * </pre>
+       */
+      public int getISignUpType() {
+        return iSignUpType_;
+      }
+      /**
+       * <code>optional int32 iSignUpType = 4;</code>
+       *
+       * <pre>
+       *报名类型，1 是门票报名 2 是德扑币报名（联盟币）
+       * </pre>
+       */
+      public Builder setISignUpType(int value) {
+        bitField0_ |= 0x00000008;
+        iSignUpType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iSignUpType = 4;</code>
+       *
+       * <pre>
+       *报名类型，1 是门票报名 2 是德扑币报名（联盟币）
+       * </pre>
+       */
+      public Builder clearISignUpType() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        iSignUpType_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private long lClubId_ ;
+      /**
+       * <code>optional int64 lClubId = 5;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
+       */
+      public boolean hasLClubId() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional int64 lClubId = 5;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
+       */
+      public long getLClubId() {
+        return lClubId_;
+      }
+      /**
+       * <code>optional int64 lClubId = 5;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
+       */
+      public Builder setLClubId(long value) {
+        bitField0_ |= 0x00000010;
+        lClubId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lClubId = 5;</code>
+       *
+       * <pre>
+       *俱乐部ID
+       * </pre>
+       */
+      public Builder clearLClubId() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        lClubId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sClubName_ = "";
+      /**
+       * <code>optional string sClubName = 6;</code>
+       *
+       * <pre>
+       *俱乐部名称
+       * </pre>
+       */
+      public boolean hasSClubName() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional string sClubName = 6;</code>
+       *
+       * <pre>
+       *俱乐部名称
+       * </pre>
+       */
+      public java.lang.String getSClubName() {
+        java.lang.Object ref = sClubName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sClubName_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sClubName = 6;</code>
+       *
+       * <pre>
+       *俱乐部名称
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSClubNameBytes() {
+        java.lang.Object ref = sClubName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sClubName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sClubName = 6;</code>
+       *
+       * <pre>
+       *俱乐部名称
+       * </pre>
+       */
+      public Builder setSClubName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000020;
+        sClubName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sClubName = 6;</code>
+       *
+       * <pre>
+       *俱乐部名称
+       * </pre>
+       */
+      public Builder clearSClubName() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        sClubName_ = getDefaultInstance().getSClubName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sClubName = 6;</code>
+       *
+       * <pre>
+       *俱乐部名称
+       * </pre>
+       */
+      public Builder setSClubNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000020;
+        sClubName_ = value;
         onChanged();
         return this;
       }
@@ -18206,95 +18851,97 @@ public final class TexasPokerMttBillService {
       "TTBillInfoByRoomIDResponse\022-\n\010eErrCode\030\001" +
       " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0224\n\020stM" +
       "TTBillInfoNet\030\002 \001(\0132\032.texaspoker.MTTBill" +
-      "InfoNet\022\021\n\tiTotalNum\030\003 \001(\005\"\266\001\n\025CreateBil",
+      "InfoNet\022\021\n\tiTotalNum\030\003 \001(\005\"\317\001\n\025CreateBil",
       "lInfoRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lBillID\030\002 " +
       "\002(\003\022>\n\025stMTTGameRoomBaseInfo\030\003 \001(\0132\037.tex" +
       "aspoker.MTTGameRoomBaseInfo\022\023\n\013sENMTTTit" +
       "le\030\004 \001(\t\022\024\n\014sZHTMTTTitle\030\005 \001(\t\022\023\n\013sJAMTT" +
-      "Title\030\006 \001(\t\",\n\026CreateBillInfoResponse\022\022\n" +
-      "\niErrorCode\030\001 \002(\005\"^\n\025BuyStackInRoomReque" +
-      "st\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\017\n\007lBi" +
-      "llID\030\003 \002(\003\022\025\n\rlChangeStacks\030\004 \002(\003\",\n\026Buy" +
-      "StackInRoomResponse\022\022\n\niErrorCode\030\001 \002(\005\"" +
-      "`\n\035SetCurrentStacksInRoomRequest\022\014\n\004uuid",
-      "\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\017\n\007lBillID\030\003 \002(\003" +
-      "\022\017\n\007lStacks\030\004 \002(\003\"4\n\036SetCurrentStacksInR" +
-      "oomResponse\022\022\n\niErrorCode\030\001 \002(\005\"\326\001\n\026SetM" +
-      "TTFinalRankRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoo" +
-      "mID\030\002 \002(\003\022\020\n\010iMTTRank\030\003 \002(\005\0223\n\017eMTT_BONU" +
-      "S_TYPE\030\004 \001(\0162\032.texaspoker.MTT_BONUS_TYPE" +
-      "\022\020\n\010iLevelId\030\005 \001(\005\022\025\n\riTicketTypeID\030\006 \001(" +
-      "\005\022\030\n\020lPopularityBonus\030\007 \001(\003\022\023\n\013iReentryN" +
-      "um\030\010 \001(\005\"-\n\027SetMTTFinalRankResponse\022\022\n\ni" +
-      "ErrorCode\030\001 \002(\005\"\275\001\n\016MTTRankInfoNet\022\014\n\004uu",
-      "id\030\001 \002(\003\022\020\n\010iMTTRank\030\002 \002(\005\0223\n\017eMTT_BONUS" +
-      "_TYPE\030\003 \001(\0162\032.texaspoker.MTT_BONUS_TYPE\022" +
-      "\020\n\010iLevelId\030\004 \001(\005\022\025\n\riTicketTypeID\030\005 \001(\005" +
-      "\022\030\n\020lPopularityBonus\030\006 \001(\003\022\023\n\013iReentryNu" +
-      "m\030\007 \001(\005\"c\n\033SetBatchMTTFinalRankRequest\022\017" +
-      "\n\007lRoomID\030\001 \002(\003\0223\n\017vMTTRankInfoNet\030\002 \003(\013" +
-      "2\032.texaspoker.MTTRankInfoNet\"2\n\034SetBatch" +
-      "MTTFinalRankResponse\022\022\n\niErrorCode\030\001 \002(\005" +
-      "\"O\n\033LoadMttBillIDsByUuidRequest\022\014\n\004uuid\030" +
-      "\001 \002(\003\022\023\n\013lNewestTime\030\002 \002(\003\022\r\n\005iNums\030\003 \002(",
-      "\005\"D\n\034LoadMttBillIDsByUuidResponse\022\022\n\niEr" +
-      "rorCode\030\001 \002(\005\022\020\n\010vRoomIDs\030\002 \003(\003\"B\n!GetMT" +
-      "TBaseBillInfoByBillIDRequest\022\014\n\004uuid\030\001 \002" +
-      "(\003\022\017\n\007lRoomID\030\002 \002(\003\"v\n\"GetMTTBaseBillInf" +
-      "oByBillIDResponse\022\022\n\niErrorCode\030\001 \002(\005\022<\n" +
-      "\024stMTTBaseBillInfoNet\030\002 \001(\0132\036.texaspoker" +
-      ".MTTBaseBillInfoNet\"\370\002\n\027finshMttBillInfo" +
-      "Request\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\023" +
-      "\n\013iBounsLimit\030\003 \001(\005\022\024\n\014sTotalBounds\030\004 \001(" +
-      "\t\022\020\n\010sBillUrl\030\005 \001(\t\022\030\n\020iTotalPlayerNums\030",
-      "\006 \001(\005\022\020\n\010lEndTime\030\007 \001(\003\022:\n\021eCMSMTTGameSt" +
-      "atus\030\010 \001(\0162\037.texaspoker.CMS_MTT_GAME_STA" +
-      "TUS\022\026\n\016sENTotalBounds\030\t \001(\t\022\027\n\017sZHTTotal" +
-      "Bounds\030\n \001(\t\022\022\n\nsENBillUrl\030\013 \001(\t\022\023\n\013sZHT" +
-      "BillUrl\030\014 \001(\t\022\023\n\013iReentryNum\030\r \001(\005\022\026\n\016sJ" +
-      "ATotalBounds\030\016 \001(\t\022\022\n\nsJABillUrl\030\017 \001(\t\"." +
-      "\n\030finshMttBillInfoResponse\022\022\n\niErrorCode" +
-      "\030\001 \002(\005\"0\n\017MTTStackInfoNet\022\014\n\004uuid\030\001 \002(\003\022" +
-      "\017\n\007lStacks\030\002 \002(\003\"i\n\037SetMTTCurrentStacksB" +
-      "atchRequest\022\017\n\007lRoomID\030\001 \002(\003\0225\n\020vMTTStac",
-      "kInfoNet\030\002 \003(\0132\033.texaspoker.MTTStackInfo" +
-      "Net\"6\n SetMTTCurrentStacksBatchResponse\022" +
-      "\022\n\niErrorCode\030\001 \002(\005*e\n\016MTT_BONUS_TYPE\022\031\n" +
-      "\025MTT_BONUS_TYPE_OBJECT\020\001\022\031\n\025MTT_BONUS_TY" +
-      "PE_TICKET\020\002\022\035\n\031MTT_BONUS_TYPE_POPULARITY" +
-      "\020\003*\241\001\n\023CMS_MTT_GAME_STATUS\022\032\n\026CMS_MTT_GA" +
-      "ME_NOT_START\020\001\022\034\n\030CMS_MTT_GAME_START_ENT" +
-      "RY\020\002\022\027\n\023CMS_MTT_GAME_FINISH\020\003\022\036\n\032CMS_MTT" +
-      "_GAME_START_NOENTRY\020\004\022\027\n\023CMS_MTT_GAME_CA" +
-      "NCEL\020\0052\251\010\n\016MttBillService\022o\n\026getMTTBillI",
-      "nfoByRoomID\022).texaspoker.GetMTTBillInfoB" +
-      "yRoomIDRequest\032*.texaspoker.GetMTTBillIn" +
-      "foByRoomIDResponse\022W\n\016createBillInfo\022!.t" +
-      "exaspoker.CreateBillInfoRequest\032\".texasp" +
-      "oker.CreateBillInfoResponse\022W\n\016buyStackI" +
-      "nRoom\022!.texaspoker.BuyStackInRoomRequest" +
-      "\032\".texaspoker.BuyStackInRoomResponse\022o\n\026" +
-      "setCurrentStacksInRoom\022).texaspoker.SetC" +
-      "urrentStacksInRoomRequest\032*.texaspoker.S" +
-      "etCurrentStacksInRoomResponse\022Z\n\017setMTTF",
-      "inalRank\022\".texaspoker.SetMTTFinalRankReq" +
-      "uest\032#.texaspoker.SetMTTFinalRankRespons" +
-      "e\022i\n\024setBatchMTTFinalRank\022\'.texaspoker.S" +
-      "etBatchMTTFinalRankRequest\032(.texaspoker." +
-      "SetBatchMTTFinalRankResponse\022i\n\024loadMttB" +
-      "illIDsByUuid\022\'.texaspoker.LoadMttBillIDs" +
-      "ByUuidRequest\032(.texaspoker.LoadMttBillID" +
-      "sByUuidResponse\022{\n\032getMTTBaseBillInfoByB" +
-      "illID\022-.texaspoker.GetMTTBaseBillInfoByB" +
-      "illIDRequest\032..texaspoker.GetMTTBaseBill",
-      "InfoByBillIDResponse\022]\n\020finshMttBillInfo" +
-      "\022#.texaspoker.finshMttBillInfoRequest\032$." +
-      "texaspoker.finshMttBillInfoResponse\022u\n\030s" +
-      "etMTTCurrentStacksBatch\022+.texaspoker.Set" +
-      "MTTCurrentStacksBatchRequest\032,.texaspoke" +
-      "r.SetMTTCurrentStacksBatchResponseB4\n\025co" +
-      "m.texaspoker.momentB\030TexasPokerMttBillSe" +
-      "rvice\210\001\001"
+      "Title\030\006 \001(\t\022\027\n\017lInsuranceBonus\030\007 \001(\003\",\n\026" +
+      "CreateBillInfoResponse\022\022\n\niErrorCode\030\001 \002" +
+      "(\005\"^\n\025BuyStackInRoomRequest\022\014\n\004uuid\030\001 \002(" +
+      "\003\022\017\n\007lRoomID\030\002 \002(\003\022\017\n\007lBillID\030\003 \002(\003\022\025\n\rl" +
+      "ChangeStacks\030\004 \002(\003\",\n\026BuyStackInRoomResp" +
+      "onse\022\022\n\niErrorCode\030\001 \002(\005\"`\n\035SetCurrentSt",
+      "acksInRoomRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoom" +
+      "ID\030\002 \002(\003\022\017\n\007lBillID\030\003 \002(\003\022\017\n\007lStacks\030\004 \002" +
+      "(\003\"4\n\036SetCurrentStacksInRoomResponse\022\022\n\n" +
+      "iErrorCode\030\001 \002(\005\"\326\001\n\026SetMTTFinalRankRequ" +
+      "est\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\020\n\010iM" +
+      "TTRank\030\003 \002(\005\0223\n\017eMTT_BONUS_TYPE\030\004 \001(\0162\032." +
+      "texaspoker.MTT_BONUS_TYPE\022\020\n\010iLevelId\030\005 " +
+      "\001(\005\022\025\n\riTicketTypeID\030\006 \001(\005\022\030\n\020lPopularit" +
+      "yBonus\030\007 \001(\003\022\023\n\013iReentryNum\030\010 \001(\005\"-\n\027Set" +
+      "MTTFinalRankResponse\022\022\n\niErrorCode\030\001 \002(\005",
+      "\"\275\001\n\016MTTRankInfoNet\022\014\n\004uuid\030\001 \002(\003\022\020\n\010iMT" +
+      "TRank\030\002 \002(\005\0223\n\017eMTT_BONUS_TYPE\030\003 \001(\0162\032.t" +
+      "exaspoker.MTT_BONUS_TYPE\022\020\n\010iLevelId\030\004 \001" +
+      "(\005\022\025\n\riTicketTypeID\030\005 \001(\005\022\030\n\020lPopularity" +
+      "Bonus\030\006 \001(\003\022\023\n\013iReentryNum\030\007 \001(\005\"c\n\033SetB" +
+      "atchMTTFinalRankRequest\022\017\n\007lRoomID\030\001 \002(\003" +
+      "\0223\n\017vMTTRankInfoNet\030\002 \003(\0132\032.texaspoker.M" +
+      "TTRankInfoNet\"2\n\034SetBatchMTTFinalRankRes" +
+      "ponse\022\022\n\niErrorCode\030\001 \002(\005\"O\n\033LoadMttBill" +
+      "IDsByUuidRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lNewes",
+      "tTime\030\002 \002(\003\022\r\n\005iNums\030\003 \002(\005\"D\n\034LoadMttBil" +
+      "lIDsByUuidResponse\022\022\n\niErrorCode\030\001 \002(\005\022\020" +
+      "\n\010vRoomIDs\030\002 \003(\003\"B\n!GetMTTBaseBillInfoBy" +
+      "BillIDRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002" +
+      " \002(\003\"v\n\"GetMTTBaseBillInfoByBillIDRespon" +
+      "se\022\022\n\niErrorCode\030\001 \002(\005\022<\n\024stMTTBaseBillI" +
+      "nfoNet\030\002 \001(\0132\036.texaspoker.MTTBaseBillInf" +
+      "oNet\"\370\002\n\027finshMttBillInfoRequest\022\014\n\004uuid" +
+      "\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\023\n\013iBounsLimit\030\003" +
+      " \001(\005\022\024\n\014sTotalBounds\030\004 \001(\t\022\020\n\010sBillUrl\030\005",
+      " \001(\t\022\030\n\020iTotalPlayerNums\030\006 \001(\005\022\020\n\010lEndTi" +
+      "me\030\007 \001(\003\022:\n\021eCMSMTTGameStatus\030\010 \001(\0162\037.te" +
+      "xaspoker.CMS_MTT_GAME_STATUS\022\026\n\016sENTotal" +
+      "Bounds\030\t \001(\t\022\027\n\017sZHTTotalBounds\030\n \001(\t\022\022\n" +
+      "\nsENBillUrl\030\013 \001(\t\022\023\n\013sZHTBillUrl\030\014 \001(\t\022\023" +
+      "\n\013iReentryNum\030\r \001(\005\022\026\n\016sJATotalBounds\030\016 " +
+      "\001(\t\022\022\n\nsJABillUrl\030\017 \001(\t\".\n\030finshMttBillI" +
+      "nfoResponse\022\022\n\niErrorCode\030\001 \002(\005\"x\n\017MTTSt" +
+      "ackInfoNet\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lStacks\030\002 \002(" +
+      "\003\022\r\n\005iType\030\003 \001(\005\022\023\n\013iSignUpType\030\004 \001(\005\022\017\n",
+      "\007lClubId\030\005 \001(\003\022\021\n\tsClubName\030\006 \001(\t\"i\n\037Set" +
+      "MTTCurrentStacksBatchRequest\022\017\n\007lRoomID\030" +
+      "\001 \002(\003\0225\n\020vMTTStackInfoNet\030\002 \003(\0132\033.texasp" +
+      "oker.MTTStackInfoNet\"6\n SetMTTCurrentSta" +
+      "cksBatchResponse\022\022\n\niErrorCode\030\001 \002(\005*e\n\016" +
+      "MTT_BONUS_TYPE\022\031\n\025MTT_BONUS_TYPE_OBJECT\020" +
+      "\001\022\031\n\025MTT_BONUS_TYPE_TICKET\020\002\022\035\n\031MTT_BONU" +
+      "S_TYPE_POPULARITY\020\003*\241\001\n\023CMS_MTT_GAME_STA" +
+      "TUS\022\032\n\026CMS_MTT_GAME_NOT_START\020\001\022\034\n\030CMS_M" +
+      "TT_GAME_START_ENTRY\020\002\022\027\n\023CMS_MTT_GAME_FI",
+      "NISH\020\003\022\036\n\032CMS_MTT_GAME_START_NOENTRY\020\004\022\027" +
+      "\n\023CMS_MTT_GAME_CANCEL\020\0052\251\010\n\016MttBillServi" +
+      "ce\022o\n\026getMTTBillInfoByRoomID\022).texaspoke" +
+      "r.GetMTTBillInfoByRoomIDRequest\032*.texasp" +
+      "oker.GetMTTBillInfoByRoomIDResponse\022W\n\016c" +
+      "reateBillInfo\022!.texaspoker.CreateBillInf" +
+      "oRequest\032\".texaspoker.CreateBillInfoResp" +
+      "onse\022W\n\016buyStackInRoom\022!.texaspoker.BuyS" +
+      "tackInRoomRequest\032\".texaspoker.BuyStackI" +
+      "nRoomResponse\022o\n\026setCurrentStacksInRoom\022",
+      ").texaspoker.SetCurrentStacksInRoomReque" +
+      "st\032*.texaspoker.SetCurrentStacksInRoomRe" +
+      "sponse\022Z\n\017setMTTFinalRank\022\".texaspoker.S" +
+      "etMTTFinalRankRequest\032#.texaspoker.SetMT" +
+      "TFinalRankResponse\022i\n\024setBatchMTTFinalRa" +
+      "nk\022\'.texaspoker.SetBatchMTTFinalRankRequ" +
+      "est\032(.texaspoker.SetBatchMTTFinalRankRes" +
+      "ponse\022i\n\024loadMttBillIDsByUuid\022\'.texaspok" +
+      "er.LoadMttBillIDsByUuidRequest\032(.texaspo" +
+      "ker.LoadMttBillIDsByUuidResponse\022{\n\032getM",
+      "TTBaseBillInfoByBillID\022-.texaspoker.GetM" +
+      "TTBaseBillInfoByBillIDRequest\032..texaspok" +
+      "er.GetMTTBaseBillInfoByBillIDResponse\022]\n" +
+      "\020finshMttBillInfo\022#.texaspoker.finshMttB" +
+      "illInfoRequest\032$.texaspoker.finshMttBill" +
+      "InfoResponse\022u\n\030setMTTCurrentStacksBatch" +
+      "\022+.texaspoker.SetMTTCurrentStacksBatchRe" +
+      "quest\032,.texaspoker.SetMTTCurrentStacksBa" +
+      "tchResponseB4\n\025com.texaspoker.momentB\030Te" +
+      "xasPokerMttBillService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -18327,7 +18974,7 @@ public final class TexasPokerMttBillService {
     internal_static_texaspoker_CreateBillInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CreateBillInfoRequest_descriptor,
-        new java.lang.String[] { "Uuid", "LBillID", "StMTTGameRoomBaseInfo", "SENMTTTitle", "SZHTMTTTitle", "SJAMTTTitle", });
+        new java.lang.String[] { "Uuid", "LBillID", "StMTTGameRoomBaseInfo", "SENMTTTitle", "SZHTMTTTitle", "SJAMTTTitle", "LInsuranceBonus", });
     internal_static_texaspoker_CreateBillInfoResponse_descriptor =
       getDescriptor().getMessageTypes().get(3);
     internal_static_texaspoker_CreateBillInfoResponse_fieldAccessorTable = new
@@ -18429,7 +19076,7 @@ public final class TexasPokerMttBillService {
     internal_static_texaspoker_MTTStackInfoNet_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_MTTStackInfoNet_descriptor,
-        new java.lang.String[] { "Uuid", "LStacks", });
+        new java.lang.String[] { "Uuid", "LStacks", "IType", "ISignUpType", "LClubId", "SClubName", });
     internal_static_texaspoker_SetMTTCurrentStacksBatchRequest_descriptor =
       getDescriptor().getMessageTypes().get(20);
     internal_static_texaspoker_SetMTTCurrentStacksBatchRequest_fieldAccessorTable = new

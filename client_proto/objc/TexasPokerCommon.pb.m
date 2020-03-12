@@ -15818,6 +15818,8 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
 @property SInt32 iMatchType;
 @property SInt32 iCreditType;
 @property (strong) PBAppendableArray * vTicketIdsArray;
+@property (strong) NSString* sFromClubName;
+@property (strong) UserBaseInfoNet* stCreateUserBaseInfo;
 @end
 
 @implementation MTTGameRoomBaseInfo
@@ -16055,6 +16057,20 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
 @synthesize iCreditType;
 @synthesize vTicketIdsArray;
 @dynamic vTicketIds;
+- (BOOL) hasSFromClubName {
+  return !!hasSFromClubName_;
+}
+- (void) setHasSFromClubName:(BOOL) value_ {
+  hasSFromClubName_ = !!value_;
+}
+@synthesize sFromClubName;
+- (BOOL) hasStCreateUserBaseInfo {
+  return !!hasStCreateUserBaseInfo_;
+}
+- (void) setHasStCreateUserBaseInfo:(BOOL) value_ {
+  hasStCreateUserBaseInfo_ = !!value_;
+}
+@synthesize stCreateUserBaseInfo;
 - (id) init {
   if ((self = [super init])) {
     self.lMttgameRoomId = 0L;
@@ -16090,6 +16106,8 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
     self.lSignUpClubId = 0L;
     self.iMatchType = 0;
     self.iCreditType = 0;
+    self.sFromClubName = @"";
+    self.stCreateUserBaseInfo = [UserBaseInfoNet defaultInstance];
   }
   return self;
 }
@@ -16156,6 +16174,11 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   }
   if (!self.hasLDelayTime) {
     return NO;
+  }
+  if (self.hasStCreateUserBaseInfo) {
+    if (!self.stCreateUserBaseInfo.isInitialized) {
+      return NO;
+    }
   }
   return YES;
 }
@@ -16265,6 +16288,12 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
     for (NSUInteger i = 0; i < vTicketIdsArrayCount; ++i) {
       [output writeInt64:34 value:values[i]];
     }
+  }
+  if (self.hasSFromClubName) {
+    [output writeString:35 value:self.sFromClubName];
+  }
+  if (self.hasStCreateUserBaseInfo) {
+    [output writeMessage:36 value:self.stCreateUserBaseInfo];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -16383,6 +16412,12 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
     }
     size_ += dataSize;
     size_ += (SInt32)(2 * count);
+  }
+  if (self.hasSFromClubName) {
+    size_ += computeStringSize(35, self.sFromClubName);
+  }
+  if (self.hasStCreateUserBaseInfo) {
+    size_ += computeMessageSize(36, self.stCreateUserBaseInfo);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -16521,6 +16556,15 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   [self.vTicketIdsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vTicketIds", obj];
   }];
+  if (self.hasSFromClubName) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sFromClubName", self.sFromClubName];
+  }
+  if (self.hasStCreateUserBaseInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stCreateUserBaseInfo"];
+    [self.stCreateUserBaseInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -16599,6 +16643,10 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
       self.hasICreditType == otherMessage.hasICreditType &&
       (!self.hasICreditType || self.iCreditType == otherMessage.iCreditType) &&
       [self.vTicketIdsArray isEqualToArray:otherMessage.vTicketIdsArray] &&
+      self.hasSFromClubName == otherMessage.hasSFromClubName &&
+      (!self.hasSFromClubName || [self.sFromClubName isEqual:otherMessage.sFromClubName]) &&
+      self.hasStCreateUserBaseInfo == otherMessage.hasStCreateUserBaseInfo &&
+      (!self.hasStCreateUserBaseInfo || [self.stCreateUserBaseInfo isEqual:otherMessage.stCreateUserBaseInfo]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -16705,6 +16753,12 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   [self.vTicketIdsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
+  if (self.hasSFromClubName) {
+    hashCode = hashCode * 31 + [self.sFromClubName hash];
+  }
+  if (self.hasStCreateUserBaseInfo) {
+    hashCode = hashCode * 31 + [self.stCreateUserBaseInfo hash];
+  }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -16853,6 +16907,12 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
     } else {
       [result.vTicketIdsArray appendArray:other.vTicketIdsArray];
     }
+  }
+  if (other.hasSFromClubName) {
+    [self setSFromClubName:other.sFromClubName];
+  }
+  if (other.hasStCreateUserBaseInfo) {
+    [self mergeStCreateUserBaseInfo:other.stCreateUserBaseInfo];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -17029,6 +17089,19 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
       }
       case 272: {
         [self addVTicketIds:[input readInt64]];
+        break;
+      }
+      case 282: {
+        [self setSFromClubName:[input readString]];
+        break;
+      }
+      case 290: {
+        UserBaseInfoNetBuilder* subBuilder = [UserBaseInfoNet builder];
+        if (self.hasStCreateUserBaseInfo) {
+          [subBuilder mergeFrom:self.stCreateUserBaseInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStCreateUserBaseInfo:[subBuilder buildPartial]];
         break;
       }
     }
@@ -17585,6 +17658,52 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
 }
 - (MTTGameRoomBaseInfoBuilder *)clearVTicketIds {
   result.vTicketIdsArray = nil;
+  return self;
+}
+- (BOOL) hasSFromClubName {
+  return result.hasSFromClubName;
+}
+- (NSString*) sFromClubName {
+  return result.sFromClubName;
+}
+- (MTTGameRoomBaseInfoBuilder*) setSFromClubName:(NSString*) value {
+  result.hasSFromClubName = YES;
+  result.sFromClubName = value;
+  return self;
+}
+- (MTTGameRoomBaseInfoBuilder*) clearSFromClubName {
+  result.hasSFromClubName = NO;
+  result.sFromClubName = @"";
+  return self;
+}
+- (BOOL) hasStCreateUserBaseInfo {
+  return result.hasStCreateUserBaseInfo;
+}
+- (UserBaseInfoNet*) stCreateUserBaseInfo {
+  return result.stCreateUserBaseInfo;
+}
+- (MTTGameRoomBaseInfoBuilder*) setStCreateUserBaseInfo:(UserBaseInfoNet*) value {
+  result.hasStCreateUserBaseInfo = YES;
+  result.stCreateUserBaseInfo = value;
+  return self;
+}
+- (MTTGameRoomBaseInfoBuilder*) setStCreateUserBaseInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue {
+  return [self setStCreateUserBaseInfo:[builderForValue build]];
+}
+- (MTTGameRoomBaseInfoBuilder*) mergeStCreateUserBaseInfo:(UserBaseInfoNet*) value {
+  if (result.hasStCreateUserBaseInfo &&
+      result.stCreateUserBaseInfo != [UserBaseInfoNet defaultInstance]) {
+    result.stCreateUserBaseInfo =
+      [[[UserBaseInfoNet builderWithPrototype:result.stCreateUserBaseInfo] mergeFrom:value] buildPartial];
+  } else {
+    result.stCreateUserBaseInfo = value;
+  }
+  result.hasStCreateUserBaseInfo = YES;
+  return self;
+}
+- (MTTGameRoomBaseInfoBuilder*) clearStCreateUserBaseInfo {
+  result.hasStCreateUserBaseInfo = NO;
+  result.stCreateUserBaseInfo = [UserBaseInfoNet defaultInstance];
   return self;
 }
 @end
