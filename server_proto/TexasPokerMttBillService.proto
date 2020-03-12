@@ -78,6 +78,7 @@ message SetMTTFinalRankRequest{
     optional int32 iTicketTypeID = 6;                                                               //门票奖池门票的TypeID
     optional int64 lPopularityBonus=7;                                                              //德扑币奖励
     optional int32 iReentryNum = 8;                                                                 //reentry的次数
+    optional string sBonus=9;                                                                       //自建MTT实物奖励
 };
 
 message SetMTTFinalRankResponse{
@@ -93,6 +94,7 @@ message MTTRankInfoNet{
     optional int32 iTicketTypeID = 5;                                                               //门票奖池门票的TypeID
     optional int64 lPopularityBonus=6;                                                              //德扑币奖励
     optional int32 iReentryNum = 7;                                                                 //reentry的次数
+    optional string sBonus=8;                                                                       //自建MTT实物奖励
 };
 
 //批量写入最终名次接口
@@ -166,7 +168,7 @@ message finshMttBillInfoResponse{
 message MTTStackInfoNet{
     required int64 uuid =1;                           
     required int64 lStacks = 2;                                 //自己当前筹码情况
-    optional int32 iType = 3;                                   //类型，0是仅写入筹码1是报名2是重进
+    optional int32 iType = 3;                                   //类型，0是仅写入筹码1是报名2是重进3、取消报名
     optional int32 iSignUpType = 4;                             //报名类型，1 是门票报名 2 是德扑币报名（联盟币）
     optional int64 lClubId = 5;								    //俱乐部ID
     optional string sClubName = 6;								//俱乐部名称
