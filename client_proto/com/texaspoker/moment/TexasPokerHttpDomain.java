@@ -27,112 +27,58 @@ public final class TexasPokerHttpDomain {
         getStrIDBytes();
 
     /**
-     * <code>required string strPWD = 2;</code>
-     *
-     * <pre>
-     *如果是使用自有账号体系登录的用户，登录的时候需要带上密码信息
-     * </pre>
-     */
-    boolean hasStrPWD();
-    /**
-     * <code>required string strPWD = 2;</code>
-     *
-     * <pre>
-     *如果是使用自有账号体系登录的用户，登录的时候需要带上密码信息
-     * </pre>
-     */
-    java.lang.String getStrPWD();
-    /**
-     * <code>required string strPWD = 2;</code>
-     *
-     * <pre>
-     *如果是使用自有账号体系登录的用户，登录的时候需要带上密码信息
-     * </pre>
-     */
-    com.google.protobuf.ByteString
-        getStrPWDBytes();
-
-    /**
-     * <code>required string strIosToken = 3;</code>
-     */
-    boolean hasStrIosToken();
-    /**
-     * <code>required string strIosToken = 3;</code>
-     */
-    java.lang.String getStrIosToken();
-    /**
-     * <code>required string strIosToken = 3;</code>
-     */
-    com.google.protobuf.ByteString
-        getStrIosTokenBytes();
-
-    /**
-     * <code>optional string strSSOToken = 4;</code>
+     * <code>optional string strSSOToken = 2;</code>
      */
     boolean hasStrSSOToken();
     /**
-     * <code>optional string strSSOToken = 4;</code>
+     * <code>optional string strSSOToken = 2;</code>
      */
     java.lang.String getStrSSOToken();
     /**
-     * <code>optional string strSSOToken = 4;</code>
+     * <code>optional string strSSOToken = 2;</code>
      */
     com.google.protobuf.ByteString
         getStrSSOTokenBytes();
 
     /**
-     * <code>optional string strSysVersion = 5;</code>
+     * <code>optional string strSysVersion = 3;</code>
      */
     boolean hasStrSysVersion();
     /**
-     * <code>optional string strSysVersion = 5;</code>
+     * <code>optional string strSysVersion = 3;</code>
      */
     java.lang.String getStrSysVersion();
     /**
-     * <code>optional string strSysVersion = 5;</code>
+     * <code>optional string strSysVersion = 3;</code>
      */
     com.google.protobuf.ByteString
         getStrSysVersionBytes();
 
     /**
-     * <code>optional string strPhoneType = 6;</code>
+     * <code>optional string strPhoneType = 4;</code>
      */
     boolean hasStrPhoneType();
     /**
-     * <code>optional string strPhoneType = 6;</code>
+     * <code>optional string strPhoneType = 4;</code>
      */
     java.lang.String getStrPhoneType();
     /**
-     * <code>optional string strPhoneType = 6;</code>
+     * <code>optional string strPhoneType = 4;</code>
      */
     com.google.protobuf.ByteString
         getStrPhoneTypeBytes();
 
     /**
-     * <code>optional string strScreenSize = 7;</code>
-     */
-    boolean hasStrScreenSize();
-    /**
-     * <code>optional string strScreenSize = 7;</code>
-     */
-    java.lang.String getStrScreenSize();
-    /**
-     * <code>optional string strScreenSize = 7;</code>
-     */
-    com.google.protobuf.ByteString
-        getStrScreenSizeBytes();
-
-    /**
-     * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 8;</code>
+     * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 5;</code>
      */
     boolean hasEDeviceType();
     /**
-     * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 8;</code>
+     * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 5;</code>
      */
     com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE getEDeviceType();
 
     /**
-     * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 9;</code>
+     * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 6;</code>
      *
      * <pre>
      *用户使用的语言包
@@ -140,7 +86,7 @@ public final class TexasPokerHttpDomain {
      */
     boolean hasELanguageType();
     /**
-     * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 9;</code>
+     * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 6;</code>
      *
      * <pre>
      *用户使用的语言包
@@ -149,7 +95,7 @@ public final class TexasPokerHttpDomain {
     com.texaspoker.moment.TexasPokerCommon.LANGUAGE_TYPE getELanguageType();
 
     /**
-     * <code>optional string sCountryCode = 10;</code>
+     * <code>optional string sCountryCode = 7;</code>
      *
      * <pre>
      *用户的国家码
@@ -157,7 +103,7 @@ public final class TexasPokerHttpDomain {
      */
     boolean hasSCountryCode();
     /**
-     * <code>optional string sCountryCode = 10;</code>
+     * <code>optional string sCountryCode = 7;</code>
      *
      * <pre>
      *用户的国家码
@@ -165,7 +111,7 @@ public final class TexasPokerHttpDomain {
      */
     java.lang.String getSCountryCode();
     /**
-     * <code>optional string sCountryCode = 10;</code>
+     * <code>optional string sCountryCode = 7;</code>
      *
      * <pre>
      *用户的国家码
@@ -175,21 +121,7 @@ public final class TexasPokerHttpDomain {
         getSCountryCodeBytes();
 
     /**
-     * <code>optional string sExtra = 11;</code>
-     */
-    boolean hasSExtra();
-    /**
-     * <code>optional string sExtra = 11;</code>
-     */
-    java.lang.String getSExtra();
-    /**
-     * <code>optional string sExtra = 11;</code>
-     */
-    com.google.protobuf.ByteString
-        getSExtraBytes();
-
-    /**
-     * <code>optional int32 iLanguageType = 12;</code>
+     * <code>optional int32 iLanguageType = 8;</code>
      *
      * <pre>
      *用户使用的语言包
@@ -197,7 +129,7 @@ public final class TexasPokerHttpDomain {
      */
     boolean hasILanguageType();
     /**
-     * <code>optional int32 iLanguageType = 12;</code>
+     * <code>optional int32 iLanguageType = 8;</code>
      *
      * <pre>
      *用户使用的语言包
@@ -206,16 +138,16 @@ public final class TexasPokerHttpDomain {
     int getILanguageType();
 
     /**
-     * <code>optional int32 iAppType = 13;</code>
+     * <code>optional int32 iAppType = 9;</code>
      */
     boolean hasIAppType();
     /**
-     * <code>optional int32 iAppType = 13;</code>
+     * <code>optional int32 iAppType = 9;</code>
      */
     int getIAppType();
 
     /**
-     * <code>optional string strPhoneLanguage = 14;</code>
+     * <code>optional string strPhoneLanguage = 10;</code>
      *
      * <pre>
      *系统语言
@@ -223,7 +155,7 @@ public final class TexasPokerHttpDomain {
      */
     boolean hasStrPhoneLanguage();
     /**
-     * <code>optional string strPhoneLanguage = 14;</code>
+     * <code>optional string strPhoneLanguage = 10;</code>
      *
      * <pre>
      *系统语言
@@ -231,7 +163,7 @@ public final class TexasPokerHttpDomain {
      */
     java.lang.String getStrPhoneLanguage();
     /**
-     * <code>optional string strPhoneLanguage = 14;</code>
+     * <code>optional string strPhoneLanguage = 10;</code>
      *
      * <pre>
      *系统语言
@@ -241,7 +173,7 @@ public final class TexasPokerHttpDomain {
         getStrPhoneLanguageBytes();
 
     /**
-     * <code>optional string sEmail = 15;</code>
+     * <code>optional string sEmail = 11;</code>
      *
      * <pre>
      *字段赋值为使用邮箱登录
@@ -249,7 +181,7 @@ public final class TexasPokerHttpDomain {
      */
     boolean hasSEmail();
     /**
-     * <code>optional string sEmail = 15;</code>
+     * <code>optional string sEmail = 11;</code>
      *
      * <pre>
      *字段赋值为使用邮箱登录
@@ -257,7 +189,7 @@ public final class TexasPokerHttpDomain {
      */
     java.lang.String getSEmail();
     /**
-     * <code>optional string sEmail = 15;</code>
+     * <code>optional string sEmail = 11;</code>
      *
      * <pre>
      *字段赋值为使用邮箱登录
@@ -331,92 +263,68 @@ public final class TexasPokerHttpDomain {
             case 18: {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000002;
-              strPWD_ = bs;
+              strSSOToken_ = bs;
               break;
             }
             case 26: {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000004;
-              strIosToken_ = bs;
+              strSysVersion_ = bs;
               break;
             }
             case 34: {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000008;
-              strSSOToken_ = bs;
-              break;
-            }
-            case 42: {
-              com.google.protobuf.ByteString bs = input.readBytes();
-              bitField0_ |= 0x00000010;
-              strSysVersion_ = bs;
-              break;
-            }
-            case 50: {
-              com.google.protobuf.ByteString bs = input.readBytes();
-              bitField0_ |= 0x00000020;
               strPhoneType_ = bs;
+              break;
+            }
+            case 40: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE value = com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(5, rawValue);
+              } else {
+                bitField0_ |= 0x00000010;
+                eDeviceType_ = value;
+              }
+              break;
+            }
+            case 48: {
+              int rawValue = input.readEnum();
+              com.texaspoker.moment.TexasPokerCommon.LANGUAGE_TYPE value = com.texaspoker.moment.TexasPokerCommon.LANGUAGE_TYPE.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(6, rawValue);
+              } else {
+                bitField0_ |= 0x00000020;
+                eLanguageType_ = value;
+              }
               break;
             }
             case 58: {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000040;
-              strScreenSize_ = bs;
+              sCountryCode_ = bs;
               break;
             }
             case 64: {
-              int rawValue = input.readEnum();
-              com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE value = com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE.valueOf(rawValue);
-              if (value == null) {
-                unknownFields.mergeVarintField(8, rawValue);
-              } else {
-                bitField0_ |= 0x00000080;
-                eDeviceType_ = value;
-              }
+              bitField0_ |= 0x00000080;
+              iLanguageType_ = input.readInt32();
               break;
             }
             case 72: {
-              int rawValue = input.readEnum();
-              com.texaspoker.moment.TexasPokerCommon.LANGUAGE_TYPE value = com.texaspoker.moment.TexasPokerCommon.LANGUAGE_TYPE.valueOf(rawValue);
-              if (value == null) {
-                unknownFields.mergeVarintField(9, rawValue);
-              } else {
-                bitField0_ |= 0x00000100;
-                eLanguageType_ = value;
-              }
+              bitField0_ |= 0x00000100;
+              iAppType_ = input.readInt32();
               break;
             }
             case 82: {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000200;
-              sCountryCode_ = bs;
+              strPhoneLanguage_ = bs;
               break;
             }
             case 90: {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000400;
-              sExtra_ = bs;
-              break;
-            }
-            case 96: {
-              bitField0_ |= 0x00000800;
-              iLanguageType_ = input.readInt32();
-              break;
-            }
-            case 104: {
-              bitField0_ |= 0x00001000;
-              iAppType_ = input.readInt32();
-              break;
-            }
-            case 114: {
-              com.google.protobuf.ByteString bs = input.readBytes();
-              bitField0_ |= 0x00002000;
-              strPhoneLanguage_ = bs;
-              break;
-            }
-            case 122: {
-              com.google.protobuf.ByteString bs = input.readBytes();
-              bitField0_ |= 0x00004000;
               sEmail_ = bs;
               break;
             }
@@ -502,112 +410,16 @@ public final class TexasPokerHttpDomain {
       }
     }
 
-    public static final int STRPWD_FIELD_NUMBER = 2;
-    private java.lang.Object strPWD_;
+    public static final int STRSSOTOKEN_FIELD_NUMBER = 2;
+    private java.lang.Object strSSOToken_;
     /**
-     * <code>required string strPWD = 2;</code>
-     *
-     * <pre>
-     *如果是使用自有账号体系登录的用户，登录的时候需要带上密码信息
-     * </pre>
+     * <code>optional string strSSOToken = 2;</code>
      */
-    public boolean hasStrPWD() {
+    public boolean hasStrSSOToken() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required string strPWD = 2;</code>
-     *
-     * <pre>
-     *如果是使用自有账号体系登录的用户，登录的时候需要带上密码信息
-     * </pre>
-     */
-    public java.lang.String getStrPWD() {
-      java.lang.Object ref = strPWD_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        if (bs.isValidUtf8()) {
-          strPWD_ = s;
-        }
-        return s;
-      }
-    }
-    /**
-     * <code>required string strPWD = 2;</code>
-     *
-     * <pre>
-     *如果是使用自有账号体系登录的用户，登录的时候需要带上密码信息
-     * </pre>
-     */
-    public com.google.protobuf.ByteString
-        getStrPWDBytes() {
-      java.lang.Object ref = strPWD_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        strPWD_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    public static final int STRIOSTOKEN_FIELD_NUMBER = 3;
-    private java.lang.Object strIosToken_;
-    /**
-     * <code>required string strIosToken = 3;</code>
-     */
-    public boolean hasStrIosToken() {
-      return ((bitField0_ & 0x00000004) == 0x00000004);
-    }
-    /**
-     * <code>required string strIosToken = 3;</code>
-     */
-    public java.lang.String getStrIosToken() {
-      java.lang.Object ref = strIosToken_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        if (bs.isValidUtf8()) {
-          strIosToken_ = s;
-        }
-        return s;
-      }
-    }
-    /**
-     * <code>required string strIosToken = 3;</code>
-     */
-    public com.google.protobuf.ByteString
-        getStrIosTokenBytes() {
-      java.lang.Object ref = strIosToken_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        strIosToken_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    public static final int STRSSOTOKEN_FIELD_NUMBER = 4;
-    private java.lang.Object strSSOToken_;
-    /**
-     * <code>optional string strSSOToken = 4;</code>
-     */
-    public boolean hasStrSSOToken() {
-      return ((bitField0_ & 0x00000008) == 0x00000008);
-    }
-    /**
-     * <code>optional string strSSOToken = 4;</code>
+     * <code>optional string strSSOToken = 2;</code>
      */
     public java.lang.String getStrSSOToken() {
       java.lang.Object ref = strSSOToken_;
@@ -624,7 +436,7 @@ public final class TexasPokerHttpDomain {
       }
     }
     /**
-     * <code>optional string strSSOToken = 4;</code>
+     * <code>optional string strSSOToken = 2;</code>
      */
     public com.google.protobuf.ByteString
         getStrSSOTokenBytes() {
@@ -640,16 +452,16 @@ public final class TexasPokerHttpDomain {
       }
     }
 
-    public static final int STRSYSVERSION_FIELD_NUMBER = 5;
+    public static final int STRSYSVERSION_FIELD_NUMBER = 3;
     private java.lang.Object strSysVersion_;
     /**
-     * <code>optional string strSysVersion = 5;</code>
+     * <code>optional string strSysVersion = 3;</code>
      */
     public boolean hasStrSysVersion() {
-      return ((bitField0_ & 0x00000010) == 0x00000010);
+      return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>optional string strSysVersion = 5;</code>
+     * <code>optional string strSysVersion = 3;</code>
      */
     public java.lang.String getStrSysVersion() {
       java.lang.Object ref = strSysVersion_;
@@ -666,7 +478,7 @@ public final class TexasPokerHttpDomain {
       }
     }
     /**
-     * <code>optional string strSysVersion = 5;</code>
+     * <code>optional string strSysVersion = 3;</code>
      */
     public com.google.protobuf.ByteString
         getStrSysVersionBytes() {
@@ -682,16 +494,16 @@ public final class TexasPokerHttpDomain {
       }
     }
 
-    public static final int STRPHONETYPE_FIELD_NUMBER = 6;
+    public static final int STRPHONETYPE_FIELD_NUMBER = 4;
     private java.lang.Object strPhoneType_;
     /**
-     * <code>optional string strPhoneType = 6;</code>
+     * <code>optional string strPhoneType = 4;</code>
      */
     public boolean hasStrPhoneType() {
-      return ((bitField0_ & 0x00000020) == 0x00000020);
+      return ((bitField0_ & 0x00000008) == 0x00000008);
     }
     /**
-     * <code>optional string strPhoneType = 6;</code>
+     * <code>optional string strPhoneType = 4;</code>
      */
     public java.lang.String getStrPhoneType() {
       java.lang.Object ref = strPhoneType_;
@@ -708,7 +520,7 @@ public final class TexasPokerHttpDomain {
       }
     }
     /**
-     * <code>optional string strPhoneType = 6;</code>
+     * <code>optional string strPhoneType = 4;</code>
      */
     public com.google.protobuf.ByteString
         getStrPhoneTypeBytes() {
@@ -724,77 +536,35 @@ public final class TexasPokerHttpDomain {
       }
     }
 
-    public static final int STRSCREENSIZE_FIELD_NUMBER = 7;
-    private java.lang.Object strScreenSize_;
-    /**
-     * <code>optional string strScreenSize = 7;</code>
-     */
-    public boolean hasStrScreenSize() {
-      return ((bitField0_ & 0x00000040) == 0x00000040);
-    }
-    /**
-     * <code>optional string strScreenSize = 7;</code>
-     */
-    public java.lang.String getStrScreenSize() {
-      java.lang.Object ref = strScreenSize_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        if (bs.isValidUtf8()) {
-          strScreenSize_ = s;
-        }
-        return s;
-      }
-    }
-    /**
-     * <code>optional string strScreenSize = 7;</code>
-     */
-    public com.google.protobuf.ByteString
-        getStrScreenSizeBytes() {
-      java.lang.Object ref = strScreenSize_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        strScreenSize_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    public static final int EDEVICETYPE_FIELD_NUMBER = 8;
+    public static final int EDEVICETYPE_FIELD_NUMBER = 5;
     private com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE eDeviceType_;
     /**
-     * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 8;</code>
+     * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 5;</code>
      */
     public boolean hasEDeviceType() {
-      return ((bitField0_ & 0x00000080) == 0x00000080);
+      return ((bitField0_ & 0x00000010) == 0x00000010);
     }
     /**
-     * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 8;</code>
+     * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 5;</code>
      */
     public com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE getEDeviceType() {
       return eDeviceType_;
     }
 
-    public static final int ELANGUAGETYPE_FIELD_NUMBER = 9;
+    public static final int ELANGUAGETYPE_FIELD_NUMBER = 6;
     private com.texaspoker.moment.TexasPokerCommon.LANGUAGE_TYPE eLanguageType_;
     /**
-     * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 9;</code>
+     * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 6;</code>
      *
      * <pre>
      *用户使用的语言包
      * </pre>
      */
     public boolean hasELanguageType() {
-      return ((bitField0_ & 0x00000100) == 0x00000100);
+      return ((bitField0_ & 0x00000020) == 0x00000020);
     }
     /**
-     * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 9;</code>
+     * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 6;</code>
      *
      * <pre>
      *用户使用的语言包
@@ -804,20 +574,20 @@ public final class TexasPokerHttpDomain {
       return eLanguageType_;
     }
 
-    public static final int SCOUNTRYCODE_FIELD_NUMBER = 10;
+    public static final int SCOUNTRYCODE_FIELD_NUMBER = 7;
     private java.lang.Object sCountryCode_;
     /**
-     * <code>optional string sCountryCode = 10;</code>
+     * <code>optional string sCountryCode = 7;</code>
      *
      * <pre>
      *用户的国家码
      * </pre>
      */
     public boolean hasSCountryCode() {
-      return ((bitField0_ & 0x00000200) == 0x00000200);
+      return ((bitField0_ & 0x00000040) == 0x00000040);
     }
     /**
-     * <code>optional string sCountryCode = 10;</code>
+     * <code>optional string sCountryCode = 7;</code>
      *
      * <pre>
      *用户的国家码
@@ -838,7 +608,7 @@ public final class TexasPokerHttpDomain {
       }
     }
     /**
-     * <code>optional string sCountryCode = 10;</code>
+     * <code>optional string sCountryCode = 7;</code>
      *
      * <pre>
      *用户的国家码
@@ -858,62 +628,20 @@ public final class TexasPokerHttpDomain {
       }
     }
 
-    public static final int SEXTRA_FIELD_NUMBER = 11;
-    private java.lang.Object sExtra_;
-    /**
-     * <code>optional string sExtra = 11;</code>
-     */
-    public boolean hasSExtra() {
-      return ((bitField0_ & 0x00000400) == 0x00000400);
-    }
-    /**
-     * <code>optional string sExtra = 11;</code>
-     */
-    public java.lang.String getSExtra() {
-      java.lang.Object ref = sExtra_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        if (bs.isValidUtf8()) {
-          sExtra_ = s;
-        }
-        return s;
-      }
-    }
-    /**
-     * <code>optional string sExtra = 11;</code>
-     */
-    public com.google.protobuf.ByteString
-        getSExtraBytes() {
-      java.lang.Object ref = sExtra_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        sExtra_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    public static final int ILANGUAGETYPE_FIELD_NUMBER = 12;
+    public static final int ILANGUAGETYPE_FIELD_NUMBER = 8;
     private int iLanguageType_;
     /**
-     * <code>optional int32 iLanguageType = 12;</code>
+     * <code>optional int32 iLanguageType = 8;</code>
      *
      * <pre>
      *用户使用的语言包
      * </pre>
      */
     public boolean hasILanguageType() {
-      return ((bitField0_ & 0x00000800) == 0x00000800);
+      return ((bitField0_ & 0x00000080) == 0x00000080);
     }
     /**
-     * <code>optional int32 iLanguageType = 12;</code>
+     * <code>optional int32 iLanguageType = 8;</code>
      *
      * <pre>
      *用户使用的语言包
@@ -923,35 +651,35 @@ public final class TexasPokerHttpDomain {
       return iLanguageType_;
     }
 
-    public static final int IAPPTYPE_FIELD_NUMBER = 13;
+    public static final int IAPPTYPE_FIELD_NUMBER = 9;
     private int iAppType_;
     /**
-     * <code>optional int32 iAppType = 13;</code>
+     * <code>optional int32 iAppType = 9;</code>
      */
     public boolean hasIAppType() {
-      return ((bitField0_ & 0x00001000) == 0x00001000);
+      return ((bitField0_ & 0x00000100) == 0x00000100);
     }
     /**
-     * <code>optional int32 iAppType = 13;</code>
+     * <code>optional int32 iAppType = 9;</code>
      */
     public int getIAppType() {
       return iAppType_;
     }
 
-    public static final int STRPHONELANGUAGE_FIELD_NUMBER = 14;
+    public static final int STRPHONELANGUAGE_FIELD_NUMBER = 10;
     private java.lang.Object strPhoneLanguage_;
     /**
-     * <code>optional string strPhoneLanguage = 14;</code>
+     * <code>optional string strPhoneLanguage = 10;</code>
      *
      * <pre>
      *系统语言
      * </pre>
      */
     public boolean hasStrPhoneLanguage() {
-      return ((bitField0_ & 0x00002000) == 0x00002000);
+      return ((bitField0_ & 0x00000200) == 0x00000200);
     }
     /**
-     * <code>optional string strPhoneLanguage = 14;</code>
+     * <code>optional string strPhoneLanguage = 10;</code>
      *
      * <pre>
      *系统语言
@@ -972,7 +700,7 @@ public final class TexasPokerHttpDomain {
       }
     }
     /**
-     * <code>optional string strPhoneLanguage = 14;</code>
+     * <code>optional string strPhoneLanguage = 10;</code>
      *
      * <pre>
      *系统语言
@@ -992,20 +720,20 @@ public final class TexasPokerHttpDomain {
       }
     }
 
-    public static final int SEMAIL_FIELD_NUMBER = 15;
+    public static final int SEMAIL_FIELD_NUMBER = 11;
     private java.lang.Object sEmail_;
     /**
-     * <code>optional string sEmail = 15;</code>
+     * <code>optional string sEmail = 11;</code>
      *
      * <pre>
      *字段赋值为使用邮箱登录
      * </pre>
      */
     public boolean hasSEmail() {
-      return ((bitField0_ & 0x00004000) == 0x00004000);
+      return ((bitField0_ & 0x00000400) == 0x00000400);
     }
     /**
-     * <code>optional string sEmail = 15;</code>
+     * <code>optional string sEmail = 11;</code>
      *
      * <pre>
      *字段赋值为使用邮箱登录
@@ -1026,7 +754,7 @@ public final class TexasPokerHttpDomain {
       }
     }
     /**
-     * <code>optional string sEmail = 15;</code>
+     * <code>optional string sEmail = 11;</code>
      *
      * <pre>
      *字段赋值为使用邮箱登录
@@ -1048,16 +776,12 @@ public final class TexasPokerHttpDomain {
 
     private void initFields() {
       strID_ = "";
-      strPWD_ = "";
-      strIosToken_ = "";
       strSSOToken_ = "";
       strSysVersion_ = "";
       strPhoneType_ = "";
-      strScreenSize_ = "";
       eDeviceType_ = com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE.DEVICE_TYPE_All;
       eLanguageType_ = com.texaspoker.moment.TexasPokerCommon.LANGUAGE_TYPE.LANGUAGE_TYPE_SIMPLIFIED_CHINESE;
       sCountryCode_ = "";
-      sExtra_ = "";
       iLanguageType_ = 0;
       iAppType_ = 0;
       strPhoneLanguage_ = "";
@@ -1073,14 +797,6 @@ public final class TexasPokerHttpDomain {
         memoizedIsInitialized = 0;
         return false;
       }
-      if (!hasStrPWD()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasStrIosToken()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -1092,46 +808,34 @@ public final class TexasPokerHttpDomain {
         output.writeBytes(1, getStrIDBytes());
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeBytes(2, getStrPWDBytes());
+        output.writeBytes(2, getStrSSOTokenBytes());
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeBytes(3, getStrIosTokenBytes());
+        output.writeBytes(3, getStrSysVersionBytes());
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeBytes(4, getStrSSOTokenBytes());
+        output.writeBytes(4, getStrPhoneTypeBytes());
       }
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
-        output.writeBytes(5, getStrSysVersionBytes());
+        output.writeEnum(5, eDeviceType_.getNumber());
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
-        output.writeBytes(6, getStrPhoneTypeBytes());
+        output.writeEnum(6, eLanguageType_.getNumber());
       }
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
-        output.writeBytes(7, getStrScreenSizeBytes());
+        output.writeBytes(7, getSCountryCodeBytes());
       }
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
-        output.writeEnum(8, eDeviceType_.getNumber());
+        output.writeInt32(8, iLanguageType_);
       }
       if (((bitField0_ & 0x00000100) == 0x00000100)) {
-        output.writeEnum(9, eLanguageType_.getNumber());
+        output.writeInt32(9, iAppType_);
       }
       if (((bitField0_ & 0x00000200) == 0x00000200)) {
-        output.writeBytes(10, getSCountryCodeBytes());
+        output.writeBytes(10, getStrPhoneLanguageBytes());
       }
       if (((bitField0_ & 0x00000400) == 0x00000400)) {
-        output.writeBytes(11, getSExtraBytes());
-      }
-      if (((bitField0_ & 0x00000800) == 0x00000800)) {
-        output.writeInt32(12, iLanguageType_);
-      }
-      if (((bitField0_ & 0x00001000) == 0x00001000)) {
-        output.writeInt32(13, iAppType_);
-      }
-      if (((bitField0_ & 0x00002000) == 0x00002000)) {
-        output.writeBytes(14, getStrPhoneLanguageBytes());
-      }
-      if (((bitField0_ & 0x00004000) == 0x00004000)) {
-        output.writeBytes(15, getSEmailBytes());
+        output.writeBytes(11, getSEmailBytes());
       }
       getUnknownFields().writeTo(output);
     }
@@ -1148,59 +852,43 @@ public final class TexasPokerHttpDomain {
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(2, getStrPWDBytes());
+          .computeBytesSize(2, getStrSSOTokenBytes());
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(3, getStrIosTokenBytes());
+          .computeBytesSize(3, getStrSysVersionBytes());
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(4, getStrSSOTokenBytes());
+          .computeBytesSize(4, getStrPhoneTypeBytes());
       }
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(5, getStrSysVersionBytes());
+          .computeEnumSize(5, eDeviceType_.getNumber());
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(6, getStrPhoneTypeBytes());
+          .computeEnumSize(6, eLanguageType_.getNumber());
       }
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(7, getStrScreenSizeBytes());
+          .computeBytesSize(7, getSCountryCodeBytes());
       }
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(8, eDeviceType_.getNumber());
+          .computeInt32Size(8, iLanguageType_);
       }
       if (((bitField0_ & 0x00000100) == 0x00000100)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(9, eLanguageType_.getNumber());
+          .computeInt32Size(9, iAppType_);
       }
       if (((bitField0_ & 0x00000200) == 0x00000200)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(10, getSCountryCodeBytes());
+          .computeBytesSize(10, getStrPhoneLanguageBytes());
       }
       if (((bitField0_ & 0x00000400) == 0x00000400)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(11, getSExtraBytes());
-      }
-      if (((bitField0_ & 0x00000800) == 0x00000800)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(12, iLanguageType_);
-      }
-      if (((bitField0_ & 0x00001000) == 0x00001000)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(13, iAppType_);
-      }
-      if (((bitField0_ & 0x00002000) == 0x00002000)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(14, getStrPhoneLanguageBytes());
-      }
-      if (((bitField0_ & 0x00004000) == 0x00004000)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(15, getSEmailBytes());
+          .computeBytesSize(11, getSEmailBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -1325,34 +1013,26 @@ public final class TexasPokerHttpDomain {
         super.clear();
         strID_ = "";
         bitField0_ = (bitField0_ & ~0x00000001);
-        strPWD_ = "";
-        bitField0_ = (bitField0_ & ~0x00000002);
-        strIosToken_ = "";
-        bitField0_ = (bitField0_ & ~0x00000004);
         strSSOToken_ = "";
-        bitField0_ = (bitField0_ & ~0x00000008);
+        bitField0_ = (bitField0_ & ~0x00000002);
         strSysVersion_ = "";
-        bitField0_ = (bitField0_ & ~0x00000010);
+        bitField0_ = (bitField0_ & ~0x00000004);
         strPhoneType_ = "";
-        bitField0_ = (bitField0_ & ~0x00000020);
-        strScreenSize_ = "";
-        bitField0_ = (bitField0_ & ~0x00000040);
+        bitField0_ = (bitField0_ & ~0x00000008);
         eDeviceType_ = com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE.DEVICE_TYPE_All;
-        bitField0_ = (bitField0_ & ~0x00000080);
+        bitField0_ = (bitField0_ & ~0x00000010);
         eLanguageType_ = com.texaspoker.moment.TexasPokerCommon.LANGUAGE_TYPE.LANGUAGE_TYPE_SIMPLIFIED_CHINESE;
-        bitField0_ = (bitField0_ & ~0x00000100);
+        bitField0_ = (bitField0_ & ~0x00000020);
         sCountryCode_ = "";
-        bitField0_ = (bitField0_ & ~0x00000200);
-        sExtra_ = "";
-        bitField0_ = (bitField0_ & ~0x00000400);
+        bitField0_ = (bitField0_ & ~0x00000040);
         iLanguageType_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000800);
+        bitField0_ = (bitField0_ & ~0x00000080);
         iAppType_ = 0;
-        bitField0_ = (bitField0_ & ~0x00001000);
+        bitField0_ = (bitField0_ & ~0x00000100);
         strPhoneLanguage_ = "";
-        bitField0_ = (bitField0_ & ~0x00002000);
+        bitField0_ = (bitField0_ & ~0x00000200);
         sEmail_ = "";
-        bitField0_ = (bitField0_ & ~0x00004000);
+        bitField0_ = (bitField0_ & ~0x00000400);
         return this;
       }
 
@@ -1388,57 +1068,41 @@ public final class TexasPokerHttpDomain {
         if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
           to_bitField0_ |= 0x00000002;
         }
-        result.strPWD_ = strPWD_;
+        result.strSSOToken_ = strSSOToken_;
         if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
           to_bitField0_ |= 0x00000004;
         }
-        result.strIosToken_ = strIosToken_;
+        result.strSysVersion_ = strSysVersion_;
         if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
           to_bitField0_ |= 0x00000008;
         }
-        result.strSSOToken_ = strSSOToken_;
+        result.strPhoneType_ = strPhoneType_;
         if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
           to_bitField0_ |= 0x00000010;
         }
-        result.strSysVersion_ = strSysVersion_;
+        result.eDeviceType_ = eDeviceType_;
         if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
           to_bitField0_ |= 0x00000020;
         }
-        result.strPhoneType_ = strPhoneType_;
+        result.eLanguageType_ = eLanguageType_;
         if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
           to_bitField0_ |= 0x00000040;
         }
-        result.strScreenSize_ = strScreenSize_;
+        result.sCountryCode_ = sCountryCode_;
         if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
           to_bitField0_ |= 0x00000080;
         }
-        result.eDeviceType_ = eDeviceType_;
+        result.iLanguageType_ = iLanguageType_;
         if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
           to_bitField0_ |= 0x00000100;
         }
-        result.eLanguageType_ = eLanguageType_;
+        result.iAppType_ = iAppType_;
         if (((from_bitField0_ & 0x00000200) == 0x00000200)) {
           to_bitField0_ |= 0x00000200;
         }
-        result.sCountryCode_ = sCountryCode_;
+        result.strPhoneLanguage_ = strPhoneLanguage_;
         if (((from_bitField0_ & 0x00000400) == 0x00000400)) {
           to_bitField0_ |= 0x00000400;
-        }
-        result.sExtra_ = sExtra_;
-        if (((from_bitField0_ & 0x00000800) == 0x00000800)) {
-          to_bitField0_ |= 0x00000800;
-        }
-        result.iLanguageType_ = iLanguageType_;
-        if (((from_bitField0_ & 0x00001000) == 0x00001000)) {
-          to_bitField0_ |= 0x00001000;
-        }
-        result.iAppType_ = iAppType_;
-        if (((from_bitField0_ & 0x00002000) == 0x00002000)) {
-          to_bitField0_ |= 0x00002000;
-        }
-        result.strPhoneLanguage_ = strPhoneLanguage_;
-        if (((from_bitField0_ & 0x00004000) == 0x00004000)) {
-          to_bitField0_ |= 0x00004000;
         }
         result.sEmail_ = sEmail_;
         result.bitField0_ = to_bitField0_;
@@ -1462,34 +1126,19 @@ public final class TexasPokerHttpDomain {
           strID_ = other.strID_;
           onChanged();
         }
-        if (other.hasStrPWD()) {
-          bitField0_ |= 0x00000002;
-          strPWD_ = other.strPWD_;
-          onChanged();
-        }
-        if (other.hasStrIosToken()) {
-          bitField0_ |= 0x00000004;
-          strIosToken_ = other.strIosToken_;
-          onChanged();
-        }
         if (other.hasStrSSOToken()) {
-          bitField0_ |= 0x00000008;
+          bitField0_ |= 0x00000002;
           strSSOToken_ = other.strSSOToken_;
           onChanged();
         }
         if (other.hasStrSysVersion()) {
-          bitField0_ |= 0x00000010;
+          bitField0_ |= 0x00000004;
           strSysVersion_ = other.strSysVersion_;
           onChanged();
         }
         if (other.hasStrPhoneType()) {
-          bitField0_ |= 0x00000020;
+          bitField0_ |= 0x00000008;
           strPhoneType_ = other.strPhoneType_;
-          onChanged();
-        }
-        if (other.hasStrScreenSize()) {
-          bitField0_ |= 0x00000040;
-          strScreenSize_ = other.strScreenSize_;
           onChanged();
         }
         if (other.hasEDeviceType()) {
@@ -1499,13 +1148,8 @@ public final class TexasPokerHttpDomain {
           setELanguageType(other.getELanguageType());
         }
         if (other.hasSCountryCode()) {
-          bitField0_ |= 0x00000200;
+          bitField0_ |= 0x00000040;
           sCountryCode_ = other.sCountryCode_;
-          onChanged();
-        }
-        if (other.hasSExtra()) {
-          bitField0_ |= 0x00000400;
-          sExtra_ = other.sExtra_;
           onChanged();
         }
         if (other.hasILanguageType()) {
@@ -1515,12 +1159,12 @@ public final class TexasPokerHttpDomain {
           setIAppType(other.getIAppType());
         }
         if (other.hasStrPhoneLanguage()) {
-          bitField0_ |= 0x00002000;
+          bitField0_ |= 0x00000200;
           strPhoneLanguage_ = other.strPhoneLanguage_;
           onChanged();
         }
         if (other.hasSEmail()) {
-          bitField0_ |= 0x00004000;
+          bitField0_ |= 0x00000400;
           sEmail_ = other.sEmail_;
           onChanged();
         }
@@ -1530,14 +1174,6 @@ public final class TexasPokerHttpDomain {
 
       public final boolean isInitialized() {
         if (!hasStrID()) {
-          
-          return false;
-        }
-        if (!hasStrPWD()) {
-          
-          return false;
-        }
-        if (!hasStrIosToken()) {
           
           return false;
         }
@@ -1639,191 +1275,15 @@ public final class TexasPokerHttpDomain {
         return this;
       }
 
-      private java.lang.Object strPWD_ = "";
+      private java.lang.Object strSSOToken_ = "";
       /**
-       * <code>required string strPWD = 2;</code>
-       *
-       * <pre>
-       *如果是使用自有账号体系登录的用户，登录的时候需要带上密码信息
-       * </pre>
+       * <code>optional string strSSOToken = 2;</code>
        */
-      public boolean hasStrPWD() {
+      public boolean hasStrSSOToken() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required string strPWD = 2;</code>
-       *
-       * <pre>
-       *如果是使用自有账号体系登录的用户，登录的时候需要带上密码信息
-       * </pre>
-       */
-      public java.lang.String getStrPWD() {
-        java.lang.Object ref = strPWD_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          if (bs.isValidUtf8()) {
-            strPWD_ = s;
-          }
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <code>required string strPWD = 2;</code>
-       *
-       * <pre>
-       *如果是使用自有账号体系登录的用户，登录的时候需要带上密码信息
-       * </pre>
-       */
-      public com.google.protobuf.ByteString
-          getStrPWDBytes() {
-        java.lang.Object ref = strPWD_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          strPWD_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <code>required string strPWD = 2;</code>
-       *
-       * <pre>
-       *如果是使用自有账号体系登录的用户，登录的时候需要带上密码信息
-       * </pre>
-       */
-      public Builder setStrPWD(
-          java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  bitField0_ |= 0x00000002;
-        strPWD_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required string strPWD = 2;</code>
-       *
-       * <pre>
-       *如果是使用自有账号体系登录的用户，登录的时候需要带上密码信息
-       * </pre>
-       */
-      public Builder clearStrPWD() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        strPWD_ = getDefaultInstance().getStrPWD();
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required string strPWD = 2;</code>
-       *
-       * <pre>
-       *如果是使用自有账号体系登录的用户，登录的时候需要带上密码信息
-       * </pre>
-       */
-      public Builder setStrPWDBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  bitField0_ |= 0x00000002;
-        strPWD_ = value;
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object strIosToken_ = "";
-      /**
-       * <code>required string strIosToken = 3;</code>
-       */
-      public boolean hasStrIosToken() {
-        return ((bitField0_ & 0x00000004) == 0x00000004);
-      }
-      /**
-       * <code>required string strIosToken = 3;</code>
-       */
-      public java.lang.String getStrIosToken() {
-        java.lang.Object ref = strIosToken_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          if (bs.isValidUtf8()) {
-            strIosToken_ = s;
-          }
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <code>required string strIosToken = 3;</code>
-       */
-      public com.google.protobuf.ByteString
-          getStrIosTokenBytes() {
-        java.lang.Object ref = strIosToken_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          strIosToken_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <code>required string strIosToken = 3;</code>
-       */
-      public Builder setStrIosToken(
-          java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  bitField0_ |= 0x00000004;
-        strIosToken_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required string strIosToken = 3;</code>
-       */
-      public Builder clearStrIosToken() {
-        bitField0_ = (bitField0_ & ~0x00000004);
-        strIosToken_ = getDefaultInstance().getStrIosToken();
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required string strIosToken = 3;</code>
-       */
-      public Builder setStrIosTokenBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  bitField0_ |= 0x00000004;
-        strIosToken_ = value;
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object strSSOToken_ = "";
-      /**
-       * <code>optional string strSSOToken = 4;</code>
-       */
-      public boolean hasStrSSOToken() {
-        return ((bitField0_ & 0x00000008) == 0x00000008);
-      }
-      /**
-       * <code>optional string strSSOToken = 4;</code>
+       * <code>optional string strSSOToken = 2;</code>
        */
       public java.lang.String getStrSSOToken() {
         java.lang.Object ref = strSSOToken_;
@@ -1840,7 +1300,7 @@ public final class TexasPokerHttpDomain {
         }
       }
       /**
-       * <code>optional string strSSOToken = 4;</code>
+       * <code>optional string strSSOToken = 2;</code>
        */
       public com.google.protobuf.ByteString
           getStrSSOTokenBytes() {
@@ -1856,36 +1316,36 @@ public final class TexasPokerHttpDomain {
         }
       }
       /**
-       * <code>optional string strSSOToken = 4;</code>
+       * <code>optional string strSSOToken = 2;</code>
        */
       public Builder setStrSSOToken(
           java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00000008;
+  bitField0_ |= 0x00000002;
         strSSOToken_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional string strSSOToken = 4;</code>
+       * <code>optional string strSSOToken = 2;</code>
        */
       public Builder clearStrSSOToken() {
-        bitField0_ = (bitField0_ & ~0x00000008);
+        bitField0_ = (bitField0_ & ~0x00000002);
         strSSOToken_ = getDefaultInstance().getStrSSOToken();
         onChanged();
         return this;
       }
       /**
-       * <code>optional string strSSOToken = 4;</code>
+       * <code>optional string strSSOToken = 2;</code>
        */
       public Builder setStrSSOTokenBytes(
           com.google.protobuf.ByteString value) {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00000008;
+  bitField0_ |= 0x00000002;
         strSSOToken_ = value;
         onChanged();
         return this;
@@ -1893,13 +1353,13 @@ public final class TexasPokerHttpDomain {
 
       private java.lang.Object strSysVersion_ = "";
       /**
-       * <code>optional string strSysVersion = 5;</code>
+       * <code>optional string strSysVersion = 3;</code>
        */
       public boolean hasStrSysVersion() {
-        return ((bitField0_ & 0x00000010) == 0x00000010);
+        return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>optional string strSysVersion = 5;</code>
+       * <code>optional string strSysVersion = 3;</code>
        */
       public java.lang.String getStrSysVersion() {
         java.lang.Object ref = strSysVersion_;
@@ -1916,7 +1376,7 @@ public final class TexasPokerHttpDomain {
         }
       }
       /**
-       * <code>optional string strSysVersion = 5;</code>
+       * <code>optional string strSysVersion = 3;</code>
        */
       public com.google.protobuf.ByteString
           getStrSysVersionBytes() {
@@ -1932,36 +1392,36 @@ public final class TexasPokerHttpDomain {
         }
       }
       /**
-       * <code>optional string strSysVersion = 5;</code>
+       * <code>optional string strSysVersion = 3;</code>
        */
       public Builder setStrSysVersion(
           java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00000010;
+  bitField0_ |= 0x00000004;
         strSysVersion_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional string strSysVersion = 5;</code>
+       * <code>optional string strSysVersion = 3;</code>
        */
       public Builder clearStrSysVersion() {
-        bitField0_ = (bitField0_ & ~0x00000010);
+        bitField0_ = (bitField0_ & ~0x00000004);
         strSysVersion_ = getDefaultInstance().getStrSysVersion();
         onChanged();
         return this;
       }
       /**
-       * <code>optional string strSysVersion = 5;</code>
+       * <code>optional string strSysVersion = 3;</code>
        */
       public Builder setStrSysVersionBytes(
           com.google.protobuf.ByteString value) {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00000010;
+  bitField0_ |= 0x00000004;
         strSysVersion_ = value;
         onChanged();
         return this;
@@ -1969,13 +1429,13 @@ public final class TexasPokerHttpDomain {
 
       private java.lang.Object strPhoneType_ = "";
       /**
-       * <code>optional string strPhoneType = 6;</code>
+       * <code>optional string strPhoneType = 4;</code>
        */
       public boolean hasStrPhoneType() {
-        return ((bitField0_ & 0x00000020) == 0x00000020);
+        return ((bitField0_ & 0x00000008) == 0x00000008);
       }
       /**
-       * <code>optional string strPhoneType = 6;</code>
+       * <code>optional string strPhoneType = 4;</code>
        */
       public java.lang.String getStrPhoneType() {
         java.lang.Object ref = strPhoneType_;
@@ -1992,7 +1452,7 @@ public final class TexasPokerHttpDomain {
         }
       }
       /**
-       * <code>optional string strPhoneType = 6;</code>
+       * <code>optional string strPhoneType = 4;</code>
        */
       public com.google.protobuf.ByteString
           getStrPhoneTypeBytes() {
@@ -2008,147 +1468,71 @@ public final class TexasPokerHttpDomain {
         }
       }
       /**
-       * <code>optional string strPhoneType = 6;</code>
+       * <code>optional string strPhoneType = 4;</code>
        */
       public Builder setStrPhoneType(
           java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00000020;
+  bitField0_ |= 0x00000008;
         strPhoneType_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional string strPhoneType = 6;</code>
+       * <code>optional string strPhoneType = 4;</code>
        */
       public Builder clearStrPhoneType() {
-        bitField0_ = (bitField0_ & ~0x00000020);
+        bitField0_ = (bitField0_ & ~0x00000008);
         strPhoneType_ = getDefaultInstance().getStrPhoneType();
         onChanged();
         return this;
       }
       /**
-       * <code>optional string strPhoneType = 6;</code>
+       * <code>optional string strPhoneType = 4;</code>
        */
       public Builder setStrPhoneTypeBytes(
           com.google.protobuf.ByteString value) {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00000020;
+  bitField0_ |= 0x00000008;
         strPhoneType_ = value;
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object strScreenSize_ = "";
-      /**
-       * <code>optional string strScreenSize = 7;</code>
-       */
-      public boolean hasStrScreenSize() {
-        return ((bitField0_ & 0x00000040) == 0x00000040);
-      }
-      /**
-       * <code>optional string strScreenSize = 7;</code>
-       */
-      public java.lang.String getStrScreenSize() {
-        java.lang.Object ref = strScreenSize_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          if (bs.isValidUtf8()) {
-            strScreenSize_ = s;
-          }
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <code>optional string strScreenSize = 7;</code>
-       */
-      public com.google.protobuf.ByteString
-          getStrScreenSizeBytes() {
-        java.lang.Object ref = strScreenSize_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          strScreenSize_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <code>optional string strScreenSize = 7;</code>
-       */
-      public Builder setStrScreenSize(
-          java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  bitField0_ |= 0x00000040;
-        strScreenSize_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional string strScreenSize = 7;</code>
-       */
-      public Builder clearStrScreenSize() {
-        bitField0_ = (bitField0_ & ~0x00000040);
-        strScreenSize_ = getDefaultInstance().getStrScreenSize();
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional string strScreenSize = 7;</code>
-       */
-      public Builder setStrScreenSizeBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  bitField0_ |= 0x00000040;
-        strScreenSize_ = value;
         onChanged();
         return this;
       }
 
       private com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE eDeviceType_ = com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE.DEVICE_TYPE_All;
       /**
-       * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 8;</code>
+       * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 5;</code>
        */
       public boolean hasEDeviceType() {
-        return ((bitField0_ & 0x00000080) == 0x00000080);
+        return ((bitField0_ & 0x00000010) == 0x00000010);
       }
       /**
-       * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 8;</code>
+       * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 5;</code>
        */
       public com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE getEDeviceType() {
         return eDeviceType_;
       }
       /**
-       * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 8;</code>
+       * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 5;</code>
        */
       public Builder setEDeviceType(com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE value) {
         if (value == null) {
           throw new NullPointerException();
         }
-        bitField0_ |= 0x00000080;
+        bitField0_ |= 0x00000010;
         eDeviceType_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 8;</code>
+       * <code>optional .texaspoker.DEVICE_TYPE eDeviceType = 5;</code>
        */
       public Builder clearEDeviceType() {
-        bitField0_ = (bitField0_ & ~0x00000080);
+        bitField0_ = (bitField0_ & ~0x00000010);
         eDeviceType_ = com.texaspoker.moment.TexasPokerCommon.DEVICE_TYPE.DEVICE_TYPE_All;
         onChanged();
         return this;
@@ -2156,17 +1540,17 @@ public final class TexasPokerHttpDomain {
 
       private com.texaspoker.moment.TexasPokerCommon.LANGUAGE_TYPE eLanguageType_ = com.texaspoker.moment.TexasPokerCommon.LANGUAGE_TYPE.LANGUAGE_TYPE_SIMPLIFIED_CHINESE;
       /**
-       * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 9;</code>
+       * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 6;</code>
        *
        * <pre>
        *用户使用的语言包
        * </pre>
        */
       public boolean hasELanguageType() {
-        return ((bitField0_ & 0x00000100) == 0x00000100);
+        return ((bitField0_ & 0x00000020) == 0x00000020);
       }
       /**
-       * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 9;</code>
+       * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 6;</code>
        *
        * <pre>
        *用户使用的语言包
@@ -2176,7 +1560,7 @@ public final class TexasPokerHttpDomain {
         return eLanguageType_;
       }
       /**
-       * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 9;</code>
+       * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 6;</code>
        *
        * <pre>
        *用户使用的语言包
@@ -2186,20 +1570,20 @@ public final class TexasPokerHttpDomain {
         if (value == null) {
           throw new NullPointerException();
         }
-        bitField0_ |= 0x00000100;
+        bitField0_ |= 0x00000020;
         eLanguageType_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 9;</code>
+       * <code>optional .texaspoker.LANGUAGE_TYPE eLanguageType = 6;</code>
        *
        * <pre>
        *用户使用的语言包
        * </pre>
        */
       public Builder clearELanguageType() {
-        bitField0_ = (bitField0_ & ~0x00000100);
+        bitField0_ = (bitField0_ & ~0x00000020);
         eLanguageType_ = com.texaspoker.moment.TexasPokerCommon.LANGUAGE_TYPE.LANGUAGE_TYPE_SIMPLIFIED_CHINESE;
         onChanged();
         return this;
@@ -2207,17 +1591,17 @@ public final class TexasPokerHttpDomain {
 
       private java.lang.Object sCountryCode_ = "";
       /**
-       * <code>optional string sCountryCode = 10;</code>
+       * <code>optional string sCountryCode = 7;</code>
        *
        * <pre>
        *用户的国家码
        * </pre>
        */
       public boolean hasSCountryCode() {
-        return ((bitField0_ & 0x00000200) == 0x00000200);
+        return ((bitField0_ & 0x00000040) == 0x00000040);
       }
       /**
-       * <code>optional string sCountryCode = 10;</code>
+       * <code>optional string sCountryCode = 7;</code>
        *
        * <pre>
        *用户的国家码
@@ -2238,7 +1622,7 @@ public final class TexasPokerHttpDomain {
         }
       }
       /**
-       * <code>optional string sCountryCode = 10;</code>
+       * <code>optional string sCountryCode = 7;</code>
        *
        * <pre>
        *用户的国家码
@@ -2258,7 +1642,7 @@ public final class TexasPokerHttpDomain {
         }
       }
       /**
-       * <code>optional string sCountryCode = 10;</code>
+       * <code>optional string sCountryCode = 7;</code>
        *
        * <pre>
        *用户的国家码
@@ -2269,26 +1653,26 @@ public final class TexasPokerHttpDomain {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00000200;
+  bitField0_ |= 0x00000040;
         sCountryCode_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional string sCountryCode = 10;</code>
+       * <code>optional string sCountryCode = 7;</code>
        *
        * <pre>
        *用户的国家码
        * </pre>
        */
       public Builder clearSCountryCode() {
-        bitField0_ = (bitField0_ & ~0x00000200);
+        bitField0_ = (bitField0_ & ~0x00000040);
         sCountryCode_ = getDefaultInstance().getSCountryCode();
         onChanged();
         return this;
       }
       /**
-       * <code>optional string sCountryCode = 10;</code>
+       * <code>optional string sCountryCode = 7;</code>
        *
        * <pre>
        *用户的国家码
@@ -2299,101 +1683,25 @@ public final class TexasPokerHttpDomain {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00000200;
+  bitField0_ |= 0x00000040;
         sCountryCode_ = value;
-        onChanged();
-        return this;
-      }
-
-      private java.lang.Object sExtra_ = "";
-      /**
-       * <code>optional string sExtra = 11;</code>
-       */
-      public boolean hasSExtra() {
-        return ((bitField0_ & 0x00000400) == 0x00000400);
-      }
-      /**
-       * <code>optional string sExtra = 11;</code>
-       */
-      public java.lang.String getSExtra() {
-        java.lang.Object ref = sExtra_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          if (bs.isValidUtf8()) {
-            sExtra_ = s;
-          }
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <code>optional string sExtra = 11;</code>
-       */
-      public com.google.protobuf.ByteString
-          getSExtraBytes() {
-        java.lang.Object ref = sExtra_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          sExtra_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <code>optional string sExtra = 11;</code>
-       */
-      public Builder setSExtra(
-          java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  bitField0_ |= 0x00000400;
-        sExtra_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional string sExtra = 11;</code>
-       */
-      public Builder clearSExtra() {
-        bitField0_ = (bitField0_ & ~0x00000400);
-        sExtra_ = getDefaultInstance().getSExtra();
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional string sExtra = 11;</code>
-       */
-      public Builder setSExtraBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  bitField0_ |= 0x00000400;
-        sExtra_ = value;
         onChanged();
         return this;
       }
 
       private int iLanguageType_ ;
       /**
-       * <code>optional int32 iLanguageType = 12;</code>
+       * <code>optional int32 iLanguageType = 8;</code>
        *
        * <pre>
        *用户使用的语言包
        * </pre>
        */
       public boolean hasILanguageType() {
-        return ((bitField0_ & 0x00000800) == 0x00000800);
+        return ((bitField0_ & 0x00000080) == 0x00000080);
       }
       /**
-       * <code>optional int32 iLanguageType = 12;</code>
+       * <code>optional int32 iLanguageType = 8;</code>
        *
        * <pre>
        *用户使用的语言包
@@ -2403,27 +1711,27 @@ public final class TexasPokerHttpDomain {
         return iLanguageType_;
       }
       /**
-       * <code>optional int32 iLanguageType = 12;</code>
+       * <code>optional int32 iLanguageType = 8;</code>
        *
        * <pre>
        *用户使用的语言包
        * </pre>
        */
       public Builder setILanguageType(int value) {
-        bitField0_ |= 0x00000800;
+        bitField0_ |= 0x00000080;
         iLanguageType_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int32 iLanguageType = 12;</code>
+       * <code>optional int32 iLanguageType = 8;</code>
        *
        * <pre>
        *用户使用的语言包
        * </pre>
        */
       public Builder clearILanguageType() {
-        bitField0_ = (bitField0_ & ~0x00000800);
+        bitField0_ = (bitField0_ & ~0x00000080);
         iLanguageType_ = 0;
         onChanged();
         return this;
@@ -2431,31 +1739,31 @@ public final class TexasPokerHttpDomain {
 
       private int iAppType_ ;
       /**
-       * <code>optional int32 iAppType = 13;</code>
+       * <code>optional int32 iAppType = 9;</code>
        */
       public boolean hasIAppType() {
-        return ((bitField0_ & 0x00001000) == 0x00001000);
+        return ((bitField0_ & 0x00000100) == 0x00000100);
       }
       /**
-       * <code>optional int32 iAppType = 13;</code>
+       * <code>optional int32 iAppType = 9;</code>
        */
       public int getIAppType() {
         return iAppType_;
       }
       /**
-       * <code>optional int32 iAppType = 13;</code>
+       * <code>optional int32 iAppType = 9;</code>
        */
       public Builder setIAppType(int value) {
-        bitField0_ |= 0x00001000;
+        bitField0_ |= 0x00000100;
         iAppType_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int32 iAppType = 13;</code>
+       * <code>optional int32 iAppType = 9;</code>
        */
       public Builder clearIAppType() {
-        bitField0_ = (bitField0_ & ~0x00001000);
+        bitField0_ = (bitField0_ & ~0x00000100);
         iAppType_ = 0;
         onChanged();
         return this;
@@ -2463,17 +1771,17 @@ public final class TexasPokerHttpDomain {
 
       private java.lang.Object strPhoneLanguage_ = "";
       /**
-       * <code>optional string strPhoneLanguage = 14;</code>
+       * <code>optional string strPhoneLanguage = 10;</code>
        *
        * <pre>
        *系统语言
        * </pre>
        */
       public boolean hasStrPhoneLanguage() {
-        return ((bitField0_ & 0x00002000) == 0x00002000);
+        return ((bitField0_ & 0x00000200) == 0x00000200);
       }
       /**
-       * <code>optional string strPhoneLanguage = 14;</code>
+       * <code>optional string strPhoneLanguage = 10;</code>
        *
        * <pre>
        *系统语言
@@ -2494,7 +1802,7 @@ public final class TexasPokerHttpDomain {
         }
       }
       /**
-       * <code>optional string strPhoneLanguage = 14;</code>
+       * <code>optional string strPhoneLanguage = 10;</code>
        *
        * <pre>
        *系统语言
@@ -2514,7 +1822,7 @@ public final class TexasPokerHttpDomain {
         }
       }
       /**
-       * <code>optional string strPhoneLanguage = 14;</code>
+       * <code>optional string strPhoneLanguage = 10;</code>
        *
        * <pre>
        *系统语言
@@ -2525,26 +1833,26 @@ public final class TexasPokerHttpDomain {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00002000;
+  bitField0_ |= 0x00000200;
         strPhoneLanguage_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional string strPhoneLanguage = 14;</code>
+       * <code>optional string strPhoneLanguage = 10;</code>
        *
        * <pre>
        *系统语言
        * </pre>
        */
       public Builder clearStrPhoneLanguage() {
-        bitField0_ = (bitField0_ & ~0x00002000);
+        bitField0_ = (bitField0_ & ~0x00000200);
         strPhoneLanguage_ = getDefaultInstance().getStrPhoneLanguage();
         onChanged();
         return this;
       }
       /**
-       * <code>optional string strPhoneLanguage = 14;</code>
+       * <code>optional string strPhoneLanguage = 10;</code>
        *
        * <pre>
        *系统语言
@@ -2555,7 +1863,7 @@ public final class TexasPokerHttpDomain {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00002000;
+  bitField0_ |= 0x00000200;
         strPhoneLanguage_ = value;
         onChanged();
         return this;
@@ -2563,17 +1871,17 @@ public final class TexasPokerHttpDomain {
 
       private java.lang.Object sEmail_ = "";
       /**
-       * <code>optional string sEmail = 15;</code>
+       * <code>optional string sEmail = 11;</code>
        *
        * <pre>
        *字段赋值为使用邮箱登录
        * </pre>
        */
       public boolean hasSEmail() {
-        return ((bitField0_ & 0x00004000) == 0x00004000);
+        return ((bitField0_ & 0x00000400) == 0x00000400);
       }
       /**
-       * <code>optional string sEmail = 15;</code>
+       * <code>optional string sEmail = 11;</code>
        *
        * <pre>
        *字段赋值为使用邮箱登录
@@ -2594,7 +1902,7 @@ public final class TexasPokerHttpDomain {
         }
       }
       /**
-       * <code>optional string sEmail = 15;</code>
+       * <code>optional string sEmail = 11;</code>
        *
        * <pre>
        *字段赋值为使用邮箱登录
@@ -2614,7 +1922,7 @@ public final class TexasPokerHttpDomain {
         }
       }
       /**
-       * <code>optional string sEmail = 15;</code>
+       * <code>optional string sEmail = 11;</code>
        *
        * <pre>
        *字段赋值为使用邮箱登录
@@ -2625,26 +1933,26 @@ public final class TexasPokerHttpDomain {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00004000;
+  bitField0_ |= 0x00000400;
         sEmail_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional string sEmail = 15;</code>
+       * <code>optional string sEmail = 11;</code>
        *
        * <pre>
        *字段赋值为使用邮箱登录
        * </pre>
        */
       public Builder clearSEmail() {
-        bitField0_ = (bitField0_ & ~0x00004000);
+        bitField0_ = (bitField0_ & ~0x00000400);
         sEmail_ = getDefaultInstance().getSEmail();
         onChanged();
         return this;
       }
       /**
-       * <code>optional string sEmail = 15;</code>
+       * <code>optional string sEmail = 11;</code>
        *
        * <pre>
        *字段赋值为使用邮箱登录
@@ -2655,7 +1963,7 @@ public final class TexasPokerHttpDomain {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00004000;
+  bitField0_ |= 0x00000400;
         sEmail_ = value;
         onChanged();
         return this;
@@ -3849,21 +3157,19 @@ public final class TexasPokerHttpDomain {
       "\n\'client_proto/TexasPokerHttpDomain.prot" +
       "o\022\ntexaspoker\032#client_proto/TexasPokerCo" +
       "mmon.proto\032\035client_proto/TexasPoker.prot" +
-      "o\"\371\002\n\021CSGetPortalDomain\022\r\n\005strID\030\001 \002(\t\022\016" +
-      "\n\006strPWD\030\002 \002(\t\022\023\n\013strIosToken\030\003 \002(\t\022\023\n\013s" +
-      "trSSOToken\030\004 \001(\t\022\025\n\rstrSysVersion\030\005 \001(\t\022" +
-      "\024\n\014strPhoneType\030\006 \001(\t\022\025\n\rstrScreenSize\030\007" +
-      " \001(\t\022,\n\013eDeviceType\030\010 \001(\0162\027.texaspoker.D" +
-      "EVICE_TYPE\0220\n\reLanguageType\030\t \001(\0162\031.texa" +
-      "spoker.LANGUAGE_TYPE\022\024\n\014sCountryCode\030\n \001",
-      "(\t\022\016\n\006sExtra\030\013 \001(\t\022\025\n\riLanguageType\030\014 \001(" +
-      "\005\022\020\n\010iAppType\030\r \001(\005\022\030\n\020strPhoneLanguage\030" +
-      "\016 \001(\t\022\016\n\006sEmail\030\017 \001(\t\"\202\001\n\024SCGetPortalDom" +
-      "ainRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
-      "ROR_CODE_TYPE\022\023\n\013firstDomain\030\002 \003(\t\022\026\n\016or" +
-      "dinaryDomain\030\003 \003(\t\022\016\n\006vPorts\030\004 \003(\005B-\n\025co" +
-      "m.texaspoker.momentB\024TexasPokerHttpDomai" +
-      "n"
+      "o\"\255\002\n\021CSGetPortalDomain\022\r\n\005strID\030\001 \002(\t\022\023" +
+      "\n\013strSSOToken\030\002 \001(\t\022\025\n\rstrSysVersion\030\003 \001" +
+      "(\t\022\024\n\014strPhoneType\030\004 \001(\t\022,\n\013eDeviceType\030" +
+      "\005 \001(\0162\027.texaspoker.DEVICE_TYPE\0220\n\reLangu" +
+      "ageType\030\006 \001(\0162\031.texaspoker.LANGUAGE_TYPE" +
+      "\022\024\n\014sCountryCode\030\007 \001(\t\022\025\n\riLanguageType\030" +
+      "\010 \001(\005\022\020\n\010iAppType\030\t \001(\005\022\030\n\020strPhoneLangu",
+      "age\030\n \001(\t\022\016\n\006sEmail\030\013 \001(\t\"\202\001\n\024SCGetPorta" +
+      "lDomainRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
+      "r.ERROR_CODE_TYPE\022\023\n\013firstDomain\030\002 \003(\t\022\026" +
+      "\n\016ordinaryDomain\030\003 \003(\t\022\016\n\006vPorts\030\004 \003(\005B-" +
+      "\n\025com.texaspoker.momentB\024TexasPokerHttpD" +
+      "omain"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -3884,7 +3190,7 @@ public final class TexasPokerHttpDomain {
     internal_static_texaspoker_CSGetPortalDomain_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetPortalDomain_descriptor,
-        new java.lang.String[] { "StrID", "StrPWD", "StrIosToken", "StrSSOToken", "StrSysVersion", "StrPhoneType", "StrScreenSize", "EDeviceType", "ELanguageType", "SCountryCode", "SExtra", "ILanguageType", "IAppType", "StrPhoneLanguage", "SEmail", });
+        new java.lang.String[] { "StrID", "StrSSOToken", "StrSysVersion", "StrPhoneType", "EDeviceType", "ELanguageType", "SCountryCode", "ILanguageType", "IAppType", "StrPhoneLanguage", "SEmail", });
     internal_static_texaspoker_SCGetPortalDomainRsp_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_texaspoker_SCGetPortalDomainRsp_fieldAccessorTable = new

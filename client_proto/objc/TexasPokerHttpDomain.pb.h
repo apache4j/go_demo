@@ -964,14 +964,10 @@
   BOOL hasILanguageType_:1;
   BOOL hasIAppType_:1;
   BOOL hasStrId_:1;
-  BOOL hasStrPwd_:1;
-  BOOL hasStrIosToken_:1;
   BOOL hasStrSsotoken_:1;
   BOOL hasStrSysVersion_:1;
   BOOL hasStrPhoneType_:1;
-  BOOL hasStrScreenSize_:1;
   BOOL hasSCountryCode_:1;
-  BOOL hasSExtra_:1;
   BOOL hasStrPhoneLanguage_:1;
   BOOL hasSEmail_:1;
   BOOL hasEDeviceType_:1;
@@ -979,45 +975,33 @@
   SInt32 iLanguageType;
   SInt32 iAppType;
   NSString* strId;
-  NSString* strPwd;
-  NSString* strIosToken;
   NSString* strSsotoken;
   NSString* strSysVersion;
   NSString* strPhoneType;
-  NSString* strScreenSize;
   NSString* sCountryCode;
-  NSString* sExtra;
   NSString* strPhoneLanguage;
   NSString* sEmail;
   DEVICE_TYPE eDeviceType;
   LANGUAGE_TYPE eLanguageType;
 }
 - (BOOL) hasStrId;
-- (BOOL) hasStrPwd;
-- (BOOL) hasStrIosToken;
 - (BOOL) hasStrSsotoken;
 - (BOOL) hasStrSysVersion;
 - (BOOL) hasStrPhoneType;
-- (BOOL) hasStrScreenSize;
 - (BOOL) hasEDeviceType;
 - (BOOL) hasELanguageType;
 - (BOOL) hasSCountryCode;
-- (BOOL) hasSExtra;
 - (BOOL) hasILanguageType;
 - (BOOL) hasIAppType;
 - (BOOL) hasStrPhoneLanguage;
 - (BOOL) hasSEmail;
 @property (readonly, strong) NSString* strId;
-@property (readonly, strong) NSString* strPwd;
-@property (readonly, strong) NSString* strIosToken;
 @property (readonly, strong) NSString* strSsotoken;
 @property (readonly, strong) NSString* strSysVersion;
 @property (readonly, strong) NSString* strPhoneType;
-@property (readonly, strong) NSString* strScreenSize;
 @property (readonly) DEVICE_TYPE eDeviceType;
 @property (readonly) LANGUAGE_TYPE eLanguageType;
 @property (readonly, strong) NSString* sCountryCode;
-@property (readonly, strong) NSString* sExtra;
 @property (readonly) SInt32 iLanguageType;
 @property (readonly) SInt32 iAppType;
 @property (readonly, strong) NSString* strPhoneLanguage;
@@ -1063,16 +1047,6 @@
 - (CSGetPortalDomainBuilder*) setStrId:(NSString*) value;
 - (CSGetPortalDomainBuilder*) clearStrId;
 
-- (BOOL) hasStrPwd;
-- (NSString*) strPwd;
-- (CSGetPortalDomainBuilder*) setStrPwd:(NSString*) value;
-- (CSGetPortalDomainBuilder*) clearStrPwd;
-
-- (BOOL) hasStrIosToken;
-- (NSString*) strIosToken;
-- (CSGetPortalDomainBuilder*) setStrIosToken:(NSString*) value;
-- (CSGetPortalDomainBuilder*) clearStrIosToken;
-
 - (BOOL) hasStrSsotoken;
 - (NSString*) strSsotoken;
 - (CSGetPortalDomainBuilder*) setStrSsotoken:(NSString*) value;
@@ -1088,11 +1062,6 @@
 - (CSGetPortalDomainBuilder*) setStrPhoneType:(NSString*) value;
 - (CSGetPortalDomainBuilder*) clearStrPhoneType;
 
-- (BOOL) hasStrScreenSize;
-- (NSString*) strScreenSize;
-- (CSGetPortalDomainBuilder*) setStrScreenSize:(NSString*) value;
-- (CSGetPortalDomainBuilder*) clearStrScreenSize;
-
 - (BOOL) hasEDeviceType;
 - (DEVICE_TYPE) eDeviceType;
 - (CSGetPortalDomainBuilder*) setEDeviceType:(DEVICE_TYPE) value;
@@ -1107,11 +1076,6 @@
 - (NSString*) sCountryCode;
 - (CSGetPortalDomainBuilder*) setSCountryCode:(NSString*) value;
 - (CSGetPortalDomainBuilder*) clearSCountryCode;
-
-- (BOOL) hasSExtra;
-- (NSString*) sExtra;
-- (CSGetPortalDomainBuilder*) setSExtra:(NSString*) value;
-- (CSGetPortalDomainBuilder*) clearSExtra;
 
 - (BOOL) hasILanguageType;
 - (SInt32) iLanguageType;

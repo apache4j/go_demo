@@ -24,16 +24,12 @@ static PBExtensionRegistry* extensionRegistry = nil;
 
 @interface CSGetPortalDomain ()
 @property (strong) NSString* strId;
-@property (strong) NSString* strPwd;
-@property (strong) NSString* strIosToken;
 @property (strong) NSString* strSsotoken;
 @property (strong) NSString* strSysVersion;
 @property (strong) NSString* strPhoneType;
-@property (strong) NSString* strScreenSize;
 @property DEVICE_TYPE eDeviceType;
 @property LANGUAGE_TYPE eLanguageType;
 @property (strong) NSString* sCountryCode;
-@property (strong) NSString* sExtra;
 @property SInt32 iLanguageType;
 @property SInt32 iAppType;
 @property (strong) NSString* strPhoneLanguage;
@@ -49,20 +45,6 @@ static PBExtensionRegistry* extensionRegistry = nil;
   hasStrId_ = !!value_;
 }
 @synthesize strId;
-- (BOOL) hasStrPwd {
-  return !!hasStrPwd_;
-}
-- (void) setHasStrPwd:(BOOL) value_ {
-  hasStrPwd_ = !!value_;
-}
-@synthesize strPwd;
-- (BOOL) hasStrIosToken {
-  return !!hasStrIosToken_;
-}
-- (void) setHasStrIosToken:(BOOL) value_ {
-  hasStrIosToken_ = !!value_;
-}
-@synthesize strIosToken;
 - (BOOL) hasStrSsotoken {
   return !!hasStrSsotoken_;
 }
@@ -84,13 +66,6 @@ static PBExtensionRegistry* extensionRegistry = nil;
   hasStrPhoneType_ = !!value_;
 }
 @synthesize strPhoneType;
-- (BOOL) hasStrScreenSize {
-  return !!hasStrScreenSize_;
-}
-- (void) setHasStrScreenSize:(BOOL) value_ {
-  hasStrScreenSize_ = !!value_;
-}
-@synthesize strScreenSize;
 - (BOOL) hasEDeviceType {
   return !!hasEDeviceType_;
 }
@@ -112,13 +87,6 @@ static PBExtensionRegistry* extensionRegistry = nil;
   hasSCountryCode_ = !!value_;
 }
 @synthesize sCountryCode;
-- (BOOL) hasSExtra {
-  return !!hasSExtra_;
-}
-- (void) setHasSExtra:(BOOL) value_ {
-  hasSExtra_ = !!value_;
-}
-@synthesize sExtra;
 - (BOOL) hasILanguageType {
   return !!hasILanguageType_;
 }
@@ -150,16 +118,12 @@ static PBExtensionRegistry* extensionRegistry = nil;
 - (id) init {
   if ((self = [super init])) {
     self.strId = @"";
-    self.strPwd = @"";
-    self.strIosToken = @"";
     self.strSsotoken = @"";
     self.strSysVersion = @"";
     self.strPhoneType = @"";
-    self.strScreenSize = @"";
     self.eDeviceType = DEVICE_TYPEDeviceTypeAll;
     self.eLanguageType = LANGUAGE_TYPELanguageTypeSimplifiedChinese;
     self.sCountryCode = @"";
-    self.sExtra = @"";
     self.iLanguageType = 0;
     self.iAppType = 0;
     self.strPhoneLanguage = @"";
@@ -183,59 +147,41 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
   if (!self.hasStrId) {
     return NO;
   }
-  if (!self.hasStrPwd) {
-    return NO;
-  }
-  if (!self.hasStrIosToken) {
-    return NO;
-  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
   if (self.hasStrId) {
     [output writeString:1 value:self.strId];
   }
-  if (self.hasStrPwd) {
-    [output writeString:2 value:self.strPwd];
-  }
-  if (self.hasStrIosToken) {
-    [output writeString:3 value:self.strIosToken];
-  }
   if (self.hasStrSsotoken) {
-    [output writeString:4 value:self.strSsotoken];
+    [output writeString:2 value:self.strSsotoken];
   }
   if (self.hasStrSysVersion) {
-    [output writeString:5 value:self.strSysVersion];
+    [output writeString:3 value:self.strSysVersion];
   }
   if (self.hasStrPhoneType) {
-    [output writeString:6 value:self.strPhoneType];
-  }
-  if (self.hasStrScreenSize) {
-    [output writeString:7 value:self.strScreenSize];
+    [output writeString:4 value:self.strPhoneType];
   }
   if (self.hasEDeviceType) {
-    [output writeEnum:8 value:self.eDeviceType];
+    [output writeEnum:5 value:self.eDeviceType];
   }
   if (self.hasELanguageType) {
-    [output writeEnum:9 value:self.eLanguageType];
+    [output writeEnum:6 value:self.eLanguageType];
   }
   if (self.hasSCountryCode) {
-    [output writeString:10 value:self.sCountryCode];
-  }
-  if (self.hasSExtra) {
-    [output writeString:11 value:self.sExtra];
+    [output writeString:7 value:self.sCountryCode];
   }
   if (self.hasILanguageType) {
-    [output writeInt32:12 value:self.iLanguageType];
+    [output writeInt32:8 value:self.iLanguageType];
   }
   if (self.hasIAppType) {
-    [output writeInt32:13 value:self.iAppType];
+    [output writeInt32:9 value:self.iAppType];
   }
   if (self.hasStrPhoneLanguage) {
-    [output writeString:14 value:self.strPhoneLanguage];
+    [output writeString:10 value:self.strPhoneLanguage];
   }
   if (self.hasSEmail) {
-    [output writeString:15 value:self.sEmail];
+    [output writeString:11 value:self.sEmail];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -249,47 +195,35 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
   if (self.hasStrId) {
     size_ += computeStringSize(1, self.strId);
   }
-  if (self.hasStrPwd) {
-    size_ += computeStringSize(2, self.strPwd);
-  }
-  if (self.hasStrIosToken) {
-    size_ += computeStringSize(3, self.strIosToken);
-  }
   if (self.hasStrSsotoken) {
-    size_ += computeStringSize(4, self.strSsotoken);
+    size_ += computeStringSize(2, self.strSsotoken);
   }
   if (self.hasStrSysVersion) {
-    size_ += computeStringSize(5, self.strSysVersion);
+    size_ += computeStringSize(3, self.strSysVersion);
   }
   if (self.hasStrPhoneType) {
-    size_ += computeStringSize(6, self.strPhoneType);
-  }
-  if (self.hasStrScreenSize) {
-    size_ += computeStringSize(7, self.strScreenSize);
+    size_ += computeStringSize(4, self.strPhoneType);
   }
   if (self.hasEDeviceType) {
-    size_ += computeEnumSize(8, self.eDeviceType);
+    size_ += computeEnumSize(5, self.eDeviceType);
   }
   if (self.hasELanguageType) {
-    size_ += computeEnumSize(9, self.eLanguageType);
+    size_ += computeEnumSize(6, self.eLanguageType);
   }
   if (self.hasSCountryCode) {
-    size_ += computeStringSize(10, self.sCountryCode);
-  }
-  if (self.hasSExtra) {
-    size_ += computeStringSize(11, self.sExtra);
+    size_ += computeStringSize(7, self.sCountryCode);
   }
   if (self.hasILanguageType) {
-    size_ += computeInt32Size(12, self.iLanguageType);
+    size_ += computeInt32Size(8, self.iLanguageType);
   }
   if (self.hasIAppType) {
-    size_ += computeInt32Size(13, self.iAppType);
+    size_ += computeInt32Size(9, self.iAppType);
   }
   if (self.hasStrPhoneLanguage) {
-    size_ += computeStringSize(14, self.strPhoneLanguage);
+    size_ += computeStringSize(10, self.strPhoneLanguage);
   }
   if (self.hasSEmail) {
-    size_ += computeStringSize(15, self.sEmail);
+    size_ += computeStringSize(11, self.sEmail);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -329,12 +263,6 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
   if (self.hasStrId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"strId", self.strId];
   }
-  if (self.hasStrPwd) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"strPwd", self.strPwd];
-  }
-  if (self.hasStrIosToken) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"strIosToken", self.strIosToken];
-  }
   if (self.hasStrSsotoken) {
     [output appendFormat:@"%@%@: %@\n", indent, @"strSsotoken", self.strSsotoken];
   }
@@ -344,9 +272,6 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
   if (self.hasStrPhoneType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"strPhoneType", self.strPhoneType];
   }
-  if (self.hasStrScreenSize) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"strScreenSize", self.strScreenSize];
-  }
   if (self.hasEDeviceType) {
     [output appendFormat:@"%@%@: %d\n", indent, @"eDeviceType", self.eDeviceType];
   }
@@ -355,9 +280,6 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
   }
   if (self.hasSCountryCode) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sCountryCode", self.sCountryCode];
-  }
-  if (self.hasSExtra) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"sExtra", self.sExtra];
   }
   if (self.hasILanguageType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
@@ -384,26 +306,18 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
   return
       self.hasStrId == otherMessage.hasStrId &&
       (!self.hasStrId || [self.strId isEqual:otherMessage.strId]) &&
-      self.hasStrPwd == otherMessage.hasStrPwd &&
-      (!self.hasStrPwd || [self.strPwd isEqual:otherMessage.strPwd]) &&
-      self.hasStrIosToken == otherMessage.hasStrIosToken &&
-      (!self.hasStrIosToken || [self.strIosToken isEqual:otherMessage.strIosToken]) &&
       self.hasStrSsotoken == otherMessage.hasStrSsotoken &&
       (!self.hasStrSsotoken || [self.strSsotoken isEqual:otherMessage.strSsotoken]) &&
       self.hasStrSysVersion == otherMessage.hasStrSysVersion &&
       (!self.hasStrSysVersion || [self.strSysVersion isEqual:otherMessage.strSysVersion]) &&
       self.hasStrPhoneType == otherMessage.hasStrPhoneType &&
       (!self.hasStrPhoneType || [self.strPhoneType isEqual:otherMessage.strPhoneType]) &&
-      self.hasStrScreenSize == otherMessage.hasStrScreenSize &&
-      (!self.hasStrScreenSize || [self.strScreenSize isEqual:otherMessage.strScreenSize]) &&
       self.hasEDeviceType == otherMessage.hasEDeviceType &&
       (!self.hasEDeviceType || self.eDeviceType == otherMessage.eDeviceType) &&
       self.hasELanguageType == otherMessage.hasELanguageType &&
       (!self.hasELanguageType || self.eLanguageType == otherMessage.eLanguageType) &&
       self.hasSCountryCode == otherMessage.hasSCountryCode &&
       (!self.hasSCountryCode || [self.sCountryCode isEqual:otherMessage.sCountryCode]) &&
-      self.hasSExtra == otherMessage.hasSExtra &&
-      (!self.hasSExtra || [self.sExtra isEqual:otherMessage.sExtra]) &&
       self.hasILanguageType == otherMessage.hasILanguageType &&
       (!self.hasILanguageType || self.iLanguageType == otherMessage.iLanguageType) &&
       self.hasIAppType == otherMessage.hasIAppType &&
@@ -419,12 +333,6 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
   if (self.hasStrId) {
     hashCode = hashCode * 31 + [self.strId hash];
   }
-  if (self.hasStrPwd) {
-    hashCode = hashCode * 31 + [self.strPwd hash];
-  }
-  if (self.hasStrIosToken) {
-    hashCode = hashCode * 31 + [self.strIosToken hash];
-  }
   if (self.hasStrSsotoken) {
     hashCode = hashCode * 31 + [self.strSsotoken hash];
   }
@@ -434,9 +342,6 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
   if (self.hasStrPhoneType) {
     hashCode = hashCode * 31 + [self.strPhoneType hash];
   }
-  if (self.hasStrScreenSize) {
-    hashCode = hashCode * 31 + [self.strScreenSize hash];
-  }
   if (self.hasEDeviceType) {
     hashCode = hashCode * 31 + self.eDeviceType;
   }
@@ -445,9 +350,6 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
   }
   if (self.hasSCountryCode) {
     hashCode = hashCode * 31 + [self.sCountryCode hash];
-  }
-  if (self.hasSExtra) {
-    hashCode = hashCode * 31 + [self.sExtra hash];
   }
   if (self.hasILanguageType) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iLanguageType] hash];
@@ -507,12 +409,6 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
   if (other.hasStrId) {
     [self setStrId:other.strId];
   }
-  if (other.hasStrPwd) {
-    [self setStrPwd:other.strPwd];
-  }
-  if (other.hasStrIosToken) {
-    [self setStrIosToken:other.strIosToken];
-  }
   if (other.hasStrSsotoken) {
     [self setStrSsotoken:other.strSsotoken];
   }
@@ -522,9 +418,6 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
   if (other.hasStrPhoneType) {
     [self setStrPhoneType:other.strPhoneType];
   }
-  if (other.hasStrScreenSize) {
-    [self setStrScreenSize:other.strScreenSize];
-  }
   if (other.hasEDeviceType) {
     [self setEDeviceType:other.eDeviceType];
   }
@@ -533,9 +426,6 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
   }
   if (other.hasSCountryCode) {
     [self setSCountryCode:other.sCountryCode];
-  }
-  if (other.hasSExtra) {
-    [self setSExtra:other.sExtra];
   }
   if (other.hasILanguageType) {
     [self setILanguageType:other.iLanguageType];
@@ -575,68 +465,52 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
         break;
       }
       case 18: {
-        [self setStrPwd:[input readString]];
-        break;
-      }
-      case 26: {
-        [self setStrIosToken:[input readString]];
-        break;
-      }
-      case 34: {
         [self setStrSsotoken:[input readString]];
         break;
       }
-      case 42: {
+      case 26: {
         [self setStrSysVersion:[input readString]];
         break;
       }
-      case 50: {
+      case 34: {
         [self setStrPhoneType:[input readString]];
         break;
       }
-      case 58: {
-        [self setStrScreenSize:[input readString]];
-        break;
-      }
-      case 64: {
+      case 40: {
         DEVICE_TYPE value = (DEVICE_TYPE)[input readEnum];
         if (DEVICE_TYPEIsValidValue(value)) {
           [self setEDeviceType:value];
         } else {
-          [unknownFields mergeVarintField:8 value:value];
+          [unknownFields mergeVarintField:5 value:value];
         }
         break;
       }
-      case 72: {
+      case 48: {
         LANGUAGE_TYPE value = (LANGUAGE_TYPE)[input readEnum];
         if (LANGUAGE_TYPEIsValidValue(value)) {
           [self setELanguageType:value];
         } else {
-          [unknownFields mergeVarintField:9 value:value];
+          [unknownFields mergeVarintField:6 value:value];
         }
         break;
       }
-      case 82: {
+      case 58: {
         [self setSCountryCode:[input readString]];
         break;
       }
-      case 90: {
-        [self setSExtra:[input readString]];
-        break;
-      }
-      case 96: {
+      case 64: {
         [self setILanguageType:[input readInt32]];
         break;
       }
-      case 104: {
+      case 72: {
         [self setIAppType:[input readInt32]];
         break;
       }
-      case 114: {
+      case 82: {
         [self setStrPhoneLanguage:[input readString]];
         break;
       }
-      case 122: {
+      case 90: {
         [self setSEmail:[input readString]];
         break;
       }
@@ -657,38 +531,6 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
 - (CSGetPortalDomainBuilder*) clearStrId {
   result.hasStrId = NO;
   result.strId = @"";
-  return self;
-}
-- (BOOL) hasStrPwd {
-  return result.hasStrPwd;
-}
-- (NSString*) strPwd {
-  return result.strPwd;
-}
-- (CSGetPortalDomainBuilder*) setStrPwd:(NSString*) value {
-  result.hasStrPwd = YES;
-  result.strPwd = value;
-  return self;
-}
-- (CSGetPortalDomainBuilder*) clearStrPwd {
-  result.hasStrPwd = NO;
-  result.strPwd = @"";
-  return self;
-}
-- (BOOL) hasStrIosToken {
-  return result.hasStrIosToken;
-}
-- (NSString*) strIosToken {
-  return result.strIosToken;
-}
-- (CSGetPortalDomainBuilder*) setStrIosToken:(NSString*) value {
-  result.hasStrIosToken = YES;
-  result.strIosToken = value;
-  return self;
-}
-- (CSGetPortalDomainBuilder*) clearStrIosToken {
-  result.hasStrIosToken = NO;
-  result.strIosToken = @"";
   return self;
 }
 - (BOOL) hasStrSsotoken {
@@ -739,22 +581,6 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
   result.strPhoneType = @"";
   return self;
 }
-- (BOOL) hasStrScreenSize {
-  return result.hasStrScreenSize;
-}
-- (NSString*) strScreenSize {
-  return result.strScreenSize;
-}
-- (CSGetPortalDomainBuilder*) setStrScreenSize:(NSString*) value {
-  result.hasStrScreenSize = YES;
-  result.strScreenSize = value;
-  return self;
-}
-- (CSGetPortalDomainBuilder*) clearStrScreenSize {
-  result.hasStrScreenSize = NO;
-  result.strScreenSize = @"";
-  return self;
-}
 - (BOOL) hasEDeviceType {
   return result.hasEDeviceType;
 }
@@ -801,22 +627,6 @@ static CSGetPortalDomain* defaultCSGetPortalDomainInstance = nil;
 - (CSGetPortalDomainBuilder*) clearSCountryCode {
   result.hasSCountryCode = NO;
   result.sCountryCode = @"";
-  return self;
-}
-- (BOOL) hasSExtra {
-  return result.hasSExtra;
-}
-- (NSString*) sExtra {
-  return result.sExtra;
-}
-- (CSGetPortalDomainBuilder*) setSExtra:(NSString*) value {
-  result.hasSExtra = YES;
-  result.sExtra = value;
-  return self;
-}
-- (CSGetPortalDomainBuilder*) clearSExtra {
-  result.hasSExtra = NO;
-  result.sExtra = @"";
   return self;
 }
 - (BOOL) hasILanguageType {
