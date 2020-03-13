@@ -1864,7 +1864,9 @@ message MttSystemDrawRequest{
     optional string sRoomName = 2;
     optional int64  lTotalSign = 3 ;                                    //总报名费 100倍
     optional int64  lTotalReward= 4 ;                                   //总奖励费 100倍
-    optional int64  lTotalDraw= 5 ;                                     //总服务费
+    optional int64  lTotalDraw= 5 ;                                     //总服务费  100倍
+    optional int32  iGameRoomType = 6;                               //游戏类型，和common协议中GAME_ROOM_TYPE枚举对应
+    optional int64  lLeagueID=7;                                        //联盟ID
 }
 message MttSystemDrawResponse{
      required int32 iErrorCode = 1;                                  // 0失败 1成功
