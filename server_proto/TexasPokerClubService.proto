@@ -1858,6 +1858,17 @@ message MttDispatchResponse{
     repeated DrawUserCreditInfo vDrawUserCreditInfos=2;
 }
 
+//mtt 系统消耗
+message MttSystemDrawRequest{
+    optional int64 lRoomID= 1;
+    optional string sRoomName = 2;
+    optional int64  lTotalSign = 3 ;                                    //总报名费 100倍
+    optional int64  lTotalReward= 4 ;                                   //总奖励费 100倍
+    optional int64  lTotalDraw= 5 ;                                     //总服务费
+}
+message MttSystemDrawResponse{
+     required int32 iErrorCode = 1;                                  // 0失败 1成功
+}
 
 
 
@@ -2031,6 +2042,7 @@ service ClubService {
     //mtt
     rpc mttDispatch(MttDispatchRequest) returns(MttDispatchResponse);
 
+    rpc mttSystemDraw(MttSystemDrawRequest) returns(MttSystemDrawResponse);
 
 
     //调试接口
