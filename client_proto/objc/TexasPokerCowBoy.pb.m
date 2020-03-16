@@ -3589,6 +3589,330 @@ static CowBoyRoldMapBigRoldList* defaultCowBoyRoldMapBigRoldListInstance = nil;
 }
 @end
 
+@interface CowBoyPredictedResult ()
+@property WIN_STATE vWinState;
+@property SInt32 color;
+@property (strong) CowBoyHandResultInfo* stCowBoyHandResultInfo;
+@end
+
+@implementation CowBoyPredictedResult
+
+- (BOOL) hasVWinState {
+  return !!hasVWinState_;
+}
+- (void) setHasVWinState:(BOOL) value_ {
+  hasVWinState_ = !!value_;
+}
+@synthesize vWinState;
+- (BOOL) hasColor {
+  return !!hasColor_;
+}
+- (void) setHasColor:(BOOL) value_ {
+  hasColor_ = !!value_;
+}
+@synthesize color;
+- (BOOL) hasStCowBoyHandResultInfo {
+  return !!hasStCowBoyHandResultInfo_;
+}
+- (void) setHasStCowBoyHandResultInfo:(BOOL) value_ {
+  hasStCowBoyHandResultInfo_ = !!value_;
+}
+@synthesize stCowBoyHandResultInfo;
+- (id) init {
+  if ((self = [super init])) {
+    self.vWinState = WIN_STATEDeuce;
+    self.color = 0;
+    self.stCowBoyHandResultInfo = [CowBoyHandResultInfo defaultInstance];
+  }
+  return self;
+}
+static CowBoyPredictedResult* defaultCowBoyPredictedResultInstance = nil;
++ (void) initialize {
+  if (self == [CowBoyPredictedResult class]) {
+    defaultCowBoyPredictedResultInstance = [[CowBoyPredictedResult alloc] init];
+  }
+}
++ (CowBoyPredictedResult*) defaultInstance {
+  return defaultCowBoyPredictedResultInstance;
+}
+- (CowBoyPredictedResult*) defaultInstance {
+  return defaultCowBoyPredictedResultInstance;
+}
+- (BOOL) isInitialized {
+  if (self.hasStCowBoyHandResultInfo) {
+    if (!self.stCowBoyHandResultInfo.isInitialized) {
+      return NO;
+    }
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasVWinState) {
+    [output writeEnum:1 value:self.vWinState];
+  }
+  if (self.hasColor) {
+    [output writeInt32:2 value:self.color];
+  }
+  if (self.hasStCowBoyHandResultInfo) {
+    [output writeMessage:3 value:self.stCowBoyHandResultInfo];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasVWinState) {
+    size_ += computeEnumSize(1, self.vWinState);
+  }
+  if (self.hasColor) {
+    size_ += computeInt32Size(2, self.color);
+  }
+  if (self.hasStCowBoyHandResultInfo) {
+    size_ += computeMessageSize(3, self.stCowBoyHandResultInfo);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CowBoyPredictedResult*) parseFromData:(NSData*) data {
+  return (CowBoyPredictedResult*)[[[CowBoyPredictedResult builder] mergeFromData:data] build];
+}
++ (CowBoyPredictedResult*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyPredictedResult*)[[[CowBoyPredictedResult builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyPredictedResult*) parseFromInputStream:(NSInputStream*) input {
+  return (CowBoyPredictedResult*)[[[CowBoyPredictedResult builder] mergeFromInputStream:input] build];
+}
++ (CowBoyPredictedResult*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyPredictedResult*)[[[CowBoyPredictedResult builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyPredictedResult*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CowBoyPredictedResult*)[[[CowBoyPredictedResult builder] mergeFromCodedInputStream:input] build];
+}
++ (CowBoyPredictedResult*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CowBoyPredictedResult*)[[[CowBoyPredictedResult builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CowBoyPredictedResultBuilder*) builder {
+  return [[CowBoyPredictedResultBuilder alloc] init];
+}
++ (CowBoyPredictedResultBuilder*) builderWithPrototype:(CowBoyPredictedResult*) prototype {
+  return [[CowBoyPredictedResult builder] mergeFrom:prototype];
+}
+- (CowBoyPredictedResultBuilder*) builder {
+  return [CowBoyPredictedResult builder];
+}
+- (CowBoyPredictedResultBuilder*) toBuilder {
+  return [CowBoyPredictedResult builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasVWinState) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"vWinState", self.vWinState];
+  }
+  if (self.hasColor) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"color", [NSNumber numberWithInteger:self.color]];
+  }
+  if (self.hasStCowBoyHandResultInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stCowBoyHandResultInfo"];
+    [self.stCowBoyHandResultInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CowBoyPredictedResult class]]) {
+    return NO;
+  }
+  CowBoyPredictedResult *otherMessage = other;
+  return
+      self.hasVWinState == otherMessage.hasVWinState &&
+      (!self.hasVWinState || self.vWinState == otherMessage.vWinState) &&
+      self.hasColor == otherMessage.hasColor &&
+      (!self.hasColor || self.color == otherMessage.color) &&
+      self.hasStCowBoyHandResultInfo == otherMessage.hasStCowBoyHandResultInfo &&
+      (!self.hasStCowBoyHandResultInfo || [self.stCowBoyHandResultInfo isEqual:otherMessage.stCowBoyHandResultInfo]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasVWinState) {
+    hashCode = hashCode * 31 + self.vWinState;
+  }
+  if (self.hasColor) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.color] hash];
+  }
+  if (self.hasStCowBoyHandResultInfo) {
+    hashCode = hashCode * 31 + [self.stCowBoyHandResultInfo hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CowBoyPredictedResultBuilder()
+@property (strong) CowBoyPredictedResult* result;
+@end
+
+@implementation CowBoyPredictedResultBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CowBoyPredictedResult alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CowBoyPredictedResultBuilder*) clear {
+  self.result = [[CowBoyPredictedResult alloc] init];
+  return self;
+}
+- (CowBoyPredictedResultBuilder*) clone {
+  return [CowBoyPredictedResult builderWithPrototype:result];
+}
+- (CowBoyPredictedResult*) defaultInstance {
+  return [CowBoyPredictedResult defaultInstance];
+}
+- (CowBoyPredictedResult*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CowBoyPredictedResult*) buildPartial {
+  CowBoyPredictedResult* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CowBoyPredictedResultBuilder*) mergeFrom:(CowBoyPredictedResult*) other {
+  if (other == [CowBoyPredictedResult defaultInstance]) {
+    return self;
+  }
+  if (other.hasVWinState) {
+    [self setVWinState:other.vWinState];
+  }
+  if (other.hasColor) {
+    [self setColor:other.color];
+  }
+  if (other.hasStCowBoyHandResultInfo) {
+    [self mergeStCowBoyHandResultInfo:other.stCowBoyHandResultInfo];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CowBoyPredictedResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CowBoyPredictedResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        WIN_STATE value = (WIN_STATE)[input readEnum];
+        if (WIN_STATEIsValidValue(value)) {
+          [self setVWinState:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setColor:[input readInt32]];
+        break;
+      }
+      case 26: {
+        CowBoyHandResultInfoBuilder* subBuilder = [CowBoyHandResultInfo builder];
+        if (self.hasStCowBoyHandResultInfo) {
+          [subBuilder mergeFrom:self.stCowBoyHandResultInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStCowBoyHandResultInfo:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasVWinState {
+  return result.hasVWinState;
+}
+- (WIN_STATE) vWinState {
+  return result.vWinState;
+}
+- (CowBoyPredictedResultBuilder*) setVWinState:(WIN_STATE) value {
+  result.hasVWinState = YES;
+  result.vWinState = value;
+  return self;
+}
+- (CowBoyPredictedResultBuilder*) clearVWinState {
+  result.hasVWinState = NO;
+  result.vWinState = WIN_STATEDeuce;
+  return self;
+}
+- (BOOL) hasColor {
+  return result.hasColor;
+}
+- (SInt32) color {
+  return result.color;
+}
+- (CowBoyPredictedResultBuilder*) setColor:(SInt32) value {
+  result.hasColor = YES;
+  result.color = value;
+  return self;
+}
+- (CowBoyPredictedResultBuilder*) clearColor {
+  result.hasColor = NO;
+  result.color = 0;
+  return self;
+}
+- (BOOL) hasStCowBoyHandResultInfo {
+  return result.hasStCowBoyHandResultInfo;
+}
+- (CowBoyHandResultInfo*) stCowBoyHandResultInfo {
+  return result.stCowBoyHandResultInfo;
+}
+- (CowBoyPredictedResultBuilder*) setStCowBoyHandResultInfo:(CowBoyHandResultInfo*) value {
+  result.hasStCowBoyHandResultInfo = YES;
+  result.stCowBoyHandResultInfo = value;
+  return self;
+}
+- (CowBoyPredictedResultBuilder*) setStCowBoyHandResultInfoBuilder:(CowBoyHandResultInfoBuilder*) builderForValue {
+  return [self setStCowBoyHandResultInfo:[builderForValue build]];
+}
+- (CowBoyPredictedResultBuilder*) mergeStCowBoyHandResultInfo:(CowBoyHandResultInfo*) value {
+  if (result.hasStCowBoyHandResultInfo &&
+      result.stCowBoyHandResultInfo != [CowBoyHandResultInfo defaultInstance]) {
+    result.stCowBoyHandResultInfo =
+      [[[CowBoyHandResultInfo builderWithPrototype:result.stCowBoyHandResultInfo] mergeFrom:value] buildPartial];
+  } else {
+    result.stCowBoyHandResultInfo = value;
+  }
+  result.hasStCowBoyHandResultInfo = YES;
+  return self;
+}
+- (CowBoyPredictedResultBuilder*) clearStCowBoyHandResultInfo {
+  result.hasStCowBoyHandResultInfo = NO;
+  result.stCowBoyHandResultInfo = [CowBoyHandResultInfo defaultInstance];
+  return self;
+}
+@end
+
 @interface CowBoyUserGameInfoNet ()
 @property (strong) UserBaseInfoNet* stUserBaseInfoNet;
 @property SInt64 lRoomId;
@@ -18290,6 +18614,7 @@ static CSGetCowBoyRoadMap* defaultCSGetCowBoyRoadMapInstance = nil;
 @property (strong) CowBoyCensus* stCowBoyCensus;
 @property (strong) NSMutableArray * vCowBoyRoldMapSmallRoldListArray;
 @property (strong) NSMutableArray * vCowBoyRoldMapBigRoldListArray;
+@property (strong) NSMutableArray * vCowBoyPredictedResultArray;
 @end
 
 @implementation SCGetCowBoyRoadMapRsp
@@ -18335,6 +18660,8 @@ static CSGetCowBoyRoadMap* defaultCSGetCowBoyRoadMapInstance = nil;
 @dynamic vCowBoyRoldMapSmallRoldList;
 @synthesize vCowBoyRoldMapBigRoldListArray;
 @dynamic vCowBoyRoldMapBigRoldList;
+@synthesize vCowBoyPredictedResultArray;
+@dynamic vCowBoyPredictedResult;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -18375,6 +18702,12 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
 - (CowBoyRoldMapBigRoldList*)vCowBoyRoldMapBigRoldListAtIndex:(NSUInteger)index {
   return [vCowBoyRoldMapBigRoldListArray objectAtIndex:index];
 }
+- (NSArray *)vCowBoyPredictedResult {
+  return vCowBoyPredictedResultArray;
+}
+- (CowBoyPredictedResult*)vCowBoyPredictedResultAtIndex:(NSUInteger)index {
+  return [vCowBoyPredictedResultArray objectAtIndex:index];
+}
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
     return NO;
@@ -18395,6 +18728,14 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
       return NO;
     }
   }
+  __block BOOL isInitvCowBoyPredictedResult = YES;
+   [self.vCowBoyPredictedResult enumerateObjectsUsingBlock:^(CowBoyPredictedResult *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvCowBoyPredictedResult = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvCowBoyPredictedResult) return isInitvCowBoyPredictedResult;
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -18421,6 +18762,9 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
   }];
   [self.vCowBoyRoldMapBigRoldListArray enumerateObjectsUsingBlock:^(CowBoyRoldMapBigRoldList *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:8 value:element];
+  }];
+  [self.vCowBoyPredictedResultArray enumerateObjectsUsingBlock:^(CowBoyPredictedResult *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:9 value:element];
   }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -18454,6 +18798,9 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
   }];
   [self.vCowBoyRoldMapBigRoldListArray enumerateObjectsUsingBlock:^(CowBoyRoldMapBigRoldList *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(8, element);
+  }];
+  [self.vCowBoyPredictedResultArray enumerateObjectsUsingBlock:^(CowBoyPredictedResult *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(9, element);
   }];
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -18529,6 +18876,12 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
+  [self.vCowBoyPredictedResultArray enumerateObjectsUsingBlock:^(CowBoyPredictedResult *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vCowBoyPredictedResult"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -18553,6 +18906,7 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
       (!self.hasStCowBoyCensus || [self.stCowBoyCensus isEqual:otherMessage.stCowBoyCensus]) &&
       [self.vCowBoyRoldMapSmallRoldListArray isEqualToArray:otherMessage.vCowBoyRoldMapSmallRoldListArray] &&
       [self.vCowBoyRoldMapBigRoldListArray isEqualToArray:otherMessage.vCowBoyRoldMapBigRoldListArray] &&
+      [self.vCowBoyPredictedResultArray isEqualToArray:otherMessage.vCowBoyPredictedResultArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -18579,6 +18933,9 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
     hashCode = hashCode * 31 + [element hash];
   }];
   [self.vCowBoyRoldMapBigRoldListArray enumerateObjectsUsingBlock:^(CowBoyRoldMapBigRoldList *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  [self.vCowBoyPredictedResultArray enumerateObjectsUsingBlock:^(CowBoyPredictedResult *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
@@ -18660,6 +19017,13 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
       [result.vCowBoyRoldMapBigRoldListArray addObjectsFromArray:other.vCowBoyRoldMapBigRoldListArray];
     }
   }
+  if (other.vCowBoyPredictedResultArray.count > 0) {
+    if (result.vCowBoyPredictedResultArray == nil) {
+      result.vCowBoyPredictedResultArray = [[NSMutableArray alloc] initWithArray:other.vCowBoyPredictedResultArray];
+    } else {
+      [result.vCowBoyPredictedResultArray addObjectsFromArray:other.vCowBoyPredictedResultArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -18732,6 +19096,12 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
         CowBoyRoldMapBigRoldListBuilder* subBuilder = [CowBoyRoldMapBigRoldList builder];
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self addVCowBoyRoldMapBigRoldList:[subBuilder buildPartial]];
+        break;
+      }
+      case 74: {
+        CowBoyPredictedResultBuilder* subBuilder = [CowBoyPredictedResult builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVCowBoyPredictedResult:[subBuilder buildPartial]];
         break;
       }
     }
@@ -18906,6 +19276,27 @@ static SCGetCowBoyRoadMapRsp* defaultSCGetCowBoyRoadMapRspInstance = nil;
 }
 - (SCGetCowBoyRoadMapRspBuilder *)clearVCowBoyRoldMapBigRoldList {
   result.vCowBoyRoldMapBigRoldListArray = nil;
+  return self;
+}
+- (NSMutableArray *)vCowBoyPredictedResult {
+  return result.vCowBoyPredictedResultArray;
+}
+- (CowBoyPredictedResult*)vCowBoyPredictedResultAtIndex:(NSUInteger)index {
+  return [result vCowBoyPredictedResultAtIndex:index];
+}
+- (SCGetCowBoyRoadMapRspBuilder *)addVCowBoyPredictedResult:(CowBoyPredictedResult*)value {
+  if (result.vCowBoyPredictedResultArray == nil) {
+    result.vCowBoyPredictedResultArray = [[NSMutableArray alloc]init];
+  }
+  [result.vCowBoyPredictedResultArray addObject:value];
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder *)setVCowBoyPredictedResultArray:(NSArray *)array {
+  result.vCowBoyPredictedResultArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (SCGetCowBoyRoadMapRspBuilder *)clearVCowBoyPredictedResult {
+  result.vCowBoyPredictedResultArray = nil;
   return self;
 }
 @end

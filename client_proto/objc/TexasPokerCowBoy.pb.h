@@ -466,6 +466,8 @@
 @class CowBoyOddsAndLimitInfoBuilder;
 @class CowBoyOddsAndLimitInfos;
 @class CowBoyOddsAndLimitInfosBuilder;
+@class CowBoyPredictedResult;
+@class CowBoyPredictedResultBuilder;
 @class CowBoyQueuedBankInfo;
 @class CowBoyQueuedBankInfoBuilder;
 @class CowBoyQuickGameRoomInfo;
@@ -1821,6 +1823,75 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (CowBoyRoldMapBigRoldListBuilder *)setVWinStateArray:(NSArray *)array;
 - (CowBoyRoldMapBigRoldListBuilder *)setVWinStateValues:(const WIN_STATE *)values count:(NSUInteger)count;
 - (CowBoyRoldMapBigRoldListBuilder *)clearVWinState;
+@end
+
+@interface CowBoyPredictedResult : PBGeneratedMessage {
+@private
+  BOOL hasColor_:1;
+  BOOL hasStCowBoyHandResultInfo_:1;
+  BOOL hasVWinState_:1;
+  SInt32 color;
+  CowBoyHandResultInfo* stCowBoyHandResultInfo;
+  WIN_STATE vWinState;
+}
+- (BOOL) hasVWinState;
+- (BOOL) hasColor;
+- (BOOL) hasStCowBoyHandResultInfo;
+@property (readonly) WIN_STATE vWinState;
+@property (readonly) SInt32 color;
+@property (readonly, strong) CowBoyHandResultInfo* stCowBoyHandResultInfo;
+
++ (CowBoyPredictedResult*) defaultInstance;
+- (CowBoyPredictedResult*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CowBoyPredictedResultBuilder*) builder;
++ (CowBoyPredictedResultBuilder*) builder;
++ (CowBoyPredictedResultBuilder*) builderWithPrototype:(CowBoyPredictedResult*) prototype;
+- (CowBoyPredictedResultBuilder*) toBuilder;
+
++ (CowBoyPredictedResult*) parseFromData:(NSData*) data;
++ (CowBoyPredictedResult*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyPredictedResult*) parseFromInputStream:(NSInputStream*) input;
++ (CowBoyPredictedResult*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CowBoyPredictedResult*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CowBoyPredictedResult*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CowBoyPredictedResultBuilder : PBGeneratedMessageBuilder {
+@private
+  CowBoyPredictedResult* result;
+}
+
+- (CowBoyPredictedResult*) defaultInstance;
+
+- (CowBoyPredictedResultBuilder*) clear;
+- (CowBoyPredictedResultBuilder*) clone;
+
+- (CowBoyPredictedResult*) build;
+- (CowBoyPredictedResult*) buildPartial;
+
+- (CowBoyPredictedResultBuilder*) mergeFrom:(CowBoyPredictedResult*) other;
+- (CowBoyPredictedResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CowBoyPredictedResultBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasVWinState;
+- (WIN_STATE) vWinState;
+- (CowBoyPredictedResultBuilder*) setVWinState:(WIN_STATE) value;
+- (CowBoyPredictedResultBuilder*) clearVWinState;
+
+- (BOOL) hasColor;
+- (SInt32) color;
+- (CowBoyPredictedResultBuilder*) setColor:(SInt32) value;
+- (CowBoyPredictedResultBuilder*) clearColor;
+
+- (BOOL) hasStCowBoyHandResultInfo;
+- (CowBoyHandResultInfo*) stCowBoyHandResultInfo;
+- (CowBoyPredictedResultBuilder*) setStCowBoyHandResultInfo:(CowBoyHandResultInfo*) value;
+- (CowBoyPredictedResultBuilder*) setStCowBoyHandResultInfoBuilder:(CowBoyHandResultInfoBuilder*) builderForValue;
+- (CowBoyPredictedResultBuilder*) mergeStCowBoyHandResultInfo:(CowBoyHandResultInfo*) value;
+- (CowBoyPredictedResultBuilder*) clearStCowBoyHandResultInfo;
 @end
 
 @interface CowBoyUserGameInfoNet : PBGeneratedMessage {
@@ -4950,6 +5021,7 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
   NSMutableArray * vCowBoyHandResultInfoArray;
   NSMutableArray * vCowBoyRoldMapSmallRoldListArray;
   NSMutableArray * vCowBoyRoldMapBigRoldListArray;
+  NSMutableArray * vCowBoyPredictedResultArray;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasLGameRoomId;
@@ -4964,9 +5036,11 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 @property (readonly, strong) CowBoyCensus* stCowBoyCensus;
 @property (readonly, strong) NSArray * vCowBoyRoldMapSmallRoldList;
 @property (readonly, strong) NSArray * vCowBoyRoldMapBigRoldList;
+@property (readonly, strong) NSArray * vCowBoyPredictedResult;
 - (CowBoyHandResultInfo*)vCowBoyHandResultInfoAtIndex:(NSUInteger)index;
 - (CowBoyRoldMapSmallRoldList*)vCowBoyRoldMapSmallRoldListAtIndex:(NSUInteger)index;
 - (CowBoyRoldMapBigRoldList*)vCowBoyRoldMapBigRoldListAtIndex:(NSUInteger)index;
+- (CowBoyPredictedResult*)vCowBoyPredictedResultAtIndex:(NSUInteger)index;
 
 + (SCGetCowBoyRoadMapRsp*) defaultInstance;
 - (SCGetCowBoyRoadMapRsp*) defaultInstance;
@@ -5049,6 +5123,12 @@ BOOL WIN_STATEIsValidValue(WIN_STATE value);
 - (SCGetCowBoyRoadMapRspBuilder *)addVCowBoyRoldMapBigRoldList:(CowBoyRoldMapBigRoldList*)value;
 - (SCGetCowBoyRoadMapRspBuilder *)setVCowBoyRoldMapBigRoldListArray:(NSArray *)array;
 - (SCGetCowBoyRoadMapRspBuilder *)clearVCowBoyRoldMapBigRoldList;
+
+- (NSMutableArray *)vCowBoyPredictedResult;
+- (CowBoyPredictedResult*)vCowBoyPredictedResultAtIndex:(NSUInteger)index;
+- (SCGetCowBoyRoadMapRspBuilder *)addVCowBoyPredictedResult:(CowBoyPredictedResult*)value;
+- (SCGetCowBoyRoadMapRspBuilder *)setVCowBoyPredictedResultArray:(NSArray *)array;
+- (SCGetCowBoyRoadMapRspBuilder *)clearVCowBoyPredictedResult;
 @end
 
 @interface CSGetCowBoyLastNHandResult : PBGeneratedMessage {
