@@ -2815,3 +2815,13 @@ message SCGetPortal2ndDomainRsp {
     repeated string v3ndDomain = 3;// 三级域名列表
     repeated int32 vPorts = 4;//端口号
 };
+
+// 检查版本更新
+message CSCheckLatestVersion {
+    required int64 uuid = 1;// 请求者 uuid
+};
+
+message SCCheckLatestVersionRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;// 错误码
+
+};

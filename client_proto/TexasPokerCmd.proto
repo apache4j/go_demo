@@ -484,7 +484,7 @@ enum TEXAS_CMD{
     Cmd_CSPrepareSignUpMatchGameRoom=489;               //MTT报名点击获取门票信息
 
     Cmd_CSGetPortalDomain = 490;                        //拉取备用域名列表
-
+    Cmd_CSCheckLatestVersion = 491;                     //检查版本更新
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
     Cmd_SCUploadPhoneNumberRsp = 1002;         			//用户登录返回包
@@ -957,7 +957,7 @@ enum TEXAS_CMD{
 
     Cmd_SCPrepareSignUpMatchGameRoomRsp=10489;          //MTT报名点击获取门票信息
     Cmd_SCGetPortalDomainRsp = 10490;                   //拉取备用域名列表
-
+    Cmd_SCCheckLatestVersionRsp = 10491;                     //检查版本更新
 
     //小游戏
     Cmd_CSMiniGameStart = 9000;           //游戏开始命令，请求5张牌
