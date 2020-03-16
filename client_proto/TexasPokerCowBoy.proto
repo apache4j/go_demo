@@ -131,11 +131,11 @@ message CowBoyRoldMapBigRoldList{
     repeated WIN_STATE vWIN_STATE = 1;   //获胜状态
 }
 
-//下局结果的每一行
+//预测下局结果的每一行
 message CowBoyPredictedResult{
-    optional WIN_STATE vWIN_STATE = 1;
-    optional int32 color = 2;
-    optional CowBoyHandResultInfo stCowBoyHandResultInfo = 3;
+    optional WIN_STATE vWIN_STATE = 1;  //大路结果
+    optional int32 color = 2;           //小路结果
+    optional CowBoyHandResultInfo stCowBoyHandResultInfo = 3;//珠盘路
 }
 
 
