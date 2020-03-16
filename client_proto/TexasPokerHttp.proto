@@ -33,12 +33,20 @@ message AppUpdateInfo{
     required UPDATE_TYPE eUpdateType=1;     //更新类型
     optional string strURL=2;               //升级地址
     optional string strDesc=3;              //升级提示语
+    optional string strDownloadUrl=4;       //包下载链接
 };
 
 message LuaUpdateInfo{
     required UPDATE_TYPE eUpdateType=1;     //更新类型
     optional string strConfig=2;            //升级需要的配置文件
     optional string strDesc=3;              //升级提示语
+};
+
+message AppLastVersionInfo{
+    optional int32  iVersion=1;             //版本号例如263200
+    optional string strURL=2;               //升级地址
+    optional string strDesc=3;              //升级提示语
+    optional string strDownloadUrl=4;       //包下载链接
 };
 
 
@@ -62,6 +70,7 @@ message SCUpdateRsp{
     optional AppUpdateInfo stAppUpdateInfo=2;               //APP升级相关
     optional LuaUpdateInfo stLuaUpdateInfo=3;               //Lua更新相关
     optional string sHint=4;                                //提示信息
+    optional AppLastVersionInfo stAppLastVersionInfo=5;     //最新版本信息
 };
 
 
