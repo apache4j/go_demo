@@ -285,6 +285,7 @@ message GetCowBoyRoadMapResponse{
     optional CowBoyCensus stCowBoyCensus = 5;                       // 统计模块需要的数据
     repeated CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 6;    // 小路结果
     repeated CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 7;        // 大路结果
+    repeated CowBoyPredictedResult vCowBoyPredictedResult = 9;              // 预测结果
 }
 
 

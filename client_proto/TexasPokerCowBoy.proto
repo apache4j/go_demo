@@ -131,6 +131,14 @@ message CowBoyRoldMapBigRoldList{
     repeated WIN_STATE vWIN_STATE = 1;   //获胜状态
 }
 
+//下局结果的每一行
+message CowBoyPredictedResult{
+    optional WIN_STATE vWIN_STATE = 1;
+    optional int32 color = 2;
+    optional CowBoyHandResultInfo stCowBoyHandResultInfo = 3;
+}
+
+
 
 // 牛仔(CowBoy)玩家数据
 message CowBoyUserGameInfoNet {
@@ -452,6 +460,7 @@ message SCGetCowBoyRoadMapRsp{
     optional CowBoyCensus stCowBoyCensus = 6;                       // 统计模块需要的数据
     repeated CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 7;    // 小路结果
     repeated CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 8;        // 大路结果
+    repeated CowBoyPredictedResult vCowBoyPredictedResult = 9;              //预测结果
 }
 
 // 查询最后N手手牌
