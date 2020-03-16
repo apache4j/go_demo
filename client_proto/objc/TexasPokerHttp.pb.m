@@ -103,6 +103,7 @@ BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value) {
 @property UPDATE_TYPE eUpdateType;
 @property (strong) NSString* strUrl;
 @property (strong) NSString* strDesc;
+@property (strong) NSString* strDownloadUrl;
 @end
 
 @implementation AppUpdateInfo
@@ -128,11 +129,19 @@ BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value) {
   hasStrDesc_ = !!value_;
 }
 @synthesize strDesc;
+- (BOOL) hasStrDownloadUrl {
+  return !!hasStrDownloadUrl_;
+}
+- (void) setHasStrDownloadUrl:(BOOL) value_ {
+  hasStrDownloadUrl_ = !!value_;
+}
+@synthesize strDownloadUrl;
 - (id) init {
   if ((self = [super init])) {
     self.eUpdateType = UPDATE_TYPEUpdateNo;
     self.strUrl = @"";
     self.strDesc = @"";
+    self.strDownloadUrl = @"";
   }
   return self;
 }
@@ -164,6 +173,9 @@ static AppUpdateInfo* defaultAppUpdateInfoInstance = nil;
   if (self.hasStrDesc) {
     [output writeString:3 value:self.strDesc];
   }
+  if (self.hasStrDownloadUrl) {
+    [output writeString:4 value:self.strDownloadUrl];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -181,6 +193,9 @@ static AppUpdateInfo* defaultAppUpdateInfoInstance = nil;
   }
   if (self.hasStrDesc) {
     size_ += computeStringSize(3, self.strDesc);
+  }
+  if (self.hasStrDownloadUrl) {
+    size_ += computeStringSize(4, self.strDownloadUrl);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -226,6 +241,9 @@ static AppUpdateInfo* defaultAppUpdateInfoInstance = nil;
   if (self.hasStrDesc) {
     [output appendFormat:@"%@%@: %@\n", indent, @"strDesc", self.strDesc];
   }
+  if (self.hasStrDownloadUrl) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"strDownloadUrl", self.strDownloadUrl];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -243,6 +261,8 @@ static AppUpdateInfo* defaultAppUpdateInfoInstance = nil;
       (!self.hasStrUrl || [self.strUrl isEqual:otherMessage.strUrl]) &&
       self.hasStrDesc == otherMessage.hasStrDesc &&
       (!self.hasStrDesc || [self.strDesc isEqual:otherMessage.strDesc]) &&
+      self.hasStrDownloadUrl == otherMessage.hasStrDownloadUrl &&
+      (!self.hasStrDownloadUrl || [self.strDownloadUrl isEqual:otherMessage.strDownloadUrl]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -255,6 +275,9 @@ static AppUpdateInfo* defaultAppUpdateInfoInstance = nil;
   }
   if (self.hasStrDesc) {
     hashCode = hashCode * 31 + [self.strDesc hash];
+  }
+  if (self.hasStrDownloadUrl) {
+    hashCode = hashCode * 31 + [self.strDownloadUrl hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -308,6 +331,9 @@ static AppUpdateInfo* defaultAppUpdateInfoInstance = nil;
   if (other.hasStrDesc) {
     [self setStrDesc:other.strDesc];
   }
+  if (other.hasStrDownloadUrl) {
+    [self setStrDownloadUrl:other.strDownloadUrl];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -344,6 +370,10 @@ static AppUpdateInfo* defaultAppUpdateInfoInstance = nil;
       }
       case 26: {
         [self setStrDesc:[input readString]];
+        break;
+      }
+      case 34: {
+        [self setStrDownloadUrl:[input readString]];
         break;
       }
     }
@@ -395,6 +425,22 @@ static AppUpdateInfo* defaultAppUpdateInfoInstance = nil;
 - (AppUpdateInfoBuilder*) clearStrDesc {
   result.hasStrDesc = NO;
   result.strDesc = @"";
+  return self;
+}
+- (BOOL) hasStrDownloadUrl {
+  return result.hasStrDownloadUrl;
+}
+- (NSString*) strDownloadUrl {
+  return result.strDownloadUrl;
+}
+- (AppUpdateInfoBuilder*) setStrDownloadUrl:(NSString*) value {
+  result.hasStrDownloadUrl = YES;
+  result.strDownloadUrl = value;
+  return self;
+}
+- (AppUpdateInfoBuilder*) clearStrDownloadUrl {
+  result.hasStrDownloadUrl = NO;
+  result.strDownloadUrl = @"";
   return self;
 }
 @end
@@ -695,6 +741,344 @@ static LuaUpdateInfo* defaultLuaUpdateInfoInstance = nil;
 - (LuaUpdateInfoBuilder*) clearStrDesc {
   result.hasStrDesc = NO;
   result.strDesc = @"";
+  return self;
+}
+@end
+
+@interface AppLastVersionInfo ()
+@property SInt32 iVersion;
+@property (strong) NSString* strUrl;
+@property (strong) NSString* strDesc;
+@property (strong) NSString* strDownloadUrl;
+@end
+
+@implementation AppLastVersionInfo
+
+- (BOOL) hasIVersion {
+  return !!hasIVersion_;
+}
+- (void) setHasIVersion:(BOOL) value_ {
+  hasIVersion_ = !!value_;
+}
+@synthesize iVersion;
+- (BOOL) hasStrUrl {
+  return !!hasStrUrl_;
+}
+- (void) setHasStrUrl:(BOOL) value_ {
+  hasStrUrl_ = !!value_;
+}
+@synthesize strUrl;
+- (BOOL) hasStrDesc {
+  return !!hasStrDesc_;
+}
+- (void) setHasStrDesc:(BOOL) value_ {
+  hasStrDesc_ = !!value_;
+}
+@synthesize strDesc;
+- (BOOL) hasStrDownloadUrl {
+  return !!hasStrDownloadUrl_;
+}
+- (void) setHasStrDownloadUrl:(BOOL) value_ {
+  hasStrDownloadUrl_ = !!value_;
+}
+@synthesize strDownloadUrl;
+- (id) init {
+  if ((self = [super init])) {
+    self.iVersion = 0;
+    self.strUrl = @"";
+    self.strDesc = @"";
+    self.strDownloadUrl = @"";
+  }
+  return self;
+}
+static AppLastVersionInfo* defaultAppLastVersionInfoInstance = nil;
++ (void) initialize {
+  if (self == [AppLastVersionInfo class]) {
+    defaultAppLastVersionInfoInstance = [[AppLastVersionInfo alloc] init];
+  }
+}
++ (AppLastVersionInfo*) defaultInstance {
+  return defaultAppLastVersionInfoInstance;
+}
+- (AppLastVersionInfo*) defaultInstance {
+  return defaultAppLastVersionInfoInstance;
+}
+- (BOOL) isInitialized {
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasIVersion) {
+    [output writeInt32:1 value:self.iVersion];
+  }
+  if (self.hasStrUrl) {
+    [output writeString:2 value:self.strUrl];
+  }
+  if (self.hasStrDesc) {
+    [output writeString:3 value:self.strDesc];
+  }
+  if (self.hasStrDownloadUrl) {
+    [output writeString:4 value:self.strDownloadUrl];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasIVersion) {
+    size_ += computeInt32Size(1, self.iVersion);
+  }
+  if (self.hasStrUrl) {
+    size_ += computeStringSize(2, self.strUrl);
+  }
+  if (self.hasStrDesc) {
+    size_ += computeStringSize(3, self.strDesc);
+  }
+  if (self.hasStrDownloadUrl) {
+    size_ += computeStringSize(4, self.strDownloadUrl);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (AppLastVersionInfo*) parseFromData:(NSData*) data {
+  return (AppLastVersionInfo*)[[[AppLastVersionInfo builder] mergeFromData:data] build];
+}
++ (AppLastVersionInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (AppLastVersionInfo*)[[[AppLastVersionInfo builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (AppLastVersionInfo*) parseFromInputStream:(NSInputStream*) input {
+  return (AppLastVersionInfo*)[[[AppLastVersionInfo builder] mergeFromInputStream:input] build];
+}
++ (AppLastVersionInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (AppLastVersionInfo*)[[[AppLastVersionInfo builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (AppLastVersionInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (AppLastVersionInfo*)[[[AppLastVersionInfo builder] mergeFromCodedInputStream:input] build];
+}
++ (AppLastVersionInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (AppLastVersionInfo*)[[[AppLastVersionInfo builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (AppLastVersionInfoBuilder*) builder {
+  return [[AppLastVersionInfoBuilder alloc] init];
+}
++ (AppLastVersionInfoBuilder*) builderWithPrototype:(AppLastVersionInfo*) prototype {
+  return [[AppLastVersionInfo builder] mergeFrom:prototype];
+}
+- (AppLastVersionInfoBuilder*) builder {
+  return [AppLastVersionInfo builder];
+}
+- (AppLastVersionInfoBuilder*) toBuilder {
+  return [AppLastVersionInfo builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasIVersion) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iVersion", [NSNumber numberWithInteger:self.iVersion]];
+  }
+  if (self.hasStrUrl) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"strUrl", self.strUrl];
+  }
+  if (self.hasStrDesc) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"strDesc", self.strDesc];
+  }
+  if (self.hasStrDownloadUrl) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"strDownloadUrl", self.strDownloadUrl];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[AppLastVersionInfo class]]) {
+    return NO;
+  }
+  AppLastVersionInfo *otherMessage = other;
+  return
+      self.hasIVersion == otherMessage.hasIVersion &&
+      (!self.hasIVersion || self.iVersion == otherMessage.iVersion) &&
+      self.hasStrUrl == otherMessage.hasStrUrl &&
+      (!self.hasStrUrl || [self.strUrl isEqual:otherMessage.strUrl]) &&
+      self.hasStrDesc == otherMessage.hasStrDesc &&
+      (!self.hasStrDesc || [self.strDesc isEqual:otherMessage.strDesc]) &&
+      self.hasStrDownloadUrl == otherMessage.hasStrDownloadUrl &&
+      (!self.hasStrDownloadUrl || [self.strDownloadUrl isEqual:otherMessage.strDownloadUrl]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasIVersion) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iVersion] hash];
+  }
+  if (self.hasStrUrl) {
+    hashCode = hashCode * 31 + [self.strUrl hash];
+  }
+  if (self.hasStrDesc) {
+    hashCode = hashCode * 31 + [self.strDesc hash];
+  }
+  if (self.hasStrDownloadUrl) {
+    hashCode = hashCode * 31 + [self.strDownloadUrl hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface AppLastVersionInfoBuilder()
+@property (strong) AppLastVersionInfo* result;
+@end
+
+@implementation AppLastVersionInfoBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[AppLastVersionInfo alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (AppLastVersionInfoBuilder*) clear {
+  self.result = [[AppLastVersionInfo alloc] init];
+  return self;
+}
+- (AppLastVersionInfoBuilder*) clone {
+  return [AppLastVersionInfo builderWithPrototype:result];
+}
+- (AppLastVersionInfo*) defaultInstance {
+  return [AppLastVersionInfo defaultInstance];
+}
+- (AppLastVersionInfo*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (AppLastVersionInfo*) buildPartial {
+  AppLastVersionInfo* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (AppLastVersionInfoBuilder*) mergeFrom:(AppLastVersionInfo*) other {
+  if (other == [AppLastVersionInfo defaultInstance]) {
+    return self;
+  }
+  if (other.hasIVersion) {
+    [self setIVersion:other.iVersion];
+  }
+  if (other.hasStrUrl) {
+    [self setStrUrl:other.strUrl];
+  }
+  if (other.hasStrDesc) {
+    [self setStrDesc:other.strDesc];
+  }
+  if (other.hasStrDownloadUrl) {
+    [self setStrDownloadUrl:other.strDownloadUrl];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (AppLastVersionInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (AppLastVersionInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setIVersion:[input readInt32]];
+        break;
+      }
+      case 18: {
+        [self setStrUrl:[input readString]];
+        break;
+      }
+      case 26: {
+        [self setStrDesc:[input readString]];
+        break;
+      }
+      case 34: {
+        [self setStrDownloadUrl:[input readString]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasIVersion {
+  return result.hasIVersion;
+}
+- (SInt32) iVersion {
+  return result.iVersion;
+}
+- (AppLastVersionInfoBuilder*) setIVersion:(SInt32) value {
+  result.hasIVersion = YES;
+  result.iVersion = value;
+  return self;
+}
+- (AppLastVersionInfoBuilder*) clearIVersion {
+  result.hasIVersion = NO;
+  result.iVersion = 0;
+  return self;
+}
+- (BOOL) hasStrUrl {
+  return result.hasStrUrl;
+}
+- (NSString*) strUrl {
+  return result.strUrl;
+}
+- (AppLastVersionInfoBuilder*) setStrUrl:(NSString*) value {
+  result.hasStrUrl = YES;
+  result.strUrl = value;
+  return self;
+}
+- (AppLastVersionInfoBuilder*) clearStrUrl {
+  result.hasStrUrl = NO;
+  result.strUrl = @"";
+  return self;
+}
+- (BOOL) hasStrDesc {
+  return result.hasStrDesc;
+}
+- (NSString*) strDesc {
+  return result.strDesc;
+}
+- (AppLastVersionInfoBuilder*) setStrDesc:(NSString*) value {
+  result.hasStrDesc = YES;
+  result.strDesc = value;
+  return self;
+}
+- (AppLastVersionInfoBuilder*) clearStrDesc {
+  result.hasStrDesc = NO;
+  result.strDesc = @"";
+  return self;
+}
+- (BOOL) hasStrDownloadUrl {
+  return result.hasStrDownloadUrl;
+}
+- (NSString*) strDownloadUrl {
+  return result.strDownloadUrl;
+}
+- (AppLastVersionInfoBuilder*) setStrDownloadUrl:(NSString*) value {
+  result.hasStrDownloadUrl = YES;
+  result.strDownloadUrl = value;
+  return self;
+}
+- (AppLastVersionInfoBuilder*) clearStrDownloadUrl {
+  result.hasStrDownloadUrl = NO;
+  result.strDownloadUrl = @"";
   return self;
 }
 @end
@@ -1432,6 +1816,7 @@ static CSUpdate* defaultCSUpdateInstance = nil;
 @property (strong) AppUpdateInfo* stAppUpdateInfo;
 @property (strong) LuaUpdateInfo* stLuaUpdateInfo;
 @property (strong) NSString* sHint;
+@property (strong) AppLastVersionInfo* stAppLastVersionInfo;
 @end
 
 @implementation SCUpdateRsp
@@ -1464,12 +1849,20 @@ static CSUpdate* defaultCSUpdateInstance = nil;
   hasSHint_ = !!value_;
 }
 @synthesize sHint;
+- (BOOL) hasStAppLastVersionInfo {
+  return !!hasStAppLastVersionInfo_;
+}
+- (void) setHasStAppLastVersionInfo:(BOOL) value_ {
+  hasStAppLastVersionInfo_ = !!value_;
+}
+@synthesize stAppLastVersionInfo;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.stAppUpdateInfo = [AppUpdateInfo defaultInstance];
     self.stLuaUpdateInfo = [LuaUpdateInfo defaultInstance];
     self.sHint = @"";
+    self.stAppLastVersionInfo = [AppLastVersionInfo defaultInstance];
   }
   return self;
 }
@@ -1514,6 +1907,9 @@ static SCUpdateRsp* defaultSCUpdateRspInstance = nil;
   if (self.hasSHint) {
     [output writeString:4 value:self.sHint];
   }
+  if (self.hasStAppLastVersionInfo) {
+    [output writeMessage:5 value:self.stAppLastVersionInfo];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1534,6 +1930,9 @@ static SCUpdateRsp* defaultSCUpdateRspInstance = nil;
   }
   if (self.hasSHint) {
     size_ += computeStringSize(4, self.sHint);
+  }
+  if (self.hasStAppLastVersionInfo) {
+    size_ += computeMessageSize(5, self.stAppLastVersionInfo);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1588,6 +1987,12 @@ static SCUpdateRsp* defaultSCUpdateRspInstance = nil;
   if (self.hasSHint) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sHint", self.sHint];
   }
+  if (self.hasStAppLastVersionInfo) {
+    [output appendFormat:@"%@%@ {\n", indent, @"stAppLastVersionInfo"];
+    [self.stAppLastVersionInfo writeDescriptionTo:output
+                         withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1607,6 +2012,8 @@ static SCUpdateRsp* defaultSCUpdateRspInstance = nil;
       (!self.hasStLuaUpdateInfo || [self.stLuaUpdateInfo isEqual:otherMessage.stLuaUpdateInfo]) &&
       self.hasSHint == otherMessage.hasSHint &&
       (!self.hasSHint || [self.sHint isEqual:otherMessage.sHint]) &&
+      self.hasStAppLastVersionInfo == otherMessage.hasStAppLastVersionInfo &&
+      (!self.hasStAppLastVersionInfo || [self.stAppLastVersionInfo isEqual:otherMessage.stAppLastVersionInfo]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1622,6 +2029,9 @@ static SCUpdateRsp* defaultSCUpdateRspInstance = nil;
   }
   if (self.hasSHint) {
     hashCode = hashCode * 31 + [self.sHint hash];
+  }
+  if (self.hasStAppLastVersionInfo) {
+    hashCode = hashCode * 31 + [self.stAppLastVersionInfo hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1678,6 +2088,9 @@ static SCUpdateRsp* defaultSCUpdateRspInstance = nil;
   if (other.hasSHint) {
     [self setSHint:other.sHint];
   }
+  if (other.hasStAppLastVersionInfo) {
+    [self mergeStAppLastVersionInfo:other.stAppLastVersionInfo];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1728,6 +2141,15 @@ static SCUpdateRsp* defaultSCUpdateRspInstance = nil;
       }
       case 34: {
         [self setSHint:[input readString]];
+        break;
+      }
+      case 42: {
+        AppLastVersionInfoBuilder* subBuilder = [AppLastVersionInfo builder];
+        if (self.hasStAppLastVersionInfo) {
+          [subBuilder mergeFrom:self.stAppLastVersionInfo];
+        }
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self setStAppLastVersionInfo:[subBuilder buildPartial]];
         break;
       }
     }
@@ -1823,6 +2245,36 @@ static SCUpdateRsp* defaultSCUpdateRspInstance = nil;
 - (SCUpdateRspBuilder*) clearSHint {
   result.hasSHint = NO;
   result.sHint = @"";
+  return self;
+}
+- (BOOL) hasStAppLastVersionInfo {
+  return result.hasStAppLastVersionInfo;
+}
+- (AppLastVersionInfo*) stAppLastVersionInfo {
+  return result.stAppLastVersionInfo;
+}
+- (SCUpdateRspBuilder*) setStAppLastVersionInfo:(AppLastVersionInfo*) value {
+  result.hasStAppLastVersionInfo = YES;
+  result.stAppLastVersionInfo = value;
+  return self;
+}
+- (SCUpdateRspBuilder*) setStAppLastVersionInfoBuilder:(AppLastVersionInfoBuilder*) builderForValue {
+  return [self setStAppLastVersionInfo:[builderForValue build]];
+}
+- (SCUpdateRspBuilder*) mergeStAppLastVersionInfo:(AppLastVersionInfo*) value {
+  if (result.hasStAppLastVersionInfo &&
+      result.stAppLastVersionInfo != [AppLastVersionInfo defaultInstance]) {
+    result.stAppLastVersionInfo =
+      [[[AppLastVersionInfo builderWithPrototype:result.stAppLastVersionInfo] mergeFrom:value] buildPartial];
+  } else {
+    result.stAppLastVersionInfo = value;
+  }
+  result.hasStAppLastVersionInfo = YES;
+  return self;
+}
+- (SCUpdateRspBuilder*) clearStAppLastVersionInfo {
+  result.hasStAppLastVersionInfo = NO;
+  result.stAppLastVersionInfo = [AppLastVersionInfo defaultInstance];
   return self;
 }
 @end

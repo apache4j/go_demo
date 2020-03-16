@@ -1011,6 +1011,32 @@ public final class TexasPokerHttp {
      */
     com.google.protobuf.ByteString
         getStrDescBytes();
+
+    /**
+     * <code>optional string strDownloadUrl = 4;</code>
+     *
+     * <pre>
+     *包下载链接
+     * </pre>
+     */
+    boolean hasStrDownloadUrl();
+    /**
+     * <code>optional string strDownloadUrl = 4;</code>
+     *
+     * <pre>
+     *包下载链接
+     * </pre>
+     */
+    java.lang.String getStrDownloadUrl();
+    /**
+     * <code>optional string strDownloadUrl = 4;</code>
+     *
+     * <pre>
+     *包下载链接
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getStrDownloadUrlBytes();
   }
   /**
    * Protobuf type {@code texaspoker.AppUpdateInfo}
@@ -1092,6 +1118,12 @@ public final class TexasPokerHttp {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000004;
               strDesc_ = bs;
+              break;
+            }
+            case 34: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000008;
+              strDownloadUrl_ = bs;
               break;
             }
           }
@@ -1265,10 +1297,65 @@ public final class TexasPokerHttp {
       }
     }
 
+    public static final int STRDOWNLOADURL_FIELD_NUMBER = 4;
+    private java.lang.Object strDownloadUrl_;
+    /**
+     * <code>optional string strDownloadUrl = 4;</code>
+     *
+     * <pre>
+     *包下载链接
+     * </pre>
+     */
+    public boolean hasStrDownloadUrl() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional string strDownloadUrl = 4;</code>
+     *
+     * <pre>
+     *包下载链接
+     * </pre>
+     */
+    public java.lang.String getStrDownloadUrl() {
+      java.lang.Object ref = strDownloadUrl_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          strDownloadUrl_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string strDownloadUrl = 4;</code>
+     *
+     * <pre>
+     *包下载链接
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getStrDownloadUrlBytes() {
+      java.lang.Object ref = strDownloadUrl_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        strDownloadUrl_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       eUpdateType_ = com.texaspoker.moment.TexasPokerHttp.UPDATE_TYPE.UPDATE_NO;
       strURL_ = "";
       strDesc_ = "";
+      strDownloadUrl_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -1296,6 +1383,9 @@ public final class TexasPokerHttp {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         output.writeBytes(3, getStrDescBytes());
       }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeBytes(4, getStrDownloadUrlBytes());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -1316,6 +1406,10 @@ public final class TexasPokerHttp {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(3, getStrDescBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(4, getStrDownloadUrlBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -1447,6 +1541,8 @@ public final class TexasPokerHttp {
         bitField0_ = (bitField0_ & ~0x00000002);
         strDesc_ = "";
         bitField0_ = (bitField0_ & ~0x00000004);
+        strDownloadUrl_ = "";
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -1487,6 +1583,10 @@ public final class TexasPokerHttp {
           to_bitField0_ |= 0x00000004;
         }
         result.strDesc_ = strDesc_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.strDownloadUrl_ = strDownloadUrl_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -1514,6 +1614,11 @@ public final class TexasPokerHttp {
         if (other.hasStrDesc()) {
           bitField0_ |= 0x00000004;
           strDesc_ = other.strDesc_;
+          onChanged();
+        }
+        if (other.hasStrDownloadUrl()) {
+          bitField0_ |= 0x00000008;
+          strDownloadUrl_ = other.strDownloadUrl_;
           onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
@@ -1794,6 +1899,106 @@ public final class TexasPokerHttp {
   }
   bitField0_ |= 0x00000004;
         strDesc_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object strDownloadUrl_ = "";
+      /**
+       * <code>optional string strDownloadUrl = 4;</code>
+       *
+       * <pre>
+       *包下载链接
+       * </pre>
+       */
+      public boolean hasStrDownloadUrl() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional string strDownloadUrl = 4;</code>
+       *
+       * <pre>
+       *包下载链接
+       * </pre>
+       */
+      public java.lang.String getStrDownloadUrl() {
+        java.lang.Object ref = strDownloadUrl_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            strDownloadUrl_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string strDownloadUrl = 4;</code>
+       *
+       * <pre>
+       *包下载链接
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getStrDownloadUrlBytes() {
+        java.lang.Object ref = strDownloadUrl_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          strDownloadUrl_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string strDownloadUrl = 4;</code>
+       *
+       * <pre>
+       *包下载链接
+       * </pre>
+       */
+      public Builder setStrDownloadUrl(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
+        strDownloadUrl_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string strDownloadUrl = 4;</code>
+       *
+       * <pre>
+       *包下载链接
+       * </pre>
+       */
+      public Builder clearStrDownloadUrl() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        strDownloadUrl_ = getDefaultInstance().getStrDownloadUrl();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string strDownloadUrl = 4;</code>
+       *
+       * <pre>
+       *包下载链接
+       * </pre>
+       */
+      public Builder setStrDownloadUrlBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
+        strDownloadUrl_ = value;
         onChanged();
         return this;
       }
@@ -2663,6 +2868,1050 @@ public final class TexasPokerHttp {
     }
 
     // @@protoc_insertion_point(class_scope:texaspoker.LuaUpdateInfo)
+  }
+
+  public interface AppLastVersionInfoOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.AppLastVersionInfo)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional int32 iVersion = 1;</code>
+     *
+     * <pre>
+     *版本号例如263200
+     * </pre>
+     */
+    boolean hasIVersion();
+    /**
+     * <code>optional int32 iVersion = 1;</code>
+     *
+     * <pre>
+     *版本号例如263200
+     * </pre>
+     */
+    int getIVersion();
+
+    /**
+     * <code>optional string strURL = 2;</code>
+     *
+     * <pre>
+     *升级地址
+     * </pre>
+     */
+    boolean hasStrURL();
+    /**
+     * <code>optional string strURL = 2;</code>
+     *
+     * <pre>
+     *升级地址
+     * </pre>
+     */
+    java.lang.String getStrURL();
+    /**
+     * <code>optional string strURL = 2;</code>
+     *
+     * <pre>
+     *升级地址
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getStrURLBytes();
+
+    /**
+     * <code>optional string strDesc = 3;</code>
+     *
+     * <pre>
+     *升级提示语
+     * </pre>
+     */
+    boolean hasStrDesc();
+    /**
+     * <code>optional string strDesc = 3;</code>
+     *
+     * <pre>
+     *升级提示语
+     * </pre>
+     */
+    java.lang.String getStrDesc();
+    /**
+     * <code>optional string strDesc = 3;</code>
+     *
+     * <pre>
+     *升级提示语
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getStrDescBytes();
+
+    /**
+     * <code>optional string strDownloadUrl = 4;</code>
+     *
+     * <pre>
+     *包下载链接
+     * </pre>
+     */
+    boolean hasStrDownloadUrl();
+    /**
+     * <code>optional string strDownloadUrl = 4;</code>
+     *
+     * <pre>
+     *包下载链接
+     * </pre>
+     */
+    java.lang.String getStrDownloadUrl();
+    /**
+     * <code>optional string strDownloadUrl = 4;</code>
+     *
+     * <pre>
+     *包下载链接
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getStrDownloadUrlBytes();
+  }
+  /**
+   * Protobuf type {@code texaspoker.AppLastVersionInfo}
+   */
+  public static final class AppLastVersionInfo extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.AppLastVersionInfo)
+      AppLastVersionInfoOrBuilder {
+    // Use AppLastVersionInfo.newBuilder() to construct.
+    private AppLastVersionInfo(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private AppLastVersionInfo(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final AppLastVersionInfo defaultInstance;
+    public static AppLastVersionInfo getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public AppLastVersionInfo getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private AppLastVersionInfo(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              iVersion_ = input.readInt32();
+              break;
+            }
+            case 18: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000002;
+              strURL_ = bs;
+              break;
+            }
+            case 26: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000004;
+              strDesc_ = bs;
+              break;
+            }
+            case 34: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000008;
+              strDownloadUrl_ = bs;
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerHttp.internal_static_texaspoker_AppLastVersionInfo_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerHttp.internal_static_texaspoker_AppLastVersionInfo_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.class, com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<AppLastVersionInfo> PARSER =
+        new com.google.protobuf.AbstractParser<AppLastVersionInfo>() {
+      public AppLastVersionInfo parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new AppLastVersionInfo(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<AppLastVersionInfo> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int IVERSION_FIELD_NUMBER = 1;
+    private int iVersion_;
+    /**
+     * <code>optional int32 iVersion = 1;</code>
+     *
+     * <pre>
+     *版本号例如263200
+     * </pre>
+     */
+    public boolean hasIVersion() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>optional int32 iVersion = 1;</code>
+     *
+     * <pre>
+     *版本号例如263200
+     * </pre>
+     */
+    public int getIVersion() {
+      return iVersion_;
+    }
+
+    public static final int STRURL_FIELD_NUMBER = 2;
+    private java.lang.Object strURL_;
+    /**
+     * <code>optional string strURL = 2;</code>
+     *
+     * <pre>
+     *升级地址
+     * </pre>
+     */
+    public boolean hasStrURL() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional string strURL = 2;</code>
+     *
+     * <pre>
+     *升级地址
+     * </pre>
+     */
+    public java.lang.String getStrURL() {
+      java.lang.Object ref = strURL_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          strURL_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string strURL = 2;</code>
+     *
+     * <pre>
+     *升级地址
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getStrURLBytes() {
+      java.lang.Object ref = strURL_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        strURL_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int STRDESC_FIELD_NUMBER = 3;
+    private java.lang.Object strDesc_;
+    /**
+     * <code>optional string strDesc = 3;</code>
+     *
+     * <pre>
+     *升级提示语
+     * </pre>
+     */
+    public boolean hasStrDesc() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional string strDesc = 3;</code>
+     *
+     * <pre>
+     *升级提示语
+     * </pre>
+     */
+    public java.lang.String getStrDesc() {
+      java.lang.Object ref = strDesc_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          strDesc_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string strDesc = 3;</code>
+     *
+     * <pre>
+     *升级提示语
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getStrDescBytes() {
+      java.lang.Object ref = strDesc_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        strDesc_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int STRDOWNLOADURL_FIELD_NUMBER = 4;
+    private java.lang.Object strDownloadUrl_;
+    /**
+     * <code>optional string strDownloadUrl = 4;</code>
+     *
+     * <pre>
+     *包下载链接
+     * </pre>
+     */
+    public boolean hasStrDownloadUrl() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional string strDownloadUrl = 4;</code>
+     *
+     * <pre>
+     *包下载链接
+     * </pre>
+     */
+    public java.lang.String getStrDownloadUrl() {
+      java.lang.Object ref = strDownloadUrl_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          strDownloadUrl_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string strDownloadUrl = 4;</code>
+     *
+     * <pre>
+     *包下载链接
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getStrDownloadUrlBytes() {
+      java.lang.Object ref = strDownloadUrl_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        strDownloadUrl_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private void initFields() {
+      iVersion_ = 0;
+      strURL_ = "";
+      strDesc_ = "";
+      strDownloadUrl_ = "";
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, iVersion_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeBytes(2, getStrURLBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(3, getStrDescBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeBytes(4, getStrDownloadUrlBytes());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, iVersion_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, getStrURLBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, getStrDescBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(4, getStrDownloadUrlBytes());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.AppLastVersionInfo}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.AppLastVersionInfo)
+        com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfoOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerHttp.internal_static_texaspoker_AppLastVersionInfo_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerHttp.internal_static_texaspoker_AppLastVersionInfo_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.class, com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        iVersion_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        strURL_ = "";
+        bitField0_ = (bitField0_ & ~0x00000002);
+        strDesc_ = "";
+        bitField0_ = (bitField0_ & ~0x00000004);
+        strDownloadUrl_ = "";
+        bitField0_ = (bitField0_ & ~0x00000008);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerHttp.internal_static_texaspoker_AppLastVersionInfo_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo build() {
+        com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo buildPartial() {
+        com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo result = new com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.iVersion_ = iVersion_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.strURL_ = strURL_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.strDesc_ = strDesc_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.strDownloadUrl_ = strDownloadUrl_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo other) {
+        if (other == com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.getDefaultInstance()) return this;
+        if (other.hasIVersion()) {
+          setIVersion(other.getIVersion());
+        }
+        if (other.hasStrURL()) {
+          bitField0_ |= 0x00000002;
+          strURL_ = other.strURL_;
+          onChanged();
+        }
+        if (other.hasStrDesc()) {
+          bitField0_ |= 0x00000004;
+          strDesc_ = other.strDesc_;
+          onChanged();
+        }
+        if (other.hasStrDownloadUrl()) {
+          bitField0_ |= 0x00000008;
+          strDownloadUrl_ = other.strDownloadUrl_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int iVersion_ ;
+      /**
+       * <code>optional int32 iVersion = 1;</code>
+       *
+       * <pre>
+       *版本号例如263200
+       * </pre>
+       */
+      public boolean hasIVersion() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional int32 iVersion = 1;</code>
+       *
+       * <pre>
+       *版本号例如263200
+       * </pre>
+       */
+      public int getIVersion() {
+        return iVersion_;
+      }
+      /**
+       * <code>optional int32 iVersion = 1;</code>
+       *
+       * <pre>
+       *版本号例如263200
+       * </pre>
+       */
+      public Builder setIVersion(int value) {
+        bitField0_ |= 0x00000001;
+        iVersion_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iVersion = 1;</code>
+       *
+       * <pre>
+       *版本号例如263200
+       * </pre>
+       */
+      public Builder clearIVersion() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iVersion_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object strURL_ = "";
+      /**
+       * <code>optional string strURL = 2;</code>
+       *
+       * <pre>
+       *升级地址
+       * </pre>
+       */
+      public boolean hasStrURL() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional string strURL = 2;</code>
+       *
+       * <pre>
+       *升级地址
+       * </pre>
+       */
+      public java.lang.String getStrURL() {
+        java.lang.Object ref = strURL_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            strURL_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string strURL = 2;</code>
+       *
+       * <pre>
+       *升级地址
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getStrURLBytes() {
+        java.lang.Object ref = strURL_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          strURL_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string strURL = 2;</code>
+       *
+       * <pre>
+       *升级地址
+       * </pre>
+       */
+      public Builder setStrURL(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        strURL_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string strURL = 2;</code>
+       *
+       * <pre>
+       *升级地址
+       * </pre>
+       */
+      public Builder clearStrURL() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        strURL_ = getDefaultInstance().getStrURL();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string strURL = 2;</code>
+       *
+       * <pre>
+       *升级地址
+       * </pre>
+       */
+      public Builder setStrURLBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        strURL_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object strDesc_ = "";
+      /**
+       * <code>optional string strDesc = 3;</code>
+       *
+       * <pre>
+       *升级提示语
+       * </pre>
+       */
+      public boolean hasStrDesc() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional string strDesc = 3;</code>
+       *
+       * <pre>
+       *升级提示语
+       * </pre>
+       */
+      public java.lang.String getStrDesc() {
+        java.lang.Object ref = strDesc_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            strDesc_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string strDesc = 3;</code>
+       *
+       * <pre>
+       *升级提示语
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getStrDescBytes() {
+        java.lang.Object ref = strDesc_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          strDesc_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string strDesc = 3;</code>
+       *
+       * <pre>
+       *升级提示语
+       * </pre>
+       */
+      public Builder setStrDesc(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        strDesc_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string strDesc = 3;</code>
+       *
+       * <pre>
+       *升级提示语
+       * </pre>
+       */
+      public Builder clearStrDesc() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        strDesc_ = getDefaultInstance().getStrDesc();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string strDesc = 3;</code>
+       *
+       * <pre>
+       *升级提示语
+       * </pre>
+       */
+      public Builder setStrDescBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        strDesc_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object strDownloadUrl_ = "";
+      /**
+       * <code>optional string strDownloadUrl = 4;</code>
+       *
+       * <pre>
+       *包下载链接
+       * </pre>
+       */
+      public boolean hasStrDownloadUrl() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional string strDownloadUrl = 4;</code>
+       *
+       * <pre>
+       *包下载链接
+       * </pre>
+       */
+      public java.lang.String getStrDownloadUrl() {
+        java.lang.Object ref = strDownloadUrl_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            strDownloadUrl_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string strDownloadUrl = 4;</code>
+       *
+       * <pre>
+       *包下载链接
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getStrDownloadUrlBytes() {
+        java.lang.Object ref = strDownloadUrl_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          strDownloadUrl_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string strDownloadUrl = 4;</code>
+       *
+       * <pre>
+       *包下载链接
+       * </pre>
+       */
+      public Builder setStrDownloadUrl(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
+        strDownloadUrl_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string strDownloadUrl = 4;</code>
+       *
+       * <pre>
+       *包下载链接
+       * </pre>
+       */
+      public Builder clearStrDownloadUrl() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        strDownloadUrl_ = getDefaultInstance().getStrDownloadUrl();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string strDownloadUrl = 4;</code>
+       *
+       * <pre>
+       *包下载链接
+       * </pre>
+       */
+      public Builder setStrDownloadUrlBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
+        strDownloadUrl_ = value;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.AppLastVersionInfo)
+    }
+
+    static {
+      defaultInstance = new AppLastVersionInfo(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.AppLastVersionInfo)
   }
 
   public interface CSUpdateOrBuilder extends
@@ -4695,6 +5944,31 @@ public final class TexasPokerHttp {
      */
     com.google.protobuf.ByteString
         getSHintBytes();
+
+    /**
+     * <code>optional .texaspoker.AppLastVersionInfo stAppLastVersionInfo = 5;</code>
+     *
+     * <pre>
+     *最新版本信息
+     * </pre>
+     */
+    boolean hasStAppLastVersionInfo();
+    /**
+     * <code>optional .texaspoker.AppLastVersionInfo stAppLastVersionInfo = 5;</code>
+     *
+     * <pre>
+     *最新版本信息
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo getStAppLastVersionInfo();
+    /**
+     * <code>optional .texaspoker.AppLastVersionInfo stAppLastVersionInfo = 5;</code>
+     *
+     * <pre>
+     *最新版本信息
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfoOrBuilder getStAppLastVersionInfoOrBuilder();
   }
   /**
    * Protobuf type {@code texaspoker.SCUpdateRsp}
@@ -4789,6 +6063,19 @@ public final class TexasPokerHttp {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000008;
               sHint_ = bs;
+              break;
+            }
+            case 42: {
+              com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000010) == 0x00000010)) {
+                subBuilder = stAppLastVersionInfo_.toBuilder();
+              }
+              stAppLastVersionInfo_ = input.readMessage(com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(stAppLastVersionInfo_);
+                stAppLastVersionInfo_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000010;
               break;
             }
           }
@@ -4966,11 +6253,45 @@ public final class TexasPokerHttp {
       }
     }
 
+    public static final int STAPPLASTVERSIONINFO_FIELD_NUMBER = 5;
+    private com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo stAppLastVersionInfo_;
+    /**
+     * <code>optional .texaspoker.AppLastVersionInfo stAppLastVersionInfo = 5;</code>
+     *
+     * <pre>
+     *最新版本信息
+     * </pre>
+     */
+    public boolean hasStAppLastVersionInfo() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional .texaspoker.AppLastVersionInfo stAppLastVersionInfo = 5;</code>
+     *
+     * <pre>
+     *最新版本信息
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo getStAppLastVersionInfo() {
+      return stAppLastVersionInfo_;
+    }
+    /**
+     * <code>optional .texaspoker.AppLastVersionInfo stAppLastVersionInfo = 5;</code>
+     *
+     * <pre>
+     *最新版本信息
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfoOrBuilder getStAppLastVersionInfoOrBuilder() {
+      return stAppLastVersionInfo_;
+    }
+
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       stAppUpdateInfo_ = com.texaspoker.moment.TexasPokerHttp.AppUpdateInfo.getDefaultInstance();
       stLuaUpdateInfo_ = com.texaspoker.moment.TexasPokerHttp.LuaUpdateInfo.getDefaultInstance();
       sHint_ = "";
+      stAppLastVersionInfo_ = com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -5013,6 +6334,9 @@ public final class TexasPokerHttp {
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         output.writeBytes(4, getSHintBytes());
       }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeMessage(5, stAppLastVersionInfo_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -5037,6 +6361,10 @@ public final class TexasPokerHttp {
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(4, getSHintBytes());
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(5, stAppLastVersionInfo_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -5149,6 +6477,7 @@ public final class TexasPokerHttp {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
           getStAppUpdateInfoFieldBuilder();
           getStLuaUpdateInfoFieldBuilder();
+          getStAppLastVersionInfoFieldBuilder();
         }
       }
       private static Builder create() {
@@ -5173,6 +6502,12 @@ public final class TexasPokerHttp {
         bitField0_ = (bitField0_ & ~0x00000004);
         sHint_ = "";
         bitField0_ = (bitField0_ & ~0x00000008);
+        if (stAppLastVersionInfoBuilder_ == null) {
+          stAppLastVersionInfo_ = com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.getDefaultInstance();
+        } else {
+          stAppLastVersionInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000010);
         return this;
       }
 
@@ -5225,6 +6560,14 @@ public final class TexasPokerHttp {
           to_bitField0_ |= 0x00000008;
         }
         result.sHint_ = sHint_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        if (stAppLastVersionInfoBuilder_ == null) {
+          result.stAppLastVersionInfo_ = stAppLastVersionInfo_;
+        } else {
+          result.stAppLastVersionInfo_ = stAppLastVersionInfoBuilder_.build();
+        }
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -5254,6 +6597,9 @@ public final class TexasPokerHttp {
           bitField0_ |= 0x00000008;
           sHint_ = other.sHint_;
           onChanged();
+        }
+        if (other.hasStAppLastVersionInfo()) {
+          mergeStAppLastVersionInfo(other.getStAppLastVersionInfo());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -5735,6 +7081,158 @@ public final class TexasPokerHttp {
         sHint_ = value;
         onChanged();
         return this;
+      }
+
+      private com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo stAppLastVersionInfo_ = com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo, com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.Builder, com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfoOrBuilder> stAppLastVersionInfoBuilder_;
+      /**
+       * <code>optional .texaspoker.AppLastVersionInfo stAppLastVersionInfo = 5;</code>
+       *
+       * <pre>
+       *最新版本信息
+       * </pre>
+       */
+      public boolean hasStAppLastVersionInfo() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional .texaspoker.AppLastVersionInfo stAppLastVersionInfo = 5;</code>
+       *
+       * <pre>
+       *最新版本信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo getStAppLastVersionInfo() {
+        if (stAppLastVersionInfoBuilder_ == null) {
+          return stAppLastVersionInfo_;
+        } else {
+          return stAppLastVersionInfoBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .texaspoker.AppLastVersionInfo stAppLastVersionInfo = 5;</code>
+       *
+       * <pre>
+       *最新版本信息
+       * </pre>
+       */
+      public Builder setStAppLastVersionInfo(com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo value) {
+        if (stAppLastVersionInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          stAppLastVersionInfo_ = value;
+          onChanged();
+        } else {
+          stAppLastVersionInfoBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000010;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.AppLastVersionInfo stAppLastVersionInfo = 5;</code>
+       *
+       * <pre>
+       *最新版本信息
+       * </pre>
+       */
+      public Builder setStAppLastVersionInfo(
+          com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.Builder builderForValue) {
+        if (stAppLastVersionInfoBuilder_ == null) {
+          stAppLastVersionInfo_ = builderForValue.build();
+          onChanged();
+        } else {
+          stAppLastVersionInfoBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000010;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.AppLastVersionInfo stAppLastVersionInfo = 5;</code>
+       *
+       * <pre>
+       *最新版本信息
+       * </pre>
+       */
+      public Builder mergeStAppLastVersionInfo(com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo value) {
+        if (stAppLastVersionInfoBuilder_ == null) {
+          if (((bitField0_ & 0x00000010) == 0x00000010) &&
+              stAppLastVersionInfo_ != com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.getDefaultInstance()) {
+            stAppLastVersionInfo_ =
+              com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.newBuilder(stAppLastVersionInfo_).mergeFrom(value).buildPartial();
+          } else {
+            stAppLastVersionInfo_ = value;
+          }
+          onChanged();
+        } else {
+          stAppLastVersionInfoBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000010;
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.AppLastVersionInfo stAppLastVersionInfo = 5;</code>
+       *
+       * <pre>
+       *最新版本信息
+       * </pre>
+       */
+      public Builder clearStAppLastVersionInfo() {
+        if (stAppLastVersionInfoBuilder_ == null) {
+          stAppLastVersionInfo_ = com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.getDefaultInstance();
+          onChanged();
+        } else {
+          stAppLastVersionInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000010);
+        return this;
+      }
+      /**
+       * <code>optional .texaspoker.AppLastVersionInfo stAppLastVersionInfo = 5;</code>
+       *
+       * <pre>
+       *最新版本信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.Builder getStAppLastVersionInfoBuilder() {
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return getStAppLastVersionInfoFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .texaspoker.AppLastVersionInfo stAppLastVersionInfo = 5;</code>
+       *
+       * <pre>
+       *最新版本信息
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfoOrBuilder getStAppLastVersionInfoOrBuilder() {
+        if (stAppLastVersionInfoBuilder_ != null) {
+          return stAppLastVersionInfoBuilder_.getMessageOrBuilder();
+        } else {
+          return stAppLastVersionInfo_;
+        }
+      }
+      /**
+       * <code>optional .texaspoker.AppLastVersionInfo stAppLastVersionInfo = 5;</code>
+       *
+       * <pre>
+       *最新版本信息
+       * </pre>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo, com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.Builder, com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfoOrBuilder> 
+          getStAppLastVersionInfoFieldBuilder() {
+        if (stAppLastVersionInfoBuilder_ == null) {
+          stAppLastVersionInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo, com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfo.Builder, com.texaspoker.moment.TexasPokerHttp.AppLastVersionInfoOrBuilder>(
+                  getStAppLastVersionInfo(),
+                  getParentForChildren(),
+                  isClean());
+          stAppLastVersionInfo_ = null;
+        }
+        return stAppLastVersionInfoBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:texaspoker.SCUpdateRsp)
@@ -97582,6 +99080,11 @@ public final class TexasPokerHttp {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_LuaUpdateInfo_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_AppLastVersionInfo_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_AppLastVersionInfo_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_CSUpdate_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -98108,408 +99611,413 @@ public final class TexasPokerHttp {
       "\n!client_proto/TexasPokerHttp.proto\022\ntex" +
       "aspoker\032#client_proto/TexasPokerCommon.p" +
       "roto\032 client_proto/TexasPokerOFC.proto\032 " +
-      "client_proto/TexasPokerCRB.proto\"^\n\rAppU" +
+      "client_proto/TexasPokerCRB.proto\"v\n\rAppU" +
       "pdateInfo\022,\n\013eUpdateType\030\001 \002(\0162\027.texaspo" +
       "ker.UPDATE_TYPE\022\016\n\006strURL\030\002 \001(\t\022\017\n\007strDe" +
-      "sc\030\003 \001(\t\"a\n\rLuaUpdateInfo\022,\n\013eUpdateType" +
-      "\030\001 \002(\0162\027.texaspoker.UPDATE_TYPE\022\021\n\tstrCo" +
-      "nfig\030\002 \001(\t\022\017\n\007strDesc\030\003 \001(\t\"\263\002\n\010CSUpdate" +
-      "\022\014\n\004uuid\030\001 \002(\003\022\024\n\014iMobleSystem\030\002 \002(\005\022\023\n\013",
-      "iSysVersion\030\003 \002(\005\022\030\n\020strMobileVersion\030\004 " +
-      "\001(\t\022\027\n\017strMobileScreen\030\005 \001(\t\022\r\n\005iAuto\030\006 " +
-      "\002(\005\022\023\n\013iLuaVersion\030\007 \001(\005\022\016\n\006sExtra\030\010 \001(\t" +
-      "\0220\n\reLanguageType\030\t \001(\0162\031.texaspoker.LAN" +
-      "GUAGE_TYPE\022,\n\013eDeviceType\030\n \001(\0162\027.texasp" +
-      "oker.DEVICE_TYPE\022\020\n\010iChannel\030\013 \001(\005\022\025\n\riL" +
-      "anguageType\030\014 \001(\005\"\263\001\n\013SCUpdateRsp\022-\n\010eEr" +
-      "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
-      "\0222\n\017stAppUpdateInfo\030\002 \001(\0132\031.texaspoker.A" +
-      "ppUpdateInfo\0222\n\017stLuaUpdateInfo\030\003 \001(\0132\031.",
-      "texaspoker.LuaUpdateInfo\022\r\n\005sHint\030\004 \001(\t\"" +
-      "l\n\nCSFeedback\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lFeedback" +
-      "ID\030\002 \002(\003\022\024\n\014iMobleSystem\030\003 \002(\005\022\023\n\013iSysVe" +
-      "rsion\030\004 \002(\005\022\020\n\010sContent\030\005 \002(\t\"S\n\rSCFeedb" +
-      "ackRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
-      "ROR_CODE_TYPE\022\023\n\013lFeedbackID\030\002 \001(\003\"T\n\020CS" +
-      "GetBannerInfos\022\014\n\004uuid\030\001 \002(\003\022\017\n\007iOffset\030" +
-      "\002 \002(\005\022\014\n\004iNum\030\003 \002(\005\022\023\n\013iBannerType\030\004 \001(\005" +
-      "\"\203\001\n\023SCGetBannerInfosRsp\022-\n\010eErrCode\030\001 \002" +
-      "(\0162\033.texaspoker.ERROR_CODE_TYPE\022,\n\014vBann",
-      "erInfos\030\002 \003(\0132\026.texaspoker.BannerInfo\022\017\n" +
-      "\007iOffset\030\006 \001(\005\"\237\002\n\016CSSaveFavorite\022\014\n\004uui" +
-      "d\030\001 \002(\003\022\025\n\rlSaveUserUuid\030\002 \002(\003\022\026\n\016lShare" +
-      "UserUuid\030\003 \002(\003\022\021\n\tlBigBlind\030\004 \002(\003\022\023\n\013lSm" +
-      "allBlind\030\005 \002(\003\022\022\n\nlWinStacks\030\006 \002(\003\022\023\n\013st" +
-      "rRoomName\030\007 \002(\t\022\022\n\nvHandCards\030\010 \003(\005\022\023\n\013v" +
-      "VoiceDatas\030\t \001(\014\022\r\n\005iAnte\030\n \001(\005\0220\n\reLang" +
-      "uageType\030\013 \001(\0162\031.texaspoker.LANGUAGE_TYP" +
-      "E\022\025\n\riLanguageType\030\014 \001(\005\"\200\001\n\021SCSaveFavor" +
-      "iteRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER",
-      "ROR_CODE_TYPE\022<\n\026stPokerProcessBaseInfo\030" +
-      "\002 \001(\0132\034.texaspoker.PokerProcessInfo\"\246\002\n\021" +
-      "CSSaveFavoriteUrl\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSave" +
-      "UserUuid\030\002 \002(\003\022\026\n\016lShareUserUuid\030\003 \002(\003\022\021" +
-      "\n\tlBigBlind\030\004 \002(\003\022\023\n\013lSmallBlind\030\005 \002(\003\022\022" +
-      "\n\nlWinStacks\030\006 \002(\003\022\023\n\013strRoomName\030\007 \002(\t\022" +
-      "\022\n\nvHandCards\030\010 \003(\005\022\027\n\017lPokerProcessID\030\t" +
-      " \002(\003\022\r\n\005iAnte\030\n \001(\005\0220\n\reLanguageType\030\013 \001" +
-      "(\0162\031.texaspoker.LANGUAGE_TYPE\022\025\n\riLangua" +
-      "geType\030\014 \001(\005\"\203\001\n\024SCSaveFavoriteUrlRsp\022-\n",
-      "\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_" +
-      "TYPE\022<\n\026stPokerProcessBaseInfo\030\002 \001(\0132\034.t" +
-      "exaspoker.PokerProcessInfo\"!\n\021CSGetFavor" +
-      "iteList\022\014\n\004uuid\030\001 \002(\003\"\202\001\n\024SCGetFavoriteL" +
-      "istRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
-      "ROR_CODE_TYPE\022;\n\025vPokerProcessBaseInfo\030\002" +
-      " \003(\0132\034.texaspoker.PokerProcessInfo\"8\n\020CS" +
-      "RemoveFavorite\022\014\n\004uuid\030\001 \002(\003\022\026\n\016pokerpro" +
-      "cessid\030\002 \002(\003\"\\\n\023SCRemoveFavoriteRsp\022-\n\010e" +
-      "ErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY",
-      "PE\022\026\n\016pokerprocessid\030\002 \001(\003\"[\n\022CSRemoveFa" +
-      "voriteV2\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSaveUserUuid\030" +
-      "\002 \002(\003\022\017\n\007lRoomID\030\003 \002(\003\022\017\n\007lHandID\030\004 \002(\003\"" +
-      "\177\n\025SCRemoveFavoriteV2Rsp\022-\n\010eErrCode\030\001 \002" +
-      "(\0162\033.texaspoker.ERROR_CODE_TYPE\022\025\n\rlSave" +
-      "UserUuid\030\002 \001(\003\022\017\n\007lRoomID\030\003 \001(\003\022\017\n\007lHand" +
-      "ID\030\004 \001(\003\"\\\n\023CSRemoveOfcFavorite\022\014\n\004uuid\030" +
+      "sc\030\003 \001(\t\022\026\n\016strDownloadUrl\030\004 \001(\t\"a\n\rLuaU" +
+      "pdateInfo\022,\n\013eUpdateType\030\001 \002(\0162\027.texaspo" +
+      "ker.UPDATE_TYPE\022\021\n\tstrConfig\030\002 \001(\t\022\017\n\007st" +
+      "rDesc\030\003 \001(\t\"_\n\022AppLastVersionInfo\022\020\n\010iVe",
+      "rsion\030\001 \001(\005\022\016\n\006strURL\030\002 \001(\t\022\017\n\007strDesc\030\003" +
+      " \001(\t\022\026\n\016strDownloadUrl\030\004 \001(\t\"\263\002\n\010CSUpdat" +
+      "e\022\014\n\004uuid\030\001 \002(\003\022\024\n\014iMobleSystem\030\002 \002(\005\022\023\n" +
+      "\013iSysVersion\030\003 \002(\005\022\030\n\020strMobileVersion\030\004" +
+      " \001(\t\022\027\n\017strMobileScreen\030\005 \001(\t\022\r\n\005iAuto\030\006" +
+      " \002(\005\022\023\n\013iLuaVersion\030\007 \001(\005\022\016\n\006sExtra\030\010 \001(" +
+      "\t\0220\n\reLanguageType\030\t \001(\0162\031.texaspoker.LA" +
+      "NGUAGE_TYPE\022,\n\013eDeviceType\030\n \001(\0162\027.texas" +
+      "poker.DEVICE_TYPE\022\020\n\010iChannel\030\013 \001(\005\022\025\n\ri" +
+      "LanguageType\030\014 \001(\005\"\361\001\n\013SCUpdateRsp\022-\n\010eE",
+      "rrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
+      "E\0222\n\017stAppUpdateInfo\030\002 \001(\0132\031.texaspoker." +
+      "AppUpdateInfo\0222\n\017stLuaUpdateInfo\030\003 \001(\0132\031" +
+      ".texaspoker.LuaUpdateInfo\022\r\n\005sHint\030\004 \001(\t" +
+      "\022<\n\024stAppLastVersionInfo\030\005 \001(\0132\036.texaspo" +
+      "ker.AppLastVersionInfo\"l\n\nCSFeedback\022\014\n\004" +
+      "uuid\030\001 \002(\003\022\023\n\013lFeedbackID\030\002 \002(\003\022\024\n\014iMobl" +
+      "eSystem\030\003 \002(\005\022\023\n\013iSysVersion\030\004 \002(\005\022\020\n\010sC" +
+      "ontent\030\005 \002(\t\"S\n\rSCFeedbackRsp\022-\n\010eErrCod" +
+      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013",
+      "lFeedbackID\030\002 \001(\003\"T\n\020CSGetBannerInfos\022\014\n" +
+      "\004uuid\030\001 \002(\003\022\017\n\007iOffset\030\002 \002(\005\022\014\n\004iNum\030\003 \002" +
+      "(\005\022\023\n\013iBannerType\030\004 \001(\005\"\203\001\n\023SCGetBannerI" +
+      "nfosRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.E" +
+      "RROR_CODE_TYPE\022,\n\014vBannerInfos\030\002 \003(\0132\026.t" +
+      "exaspoker.BannerInfo\022\017\n\007iOffset\030\006 \001(\005\"\237\002" +
+      "\n\016CSSaveFavorite\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSaveU" +
+      "serUuid\030\002 \002(\003\022\026\n\016lShareUserUuid\030\003 \002(\003\022\021\n" +
+      "\tlBigBlind\030\004 \002(\003\022\023\n\013lSmallBlind\030\005 \002(\003\022\022\n" +
+      "\nlWinStacks\030\006 \002(\003\022\023\n\013strRoomName\030\007 \002(\t\022\022",
+      "\n\nvHandCards\030\010 \003(\005\022\023\n\013vVoiceDatas\030\t \001(\014\022" +
+      "\r\n\005iAnte\030\n \001(\005\0220\n\reLanguageType\030\013 \001(\0162\031." +
+      "texaspoker.LANGUAGE_TYPE\022\025\n\riLanguageTyp" +
+      "e\030\014 \001(\005\"\200\001\n\021SCSaveFavoriteRsp\022-\n\010eErrCod" +
+      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022<\n\026" +
+      "stPokerProcessBaseInfo\030\002 \001(\0132\034.texaspoke" +
+      "r.PokerProcessInfo\"\246\002\n\021CSSaveFavoriteUrl" +
+      "\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSaveUserUuid\030\002 \002(\003\022\026\n" +
+      "\016lShareUserUuid\030\003 \002(\003\022\021\n\tlBigBlind\030\004 \002(\003" +
+      "\022\023\n\013lSmallBlind\030\005 \002(\003\022\022\n\nlWinStacks\030\006 \002(",
+      "\003\022\023\n\013strRoomName\030\007 \002(\t\022\022\n\nvHandCards\030\010 \003" +
+      "(\005\022\027\n\017lPokerProcessID\030\t \002(\003\022\r\n\005iAnte\030\n \001" +
+      "(\005\0220\n\reLanguageType\030\013 \001(\0162\031.texaspoker.L" +
+      "ANGUAGE_TYPE\022\025\n\riLanguageType\030\014 \001(\005\"\203\001\n\024" +
+      "SCSaveFavoriteUrlRsp\022-\n\010eErrCode\030\001 \002(\0162\033" +
+      ".texaspoker.ERROR_CODE_TYPE\022<\n\026stPokerPr" +
+      "ocessBaseInfo\030\002 \001(\0132\034.texaspoker.PokerPr" +
+      "ocessInfo\"!\n\021CSGetFavoriteList\022\014\n\004uuid\030\001" +
+      " \002(\003\"\202\001\n\024SCGetFavoriteListRsp\022-\n\010eErrCod" +
+      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022;\n\025",
+      "vPokerProcessBaseInfo\030\002 \003(\0132\034.texaspoker" +
+      ".PokerProcessInfo\"8\n\020CSRemoveFavorite\022\014\n" +
+      "\004uuid\030\001 \002(\003\022\026\n\016pokerprocessid\030\002 \002(\003\"\\\n\023S" +
+      "CRemoveFavoriteRsp\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
+      "exaspoker.ERROR_CODE_TYPE\022\026\n\016pokerproces" +
+      "sid\030\002 \001(\003\"[\n\022CSRemoveFavoriteV2\022\014\n\004uuid\030" +
       "\001 \002(\003\022\025\n\rlSaveUserUuid\030\002 \002(\003\022\017\n\007lRoomID\030" +
-      "\003 \002(\003\022\017\n\007lHandID\030\004 \002(\003\"\200\001\n\026SCRemoveOfcFa" +
-      "voriteRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker",
-      ".ERROR_CODE_TYPE\022\025\n\rlSaveUserUuid\030\002 \001(\003\022" +
-      "\017\n\007lRoomID\030\003 \001(\003\022\017\n\007lHandID\030\004 \001(\003\"\212\002\n\020CS" +
-      "SaveFavoriteV2\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSaveUse" +
-      "rUuid\030\002 \001(\003\022\017\n\007lRoomID\030\003 \001(\003\022\017\n\007lHandID\030" +
-      "\004 \001(\003\022\024\n\014sFavoriteUrl\030\005 \001(\t\0229\n\021eSaveFavo" +
-      "riteType\030\006 \001(\0162\036.texaspoker.SAVE_FAVORIT" +
-      "E_TYPE\022\025\n\rsFavoriteName\030\007 \001(\t\0220\n\reLangua" +
-      "geType\030\010 \001(\0162\031.texaspoker.LANGUAGE_TYPE\022" +
-      "\025\n\riLanguageType\030\t \001(\005\"\243\001\n\023SCSaveFavorit" +
-      "eV2Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER",
-      "ROR_CODE_TYPE\022H\n\032stFavoritePokerHistoryI" +
-      "nfo\030\002 \001(\0132$.texaspoker.FavoritePokerHist" +
-      "oryInfo\022\023\n\013lGameRoomID\030\003 \001(\003\"\213\002\n\021CSSaveO" +
-      "fcFavorite\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSaveUserUui" +
-      "d\030\002 \001(\003\022\017\n\007lRoomID\030\003 \001(\003\022\017\n\007lHandID\030\004 \001(" +
-      "\003\022\024\n\014sFavoriteUrl\030\005 \001(\t\0229\n\021eSaveFavorite" +
-      "Type\030\006 \001(\0162\036.texaspoker.SAVE_FAVORITE_TY" +
-      "PE\022\025\n\rsFavoriteName\030\007 \001(\t\0220\n\reLanguageTy" +
-      "pe\030\010 \001(\0162\031.texaspoker.LANGUAGE_TYPE\022\025\n\ri" +
-      "LanguageType\030\t \001(\005\"\252\001\n\024SCSaveOfcFavorite",
-      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\022N\n\035stFavoritePokerOfcHistoryI" +
-      "nfo\030\002 \001(\0132\'.texaspoker.FavoritePokerOfcH" +
-      "istoryInfo\022\023\n\013lGameRoomID\030\003 \001(\003\"\206\002\n\017CSSh" +
-      "areFavorite\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSaveUserUu" +
-      "id\030\002 \001(\003\022\017\n\007lRoomID\030\003 \001(\003\022\017\n\007lHandID\030\004 \001" +
-      "(\003\022\024\n\014sFavoriteUrl\030\005 \001(\t\0229\n\021eSaveFavorit" +
-      "eType\030\006 \001(\0162\036.texaspoker.SAVE_FAVORITE_T" +
-      "YPE\0220\n\reLanguageType\030\007 \001(\0162\031.texaspoker." +
-      "LANGUAGE_TYPE\022\022\n\nbAnonymous\030\010 \001(\005\022\025\n\riLa",
-      "nguageType\030\t \001(\005\"\266\001\n\022SCShareFavoriteRsp\022" +
-      "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
-      "E_TYPE\022H\n\032stFavoritePokerHistoryInfo\030\002 \001" +
-      "(\0132$.texaspoker.FavoritePokerHistoryInfo" +
-      "\022\023\n\013lGameRoomID\030\003 \001(\003\022\022\n\nbAnonymous\030\004 \001(" +
-      "\005\"\211\002\n\022CSShareOfcFavorite\022\014\n\004uuid\030\001 \002(\003\022\025" +
-      "\n\rlSaveUserUuid\030\002 \001(\003\022\017\n\007lRoomID\030\003 \001(\003\022\017" +
-      "\n\007lHandID\030\004 \001(\003\022\024\n\014sFavoriteUrl\030\005 \001(\t\0229\n" +
-      "\021eSaveFavoriteType\030\006 \001(\0162\036.texaspoker.SA" +
-      "VE_FAVORITE_TYPE\0220\n\reLanguageType\030\007 \001(\0162",
-      "\031.texaspoker.LANGUAGE_TYPE\022\022\n\nbAnonymous" +
-      "\030\010 \001(\005\022\025\n\riLanguageType\030\t \001(\005\"\277\001\n\025SCShar" +
-      "eOfcFavoriteRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texa" +
-      "spoker.ERROR_CODE_TYPE\022N\n\035stFavoritePoke" +
-      "rOfcHistoryInfo\030\002 \001(\0132\'.texaspoker.Favor" +
-      "itePokerOfcHistoryInfo\022\023\n\013lGameRoomID\030\003 " +
-      "\001(\003\022\022\n\nbAnonymous\030\004 \001(\005\"\321\001\n\020CSRenameFavo" +
-      "rite\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSaveUserUuid\030\002 \001(" +
-      "\003\022\017\n\007lRoomID\030\003 \001(\003\022\017\n\007lHandID\030\004 \001(\003\022\024\n\014s" +
-      "FavoriteUrl\030\005 \001(\t\0229\n\021eSaveFavoriteType\030\006",
-      " \001(\0162\036.texaspoker.SAVE_FAVORITE_TYPE\022\025\n\r" +
-      "sFavoriteName\030\007 \002(\t\022\016\n\006bSaved\030\010 \001(\005\"\236\001\n\023" +
-      "SCRenameFavoriteRsp\022-\n\010eErrCode\030\001 \002(\0162\033." +
-      "texaspoker.ERROR_CODE_TYPE\022H\n\032stFavorite" +
-      "PokerHistoryInfo\030\002 \001(\0132$.texaspoker.Favo" +
-      "ritePokerHistoryInfo\022\016\n\006bSaved\030\003 \001(\005\"\324\001\n" +
-      "\023CSRenameOfcFavorite\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlS" +
-      "aveUserUuid\030\002 \001(\003\022\017\n\007lRoomID\030\003 \001(\003\022\017\n\007lH" +
-      "andID\030\004 \001(\003\022\024\n\014sFavoriteUrl\030\005 \001(\t\0229\n\021eSa" +
-      "veFavoriteType\030\006 \001(\0162\036.texaspoker.SAVE_F",
-      "AVORITE_TYPE\022\025\n\rsFavoriteName\030\007 \002(\t\022\016\n\006b" +
-      "Saved\030\010 \001(\005\"\247\001\n\026SCRenameOfcFavoriteRsp\022-" +
+      "\003 \002(\003\022\017\n\007lHandID\030\004 \002(\003\"\177\n\025SCRemoveFavori" +
+      "teV2Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.E" +
+      "RROR_CODE_TYPE\022\025\n\rlSaveUserUuid\030\002 \001(\003\022\017\n",
+      "\007lRoomID\030\003 \001(\003\022\017\n\007lHandID\030\004 \001(\003\"\\\n\023CSRem" +
+      "oveOfcFavorite\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSaveUse" +
+      "rUuid\030\002 \002(\003\022\017\n\007lRoomID\030\003 \002(\003\022\017\n\007lHandID\030" +
+      "\004 \002(\003\"\200\001\n\026SCRemoveOfcFavoriteRsp\022-\n\010eErr" +
+      "Code\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022" +
+      "\025\n\rlSaveUserUuid\030\002 \001(\003\022\017\n\007lRoomID\030\003 \001(\003\022" +
+      "\017\n\007lHandID\030\004 \001(\003\"\212\002\n\020CSSaveFavoriteV2\022\014\n" +
+      "\004uuid\030\001 \002(\003\022\025\n\rlSaveUserUuid\030\002 \001(\003\022\017\n\007lR" +
+      "oomID\030\003 \001(\003\022\017\n\007lHandID\030\004 \001(\003\022\024\n\014sFavorit" +
+      "eUrl\030\005 \001(\t\0229\n\021eSaveFavoriteType\030\006 \001(\0162\036.",
+      "texaspoker.SAVE_FAVORITE_TYPE\022\025\n\rsFavori" +
+      "teName\030\007 \001(\t\0220\n\reLanguageType\030\010 \001(\0162\031.te" +
+      "xaspoker.LANGUAGE_TYPE\022\025\n\riLanguageType\030" +
+      "\t \001(\005\"\243\001\n\023SCSaveFavoriteV2Rsp\022-\n\010eErrCod" +
+      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022H\n\032" +
+      "stFavoritePokerHistoryInfo\030\002 \001(\0132$.texas" +
+      "poker.FavoritePokerHistoryInfo\022\023\n\013lGameR" +
+      "oomID\030\003 \001(\003\"\213\002\n\021CSSaveOfcFavorite\022\014\n\004uui" +
+      "d\030\001 \002(\003\022\025\n\rlSaveUserUuid\030\002 \001(\003\022\017\n\007lRoomI" +
+      "D\030\003 \001(\003\022\017\n\007lHandID\030\004 \001(\003\022\024\n\014sFavoriteUrl",
+      "\030\005 \001(\t\0229\n\021eSaveFavoriteType\030\006 \001(\0162\036.texa" +
+      "spoker.SAVE_FAVORITE_TYPE\022\025\n\rsFavoriteNa" +
+      "me\030\007 \001(\t\0220\n\reLanguageType\030\010 \001(\0162\031.texasp" +
+      "oker.LANGUAGE_TYPE\022\025\n\riLanguageType\030\t \001(" +
+      "\005\"\252\001\n\024SCSaveOfcFavoriteRsp\022-\n\010eErrCode\030\001" +
+      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022N\n\035stF" +
+      "avoritePokerOfcHistoryInfo\030\002 \001(\0132\'.texas" +
+      "poker.FavoritePokerOfcHistoryInfo\022\023\n\013lGa" +
+      "meRoomID\030\003 \001(\003\"\206\002\n\017CSShareFavorite\022\014\n\004uu" +
+      "id\030\001 \002(\003\022\025\n\rlSaveUserUuid\030\002 \001(\003\022\017\n\007lRoom",
+      "ID\030\003 \001(\003\022\017\n\007lHandID\030\004 \001(\003\022\024\n\014sFavoriteUr" +
+      "l\030\005 \001(\t\0229\n\021eSaveFavoriteType\030\006 \001(\0162\036.tex" +
+      "aspoker.SAVE_FAVORITE_TYPE\0220\n\reLanguageT" +
+      "ype\030\007 \001(\0162\031.texaspoker.LANGUAGE_TYPE\022\022\n\n" +
+      "bAnonymous\030\010 \001(\005\022\025\n\riLanguageType\030\t \001(\005\"" +
+      "\266\001\n\022SCShareFavoriteRsp\022-\n\010eErrCode\030\001 \002(\016" +
+      "2\033.texaspoker.ERROR_CODE_TYPE\022H\n\032stFavor" +
+      "itePokerHistoryInfo\030\002 \001(\0132$.texaspoker.F" +
+      "avoritePokerHistoryInfo\022\023\n\013lGameRoomID\030\003" +
+      " \001(\003\022\022\n\nbAnonymous\030\004 \001(\005\"\211\002\n\022CSShareOfcF",
+      "avorite\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSaveUserUuid\030\002" +
+      " \001(\003\022\017\n\007lRoomID\030\003 \001(\003\022\017\n\007lHandID\030\004 \001(\003\022\024" +
+      "\n\014sFavoriteUrl\030\005 \001(\t\0229\n\021eSaveFavoriteTyp" +
+      "e\030\006 \001(\0162\036.texaspoker.SAVE_FAVORITE_TYPE\022" +
+      "0\n\reLanguageType\030\007 \001(\0162\031.texaspoker.LANG" +
+      "UAGE_TYPE\022\022\n\nbAnonymous\030\010 \001(\005\022\025\n\riLangua" +
+      "geType\030\t \001(\005\"\277\001\n\025SCShareOfcFavoriteRsp\022-" +
       "\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE" +
       "_TYPE\022N\n\035stFavoritePokerOfcHistoryInfo\030\002" +
-      " \001(\0132\'.texaspoker.FavoritePokerOfcHistor" +
-      "yInfo\022\016\n\006bSaved\030\003 \001(\005\"8\n\023CSGetFavoriteLi" +
-      "stV2\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \001(\003\"" +
-      "\306\002\n\026SCGetFavoriteListV2Rsp\022-\n\010eErrCode\030\001" +
-      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022H\n\032stF" +
-      "avoritePokerHistoryInfo\030\002 \003(\0132$.texaspok",
-      "er.FavoritePokerHistoryInfo\022N\n\035stFavorit" +
-      "ePokerOfcHistoryInfo\030\003 \003(\0132\'.texaspoker." +
-      "FavoritePokerOfcHistoryInfo\022\023\n\013lGameRoom" +
-      "ID\030\004 \001(\003\022N\n\035stFavoritePokerCrbHistoryInf" +
-      "o\030\005 \003(\0132\'.texaspoker.FavoritePokerCrbHis" +
-      "toryInfo\"=\n\030CSGetLastPokerHandResult\022\014\n\004" +
-      "uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\"\231\001\n\033SCGe" +
-      "tLastPokerHandResultRsp\022-\n\010eErrCode\030\001 \002(" +
-      "\0162\033.texaspoker.ERROR_CODE_TYPE\0226\n\021stPoke" +
-      "rHandResult\030\002 \001(\0132\033.texaspoker.PokerHand",
-      "Result\022\023\n\013lGameRoomID\030\003 \001(\003\"V\n\034CSGetPoke" +
-      "rHandResultByHandID\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGa" +
-      "meRoomID\030\002 \002(\003\022\023\n\013lGameHandID\030\003 \002(\003\"\235\001\n\037" +
-      "SCGetPokerHandResultByHandIDRsp\022-\n\010eErrC" +
-      "ode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0226" +
-      "\n\021stPokerHandResult\030\002 \001(\0132\033.texaspoker.P" +
-      "okerHandResult\022\023\n\013lGameRoomID\030\003 \001(\003\"Y\n\037C" +
-      "SGetPokerOfcHandResultByHandID\022\014\n\004uuid\030\001" +
-      " \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\023\n\013lGameHandID" +
-      "\030\003 \002(\003\"\246\001\n\"SCGetPokerOfcHandResultByHand",
-      "IDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
-      "OR_CODE_TYPE\022<\n\024stPokerOfcHandResult\030\002 \001" +
-      "(\0132\036.texaspoker.PokerOfcHandResult\022\023\n\013lG" +
-      "ameRoomID\030\003 \001(\003\"l\n\024CSGetAllPokerHistory\022" +
-      "\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\0221\n\reG" +
-      "ameRoomType\030\003 \001(\0162\032.texaspoker.GAME_ROOM" +
-      "_TYPE\"\306\001\n\027SCGetAllPokerHistoryRsp\022-\n\010eEr" +
-      "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
-      "\0228\n\022vPokerHistoryInfos\030\002 \003(\0132\034.texaspoke" +
-      "r.PokerHistoryInfo\022B\n\027vBravoPokerHistory",
-      "Infos\030\003 \003(\0132!.texaspoker.BravoPokerHisto" +
-      "ryInfo\"\314\002\n\021SystemMsgBaseInfo\022\024\n\014lSystemM" +
-      "sgID\030\001 \002(\003\022?\n\022eSystemMessageType\030\002 \002(\0162#" +
-      ".texaspoker.NEW_SYSTEM_MESSAGE_TYPE\022\027\n\017s" +
-      "SystemMsgTitle\030\003 \002(\t\022\031\n\021sSystemMsgSummar" +
-      "y\030\004 \002(\t\022J\n\031eSystemMessageContentType\030\005 \002" +
-      "(\0162\'.texaspoker.SYSTEM_MESSAGE_CONTENT_T" +
-      "YPE\022\025\n\rsSystemMsgUrl\030\006 \001(\t\022\030\n\020sSystemMsg" +
-      "ImgUrl\030\007 \001(\t\022\027\n\017lSystemSendTime\030\010 \001(\003\022\026\n" +
-      "\016lMTTGameRoomID\030\t \001(\003\"\333\001\n\rSystemMsgInfo\022",
-      ":\n\023stSystemMsgBaseInfo\030\001 \002(\0132\035.texaspoke" +
-      "r.SystemMsgBaseInfo\022\030\n\020sSystemMsgDetail\030" +
-      "\002 \001(\t\022\036\n\026sSystemMsgDetailImgUrl\030\003 \001(\t\022\014\n" +
-      "\004bGet\030\004 \001(\005\022F\n\027eSystemMessageEntryType\030\005" +
+      " \001(\0132\'.texaspoker.FavoritePokerOfcHistor",
+      "yInfo\022\023\n\013lGameRoomID\030\003 \001(\003\022\022\n\nbAnonymous" +
+      "\030\004 \001(\005\"\321\001\n\020CSRenameFavorite\022\014\n\004uuid\030\001 \002(" +
+      "\003\022\025\n\rlSaveUserUuid\030\002 \001(\003\022\017\n\007lRoomID\030\003 \001(" +
+      "\003\022\017\n\007lHandID\030\004 \001(\003\022\024\n\014sFavoriteUrl\030\005 \001(\t" +
+      "\0229\n\021eSaveFavoriteType\030\006 \001(\0162\036.texaspoker" +
+      ".SAVE_FAVORITE_TYPE\022\025\n\rsFavoriteName\030\007 \002" +
+      "(\t\022\016\n\006bSaved\030\010 \001(\005\"\236\001\n\023SCRenameFavoriteR" +
+      "sp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
+      "CODE_TYPE\022H\n\032stFavoritePokerHistoryInfo\030" +
+      "\002 \001(\0132$.texaspoker.FavoritePokerHistoryI",
+      "nfo\022\016\n\006bSaved\030\003 \001(\005\"\324\001\n\023CSRenameOfcFavor" +
+      "ite\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSaveUserUuid\030\002 \001(\003" +
+      "\022\017\n\007lRoomID\030\003 \001(\003\022\017\n\007lHandID\030\004 \001(\003\022\024\n\014sF" +
+      "avoriteUrl\030\005 \001(\t\0229\n\021eSaveFavoriteType\030\006 " +
+      "\001(\0162\036.texaspoker.SAVE_FAVORITE_TYPE\022\025\n\rs" +
+      "FavoriteName\030\007 \002(\t\022\016\n\006bSaved\030\010 \001(\005\"\247\001\n\026S" +
+      "CRenameOfcFavoriteRsp\022-\n\010eErrCode\030\001 \002(\0162" +
+      "\033.texaspoker.ERROR_CODE_TYPE\022N\n\035stFavori" +
+      "tePokerOfcHistoryInfo\030\002 \001(\0132\'.texaspoker" +
+      ".FavoritePokerOfcHistoryInfo\022\016\n\006bSaved\030\003",
+      " \001(\005\"8\n\023CSGetFavoriteListV2\022\014\n\004uuid\030\001 \002(" +
+      "\003\022\023\n\013lGameRoomID\030\002 \001(\003\"\306\002\n\026SCGetFavorite" +
+      "ListV2Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
+      ".ERROR_CODE_TYPE\022H\n\032stFavoritePokerHisto" +
+      "ryInfo\030\002 \003(\0132$.texaspoker.FavoritePokerH" +
+      "istoryInfo\022N\n\035stFavoritePokerOfcHistoryI" +
+      "nfo\030\003 \003(\0132\'.texaspoker.FavoritePokerOfcH" +
+      "istoryInfo\022\023\n\013lGameRoomID\030\004 \001(\003\022N\n\035stFav" +
+      "oritePokerCrbHistoryInfo\030\005 \003(\0132\'.texaspo" +
+      "ker.FavoritePokerCrbHistoryInfo\"=\n\030CSGet",
+      "LastPokerHandResult\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGa" +
+      "meRoomID\030\002 \002(\003\"\231\001\n\033SCGetLastPokerHandRes" +
+      "ultRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
+      "ROR_CODE_TYPE\0226\n\021stPokerHandResult\030\002 \001(\013" +
+      "2\033.texaspoker.PokerHandResult\022\023\n\013lGameRo" +
+      "omID\030\003 \001(\003\"V\n\034CSGetPokerHandResultByHand" +
+      "ID\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\023\n" +
+      "\013lGameHandID\030\003 \002(\003\"\235\001\n\037SCGetPokerHandRes" +
+      "ultByHandIDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texas" +
+      "poker.ERROR_CODE_TYPE\0226\n\021stPokerHandResu",
+      "lt\030\002 \001(\0132\033.texaspoker.PokerHandResult\022\023\n" +
+      "\013lGameRoomID\030\003 \001(\003\"Y\n\037CSGetPokerOfcHandR" +
+      "esultByHandID\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoom" +
+      "ID\030\002 \002(\003\022\023\n\013lGameHandID\030\003 \002(\003\"\246\001\n\"SCGetP" +
+      "okerOfcHandResultByHandIDRsp\022-\n\010eErrCode" +
+      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022<\n\024s" +
+      "tPokerOfcHandResult\030\002 \001(\0132\036.texaspoker.P" +
+      "okerOfcHandResult\022\023\n\013lGameRoomID\030\003 \001(\003\"l" +
+      "\n\024CSGetAllPokerHistory\022\014\n\004uuid\030\001 \002(\003\022\023\n\013" +
+      "lGameRoomID\030\002 \002(\003\0221\n\reGameRoomType\030\003 \001(\016",
+      "2\032.texaspoker.GAME_ROOM_TYPE\"\306\001\n\027SCGetAl" +
+      "lPokerHistoryRsp\022-\n\010eErrCode\030\001 \002(\0162\033.tex" +
+      "aspoker.ERROR_CODE_TYPE\0228\n\022vPokerHistory" +
+      "Infos\030\002 \003(\0132\034.texaspoker.PokerHistoryInf" +
+      "o\022B\n\027vBravoPokerHistoryInfos\030\003 \003(\0132!.tex" +
+      "aspoker.BravoPokerHistoryInfo\"\314\002\n\021System" +
+      "MsgBaseInfo\022\024\n\014lSystemMsgID\030\001 \002(\003\022?\n\022eSy" +
+      "stemMessageType\030\002 \002(\0162#.texaspoker.NEW_S" +
+      "YSTEM_MESSAGE_TYPE\022\027\n\017sSystemMsgTitle\030\003 " +
+      "\002(\t\022\031\n\021sSystemMsgSummary\030\004 \002(\t\022J\n\031eSyste",
+      "mMessageContentType\030\005 \002(\0162\'.texaspoker.S" +
+      "YSTEM_MESSAGE_CONTENT_TYPE\022\025\n\rsSystemMsg" +
+      "Url\030\006 \001(\t\022\030\n\020sSystemMsgImgUrl\030\007 \001(\t\022\027\n\017l" +
+      "SystemSendTime\030\010 \001(\003\022\026\n\016lMTTGameRoomID\030\t" +
+      " \001(\003\"\333\001\n\rSystemMsgInfo\022:\n\023stSystemMsgBas" +
+      "eInfo\030\001 \002(\0132\035.texaspoker.SystemMsgBaseIn" +
+      "fo\022\030\n\020sSystemMsgDetail\030\002 \001(\t\022\036\n\026sSystemM" +
+      "sgDetailImgUrl\030\003 \001(\t\022\014\n\004bGet\030\004 \001(\005\022F\n\027eS" +
+      "ystemMessageEntryType\030\005 \001(\0162%.texaspoker" +
+      ".SYSTEM_MESSAGE_ENTRY_TYPE\"\206\001\n\017CSGetSyst",
+      "emMsgs\022\014\n\004uuid\030\001 \002(\003\022\014\n\004iNum\030\002 \002(\005\022\017\n\007iO" +
+      "ffset\030\003 \002(\005\022F\n\027eSystemMessageEntryType\030\004" +
       " \001(\0162%.texaspoker.SYSTEM_MESSAGE_ENTRY_T" +
-      "YPE\"\206\001\n\017CSGetSystemMsgs\022\014\n\004uuid\030\001 \002(\003\022\014\n" +
-      "\004iNum\030\002 \002(\005\022\017\n\007iOffset\030\003 \002(\005\022F\n\027eSystemM" +
-      "essageEntryType\030\004 \001(\0162%.texaspoker.SYSTE" +
-      "M_MESSAGE_ENTRY_TYPE\"\346\001\n\022SCGetSystemMsgs" +
-      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR",
-      "_CODE_TYPE\022:\n\023vSystemMsgBaseInfos\030\002 \003(\0132" +
-      "\035.texaspoker.SystemMsgBaseInfo\022\014\n\004iNum\030\003" +
-      " \001(\003\022\017\n\007iOffset\030\004 \001(\005\022F\n\027eSystemMessageE" +
-      "ntryType\030\005 \001(\0162%.texaspoker.SYSTEM_MESSA" +
-      "GE_ENTRY_TYPE\"8\n\022CSGetSystemMsgByID\022\014\n\004u" +
-      "uid\030\001 \002(\003\022\024\n\014lSystemMsgID\030\002 \002(\003\"z\n\025SCGet" +
-      "SystemMsgByIDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.tex" +
-      "aspoker.ERROR_CODE_TYPE\0222\n\017stSystemMsgIn" +
-      "fo\030\002 \001(\0132\031.texaspoker.SystemMsgInfo\"3\n\rC" +
-      "SGetBenefits\022\014\n\004uuid\030\001 \002(\003\022\024\n\014lSystemMsg",
-      "ID\030\002 \002(\003\"\261\001\n\020SCGetBenefitsRsp\022-\n\010eErrCod" +
-      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0224\n\017" +
-      "stUserBaseInfoN\030\002 \001(\0132\033.texaspoker.UserB" +
-      "aseInfoNet\022\r\n\005lCoin\030\003 \001(\003\022\023\n\013lPopularity" +
-      "\030\004 \001(\003\022\024\n\014lSystemMsgID\030\005 \001(\003\"\247\002\n\rFlashPa" +
-      "geInfo\022\024\n\014lFlashPageID\030\001 \002(\003\022\021\n\tsFlashUr" +
-      "l\030\002 \002(\t\022\022\n\niBeginTime\030\003 \001(\003\022\020\n\010iEndTime\030" +
-      "\004 \001(\003\022\021\n\tiDuration\030\005 \001(\005\022:\n\021eFlashPageAc" +
-      "tType\030\006 \001(\0162\037.texaspoker.FLASH_PAGE_ACT_" +
-      "TYPE\022\020\n\010sJumpUrl\030\007 \001(\t\022\024\n\014sNativeExtra\030\010",
-      " \001(\t\022\022\n\nsUrlSTitle\030\t \001(\t\022\022\n\nsUrlSImage\030\n" +
-      " \001(\t\022\023\n\013sUrlSummary\030\013 \001(\t\022\023\n\013iStartTimes" +
-      "\030\014 \001(\005\"\231\001\n\023CSGetFlashPageInfos\022\014\n\004uuid\030\001" +
-      " \002(\003\022\024\n\014iScreenWidth\030\002 \001(\005\022\025\n\riScreenHei" +
-      "ght\030\003 \001(\005\0220\n\reLanguageType\030\004 \001(\0162\031.texas" +
-      "poker.LANGUAGE_TYPE\022\025\n\riLanguageType\030\005 \001" +
-      "(\005\"{\n\026SCGetFlashPageInfosRsp\022-\n\010eErrCode" +
-      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0222\n\017v" +
-      "FlashPageInfos\030\002 \003(\0132\031.texaspoker.FlashP" +
-      "ageInfo\"!\n\021CSGetFestivalMode\022\014\n\004uuid\030\001 \002",
-      "(\003\"\\\n\024SCGetFestivalModeRsp\022-\n\010eErrCode\030\001" +
-      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\025\n\rbFe" +
-      "stivalMode\030\002 \001(\005\"y\n\016TicketShopItem\022\025\n\riT" +
-      "icketTypeID\030\001 \002(\005\022\023\n\013sTicketName\030\002 \002(\t\022\023" +
-      "\n\013sTicketDesc\030\003 \002(\t\022\026\n\016sTicketIconUrl\030\004 " +
-      "\002(\t\022\016\n\006iPrice\030\005 \001(\005\"\037\n\017CSGetTicketShop\022\014" +
-      "\n\004uuid\030\001 \002(\003\"y\n\022SCGetTicketShopRsp\022-\n\010eE" +
-      "rrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
-      "E\0224\n\020vTicketShopItems\030\002 \003(\0132\032.texaspoker" +
-      ".TicketShopItem\"2\n\013CSBuyTicket\022\014\n\004uuid\030\001",
-      " \002(\003\022\025\n\riTicketTypeID\030\002 \002(\005\"e\n\016SCBuyTick" +
-      "etRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
-      "OR_CODE_TYPE\022\025\n\riTicketTypeID\030\002 \001(\005\022\r\n\005l" +
-      "Coin\030\003 \001(\003\"5\n\020CSExchangeTicket\022\014\n\004uuid\030\001" +
-      " \002(\003\022\023\n\013sRedeemCode\030\002 \002(\t\"s\n\023SCExchangeT" +
-      "icketRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker." +
-      "ERROR_CODE_TYPE\022-\n\rstTicketInfos\030\002 \001(\0132\026" +
-      ".texaspoker.TicketInfo\"\235\001\n\027CSUploadUserA" +
-      "ddressInfo\022\014\n\004uuid\030\001 \002(\003\022\024\n\014sPhoneNumber" +
-      "\030\002 \001(\t\022\020\n\010sAddress\030\003 \001(\t\022\021\n\tsPostCode\030\004 ",
-      "\001(\t\022\016\n\006sEmail\030\005 \001(\t\022\026\n\016lMTTGameRoomID\030\006 " +
-      "\001(\003\022\021\n\tsUserName\030\007 \001(\t\"K\n\032SCUploadUserAd" +
-      "dressInfoRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
-      "ker.ERROR_CODE_TYPE\"\341\001\n\rTicketHistory\022\016\n" +
-      "\006lMsgID\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\022\021\n\tsNickName" +
-      "\030\003 \001(\t\022\017\n\007sShowID\030\004 \001(\t\022;\n\022eTicketHistor" +
-      "yType\030\005 \002(\0162\037.texaspoker.TICKET_HISTORY_" +
-      "TYPE\022\023\n\013sTicketName\030\006 \002(\t\022\022\n\niTicketNum\030" +
-      "\007 \002(\005\022\023\n\013sRedeemCode\030\010 \001(\t\022\023\n\013lCreateTim" +
-      "e\030\t \001(\003\"A\n\022CSGetTicketHistory\022\014\n\004uuid\030\001 ",
-      "\002(\003\022\017\n\007iOffset\030\002 \002(\005\022\014\n\004iNum\030\003 \002(\005\"\236\001\n\025S" +
-      "CGetTicketHistoryRsp\022-\n\010eErrCode\030\001 \002(\0162\033" +
-      ".texaspoker.ERROR_CODE_TYPE\0222\n\017vTicketHi" +
-      "storys\030\002 \003(\0132\031.texaspoker.TicketHistory\022" +
-      "\017\n\007iOffset\030\003 \001(\005\022\021\n\tiTotalNum\030\004 \001(\005\"\276\001\n\023" +
-      "OfferRewardsHistory\022\020\n\010iOfferer\030\001 \002(\005\022\014\n" +
-      "\004uuid\030\002 \002(\003\022\021\n\tsNickName\030\003 \002(\t\022\017\n\007sShowI" +
-      "D\030\004 \002(\t\022\037\n\027lOfferRewardsPopularity\030\005 \002(\003" +
-      "\022\022\n\nlTimeStamp\030\006 \002(\003\022\025\n\rsFavoriteName\030\007 " +
-      "\002(\t\022\027\n\017lSequenceNumber\030\010 \002(\003\"G\n\030CSGetOff",
-      "erRewardsHistory\022\014\n\004uuid\030\001 \002(\003\022\017\n\007iOffse" +
-      "t\030\002 \002(\005\022\014\n\004iNum\030\003 \002(\005\"\235\001\n\033SCGetOfferRewa" +
-      "rdsHistoryRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texasp" +
-      "oker.ERROR_CODE_TYPE\022>\n\025vOfferRewardsHis" +
-      "torys\030\002 \003(\0132\037.texaspoker.OfferRewardsHis" +
-      "tory\022\017\n\007iOffset\030\003 \002(\005\"A\n\034CSGetLastPokerT" +
-      "extHandResult\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoom" +
-      "ID\030\002 \002(\003\"\241\001\n\037SCGetLastPokerTextHandResul" +
-      "tRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
-      "R_CODE_TYPE\022:\n\023stPokerHandTextInfo\030\002 \001(\013",
-      "2\035.texaspoker.PokerHandTextInfo\022\023\n\013lGame" +
-      "RoomID\030\003 \001(\003\"Z\n CSGetPokerTextHandResult" +
-      "ByHandID\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 " +
-      "\002(\003\022\023\n\013lGameHandID\030\003 \002(\003\"\245\001\n#SCGetPokerT" +
-      "extHandResultByHandIDRsp\022-\n\010eErrCode\030\001 \002" +
-      "(\0162\033.texaspoker.ERROR_CODE_TYPE\022:\n\023stPok" +
-      "erHandTextInfo\030\002 \001(\0132\035.texaspoker.PokerH" +
-      "andTextInfo\022\023\n\013lGameRoomID\030\003 \001(\003\",\n\034CSGe" +
-      "tClubMessagePushTemplate\022\014\n\004uuid\030\001 \002(\003\"\220" +
-      "\001\n\037SCGetClubMessagePushTemplateRsp\022-\n\010eE",
-      "rrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
-      "E\022>\n\025vClubMessagePushInfos\030\002 \003(\0132\037.texas" +
-      "poker.ClubMessagePushInfo\"\265\001\n\034CSSetClubM" +
-      "essagePushTemplate\022\014\n\004uuid\030\001 \002(\003\022G\n\027eClu" +
-      "bMessagePushActType\030\002 \002(\0162&.texaspoker.C" +
-      "LUB_MESSAGE_PUSH_ACT_TYPE\022>\n\025stClubMessa" +
-      "gePushInfo\030\003 \002(\0132\037.texaspoker.ClubMessag" +
-      "ePushInfo\"\331\001\n\037SCSetClubMessagePushTempla" +
-      "teRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
-      "OR_CODE_TYPE\022>\n\025stClubMessagePushInfo\030\002 ",
-      "\001(\0132\037.texaspoker.ClubMessagePushInfo\022G\n\027" +
-      "eClubMessagePushActType\030\003 \001(\0162&.texaspok" +
-      "er.CLUB_MESSAGE_PUSH_ACT_TYPE\"(\n\030CSGetMa" +
-      "nageClubBaseInfos\022\014\n\004uuid\030\001 \002(\003\"~\n\033SCGet" +
-      "ManageClubBaseInfosRsp\022-\n\010eErrCode\030\001 \002(\016" +
-      "2\033.texaspoker.ERROR_CODE_TYPE\0220\n\016vClubBa" +
-      "seInfos\030\002 \003(\0132\030.texaspoker.ClubBaseInfo\"" +
-      "#\n\023CSGetAllH5MiniGames\022\014\n\004uuid\030\001 \002(\003\"{\n\026" +
-      "SCGetAllH5MiniGamesRsp\022/\n\neErrorCode\030\001 \002" +
-      "(\0162\033.texaspoker.ERROR_CODE_TYPE\0220\n\016vMini",
-      "GameInfos\030\002 \003(\0132\030.texaspoker.MiniGameInf" +
-      "o\"5\n\022CSGetMiniGameToken\022\014\n\004uuid\030\001 \002(\003\022\021\n" +
-      "\tiGameCode\030\002 \002(\005\"}\n\025SCGetMiniGameTokenRs" +
-      "p\022/\n\neErrorCode\030\001 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\022 \n\030sUserAuthenticationToken\030\002" +
-      " \001(\t\022\021\n\tiGameCode\030\003 \001(\005\"M\n\rCSGetMarkList" +
-      "\022\014\n\004uuid\030\001 \002(\003\022\017\n\007iOffset\030\002 \002(\005\022\014\n\004iNum\030" +
-      "\003 \002(\005\022\017\n\007keyword\030\004 \001(\t\"\260\001\n\020SCGetMarkList" +
-      "Rsp\022-\n\010iErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\022/\n\rvMarkUserInfo\030\002 \003(\0132\030.texa",
-      "spoker.MarkUserInfo\022\022\n\niMarkCount\030\003 \001(\005\022" +
-      "\017\n\007iOffset\030\004 \001(\005\022\027\n\017iMarkTotalCount\030\005 \001(" +
-      "\005\"\216\001\n\014MarkUserInfo\022\014\n\004uuid\030\001 \002(\003\022\017\n\007strN" +
-      "ick\030\002 \001(\t\022\017\n\007sShowid\030\003 \001(\t\022\026\n\016sRemarkCon" +
-      "tent\030\004 \001(\t\022\016\n\006sAlias\030\005 \001(\t\022\025\n\rstrSmallCo" +
-      "ver\030\006 \001(\t\022\017\n\007iGender\030\007 \001(\005\"0\n\014CSDeleteMa" +
-      "rk\022\014\n\004uuid\030\001 \002(\003\022\022\n\ntargetUuid\030\002 \002(\003\"m\n\017" +
-      "SCDeleteMarkRsp\022-\n\010iErrCode\030\001 \002(\0162\033.texa" +
-      "spoker.ERROR_CODE_TYPE\022\022\n\ntargetUuid\030\002 \001" +
-      "(\003\022\027\n\017iMarkTotalCount\030\003 \001(\005\":\n\rCSGetShar",
-      "eUrl\022\014\n\004uuid\030\001 \002(\003\022\r\n\005iType\030\002 \002(\005\022\014\n\004sUr" +
-      "l\030\003 \002(\t\"V\n\020SCGetShareUrlRsp\022/\n\neErrorCod" +
-      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\021\n\t" +
-      "sShareUrl\030\002 \001(\t\"Y\n\037CSGetPokerCrbHandResu" +
-      "ltByHandID\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030" +
-      "\002 \002(\003\022\023\n\013lGameHandID\030\003 \002(\003\"\246\001\n\"SCGetPoke" +
-      "rCrbHandResultByHandIDRsp\022-\n\010eErrCode\030\001 " +
-      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\022<\n\024stPo" +
-      "kerCrbHandResult\030\002 \001(\0132\036.texaspoker.Poke" +
-      "rCrbHandResult\022\023\n\013lGameRoomID\030\003 \001(\003\"\213\002\n\021",
-      "CSSaveCrbFavorite\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSave" +
-      "UserUuid\030\002 \001(\003\022\017\n\007lRoomID\030\003 \001(\003\022\017\n\007lHand" +
-      "ID\030\004 \001(\003\022\024\n\014sFavoriteUrl\030\005 \001(\t\0229\n\021eSaveF" +
-      "avoriteType\030\006 \001(\0162\036.texaspoker.SAVE_FAVO" +
-      "RITE_TYPE\022\025\n\rsFavoriteName\030\007 \001(\t\0220\n\reLan" +
-      "guageType\030\010 \001(\0162\031.texaspoker.LANGUAGE_TY" +
-      "PE\022\025\n\riLanguageType\030\t \001(\005\"\252\001\n\024SCSaveCrbF" +
-      "avoriteRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
-      "r.ERROR_CODE_TYPE\022N\n\035stFavoritePokerCrbH" +
-      "istoryInfo\030\002 \001(\0132\'.texaspoker.FavoritePo",
-      "kerCrbHistoryInfo\022\023\n\013lGameRoomID\030\003 \001(\003\"\324" +
-      "\001\n\023CSRenameCrbFavorite\022\014\n\004uuid\030\001 \002(\003\022\025\n\r" +
-      "lSaveUserUuid\030\002 \001(\003\022\017\n\007lRoomID\030\003 \001(\003\022\017\n\007" +
-      "lHandID\030\004 \001(\003\022\024\n\014sFavoriteUrl\030\005 \001(\t\0229\n\021e" +
-      "SaveFavoriteType\030\006 \001(\0162\036.texaspoker.SAVE" +
-      "_FAVORITE_TYPE\022\025\n\rsFavoriteName\030\007 \002(\t\022\016\n" +
-      "\006bSaved\030\010 \001(\005\"\247\001\n\026SCRenameCrbFavoriteRsp" +
-      "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
-      "DE_TYPE\022N\n\035stFavoritePokerCrbHistoryInfo" +
-      "\030\002 \001(\0132\'.texaspoker.FavoritePokerCrbHist",
-      "oryInfo\022\016\n\006bSaved\030\003 \001(\005\"\211\002\n\022CSShareCrbFa" +
-      "vorite\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSaveUserUuid\030\002 " +
-      "\001(\003\022\017\n\007lRoomID\030\003 \001(\003\022\017\n\007lHandID\030\004 \001(\003\022\024\n" +
-      "\014sFavoriteUrl\030\005 \001(\t\0229\n\021eSaveFavoriteType" +
-      "\030\006 \001(\0162\036.texaspoker.SAVE_FAVORITE_TYPE\0220" +
-      "\n\reLanguageType\030\007 \001(\0162\031.texaspoker.LANGU" +
-      "AGE_TYPE\022\022\n\nbAnonymous\030\010 \001(\005\022\025\n\riLanguag" +
-      "eType\030\t \001(\005\"\277\001\n\025SCShareCrbFavoriteRsp\022-\n" +
-      "\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_" +
-      "TYPE\022N\n\035stFavoritePokerCrbHistoryInfo\030\002 ",
-      "\001(\0132\'.texaspoker.FavoritePokerCrbHistory" +
-      "Info\022\023\n\013lGameRoomID\030\003 \001(\003\022\022\n\nbAnonymous\030" +
-      "\004 \001(\005\"\\\n\023CSRemoveCrbFavorite\022\014\n\004uuid\030\001 \002" +
-      "(\003\022\025\n\rlSaveUserUuid\030\002 \002(\003\022\017\n\007lRoomID\030\003 \002" +
-      "(\003\022\017\n\007lHandID\030\004 \002(\003\"\200\001\n\026SCRemoveCrbFavor" +
-      "iteRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
-      "ROR_CODE_TYPE\022\025\n\rlSaveUserUuid\030\002 \001(\003\022\017\n\007" +
-      "lRoomID\030\003 \001(\003\022\017\n\007lHandID\030\004 \001(\003\"u\n\020CSUpda" +
-      "tePoolInfo\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubId\030\002 \002(" +
-      "\003\022\021\n\tiPoolType\030\003 \002(\005\022\026\n\016lUpdatePoolNum\030\004",
-      " \001(\003\022\027\n\017lUpdatePoolAnte\030\005 \001(\003\"n\n\020SCUpdat" +
-      "ePoolInfo\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
-      ".ERROR_CODE_TYPE\022+\n\rstCrbPoolInfo\030\002 \001(\0132" +
-      "\024.texaspoker.PoolInfo\"E\n\021CSGetPoolBaseIn" +
-      "fo\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lClubId\030\002 \002(\003\022\021\n\tiPo" +
-      "olType\030\003 \002(\005\"o\n\021SCGetPoolBaseInfo\022-\n\010eEr" +
+      "YPE\"\346\001\n\022SCGetSystemMsgsRsp\022-\n\010eErrCode\030\001" +
+      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022:\n\023vSy" +
+      "stemMsgBaseInfos\030\002 \003(\0132\035.texaspoker.Syst" +
+      "emMsgBaseInfo\022\014\n\004iNum\030\003 \001(\003\022\017\n\007iOffset\030\004" +
+      " \001(\005\022F\n\027eSystemMessageEntryType\030\005 \001(\0162%." +
+      "texaspoker.SYSTEM_MESSAGE_ENTRY_TYPE\"8\n\022" +
+      "CSGetSystemMsgByID\022\014\n\004uuid\030\001 \002(\003\022\024\n\014lSys",
+      "temMsgID\030\002 \002(\003\"z\n\025SCGetSystemMsgByIDRsp\022" +
+      "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
+      "E_TYPE\0222\n\017stSystemMsgInfo\030\002 \001(\0132\031.texasp" +
+      "oker.SystemMsgInfo\"3\n\rCSGetBenefits\022\014\n\004u" +
+      "uid\030\001 \002(\003\022\024\n\014lSystemMsgID\030\002 \002(\003\"\261\001\n\020SCGe" +
+      "tBenefitsRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
+      "ker.ERROR_CODE_TYPE\0224\n\017stUserBaseInfoN\030\002" +
+      " \001(\0132\033.texaspoker.UserBaseInfoNet\022\r\n\005lCo" +
+      "in\030\003 \001(\003\022\023\n\013lPopularity\030\004 \001(\003\022\024\n\014lSystem" +
+      "MsgID\030\005 \001(\003\"\247\002\n\rFlashPageInfo\022\024\n\014lFlashP",
+      "ageID\030\001 \002(\003\022\021\n\tsFlashUrl\030\002 \002(\t\022\022\n\niBegin" +
+      "Time\030\003 \001(\003\022\020\n\010iEndTime\030\004 \001(\003\022\021\n\tiDuratio" +
+      "n\030\005 \001(\005\022:\n\021eFlashPageActType\030\006 \001(\0162\037.tex" +
+      "aspoker.FLASH_PAGE_ACT_TYPE\022\020\n\010sJumpUrl\030" +
+      "\007 \001(\t\022\024\n\014sNativeExtra\030\010 \001(\t\022\022\n\nsUrlSTitl" +
+      "e\030\t \001(\t\022\022\n\nsUrlSImage\030\n \001(\t\022\023\n\013sUrlSumma" +
+      "ry\030\013 \001(\t\022\023\n\013iStartTimes\030\014 \001(\005\"\231\001\n\023CSGetF" +
+      "lashPageInfos\022\014\n\004uuid\030\001 \002(\003\022\024\n\014iScreenWi" +
+      "dth\030\002 \001(\005\022\025\n\riScreenHeight\030\003 \001(\005\0220\n\reLan" +
+      "guageType\030\004 \001(\0162\031.texaspoker.LANGUAGE_TY",
+      "PE\022\025\n\riLanguageType\030\005 \001(\005\"{\n\026SCGetFlashP" +
+      "ageInfosRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspok" +
+      "er.ERROR_CODE_TYPE\0222\n\017vFlashPageInfos\030\002 " +
+      "\003(\0132\031.texaspoker.FlashPageInfo\"!\n\021CSGetF" +
+      "estivalMode\022\014\n\004uuid\030\001 \002(\003\"\\\n\024SCGetFestiv" +
+      "alModeRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
+      ".ERROR_CODE_TYPE\022\025\n\rbFestivalMode\030\002 \001(\005\"" +
+      "y\n\016TicketShopItem\022\025\n\riTicketTypeID\030\001 \002(\005" +
+      "\022\023\n\013sTicketName\030\002 \002(\t\022\023\n\013sTicketDesc\030\003 \002" +
+      "(\t\022\026\n\016sTicketIconUrl\030\004 \002(\t\022\016\n\006iPrice\030\005 \001",
+      "(\005\"\037\n\017CSGetTicketShop\022\014\n\004uuid\030\001 \002(\003\"y\n\022S" +
+      "CGetTicketShopRsp\022-\n\010eErrCode\030\001 \002(\0162\033.te" +
+      "xaspoker.ERROR_CODE_TYPE\0224\n\020vTicketShopI" +
+      "tems\030\002 \003(\0132\032.texaspoker.TicketShopItem\"2" +
+      "\n\013CSBuyTicket\022\014\n\004uuid\030\001 \002(\003\022\025\n\riTicketTy" +
+      "peID\030\002 \002(\005\"e\n\016SCBuyTicketRsp\022-\n\010eErrCode" +
+      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\025\n\ri" +
+      "TicketTypeID\030\002 \001(\005\022\r\n\005lCoin\030\003 \001(\003\"5\n\020CSE" +
+      "xchangeTicket\022\014\n\004uuid\030\001 \002(\003\022\023\n\013sRedeemCo" +
+      "de\030\002 \002(\t\"s\n\023SCExchangeTicketRsp\022-\n\010eErrC",
+      "ode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022-" +
+      "\n\rstTicketInfos\030\002 \001(\0132\026.texaspoker.Ticke" +
+      "tInfo\"\235\001\n\027CSUploadUserAddressInfo\022\014\n\004uui" +
+      "d\030\001 \002(\003\022\024\n\014sPhoneNumber\030\002 \001(\t\022\020\n\010sAddres" +
+      "s\030\003 \001(\t\022\021\n\tsPostCode\030\004 \001(\t\022\016\n\006sEmail\030\005 \001" +
+      "(\t\022\026\n\016lMTTGameRoomID\030\006 \001(\003\022\021\n\tsUserName\030" +
+      "\007 \001(\t\"K\n\032SCUploadUserAddressInfoRsp\022-\n\010e" +
+      "ErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY" +
+      "PE\"\341\001\n\rTicketHistory\022\016\n\006lMsgID\030\001 \002(\003\022\014\n\004" +
+      "uuid\030\002 \002(\003\022\021\n\tsNickName\030\003 \001(\t\022\017\n\007sShowID",
+      "\030\004 \001(\t\022;\n\022eTicketHistoryType\030\005 \002(\0162\037.tex" +
+      "aspoker.TICKET_HISTORY_TYPE\022\023\n\013sTicketNa" +
+      "me\030\006 \002(\t\022\022\n\niTicketNum\030\007 \002(\005\022\023\n\013sRedeemC" +
+      "ode\030\010 \001(\t\022\023\n\013lCreateTime\030\t \001(\003\"A\n\022CSGetT" +
+      "icketHistory\022\014\n\004uuid\030\001 \002(\003\022\017\n\007iOffset\030\002 " +
+      "\002(\005\022\014\n\004iNum\030\003 \002(\005\"\236\001\n\025SCGetTicketHistory" +
+      "Rsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
+      "_CODE_TYPE\0222\n\017vTicketHistorys\030\002 \003(\0132\031.te" +
+      "xaspoker.TicketHistory\022\017\n\007iOffset\030\003 \001(\005\022" +
+      "\021\n\tiTotalNum\030\004 \001(\005\"\276\001\n\023OfferRewardsHisto",
+      "ry\022\020\n\010iOfferer\030\001 \002(\005\022\014\n\004uuid\030\002 \002(\003\022\021\n\tsN" +
+      "ickName\030\003 \002(\t\022\017\n\007sShowID\030\004 \002(\t\022\037\n\027lOffer" +
+      "RewardsPopularity\030\005 \002(\003\022\022\n\nlTimeStamp\030\006 " +
+      "\002(\003\022\025\n\rsFavoriteName\030\007 \002(\t\022\027\n\017lSequenceN" +
+      "umber\030\010 \002(\003\"G\n\030CSGetOfferRewardsHistory\022" +
+      "\014\n\004uuid\030\001 \002(\003\022\017\n\007iOffset\030\002 \002(\005\022\014\n\004iNum\030\003" +
+      " \002(\005\"\235\001\n\033SCGetOfferRewardsHistoryRsp\022-\n\010" +
+      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
+      "YPE\022>\n\025vOfferRewardsHistorys\030\002 \003(\0132\037.tex" +
+      "aspoker.OfferRewardsHistory\022\017\n\007iOffset\030\003",
+      " \002(\005\"A\n\034CSGetLastPokerTextHandResult\022\014\n\004" +
+      "uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\"\241\001\n\037SCGe" +
+      "tLastPokerTextHandResultRsp\022-\n\010eErrCode\030" +
+      "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022:\n\023st" +
+      "PokerHandTextInfo\030\002 \001(\0132\035.texaspoker.Pok" +
+      "erHandTextInfo\022\023\n\013lGameRoomID\030\003 \001(\003\"Z\n C" +
+      "SGetPokerTextHandResultByHandID\022\014\n\004uuid\030" +
+      "\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\023\n\013lGameHandI" +
+      "D\030\003 \002(\003\"\245\001\n#SCGetPokerTextHandResultByHa" +
+      "ndIDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.E",
+      "RROR_CODE_TYPE\022:\n\023stPokerHandTextInfo\030\002 " +
+      "\001(\0132\035.texaspoker.PokerHandTextInfo\022\023\n\013lG" +
+      "ameRoomID\030\003 \001(\003\",\n\034CSGetClubMessagePushT" +
+      "emplate\022\014\n\004uuid\030\001 \002(\003\"\220\001\n\037SCGetClubMessa" +
+      "gePushTemplateRsp\022-\n\010eErrCode\030\001 \002(\0162\033.te" +
+      "xaspoker.ERROR_CODE_TYPE\022>\n\025vClubMessage" +
+      "PushInfos\030\002 \003(\0132\037.texaspoker.ClubMessage" +
+      "PushInfo\"\265\001\n\034CSSetClubMessagePushTemplat" +
+      "e\022\014\n\004uuid\030\001 \002(\003\022G\n\027eClubMessagePushActTy" +
+      "pe\030\002 \002(\0162&.texaspoker.CLUB_MESSAGE_PUSH_",
+      "ACT_TYPE\022>\n\025stClubMessagePushInfo\030\003 \002(\0132" +
+      "\037.texaspoker.ClubMessagePushInfo\"\331\001\n\037SCS" +
+      "etClubMessagePushTemplateRsp\022-\n\010eErrCode" +
+      "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022>\n\025s" +
+      "tClubMessagePushInfo\030\002 \001(\0132\037.texaspoker." +
+      "ClubMessagePushInfo\022G\n\027eClubMessagePushA" +
+      "ctType\030\003 \001(\0162&.texaspoker.CLUB_MESSAGE_P" +
+      "USH_ACT_TYPE\"(\n\030CSGetManageClubBaseInfos" +
+      "\022\014\n\004uuid\030\001 \002(\003\"~\n\033SCGetManageClubBaseInf" +
+      "osRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR",
+      "OR_CODE_TYPE\0220\n\016vClubBaseInfos\030\002 \003(\0132\030.t" +
+      "exaspoker.ClubBaseInfo\"#\n\023CSGetAllH5Mini" +
+      "Games\022\014\n\004uuid\030\001 \002(\003\"{\n\026SCGetAllH5MiniGam" +
+      "esRsp\022/\n\neErrorCode\030\001 \002(\0162\033.texaspoker.E" +
+      "RROR_CODE_TYPE\0220\n\016vMiniGameInfos\030\002 \003(\0132\030" +
+      ".texaspoker.MiniGameInfo\"5\n\022CSGetMiniGam" +
+      "eToken\022\014\n\004uuid\030\001 \002(\003\022\021\n\tiGameCode\030\002 \002(\005\"" +
+      "}\n\025SCGetMiniGameTokenRsp\022/\n\neErrorCode\030\001" +
+      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022 \n\030sUs" +
+      "erAuthenticationToken\030\002 \001(\t\022\021\n\tiGameCode",
+      "\030\003 \001(\005\"M\n\rCSGetMarkList\022\014\n\004uuid\030\001 \002(\003\022\017\n" +
+      "\007iOffset\030\002 \002(\005\022\014\n\004iNum\030\003 \002(\005\022\017\n\007keyword\030" +
+      "\004 \001(\t\"\260\001\n\020SCGetMarkListRsp\022-\n\010iErrCode\030\001" +
+      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022/\n\rvMa" +
+      "rkUserInfo\030\002 \003(\0132\030.texaspoker.MarkUserIn" +
+      "fo\022\022\n\niMarkCount\030\003 \001(\005\022\017\n\007iOffset\030\004 \001(\005\022" +
+      "\027\n\017iMarkTotalCount\030\005 \001(\005\"\216\001\n\014MarkUserInf" +
+      "o\022\014\n\004uuid\030\001 \002(\003\022\017\n\007strNick\030\002 \001(\t\022\017\n\007sSho" +
+      "wid\030\003 \001(\t\022\026\n\016sRemarkContent\030\004 \001(\t\022\016\n\006sAl" +
+      "ias\030\005 \001(\t\022\025\n\rstrSmallCover\030\006 \001(\t\022\017\n\007iGen",
+      "der\030\007 \001(\005\"0\n\014CSDeleteMark\022\014\n\004uuid\030\001 \002(\003\022" +
+      "\022\n\ntargetUuid\030\002 \002(\003\"m\n\017SCDeleteMarkRsp\022-" +
+      "\n\010iErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE" +
+      "_TYPE\022\022\n\ntargetUuid\030\002 \001(\003\022\027\n\017iMarkTotalC" +
+      "ount\030\003 \001(\005\":\n\rCSGetShareUrl\022\014\n\004uuid\030\001 \002(" +
+      "\003\022\r\n\005iType\030\002 \002(\005\022\014\n\004sUrl\030\003 \002(\t\"V\n\020SCGetS" +
+      "hareUrlRsp\022/\n\neErrorCode\030\001 \002(\0162\033.texaspo" +
+      "ker.ERROR_CODE_TYPE\022\021\n\tsShareUrl\030\002 \001(\t\"Y" +
+      "\n\037CSGetPokerCrbHandResultByHandID\022\014\n\004uui" +
+      "d\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\023\n\013lGameHan",
+      "dID\030\003 \002(\003\"\246\001\n\"SCGetPokerCrbHandResultByH" +
+      "andIDRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker." +
+      "ERROR_CODE_TYPE\022<\n\024stPokerCrbHandResult\030" +
+      "\002 \001(\0132\036.texaspoker.PokerCrbHandResult\022\023\n" +
+      "\013lGameRoomID\030\003 \001(\003\"\213\002\n\021CSSaveCrbFavorite" +
+      "\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSaveUserUuid\030\002 \001(\003\022\017\n" +
+      "\007lRoomID\030\003 \001(\003\022\017\n\007lHandID\030\004 \001(\003\022\024\n\014sFavo" +
+      "riteUrl\030\005 \001(\t\0229\n\021eSaveFavoriteType\030\006 \001(\016" +
+      "2\036.texaspoker.SAVE_FAVORITE_TYPE\022\025\n\rsFav" +
+      "oriteName\030\007 \001(\t\0220\n\reLanguageType\030\010 \001(\0162\031",
+      ".texaspoker.LANGUAGE_TYPE\022\025\n\riLanguageTy" +
+      "pe\030\t \001(\005\"\252\001\n\024SCSaveCrbFavoriteRsp\022-\n\010eEr" +
       "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
-      "\022+\n\rstCrbPoolInfo\030\002 \001(\0132\024.texaspoker.Poo" +
-      "lInfo*[\n\013UPDATE_TYPE\022\r\n\tUPDATE_NO\020\000\022\020\n\014U" +
-      "PDATE_FORCE\020\001\022\023\n\017UPDATE_NO_FORCE\020\002\022\026\n\022UP",
-      "DATE_MAINTENANCE\020\004*n\n\023FLASH_PAGE_ACT_TYP" +
-      "E\022\032\n\026FLASH_PAGE_ACT_NO_TYPE\020\000\022\036\n\032FLASH_P" +
-      "AGE_ACT_NATIVE_TYPE\020\001\022\033\n\027FLASH_PAGE_ACT_" +
-      "URL_TYPE\020\002*K\n\022SAVE_FAVORITE_TYPE\022\031\n\025SAVE" +
-      "_FAVORITE_TYPE_ID\020\001\022\032\n\026SAVE_FAVORITE_TYP" +
-      "E_URL\020\002*\210\001\n\031SYSTEM_MESSAGE_ENTRY_TYPE\022%\n" +
-      "!SYSTEM_MESSAGE_ENTRY_ANNOUNCEMENT\020\001\022#\n\037" +
-      "SYSTEM_MESSAGE_ENTRY_TOURNAMENT\020\002\022\037\n\033SYS" +
-      "TEM_MESSAGE_ENTRY_PRIZES\020\003*\352\002\n\027NEW_SYSTE" +
-      "M_MESSAGE_TYPE\022 \n\034SYSTEM_MESSAGE_SYSTEM_",
-      "NOTIFY\020\001\022\"\n\036SYSTEM_MESSAGE_TOURNAMENT_IN" +
-      "FO\020\002\022\037\n\033SYSTEM_MESSAGE_AWARD_NOTICE\020\003\022&\n" +
-      "\"SYSTEM_MESSAGE_WELFARE_INFORMATION\020\004\022\'\n" +
-      "#SYSTEM_MESSAGE_MTT_POPULARITY_PRIZE\020\005\022#" +
-      "\n\037SYSTEM_MESSAGE_MTT_TICKET_PRIZE\020\006\022#\n\037S" +
-      "YSTEM_MESSAGE_MTT_OBJECT_PRIZE\020\007\022\'\n#SYST" +
-      "EM_MESSAGE_MTT_CANCEL_NO_PLAYER\020\010\022$\n SYS" +
-      "TEM_MESSAGE_MTT_CANCEL_SYSTEM\020\t*\212\001\n\033SYST" +
-      "EM_MESSAGE_CONTENT_TYPE\022!\n\035SYSTEM_MESSAG" +
-      "E_CONTENT_NOTICE\020\001\022\'\n#SYSTEM_MESSAGE_CON",
-      "TENT_OBJECT_PRIZE\020\002\022\037\n\033SYSTEM_MESSAGE_CO" +
-      "NTENT_COIN\020\003*h\n\023TICKET_HISTORY_TYPE\022\027\n\023T" +
-      "ICKET_HISTORY_SEND\020\001\022\033\n\027TICKET_HISTORY_R" +
-      "ECEIVED\020\002\022\033\n\027TICKET_HISTORY_EXCHANGE\020\003B\'" +
-      "\n\025com.texaspoker.momentB\016TexasPokerHttp"
+      "\022N\n\035stFavoritePokerCrbHistoryInfo\030\002 \001(\0132" +
+      "\'.texaspoker.FavoritePokerCrbHistoryInfo" +
+      "\022\023\n\013lGameRoomID\030\003 \001(\003\"\324\001\n\023CSRenameCrbFav" +
+      "orite\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSaveUserUuid\030\002 \001" +
+      "(\003\022\017\n\007lRoomID\030\003 \001(\003\022\017\n\007lHandID\030\004 \001(\003\022\024\n\014" +
+      "sFavoriteUrl\030\005 \001(\t\0229\n\021eSaveFavoriteType\030" +
+      "\006 \001(\0162\036.texaspoker.SAVE_FAVORITE_TYPE\022\025\n",
+      "\rsFavoriteName\030\007 \002(\t\022\016\n\006bSaved\030\010 \001(\005\"\247\001\n" +
+      "\026SCRenameCrbFavoriteRsp\022-\n\010eErrCode\030\001 \002(" +
+      "\0162\033.texaspoker.ERROR_CODE_TYPE\022N\n\035stFavo" +
+      "ritePokerCrbHistoryInfo\030\002 \001(\0132\'.texaspok" +
+      "er.FavoritePokerCrbHistoryInfo\022\016\n\006bSaved" +
+      "\030\003 \001(\005\"\211\002\n\022CSShareCrbFavorite\022\014\n\004uuid\030\001 " +
+      "\002(\003\022\025\n\rlSaveUserUuid\030\002 \001(\003\022\017\n\007lRoomID\030\003 " +
+      "\001(\003\022\017\n\007lHandID\030\004 \001(\003\022\024\n\014sFavoriteUrl\030\005 \001" +
+      "(\t\0229\n\021eSaveFavoriteType\030\006 \001(\0162\036.texaspok" +
+      "er.SAVE_FAVORITE_TYPE\0220\n\reLanguageType\030\007",
+      " \001(\0162\031.texaspoker.LANGUAGE_TYPE\022\022\n\nbAnon" +
+      "ymous\030\010 \001(\005\022\025\n\riLanguageType\030\t \001(\005\"\277\001\n\025S" +
+      "CShareCrbFavoriteRsp\022-\n\010eErrCode\030\001 \002(\0162\033" +
+      ".texaspoker.ERROR_CODE_TYPE\022N\n\035stFavorit" +
+      "ePokerCrbHistoryInfo\030\002 \001(\0132\'.texaspoker." +
+      "FavoritePokerCrbHistoryInfo\022\023\n\013lGameRoom" +
+      "ID\030\003 \001(\003\022\022\n\nbAnonymous\030\004 \001(\005\"\\\n\023CSRemove" +
+      "CrbFavorite\022\014\n\004uuid\030\001 \002(\003\022\025\n\rlSaveUserUu" +
+      "id\030\002 \002(\003\022\017\n\007lRoomID\030\003 \002(\003\022\017\n\007lHandID\030\004 \002" +
+      "(\003\"\200\001\n\026SCRemoveCrbFavoriteRsp\022-\n\010eErrCod",
+      "e\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\025\n\r" +
+      "lSaveUserUuid\030\002 \001(\003\022\017\n\007lRoomID\030\003 \001(\003\022\017\n\007" +
+      "lHandID\030\004 \001(\003\"u\n\020CSUpdatePoolInfo\022\014\n\004uui" +
+      "d\030\001 \002(\003\022\017\n\007lClubId\030\002 \002(\003\022\021\n\tiPoolType\030\003 " +
+      "\002(\005\022\026\n\016lUpdatePoolNum\030\004 \001(\003\022\027\n\017lUpdatePo" +
+      "olAnte\030\005 \001(\003\"n\n\020SCUpdatePoolInfo\022-\n\010eErr" +
+      "Code\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022" +
+      "+\n\rstCrbPoolInfo\030\002 \001(\0132\024.texaspoker.Pool" +
+      "Info\"E\n\021CSGetPoolBaseInfo\022\014\n\004uuid\030\001 \002(\003\022" +
+      "\017\n\007lClubId\030\002 \002(\003\022\021\n\tiPoolType\030\003 \002(\005\"o\n\021S",
+      "CGetPoolBaseInfo\022-\n\010eErrCode\030\001 \002(\0162\033.tex" +
+      "aspoker.ERROR_CODE_TYPE\022+\n\rstCrbPoolInfo" +
+      "\030\002 \001(\0132\024.texaspoker.PoolInfo*[\n\013UPDATE_T" +
+      "YPE\022\r\n\tUPDATE_NO\020\000\022\020\n\014UPDATE_FORCE\020\001\022\023\n\017" +
+      "UPDATE_NO_FORCE\020\002\022\026\n\022UPDATE_MAINTENANCE\020" +
+      "\004*n\n\023FLASH_PAGE_ACT_TYPE\022\032\n\026FLASH_PAGE_A" +
+      "CT_NO_TYPE\020\000\022\036\n\032FLASH_PAGE_ACT_NATIVE_TY" +
+      "PE\020\001\022\033\n\027FLASH_PAGE_ACT_URL_TYPE\020\002*K\n\022SAV" +
+      "E_FAVORITE_TYPE\022\031\n\025SAVE_FAVORITE_TYPE_ID" +
+      "\020\001\022\032\n\026SAVE_FAVORITE_TYPE_URL\020\002*\210\001\n\031SYSTE",
+      "M_MESSAGE_ENTRY_TYPE\022%\n!SYSTEM_MESSAGE_E" +
+      "NTRY_ANNOUNCEMENT\020\001\022#\n\037SYSTEM_MESSAGE_EN" +
+      "TRY_TOURNAMENT\020\002\022\037\n\033SYSTEM_MESSAGE_ENTRY" +
+      "_PRIZES\020\003*\352\002\n\027NEW_SYSTEM_MESSAGE_TYPE\022 \n" +
+      "\034SYSTEM_MESSAGE_SYSTEM_NOTIFY\020\001\022\"\n\036SYSTE" +
+      "M_MESSAGE_TOURNAMENT_INFO\020\002\022\037\n\033SYSTEM_ME" +
+      "SSAGE_AWARD_NOTICE\020\003\022&\n\"SYSTEM_MESSAGE_W" +
+      "ELFARE_INFORMATION\020\004\022\'\n#SYSTEM_MESSAGE_M" +
+      "TT_POPULARITY_PRIZE\020\005\022#\n\037SYSTEM_MESSAGE_" +
+      "MTT_TICKET_PRIZE\020\006\022#\n\037SYSTEM_MESSAGE_MTT",
+      "_OBJECT_PRIZE\020\007\022\'\n#SYSTEM_MESSAGE_MTT_CA" +
+      "NCEL_NO_PLAYER\020\010\022$\n SYSTEM_MESSAGE_MTT_C" +
+      "ANCEL_SYSTEM\020\t*\212\001\n\033SYSTEM_MESSAGE_CONTEN" +
+      "T_TYPE\022!\n\035SYSTEM_MESSAGE_CONTENT_NOTICE\020" +
+      "\001\022\'\n#SYSTEM_MESSAGE_CONTENT_OBJECT_PRIZE" +
+      "\020\002\022\037\n\033SYSTEM_MESSAGE_CONTENT_COIN\020\003*h\n\023T" +
+      "ICKET_HISTORY_TYPE\022\027\n\023TICKET_HISTORY_SEN" +
+      "D\020\001\022\033\n\027TICKET_HISTORY_RECEIVED\020\002\022\033\n\027TICK" +
+      "ET_HISTORY_EXCHANGE\020\003B\'\n\025com.texaspoker." +
+      "momentB\016TexasPokerHttp"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -98531,627 +100039,633 @@ public final class TexasPokerHttp {
     internal_static_texaspoker_AppUpdateInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_AppUpdateInfo_descriptor,
-        new java.lang.String[] { "EUpdateType", "StrURL", "StrDesc", });
+        new java.lang.String[] { "EUpdateType", "StrURL", "StrDesc", "StrDownloadUrl", });
     internal_static_texaspoker_LuaUpdateInfo_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_texaspoker_LuaUpdateInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_LuaUpdateInfo_descriptor,
         new java.lang.String[] { "EUpdateType", "StrConfig", "StrDesc", });
-    internal_static_texaspoker_CSUpdate_descriptor =
+    internal_static_texaspoker_AppLastVersionInfo_descriptor =
       getDescriptor().getMessageTypes().get(2);
+    internal_static_texaspoker_AppLastVersionInfo_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_AppLastVersionInfo_descriptor,
+        new java.lang.String[] { "IVersion", "StrURL", "StrDesc", "StrDownloadUrl", });
+    internal_static_texaspoker_CSUpdate_descriptor =
+      getDescriptor().getMessageTypes().get(3);
     internal_static_texaspoker_CSUpdate_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSUpdate_descriptor,
         new java.lang.String[] { "Uuid", "IMobleSystem", "ISysVersion", "StrMobileVersion", "StrMobileScreen", "IAuto", "ILuaVersion", "SExtra", "ELanguageType", "EDeviceType", "IChannel", "ILanguageType", });
     internal_static_texaspoker_SCUpdateRsp_descriptor =
-      getDescriptor().getMessageTypes().get(3);
+      getDescriptor().getMessageTypes().get(4);
     internal_static_texaspoker_SCUpdateRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCUpdateRsp_descriptor,
-        new java.lang.String[] { "EErrCode", "StAppUpdateInfo", "StLuaUpdateInfo", "SHint", });
+        new java.lang.String[] { "EErrCode", "StAppUpdateInfo", "StLuaUpdateInfo", "SHint", "StAppLastVersionInfo", });
     internal_static_texaspoker_CSFeedback_descriptor =
-      getDescriptor().getMessageTypes().get(4);
+      getDescriptor().getMessageTypes().get(5);
     internal_static_texaspoker_CSFeedback_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSFeedback_descriptor,
         new java.lang.String[] { "Uuid", "LFeedbackID", "IMobleSystem", "ISysVersion", "SContent", });
     internal_static_texaspoker_SCFeedbackRsp_descriptor =
-      getDescriptor().getMessageTypes().get(5);
+      getDescriptor().getMessageTypes().get(6);
     internal_static_texaspoker_SCFeedbackRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCFeedbackRsp_descriptor,
         new java.lang.String[] { "EErrCode", "LFeedbackID", });
     internal_static_texaspoker_CSGetBannerInfos_descriptor =
-      getDescriptor().getMessageTypes().get(6);
+      getDescriptor().getMessageTypes().get(7);
     internal_static_texaspoker_CSGetBannerInfos_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetBannerInfos_descriptor,
         new java.lang.String[] { "Uuid", "IOffset", "INum", "IBannerType", });
     internal_static_texaspoker_SCGetBannerInfosRsp_descriptor =
-      getDescriptor().getMessageTypes().get(7);
+      getDescriptor().getMessageTypes().get(8);
     internal_static_texaspoker_SCGetBannerInfosRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetBannerInfosRsp_descriptor,
         new java.lang.String[] { "EErrCode", "VBannerInfos", "IOffset", });
     internal_static_texaspoker_CSSaveFavorite_descriptor =
-      getDescriptor().getMessageTypes().get(8);
+      getDescriptor().getMessageTypes().get(9);
     internal_static_texaspoker_CSSaveFavorite_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSSaveFavorite_descriptor,
         new java.lang.String[] { "Uuid", "LSaveUserUuid", "LShareUserUuid", "LBigBlind", "LSmallBlind", "LWinStacks", "StrRoomName", "VHandCards", "VVoiceDatas", "IAnte", "ELanguageType", "ILanguageType", });
     internal_static_texaspoker_SCSaveFavoriteRsp_descriptor =
-      getDescriptor().getMessageTypes().get(9);
+      getDescriptor().getMessageTypes().get(10);
     internal_static_texaspoker_SCSaveFavoriteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSaveFavoriteRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StPokerProcessBaseInfo", });
     internal_static_texaspoker_CSSaveFavoriteUrl_descriptor =
-      getDescriptor().getMessageTypes().get(10);
+      getDescriptor().getMessageTypes().get(11);
     internal_static_texaspoker_CSSaveFavoriteUrl_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSSaveFavoriteUrl_descriptor,
         new java.lang.String[] { "Uuid", "LSaveUserUuid", "LShareUserUuid", "LBigBlind", "LSmallBlind", "LWinStacks", "StrRoomName", "VHandCards", "LPokerProcessID", "IAnte", "ELanguageType", "ILanguageType", });
     internal_static_texaspoker_SCSaveFavoriteUrlRsp_descriptor =
-      getDescriptor().getMessageTypes().get(11);
+      getDescriptor().getMessageTypes().get(12);
     internal_static_texaspoker_SCSaveFavoriteUrlRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSaveFavoriteUrlRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StPokerProcessBaseInfo", });
     internal_static_texaspoker_CSGetFavoriteList_descriptor =
-      getDescriptor().getMessageTypes().get(12);
+      getDescriptor().getMessageTypes().get(13);
     internal_static_texaspoker_CSGetFavoriteList_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetFavoriteList_descriptor,
         new java.lang.String[] { "Uuid", });
     internal_static_texaspoker_SCGetFavoriteListRsp_descriptor =
-      getDescriptor().getMessageTypes().get(13);
+      getDescriptor().getMessageTypes().get(14);
     internal_static_texaspoker_SCGetFavoriteListRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetFavoriteListRsp_descriptor,
         new java.lang.String[] { "EErrCode", "VPokerProcessBaseInfo", });
     internal_static_texaspoker_CSRemoveFavorite_descriptor =
-      getDescriptor().getMessageTypes().get(14);
+      getDescriptor().getMessageTypes().get(15);
     internal_static_texaspoker_CSRemoveFavorite_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSRemoveFavorite_descriptor,
         new java.lang.String[] { "Uuid", "Pokerprocessid", });
     internal_static_texaspoker_SCRemoveFavoriteRsp_descriptor =
-      getDescriptor().getMessageTypes().get(15);
+      getDescriptor().getMessageTypes().get(16);
     internal_static_texaspoker_SCRemoveFavoriteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCRemoveFavoriteRsp_descriptor,
         new java.lang.String[] { "EErrCode", "Pokerprocessid", });
     internal_static_texaspoker_CSRemoveFavoriteV2_descriptor =
-      getDescriptor().getMessageTypes().get(16);
+      getDescriptor().getMessageTypes().get(17);
     internal_static_texaspoker_CSRemoveFavoriteV2_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSRemoveFavoriteV2_descriptor,
         new java.lang.String[] { "Uuid", "LSaveUserUuid", "LRoomID", "LHandID", });
     internal_static_texaspoker_SCRemoveFavoriteV2Rsp_descriptor =
-      getDescriptor().getMessageTypes().get(17);
+      getDescriptor().getMessageTypes().get(18);
     internal_static_texaspoker_SCRemoveFavoriteV2Rsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCRemoveFavoriteV2Rsp_descriptor,
         new java.lang.String[] { "EErrCode", "LSaveUserUuid", "LRoomID", "LHandID", });
     internal_static_texaspoker_CSRemoveOfcFavorite_descriptor =
-      getDescriptor().getMessageTypes().get(18);
+      getDescriptor().getMessageTypes().get(19);
     internal_static_texaspoker_CSRemoveOfcFavorite_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSRemoveOfcFavorite_descriptor,
         new java.lang.String[] { "Uuid", "LSaveUserUuid", "LRoomID", "LHandID", });
     internal_static_texaspoker_SCRemoveOfcFavoriteRsp_descriptor =
-      getDescriptor().getMessageTypes().get(19);
+      getDescriptor().getMessageTypes().get(20);
     internal_static_texaspoker_SCRemoveOfcFavoriteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCRemoveOfcFavoriteRsp_descriptor,
         new java.lang.String[] { "EErrCode", "LSaveUserUuid", "LRoomID", "LHandID", });
     internal_static_texaspoker_CSSaveFavoriteV2_descriptor =
-      getDescriptor().getMessageTypes().get(20);
+      getDescriptor().getMessageTypes().get(21);
     internal_static_texaspoker_CSSaveFavoriteV2_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSSaveFavoriteV2_descriptor,
         new java.lang.String[] { "Uuid", "LSaveUserUuid", "LRoomID", "LHandID", "SFavoriteUrl", "ESaveFavoriteType", "SFavoriteName", "ELanguageType", "ILanguageType", });
     internal_static_texaspoker_SCSaveFavoriteV2Rsp_descriptor =
-      getDescriptor().getMessageTypes().get(21);
+      getDescriptor().getMessageTypes().get(22);
     internal_static_texaspoker_SCSaveFavoriteV2Rsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSaveFavoriteV2Rsp_descriptor,
         new java.lang.String[] { "EErrCode", "StFavoritePokerHistoryInfo", "LGameRoomID", });
     internal_static_texaspoker_CSSaveOfcFavorite_descriptor =
-      getDescriptor().getMessageTypes().get(22);
+      getDescriptor().getMessageTypes().get(23);
     internal_static_texaspoker_CSSaveOfcFavorite_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSSaveOfcFavorite_descriptor,
         new java.lang.String[] { "Uuid", "LSaveUserUuid", "LRoomID", "LHandID", "SFavoriteUrl", "ESaveFavoriteType", "SFavoriteName", "ELanguageType", "ILanguageType", });
     internal_static_texaspoker_SCSaveOfcFavoriteRsp_descriptor =
-      getDescriptor().getMessageTypes().get(23);
+      getDescriptor().getMessageTypes().get(24);
     internal_static_texaspoker_SCSaveOfcFavoriteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSaveOfcFavoriteRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StFavoritePokerOfcHistoryInfo", "LGameRoomID", });
     internal_static_texaspoker_CSShareFavorite_descriptor =
-      getDescriptor().getMessageTypes().get(24);
+      getDescriptor().getMessageTypes().get(25);
     internal_static_texaspoker_CSShareFavorite_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSShareFavorite_descriptor,
         new java.lang.String[] { "Uuid", "LSaveUserUuid", "LRoomID", "LHandID", "SFavoriteUrl", "ESaveFavoriteType", "ELanguageType", "BAnonymous", "ILanguageType", });
     internal_static_texaspoker_SCShareFavoriteRsp_descriptor =
-      getDescriptor().getMessageTypes().get(25);
+      getDescriptor().getMessageTypes().get(26);
     internal_static_texaspoker_SCShareFavoriteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCShareFavoriteRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StFavoritePokerHistoryInfo", "LGameRoomID", "BAnonymous", });
     internal_static_texaspoker_CSShareOfcFavorite_descriptor =
-      getDescriptor().getMessageTypes().get(26);
+      getDescriptor().getMessageTypes().get(27);
     internal_static_texaspoker_CSShareOfcFavorite_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSShareOfcFavorite_descriptor,
         new java.lang.String[] { "Uuid", "LSaveUserUuid", "LRoomID", "LHandID", "SFavoriteUrl", "ESaveFavoriteType", "ELanguageType", "BAnonymous", "ILanguageType", });
     internal_static_texaspoker_SCShareOfcFavoriteRsp_descriptor =
-      getDescriptor().getMessageTypes().get(27);
+      getDescriptor().getMessageTypes().get(28);
     internal_static_texaspoker_SCShareOfcFavoriteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCShareOfcFavoriteRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StFavoritePokerOfcHistoryInfo", "LGameRoomID", "BAnonymous", });
     internal_static_texaspoker_CSRenameFavorite_descriptor =
-      getDescriptor().getMessageTypes().get(28);
+      getDescriptor().getMessageTypes().get(29);
     internal_static_texaspoker_CSRenameFavorite_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSRenameFavorite_descriptor,
         new java.lang.String[] { "Uuid", "LSaveUserUuid", "LRoomID", "LHandID", "SFavoriteUrl", "ESaveFavoriteType", "SFavoriteName", "BSaved", });
     internal_static_texaspoker_SCRenameFavoriteRsp_descriptor =
-      getDescriptor().getMessageTypes().get(29);
+      getDescriptor().getMessageTypes().get(30);
     internal_static_texaspoker_SCRenameFavoriteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCRenameFavoriteRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StFavoritePokerHistoryInfo", "BSaved", });
     internal_static_texaspoker_CSRenameOfcFavorite_descriptor =
-      getDescriptor().getMessageTypes().get(30);
+      getDescriptor().getMessageTypes().get(31);
     internal_static_texaspoker_CSRenameOfcFavorite_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSRenameOfcFavorite_descriptor,
         new java.lang.String[] { "Uuid", "LSaveUserUuid", "LRoomID", "LHandID", "SFavoriteUrl", "ESaveFavoriteType", "SFavoriteName", "BSaved", });
     internal_static_texaspoker_SCRenameOfcFavoriteRsp_descriptor =
-      getDescriptor().getMessageTypes().get(31);
+      getDescriptor().getMessageTypes().get(32);
     internal_static_texaspoker_SCRenameOfcFavoriteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCRenameOfcFavoriteRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StFavoritePokerOfcHistoryInfo", "BSaved", });
     internal_static_texaspoker_CSGetFavoriteListV2_descriptor =
-      getDescriptor().getMessageTypes().get(32);
+      getDescriptor().getMessageTypes().get(33);
     internal_static_texaspoker_CSGetFavoriteListV2_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetFavoriteListV2_descriptor,
         new java.lang.String[] { "Uuid", "LGameRoomID", });
     internal_static_texaspoker_SCGetFavoriteListV2Rsp_descriptor =
-      getDescriptor().getMessageTypes().get(33);
+      getDescriptor().getMessageTypes().get(34);
     internal_static_texaspoker_SCGetFavoriteListV2Rsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetFavoriteListV2Rsp_descriptor,
         new java.lang.String[] { "EErrCode", "StFavoritePokerHistoryInfo", "StFavoritePokerOfcHistoryInfo", "LGameRoomID", "StFavoritePokerCrbHistoryInfo", });
     internal_static_texaspoker_CSGetLastPokerHandResult_descriptor =
-      getDescriptor().getMessageTypes().get(34);
+      getDescriptor().getMessageTypes().get(35);
     internal_static_texaspoker_CSGetLastPokerHandResult_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetLastPokerHandResult_descriptor,
         new java.lang.String[] { "Uuid", "LGameRoomID", });
     internal_static_texaspoker_SCGetLastPokerHandResultRsp_descriptor =
-      getDescriptor().getMessageTypes().get(35);
+      getDescriptor().getMessageTypes().get(36);
     internal_static_texaspoker_SCGetLastPokerHandResultRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetLastPokerHandResultRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StPokerHandResult", "LGameRoomID", });
     internal_static_texaspoker_CSGetPokerHandResultByHandID_descriptor =
-      getDescriptor().getMessageTypes().get(36);
+      getDescriptor().getMessageTypes().get(37);
     internal_static_texaspoker_CSGetPokerHandResultByHandID_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetPokerHandResultByHandID_descriptor,
         new java.lang.String[] { "Uuid", "LGameRoomID", "LGameHandID", });
     internal_static_texaspoker_SCGetPokerHandResultByHandIDRsp_descriptor =
-      getDescriptor().getMessageTypes().get(37);
+      getDescriptor().getMessageTypes().get(38);
     internal_static_texaspoker_SCGetPokerHandResultByHandIDRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetPokerHandResultByHandIDRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StPokerHandResult", "LGameRoomID", });
     internal_static_texaspoker_CSGetPokerOfcHandResultByHandID_descriptor =
-      getDescriptor().getMessageTypes().get(38);
+      getDescriptor().getMessageTypes().get(39);
     internal_static_texaspoker_CSGetPokerOfcHandResultByHandID_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetPokerOfcHandResultByHandID_descriptor,
         new java.lang.String[] { "Uuid", "LGameRoomID", "LGameHandID", });
     internal_static_texaspoker_SCGetPokerOfcHandResultByHandIDRsp_descriptor =
-      getDescriptor().getMessageTypes().get(39);
+      getDescriptor().getMessageTypes().get(40);
     internal_static_texaspoker_SCGetPokerOfcHandResultByHandIDRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetPokerOfcHandResultByHandIDRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StPokerOfcHandResult", "LGameRoomID", });
     internal_static_texaspoker_CSGetAllPokerHistory_descriptor =
-      getDescriptor().getMessageTypes().get(40);
+      getDescriptor().getMessageTypes().get(41);
     internal_static_texaspoker_CSGetAllPokerHistory_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetAllPokerHistory_descriptor,
         new java.lang.String[] { "Uuid", "LGameRoomID", "EGameRoomType", });
     internal_static_texaspoker_SCGetAllPokerHistoryRsp_descriptor =
-      getDescriptor().getMessageTypes().get(41);
+      getDescriptor().getMessageTypes().get(42);
     internal_static_texaspoker_SCGetAllPokerHistoryRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetAllPokerHistoryRsp_descriptor,
         new java.lang.String[] { "EErrCode", "VPokerHistoryInfos", "VBravoPokerHistoryInfos", });
     internal_static_texaspoker_SystemMsgBaseInfo_descriptor =
-      getDescriptor().getMessageTypes().get(42);
+      getDescriptor().getMessageTypes().get(43);
     internal_static_texaspoker_SystemMsgBaseInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SystemMsgBaseInfo_descriptor,
         new java.lang.String[] { "LSystemMsgID", "ESystemMessageType", "SSystemMsgTitle", "SSystemMsgSummary", "ESystemMessageContentType", "SSystemMsgUrl", "SSystemMsgImgUrl", "LSystemSendTime", "LMTTGameRoomID", });
     internal_static_texaspoker_SystemMsgInfo_descriptor =
-      getDescriptor().getMessageTypes().get(43);
+      getDescriptor().getMessageTypes().get(44);
     internal_static_texaspoker_SystemMsgInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SystemMsgInfo_descriptor,
         new java.lang.String[] { "StSystemMsgBaseInfo", "SSystemMsgDetail", "SSystemMsgDetailImgUrl", "BGet", "ESystemMessageEntryType", });
     internal_static_texaspoker_CSGetSystemMsgs_descriptor =
-      getDescriptor().getMessageTypes().get(44);
+      getDescriptor().getMessageTypes().get(45);
     internal_static_texaspoker_CSGetSystemMsgs_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetSystemMsgs_descriptor,
         new java.lang.String[] { "Uuid", "INum", "IOffset", "ESystemMessageEntryType", });
     internal_static_texaspoker_SCGetSystemMsgsRsp_descriptor =
-      getDescriptor().getMessageTypes().get(45);
+      getDescriptor().getMessageTypes().get(46);
     internal_static_texaspoker_SCGetSystemMsgsRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetSystemMsgsRsp_descriptor,
         new java.lang.String[] { "EErrCode", "VSystemMsgBaseInfos", "INum", "IOffset", "ESystemMessageEntryType", });
     internal_static_texaspoker_CSGetSystemMsgByID_descriptor =
-      getDescriptor().getMessageTypes().get(46);
+      getDescriptor().getMessageTypes().get(47);
     internal_static_texaspoker_CSGetSystemMsgByID_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetSystemMsgByID_descriptor,
         new java.lang.String[] { "Uuid", "LSystemMsgID", });
     internal_static_texaspoker_SCGetSystemMsgByIDRsp_descriptor =
-      getDescriptor().getMessageTypes().get(47);
+      getDescriptor().getMessageTypes().get(48);
     internal_static_texaspoker_SCGetSystemMsgByIDRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetSystemMsgByIDRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StSystemMsgInfo", });
     internal_static_texaspoker_CSGetBenefits_descriptor =
-      getDescriptor().getMessageTypes().get(48);
+      getDescriptor().getMessageTypes().get(49);
     internal_static_texaspoker_CSGetBenefits_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetBenefits_descriptor,
         new java.lang.String[] { "Uuid", "LSystemMsgID", });
     internal_static_texaspoker_SCGetBenefitsRsp_descriptor =
-      getDescriptor().getMessageTypes().get(49);
+      getDescriptor().getMessageTypes().get(50);
     internal_static_texaspoker_SCGetBenefitsRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetBenefitsRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StUserBaseInfoN", "LCoin", "LPopularity", "LSystemMsgID", });
     internal_static_texaspoker_FlashPageInfo_descriptor =
-      getDescriptor().getMessageTypes().get(50);
+      getDescriptor().getMessageTypes().get(51);
     internal_static_texaspoker_FlashPageInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_FlashPageInfo_descriptor,
         new java.lang.String[] { "LFlashPageID", "SFlashUrl", "IBeginTime", "IEndTime", "IDuration", "EFlashPageActType", "SJumpUrl", "SNativeExtra", "SUrlSTitle", "SUrlSImage", "SUrlSummary", "IStartTimes", });
     internal_static_texaspoker_CSGetFlashPageInfos_descriptor =
-      getDescriptor().getMessageTypes().get(51);
+      getDescriptor().getMessageTypes().get(52);
     internal_static_texaspoker_CSGetFlashPageInfos_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetFlashPageInfos_descriptor,
         new java.lang.String[] { "Uuid", "IScreenWidth", "IScreenHeight", "ELanguageType", "ILanguageType", });
     internal_static_texaspoker_SCGetFlashPageInfosRsp_descriptor =
-      getDescriptor().getMessageTypes().get(52);
+      getDescriptor().getMessageTypes().get(53);
     internal_static_texaspoker_SCGetFlashPageInfosRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetFlashPageInfosRsp_descriptor,
         new java.lang.String[] { "EErrCode", "VFlashPageInfos", });
     internal_static_texaspoker_CSGetFestivalMode_descriptor =
-      getDescriptor().getMessageTypes().get(53);
+      getDescriptor().getMessageTypes().get(54);
     internal_static_texaspoker_CSGetFestivalMode_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetFestivalMode_descriptor,
         new java.lang.String[] { "Uuid", });
     internal_static_texaspoker_SCGetFestivalModeRsp_descriptor =
-      getDescriptor().getMessageTypes().get(54);
+      getDescriptor().getMessageTypes().get(55);
     internal_static_texaspoker_SCGetFestivalModeRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetFestivalModeRsp_descriptor,
         new java.lang.String[] { "EErrCode", "BFestivalMode", });
     internal_static_texaspoker_TicketShopItem_descriptor =
-      getDescriptor().getMessageTypes().get(55);
+      getDescriptor().getMessageTypes().get(56);
     internal_static_texaspoker_TicketShopItem_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_TicketShopItem_descriptor,
         new java.lang.String[] { "ITicketTypeID", "STicketName", "STicketDesc", "STicketIconUrl", "IPrice", });
     internal_static_texaspoker_CSGetTicketShop_descriptor =
-      getDescriptor().getMessageTypes().get(56);
+      getDescriptor().getMessageTypes().get(57);
     internal_static_texaspoker_CSGetTicketShop_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetTicketShop_descriptor,
         new java.lang.String[] { "Uuid", });
     internal_static_texaspoker_SCGetTicketShopRsp_descriptor =
-      getDescriptor().getMessageTypes().get(57);
+      getDescriptor().getMessageTypes().get(58);
     internal_static_texaspoker_SCGetTicketShopRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetTicketShopRsp_descriptor,
         new java.lang.String[] { "EErrCode", "VTicketShopItems", });
     internal_static_texaspoker_CSBuyTicket_descriptor =
-      getDescriptor().getMessageTypes().get(58);
+      getDescriptor().getMessageTypes().get(59);
     internal_static_texaspoker_CSBuyTicket_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSBuyTicket_descriptor,
         new java.lang.String[] { "Uuid", "ITicketTypeID", });
     internal_static_texaspoker_SCBuyTicketRsp_descriptor =
-      getDescriptor().getMessageTypes().get(59);
+      getDescriptor().getMessageTypes().get(60);
     internal_static_texaspoker_SCBuyTicketRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCBuyTicketRsp_descriptor,
         new java.lang.String[] { "EErrCode", "ITicketTypeID", "LCoin", });
     internal_static_texaspoker_CSExchangeTicket_descriptor =
-      getDescriptor().getMessageTypes().get(60);
+      getDescriptor().getMessageTypes().get(61);
     internal_static_texaspoker_CSExchangeTicket_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSExchangeTicket_descriptor,
         new java.lang.String[] { "Uuid", "SRedeemCode", });
     internal_static_texaspoker_SCExchangeTicketRsp_descriptor =
-      getDescriptor().getMessageTypes().get(61);
+      getDescriptor().getMessageTypes().get(62);
     internal_static_texaspoker_SCExchangeTicketRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCExchangeTicketRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StTicketInfos", });
     internal_static_texaspoker_CSUploadUserAddressInfo_descriptor =
-      getDescriptor().getMessageTypes().get(62);
+      getDescriptor().getMessageTypes().get(63);
     internal_static_texaspoker_CSUploadUserAddressInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSUploadUserAddressInfo_descriptor,
         new java.lang.String[] { "Uuid", "SPhoneNumber", "SAddress", "SPostCode", "SEmail", "LMTTGameRoomID", "SUserName", });
     internal_static_texaspoker_SCUploadUserAddressInfoRsp_descriptor =
-      getDescriptor().getMessageTypes().get(63);
+      getDescriptor().getMessageTypes().get(64);
     internal_static_texaspoker_SCUploadUserAddressInfoRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCUploadUserAddressInfoRsp_descriptor,
         new java.lang.String[] { "EErrCode", });
     internal_static_texaspoker_TicketHistory_descriptor =
-      getDescriptor().getMessageTypes().get(64);
+      getDescriptor().getMessageTypes().get(65);
     internal_static_texaspoker_TicketHistory_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_TicketHistory_descriptor,
         new java.lang.String[] { "LMsgID", "Uuid", "SNickName", "SShowID", "ETicketHistoryType", "STicketName", "ITicketNum", "SRedeemCode", "LCreateTime", });
     internal_static_texaspoker_CSGetTicketHistory_descriptor =
-      getDescriptor().getMessageTypes().get(65);
+      getDescriptor().getMessageTypes().get(66);
     internal_static_texaspoker_CSGetTicketHistory_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetTicketHistory_descriptor,
         new java.lang.String[] { "Uuid", "IOffset", "INum", });
     internal_static_texaspoker_SCGetTicketHistoryRsp_descriptor =
-      getDescriptor().getMessageTypes().get(66);
+      getDescriptor().getMessageTypes().get(67);
     internal_static_texaspoker_SCGetTicketHistoryRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetTicketHistoryRsp_descriptor,
         new java.lang.String[] { "EErrCode", "VTicketHistorys", "IOffset", "ITotalNum", });
     internal_static_texaspoker_OfferRewardsHistory_descriptor =
-      getDescriptor().getMessageTypes().get(67);
+      getDescriptor().getMessageTypes().get(68);
     internal_static_texaspoker_OfferRewardsHistory_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_OfferRewardsHistory_descriptor,
         new java.lang.String[] { "IOfferer", "Uuid", "SNickName", "SShowID", "LOfferRewardsPopularity", "LTimeStamp", "SFavoriteName", "LSequenceNumber", });
     internal_static_texaspoker_CSGetOfferRewardsHistory_descriptor =
-      getDescriptor().getMessageTypes().get(68);
+      getDescriptor().getMessageTypes().get(69);
     internal_static_texaspoker_CSGetOfferRewardsHistory_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetOfferRewardsHistory_descriptor,
         new java.lang.String[] { "Uuid", "IOffset", "INum", });
     internal_static_texaspoker_SCGetOfferRewardsHistoryRsp_descriptor =
-      getDescriptor().getMessageTypes().get(69);
+      getDescriptor().getMessageTypes().get(70);
     internal_static_texaspoker_SCGetOfferRewardsHistoryRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetOfferRewardsHistoryRsp_descriptor,
         new java.lang.String[] { "EErrCode", "VOfferRewardsHistorys", "IOffset", });
     internal_static_texaspoker_CSGetLastPokerTextHandResult_descriptor =
-      getDescriptor().getMessageTypes().get(70);
+      getDescriptor().getMessageTypes().get(71);
     internal_static_texaspoker_CSGetLastPokerTextHandResult_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetLastPokerTextHandResult_descriptor,
         new java.lang.String[] { "Uuid", "LGameRoomID", });
     internal_static_texaspoker_SCGetLastPokerTextHandResultRsp_descriptor =
-      getDescriptor().getMessageTypes().get(71);
+      getDescriptor().getMessageTypes().get(72);
     internal_static_texaspoker_SCGetLastPokerTextHandResultRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetLastPokerTextHandResultRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StPokerHandTextInfo", "LGameRoomID", });
     internal_static_texaspoker_CSGetPokerTextHandResultByHandID_descriptor =
-      getDescriptor().getMessageTypes().get(72);
+      getDescriptor().getMessageTypes().get(73);
     internal_static_texaspoker_CSGetPokerTextHandResultByHandID_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetPokerTextHandResultByHandID_descriptor,
         new java.lang.String[] { "Uuid", "LGameRoomID", "LGameHandID", });
     internal_static_texaspoker_SCGetPokerTextHandResultByHandIDRsp_descriptor =
-      getDescriptor().getMessageTypes().get(73);
+      getDescriptor().getMessageTypes().get(74);
     internal_static_texaspoker_SCGetPokerTextHandResultByHandIDRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetPokerTextHandResultByHandIDRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StPokerHandTextInfo", "LGameRoomID", });
     internal_static_texaspoker_CSGetClubMessagePushTemplate_descriptor =
-      getDescriptor().getMessageTypes().get(74);
+      getDescriptor().getMessageTypes().get(75);
     internal_static_texaspoker_CSGetClubMessagePushTemplate_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetClubMessagePushTemplate_descriptor,
         new java.lang.String[] { "Uuid", });
     internal_static_texaspoker_SCGetClubMessagePushTemplateRsp_descriptor =
-      getDescriptor().getMessageTypes().get(75);
+      getDescriptor().getMessageTypes().get(76);
     internal_static_texaspoker_SCGetClubMessagePushTemplateRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetClubMessagePushTemplateRsp_descriptor,
         new java.lang.String[] { "EErrCode", "VClubMessagePushInfos", });
     internal_static_texaspoker_CSSetClubMessagePushTemplate_descriptor =
-      getDescriptor().getMessageTypes().get(76);
+      getDescriptor().getMessageTypes().get(77);
     internal_static_texaspoker_CSSetClubMessagePushTemplate_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSSetClubMessagePushTemplate_descriptor,
         new java.lang.String[] { "Uuid", "EClubMessagePushActType", "StClubMessagePushInfo", });
     internal_static_texaspoker_SCSetClubMessagePushTemplateRsp_descriptor =
-      getDescriptor().getMessageTypes().get(77);
+      getDescriptor().getMessageTypes().get(78);
     internal_static_texaspoker_SCSetClubMessagePushTemplateRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSetClubMessagePushTemplateRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StClubMessagePushInfo", "EClubMessagePushActType", });
     internal_static_texaspoker_CSGetManageClubBaseInfos_descriptor =
-      getDescriptor().getMessageTypes().get(78);
+      getDescriptor().getMessageTypes().get(79);
     internal_static_texaspoker_CSGetManageClubBaseInfos_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetManageClubBaseInfos_descriptor,
         new java.lang.String[] { "Uuid", });
     internal_static_texaspoker_SCGetManageClubBaseInfosRsp_descriptor =
-      getDescriptor().getMessageTypes().get(79);
+      getDescriptor().getMessageTypes().get(80);
     internal_static_texaspoker_SCGetManageClubBaseInfosRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetManageClubBaseInfosRsp_descriptor,
         new java.lang.String[] { "EErrCode", "VClubBaseInfos", });
     internal_static_texaspoker_CSGetAllH5MiniGames_descriptor =
-      getDescriptor().getMessageTypes().get(80);
+      getDescriptor().getMessageTypes().get(81);
     internal_static_texaspoker_CSGetAllH5MiniGames_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetAllH5MiniGames_descriptor,
         new java.lang.String[] { "Uuid", });
     internal_static_texaspoker_SCGetAllH5MiniGamesRsp_descriptor =
-      getDescriptor().getMessageTypes().get(81);
+      getDescriptor().getMessageTypes().get(82);
     internal_static_texaspoker_SCGetAllH5MiniGamesRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetAllH5MiniGamesRsp_descriptor,
         new java.lang.String[] { "EErrorCode", "VMiniGameInfos", });
     internal_static_texaspoker_CSGetMiniGameToken_descriptor =
-      getDescriptor().getMessageTypes().get(82);
+      getDescriptor().getMessageTypes().get(83);
     internal_static_texaspoker_CSGetMiniGameToken_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetMiniGameToken_descriptor,
         new java.lang.String[] { "Uuid", "IGameCode", });
     internal_static_texaspoker_SCGetMiniGameTokenRsp_descriptor =
-      getDescriptor().getMessageTypes().get(83);
+      getDescriptor().getMessageTypes().get(84);
     internal_static_texaspoker_SCGetMiniGameTokenRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetMiniGameTokenRsp_descriptor,
         new java.lang.String[] { "EErrorCode", "SUserAuthenticationToken", "IGameCode", });
     internal_static_texaspoker_CSGetMarkList_descriptor =
-      getDescriptor().getMessageTypes().get(84);
+      getDescriptor().getMessageTypes().get(85);
     internal_static_texaspoker_CSGetMarkList_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetMarkList_descriptor,
         new java.lang.String[] { "Uuid", "IOffset", "INum", "Keyword", });
     internal_static_texaspoker_SCGetMarkListRsp_descriptor =
-      getDescriptor().getMessageTypes().get(85);
+      getDescriptor().getMessageTypes().get(86);
     internal_static_texaspoker_SCGetMarkListRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetMarkListRsp_descriptor,
         new java.lang.String[] { "IErrCode", "VMarkUserInfo", "IMarkCount", "IOffset", "IMarkTotalCount", });
     internal_static_texaspoker_MarkUserInfo_descriptor =
-      getDescriptor().getMessageTypes().get(86);
+      getDescriptor().getMessageTypes().get(87);
     internal_static_texaspoker_MarkUserInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_MarkUserInfo_descriptor,
         new java.lang.String[] { "Uuid", "StrNick", "SShowid", "SRemarkContent", "SAlias", "StrSmallCover", "IGender", });
     internal_static_texaspoker_CSDeleteMark_descriptor =
-      getDescriptor().getMessageTypes().get(87);
+      getDescriptor().getMessageTypes().get(88);
     internal_static_texaspoker_CSDeleteMark_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSDeleteMark_descriptor,
         new java.lang.String[] { "Uuid", "TargetUuid", });
     internal_static_texaspoker_SCDeleteMarkRsp_descriptor =
-      getDescriptor().getMessageTypes().get(88);
+      getDescriptor().getMessageTypes().get(89);
     internal_static_texaspoker_SCDeleteMarkRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCDeleteMarkRsp_descriptor,
         new java.lang.String[] { "IErrCode", "TargetUuid", "IMarkTotalCount", });
     internal_static_texaspoker_CSGetShareUrl_descriptor =
-      getDescriptor().getMessageTypes().get(89);
+      getDescriptor().getMessageTypes().get(90);
     internal_static_texaspoker_CSGetShareUrl_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetShareUrl_descriptor,
         new java.lang.String[] { "Uuid", "IType", "SUrl", });
     internal_static_texaspoker_SCGetShareUrlRsp_descriptor =
-      getDescriptor().getMessageTypes().get(90);
+      getDescriptor().getMessageTypes().get(91);
     internal_static_texaspoker_SCGetShareUrlRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetShareUrlRsp_descriptor,
         new java.lang.String[] { "EErrorCode", "SShareUrl", });
     internal_static_texaspoker_CSGetPokerCrbHandResultByHandID_descriptor =
-      getDescriptor().getMessageTypes().get(91);
+      getDescriptor().getMessageTypes().get(92);
     internal_static_texaspoker_CSGetPokerCrbHandResultByHandID_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetPokerCrbHandResultByHandID_descriptor,
         new java.lang.String[] { "Uuid", "LGameRoomID", "LGameHandID", });
     internal_static_texaspoker_SCGetPokerCrbHandResultByHandIDRsp_descriptor =
-      getDescriptor().getMessageTypes().get(92);
+      getDescriptor().getMessageTypes().get(93);
     internal_static_texaspoker_SCGetPokerCrbHandResultByHandIDRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetPokerCrbHandResultByHandIDRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StPokerCrbHandResult", "LGameRoomID", });
     internal_static_texaspoker_CSSaveCrbFavorite_descriptor =
-      getDescriptor().getMessageTypes().get(93);
+      getDescriptor().getMessageTypes().get(94);
     internal_static_texaspoker_CSSaveCrbFavorite_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSSaveCrbFavorite_descriptor,
         new java.lang.String[] { "Uuid", "LSaveUserUuid", "LRoomID", "LHandID", "SFavoriteUrl", "ESaveFavoriteType", "SFavoriteName", "ELanguageType", "ILanguageType", });
     internal_static_texaspoker_SCSaveCrbFavoriteRsp_descriptor =
-      getDescriptor().getMessageTypes().get(94);
+      getDescriptor().getMessageTypes().get(95);
     internal_static_texaspoker_SCSaveCrbFavoriteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCSaveCrbFavoriteRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StFavoritePokerCrbHistoryInfo", "LGameRoomID", });
     internal_static_texaspoker_CSRenameCrbFavorite_descriptor =
-      getDescriptor().getMessageTypes().get(95);
+      getDescriptor().getMessageTypes().get(96);
     internal_static_texaspoker_CSRenameCrbFavorite_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSRenameCrbFavorite_descriptor,
         new java.lang.String[] { "Uuid", "LSaveUserUuid", "LRoomID", "LHandID", "SFavoriteUrl", "ESaveFavoriteType", "SFavoriteName", "BSaved", });
     internal_static_texaspoker_SCRenameCrbFavoriteRsp_descriptor =
-      getDescriptor().getMessageTypes().get(96);
+      getDescriptor().getMessageTypes().get(97);
     internal_static_texaspoker_SCRenameCrbFavoriteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCRenameCrbFavoriteRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StFavoritePokerCrbHistoryInfo", "BSaved", });
     internal_static_texaspoker_CSShareCrbFavorite_descriptor =
-      getDescriptor().getMessageTypes().get(97);
+      getDescriptor().getMessageTypes().get(98);
     internal_static_texaspoker_CSShareCrbFavorite_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSShareCrbFavorite_descriptor,
         new java.lang.String[] { "Uuid", "LSaveUserUuid", "LRoomID", "LHandID", "SFavoriteUrl", "ESaveFavoriteType", "ELanguageType", "BAnonymous", "ILanguageType", });
     internal_static_texaspoker_SCShareCrbFavoriteRsp_descriptor =
-      getDescriptor().getMessageTypes().get(98);
+      getDescriptor().getMessageTypes().get(99);
     internal_static_texaspoker_SCShareCrbFavoriteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCShareCrbFavoriteRsp_descriptor,
         new java.lang.String[] { "EErrCode", "StFavoritePokerCrbHistoryInfo", "LGameRoomID", "BAnonymous", });
     internal_static_texaspoker_CSRemoveCrbFavorite_descriptor =
-      getDescriptor().getMessageTypes().get(99);
+      getDescriptor().getMessageTypes().get(100);
     internal_static_texaspoker_CSRemoveCrbFavorite_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSRemoveCrbFavorite_descriptor,
         new java.lang.String[] { "Uuid", "LSaveUserUuid", "LRoomID", "LHandID", });
     internal_static_texaspoker_SCRemoveCrbFavoriteRsp_descriptor =
-      getDescriptor().getMessageTypes().get(100);
+      getDescriptor().getMessageTypes().get(101);
     internal_static_texaspoker_SCRemoveCrbFavoriteRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCRemoveCrbFavoriteRsp_descriptor,
         new java.lang.String[] { "EErrCode", "LSaveUserUuid", "LRoomID", "LHandID", });
     internal_static_texaspoker_CSUpdatePoolInfo_descriptor =
-      getDescriptor().getMessageTypes().get(101);
+      getDescriptor().getMessageTypes().get(102);
     internal_static_texaspoker_CSUpdatePoolInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSUpdatePoolInfo_descriptor,
         new java.lang.String[] { "Uuid", "LClubId", "IPoolType", "LUpdatePoolNum", "LUpdatePoolAnte", });
     internal_static_texaspoker_SCUpdatePoolInfo_descriptor =
-      getDescriptor().getMessageTypes().get(102);
+      getDescriptor().getMessageTypes().get(103);
     internal_static_texaspoker_SCUpdatePoolInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCUpdatePoolInfo_descriptor,
         new java.lang.String[] { "EErrCode", "StCrbPoolInfo", });
     internal_static_texaspoker_CSGetPoolBaseInfo_descriptor =
-      getDescriptor().getMessageTypes().get(103);
+      getDescriptor().getMessageTypes().get(104);
     internal_static_texaspoker_CSGetPoolBaseInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CSGetPoolBaseInfo_descriptor,
         new java.lang.String[] { "Uuid", "LClubId", "IPoolType", });
     internal_static_texaspoker_SCGetPoolBaseInfo_descriptor =
-      getDescriptor().getMessageTypes().get(104);
+      getDescriptor().getMessageTypes().get(105);
     internal_static_texaspoker_SCGetPoolBaseInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCGetPoolBaseInfo_descriptor,

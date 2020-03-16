@@ -56,8 +56,6 @@
 @class CSCancelCowBoyGameBuilder;
 @class CSCancelGame;
 @class CSCancelGameBuilder;
-@class CSCheckLatestVersion;
-@class CSCheckLatestVersionBuilder;
 @class CSCheckNicknameStatus;
 @class CSCheckNicknameStatusBuilder;
 @class CSCowGameRoomStateChangeRsp;
@@ -634,8 +632,6 @@
 @class SCCancelCowBoyGameRspBuilder;
 @class SCCancelGameRsp;
 @class SCCancelGameRspBuilder;
-@class SCCheckLatestVersionRsp;
-@class SCCheckLatestVersionRspBuilder;
 @class SCCheckNicknameStatusRsp;
 @class SCCheckNicknameStatusRspBuilder;
 @class SCCowBoyGameRoomStateChange;

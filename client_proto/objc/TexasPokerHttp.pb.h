@@ -11,6 +11,8 @@
 @class AchievementInfoNetBuilder;
 @class ActionInfo;
 @class ActionInfoBuilder;
+@class AppLastVersionInfo;
+@class AppLastVersionInfoBuilder;
 @class AppUpdateInfo;
 @class AppUpdateInfoBuilder;
 @class BannerInfo;
@@ -53,8 +55,6 @@
 @class CSCancelGameBuilder;
 @class CSCancelOfcGame;
 @class CSCancelOfcGameBuilder;
-@class CSCheckLatestVersion;
-@class CSCheckLatestVersionBuilder;
 @class CSCheckNicknameStatus;
 @class CSCheckNicknameStatusBuilder;
 @class CSCrbBuyBuyIn;
@@ -781,8 +781,6 @@
 @class SCCancelGameRspBuilder;
 @class SCCancelOfcGameRsp;
 @class SCCancelOfcGameRspBuilder;
-@class SCCheckLatestVersionRsp;
-@class SCCheckLatestVersionRspBuilder;
 @class SCCheckNicknameStatusRsp;
 @class SCCheckNicknameStatusRspBuilder;
 @class SCCrbBuyBuyInRsp;
@@ -1448,17 +1446,21 @@ BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value);
 @private
   BOOL hasStrUrl_:1;
   BOOL hasStrDesc_:1;
+  BOOL hasStrDownloadUrl_:1;
   BOOL hasEUpdateType_:1;
   NSString* strUrl;
   NSString* strDesc;
+  NSString* strDownloadUrl;
   UPDATE_TYPE eUpdateType;
 }
 - (BOOL) hasEUpdateType;
 - (BOOL) hasStrUrl;
 - (BOOL) hasStrDesc;
+- (BOOL) hasStrDownloadUrl;
 @property (readonly) UPDATE_TYPE eUpdateType;
 @property (readonly, strong) NSString* strUrl;
 @property (readonly, strong) NSString* strDesc;
+@property (readonly, strong) NSString* strDownloadUrl;
 
 + (AppUpdateInfo*) defaultInstance;
 - (AppUpdateInfo*) defaultInstance;
@@ -1509,6 +1511,11 @@ BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value);
 - (NSString*) strDesc;
 - (AppUpdateInfoBuilder*) setStrDesc:(NSString*) value;
 - (AppUpdateInfoBuilder*) clearStrDesc;
+
+- (BOOL) hasStrDownloadUrl;
+- (NSString*) strDownloadUrl;
+- (AppUpdateInfoBuilder*) setStrDownloadUrl:(NSString*) value;
+- (AppUpdateInfoBuilder*) clearStrDownloadUrl;
 @end
 
 @interface LuaUpdateInfo : PBGeneratedMessage {
@@ -1576,6 +1583,82 @@ BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value);
 - (NSString*) strDesc;
 - (LuaUpdateInfoBuilder*) setStrDesc:(NSString*) value;
 - (LuaUpdateInfoBuilder*) clearStrDesc;
+@end
+
+@interface AppLastVersionInfo : PBGeneratedMessage {
+@private
+  BOOL hasIVersion_:1;
+  BOOL hasStrUrl_:1;
+  BOOL hasStrDesc_:1;
+  BOOL hasStrDownloadUrl_:1;
+  SInt32 iVersion;
+  NSString* strUrl;
+  NSString* strDesc;
+  NSString* strDownloadUrl;
+}
+- (BOOL) hasIVersion;
+- (BOOL) hasStrUrl;
+- (BOOL) hasStrDesc;
+- (BOOL) hasStrDownloadUrl;
+@property (readonly) SInt32 iVersion;
+@property (readonly, strong) NSString* strUrl;
+@property (readonly, strong) NSString* strDesc;
+@property (readonly, strong) NSString* strDownloadUrl;
+
++ (AppLastVersionInfo*) defaultInstance;
+- (AppLastVersionInfo*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (AppLastVersionInfoBuilder*) builder;
++ (AppLastVersionInfoBuilder*) builder;
++ (AppLastVersionInfoBuilder*) builderWithPrototype:(AppLastVersionInfo*) prototype;
+- (AppLastVersionInfoBuilder*) toBuilder;
+
++ (AppLastVersionInfo*) parseFromData:(NSData*) data;
++ (AppLastVersionInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (AppLastVersionInfo*) parseFromInputStream:(NSInputStream*) input;
++ (AppLastVersionInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (AppLastVersionInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (AppLastVersionInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface AppLastVersionInfoBuilder : PBGeneratedMessageBuilder {
+@private
+  AppLastVersionInfo* result;
+}
+
+- (AppLastVersionInfo*) defaultInstance;
+
+- (AppLastVersionInfoBuilder*) clear;
+- (AppLastVersionInfoBuilder*) clone;
+
+- (AppLastVersionInfo*) build;
+- (AppLastVersionInfo*) buildPartial;
+
+- (AppLastVersionInfoBuilder*) mergeFrom:(AppLastVersionInfo*) other;
+- (AppLastVersionInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (AppLastVersionInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasIVersion;
+- (SInt32) iVersion;
+- (AppLastVersionInfoBuilder*) setIVersion:(SInt32) value;
+- (AppLastVersionInfoBuilder*) clearIVersion;
+
+- (BOOL) hasStrUrl;
+- (NSString*) strUrl;
+- (AppLastVersionInfoBuilder*) setStrUrl:(NSString*) value;
+- (AppLastVersionInfoBuilder*) clearStrUrl;
+
+- (BOOL) hasStrDesc;
+- (NSString*) strDesc;
+- (AppLastVersionInfoBuilder*) setStrDesc:(NSString*) value;
+- (AppLastVersionInfoBuilder*) clearStrDesc;
+
+- (BOOL) hasStrDownloadUrl;
+- (NSString*) strDownloadUrl;
+- (AppLastVersionInfoBuilder*) setStrDownloadUrl:(NSString*) value;
+- (AppLastVersionInfoBuilder*) clearStrDownloadUrl;
 @end
 
 @interface CSUpdate : PBGeneratedMessage {
@@ -1731,20 +1814,24 @@ BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value);
   BOOL hasSHint_:1;
   BOOL hasStAppUpdateInfo_:1;
   BOOL hasStLuaUpdateInfo_:1;
+  BOOL hasStAppLastVersionInfo_:1;
   BOOL hasEErrCode_:1;
   NSString* sHint;
   AppUpdateInfo* stAppUpdateInfo;
   LuaUpdateInfo* stLuaUpdateInfo;
+  AppLastVersionInfo* stAppLastVersionInfo;
   ERROR_CODE_TYPE eErrCode;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasStAppUpdateInfo;
 - (BOOL) hasStLuaUpdateInfo;
 - (BOOL) hasSHint;
+- (BOOL) hasStAppLastVersionInfo;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) AppUpdateInfo* stAppUpdateInfo;
 @property (readonly, strong) LuaUpdateInfo* stLuaUpdateInfo;
 @property (readonly, strong) NSString* sHint;
+@property (readonly, strong) AppLastVersionInfo* stAppLastVersionInfo;
 
 + (SCUpdateRsp*) defaultInstance;
 - (SCUpdateRsp*) defaultInstance;
@@ -1804,6 +1891,13 @@ BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value);
 - (NSString*) sHint;
 - (SCUpdateRspBuilder*) setSHint:(NSString*) value;
 - (SCUpdateRspBuilder*) clearSHint;
+
+- (BOOL) hasStAppLastVersionInfo;
+- (AppLastVersionInfo*) stAppLastVersionInfo;
+- (SCUpdateRspBuilder*) setStAppLastVersionInfo:(AppLastVersionInfo*) value;
+- (SCUpdateRspBuilder*) setStAppLastVersionInfoBuilder:(AppLastVersionInfoBuilder*) builderForValue;
+- (SCUpdateRspBuilder*) mergeStAppLastVersionInfo:(AppLastVersionInfo*) value;
+- (SCUpdateRspBuilder*) clearStAppLastVersionInfo;
 @end
 
 @interface CSFeedback : PBGeneratedMessage {
