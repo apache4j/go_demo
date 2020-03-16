@@ -117891,5 +117891,416 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
 }
 @end
 
+@interface CSCheckLatestVersion ()
+@property SInt64 uuid;
+@end
+
+@implementation CSCheckLatestVersion
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+  }
+  return self;
+}
+static CSCheckLatestVersion* defaultCSCheckLatestVersionInstance = nil;
++ (void) initialize {
+  if (self == [CSCheckLatestVersion class]) {
+    defaultCSCheckLatestVersionInstance = [[CSCheckLatestVersion alloc] init];
+  }
+}
++ (CSCheckLatestVersion*) defaultInstance {
+  return defaultCSCheckLatestVersionInstance;
+}
+- (CSCheckLatestVersion*) defaultInstance {
+  return defaultCSCheckLatestVersionInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSCheckLatestVersion*) parseFromData:(NSData*) data {
+  return (CSCheckLatestVersion*)[[[CSCheckLatestVersion builder] mergeFromData:data] build];
+}
++ (CSCheckLatestVersion*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCheckLatestVersion*)[[[CSCheckLatestVersion builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSCheckLatestVersion*) parseFromInputStream:(NSInputStream*) input {
+  return (CSCheckLatestVersion*)[[[CSCheckLatestVersion builder] mergeFromInputStream:input] build];
+}
++ (CSCheckLatestVersion*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCheckLatestVersion*)[[[CSCheckLatestVersion builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSCheckLatestVersion*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSCheckLatestVersion*)[[[CSCheckLatestVersion builder] mergeFromCodedInputStream:input] build];
+}
++ (CSCheckLatestVersion*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSCheckLatestVersion*)[[[CSCheckLatestVersion builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSCheckLatestVersionBuilder*) builder {
+  return [[CSCheckLatestVersionBuilder alloc] init];
+}
++ (CSCheckLatestVersionBuilder*) builderWithPrototype:(CSCheckLatestVersion*) prototype {
+  return [[CSCheckLatestVersion builder] mergeFrom:prototype];
+}
+- (CSCheckLatestVersionBuilder*) builder {
+  return [CSCheckLatestVersion builder];
+}
+- (CSCheckLatestVersionBuilder*) toBuilder {
+  return [CSCheckLatestVersion builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSCheckLatestVersion class]]) {
+    return NO;
+  }
+  CSCheckLatestVersion *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSCheckLatestVersionBuilder()
+@property (strong) CSCheckLatestVersion* result;
+@end
+
+@implementation CSCheckLatestVersionBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSCheckLatestVersion alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSCheckLatestVersionBuilder*) clear {
+  self.result = [[CSCheckLatestVersion alloc] init];
+  return self;
+}
+- (CSCheckLatestVersionBuilder*) clone {
+  return [CSCheckLatestVersion builderWithPrototype:result];
+}
+- (CSCheckLatestVersion*) defaultInstance {
+  return [CSCheckLatestVersion defaultInstance];
+}
+- (CSCheckLatestVersion*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSCheckLatestVersion*) buildPartial {
+  CSCheckLatestVersion* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSCheckLatestVersionBuilder*) mergeFrom:(CSCheckLatestVersion*) other {
+  if (other == [CSCheckLatestVersion defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSCheckLatestVersionBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSCheckLatestVersionBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSCheckLatestVersionBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSCheckLatestVersionBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+@end
+
+@interface SCCheckLatestVersionRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@end
+
+@implementation SCCheckLatestVersionRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  }
+  return self;
+}
+static SCCheckLatestVersionRsp* defaultSCCheckLatestVersionRspInstance = nil;
++ (void) initialize {
+  if (self == [SCCheckLatestVersionRsp class]) {
+    defaultSCCheckLatestVersionRspInstance = [[SCCheckLatestVersionRsp alloc] init];
+  }
+}
++ (SCCheckLatestVersionRsp*) defaultInstance {
+  return defaultSCCheckLatestVersionRspInstance;
+}
+- (SCCheckLatestVersionRsp*) defaultInstance {
+  return defaultSCCheckLatestVersionRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCCheckLatestVersionRsp*) parseFromData:(NSData*) data {
+  return (SCCheckLatestVersionRsp*)[[[SCCheckLatestVersionRsp builder] mergeFromData:data] build];
+}
++ (SCCheckLatestVersionRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCheckLatestVersionRsp*)[[[SCCheckLatestVersionRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCCheckLatestVersionRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCCheckLatestVersionRsp*)[[[SCCheckLatestVersionRsp builder] mergeFromInputStream:input] build];
+}
++ (SCCheckLatestVersionRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCheckLatestVersionRsp*)[[[SCCheckLatestVersionRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCCheckLatestVersionRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCCheckLatestVersionRsp*)[[[SCCheckLatestVersionRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCCheckLatestVersionRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCCheckLatestVersionRsp*)[[[SCCheckLatestVersionRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCCheckLatestVersionRspBuilder*) builder {
+  return [[SCCheckLatestVersionRspBuilder alloc] init];
+}
++ (SCCheckLatestVersionRspBuilder*) builderWithPrototype:(SCCheckLatestVersionRsp*) prototype {
+  return [[SCCheckLatestVersionRsp builder] mergeFrom:prototype];
+}
+- (SCCheckLatestVersionRspBuilder*) builder {
+  return [SCCheckLatestVersionRsp builder];
+}
+- (SCCheckLatestVersionRspBuilder*) toBuilder {
+  return [SCCheckLatestVersionRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCCheckLatestVersionRsp class]]) {
+    return NO;
+  }
+  SCCheckLatestVersionRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCCheckLatestVersionRspBuilder()
+@property (strong) SCCheckLatestVersionRsp* result;
+@end
+
+@implementation SCCheckLatestVersionRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCCheckLatestVersionRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCCheckLatestVersionRspBuilder*) clear {
+  self.result = [[SCCheckLatestVersionRsp alloc] init];
+  return self;
+}
+- (SCCheckLatestVersionRspBuilder*) clone {
+  return [SCCheckLatestVersionRsp builderWithPrototype:result];
+}
+- (SCCheckLatestVersionRsp*) defaultInstance {
+  return [SCCheckLatestVersionRsp defaultInstance];
+}
+- (SCCheckLatestVersionRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCCheckLatestVersionRsp*) buildPartial {
+  SCCheckLatestVersionRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCCheckLatestVersionRspBuilder*) mergeFrom:(SCCheckLatestVersionRsp*) other {
+  if (other == [SCCheckLatestVersionRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCCheckLatestVersionRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCCheckLatestVersionRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCCheckLatestVersionRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCCheckLatestVersionRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+@end
+
 
 // @@protoc_insertion_point(global_scope)

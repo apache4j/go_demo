@@ -64,6 +64,8 @@
 @class CSCancelBullGameBuilder;
 @class CSCancelGame;
 @class CSCancelGameBuilder;
+@class CSCheckLatestVersion;
+@class CSCheckLatestVersionBuilder;
 @class CSCheckNicknameStatus;
 @class CSCheckNicknameStatusBuilder;
 @class CSCreateBullGameRoom;
@@ -612,6 +614,8 @@
 @class SCCancelBullGameRspBuilder;
 @class SCCancelGameRsp;
 @class SCCancelGameRspBuilder;
+@class SCCheckLatestVersionRsp;
+@class SCCheckLatestVersionRspBuilder;
 @class SCCheckNicknameStatusRsp;
 @class SCCheckNicknameStatusRspBuilder;
 @class SCCreateBullGameRoomRsp;

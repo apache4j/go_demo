@@ -48,6 +48,8 @@
 @class CSCancelGameBuilder;
 @class CSCancelOfcGame;
 @class CSCancelOfcGameBuilder;
+@class CSCheckLatestVersion;
+@class CSCheckLatestVersionBuilder;
 @class CSCheckNicknameStatus;
 @class CSCheckNicknameStatusBuilder;
 @class CSCreateChatRoom;
@@ -616,6 +618,8 @@
 @class SCCancelGameRspBuilder;
 @class SCCancelOfcGameRsp;
 @class SCCancelOfcGameRspBuilder;
+@class SCCheckLatestVersionRsp;
+@class SCCheckLatestVersionRspBuilder;
 @class SCCheckNicknameStatusRsp;
 @class SCCheckNicknameStatusRspBuilder;
 @class SCCreateChatRoomRsp;

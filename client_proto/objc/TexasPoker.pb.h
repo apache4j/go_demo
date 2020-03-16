@@ -48,6 +48,8 @@
 @class CSBuyinControlMsgRspBuilder;
 @class CSCancelGame;
 @class CSCancelGameBuilder;
+@class CSCheckLatestVersion;
+@class CSCheckLatestVersionBuilder;
 @class CSCheckNicknameStatus;
 @class CSCheckNicknameStatusBuilder;
 @class CSCreateChatRoom;
@@ -546,6 +548,8 @@
 @class SCBuyinControlMsgBuilder;
 @class SCCancelGameRsp;
 @class SCCancelGameRspBuilder;
+@class SCCheckLatestVersionRsp;
+@class SCCheckLatestVersionRspBuilder;
 @class SCCheckNicknameStatusRsp;
 @class SCCheckNicknameStatusRspBuilder;
 @class SCCreateChatRoomRsp;
@@ -25834,6 +25838,104 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SCGetPortal2ndDomainRspBuilder *)setVPortsArray:(NSArray *)array;
 - (SCGetPortal2ndDomainRspBuilder *)setVPortsValues:(const SInt32 *)values count:(NSUInteger)count;
 - (SCGetPortal2ndDomainRspBuilder *)clearVPorts;
+@end
+
+@interface CSCheckLatestVersion : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  SInt64 uuid;
+}
+- (BOOL) hasUuid;
+@property (readonly) SInt64 uuid;
+
++ (CSCheckLatestVersion*) defaultInstance;
+- (CSCheckLatestVersion*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSCheckLatestVersionBuilder*) builder;
++ (CSCheckLatestVersionBuilder*) builder;
++ (CSCheckLatestVersionBuilder*) builderWithPrototype:(CSCheckLatestVersion*) prototype;
+- (CSCheckLatestVersionBuilder*) toBuilder;
+
++ (CSCheckLatestVersion*) parseFromData:(NSData*) data;
++ (CSCheckLatestVersion*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCheckLatestVersion*) parseFromInputStream:(NSInputStream*) input;
++ (CSCheckLatestVersion*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCheckLatestVersion*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSCheckLatestVersion*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSCheckLatestVersionBuilder : PBGeneratedMessageBuilder {
+@private
+  CSCheckLatestVersion* result;
+}
+
+- (CSCheckLatestVersion*) defaultInstance;
+
+- (CSCheckLatestVersionBuilder*) clear;
+- (CSCheckLatestVersionBuilder*) clone;
+
+- (CSCheckLatestVersion*) build;
+- (CSCheckLatestVersion*) buildPartial;
+
+- (CSCheckLatestVersionBuilder*) mergeFrom:(CSCheckLatestVersion*) other;
+- (CSCheckLatestVersionBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSCheckLatestVersionBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSCheckLatestVersionBuilder*) setUuid:(SInt64) value;
+- (CSCheckLatestVersionBuilder*) clearUuid;
+@end
+
+@interface SCCheckLatestVersionRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCCheckLatestVersionRsp*) defaultInstance;
+- (SCCheckLatestVersionRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCCheckLatestVersionRspBuilder*) builder;
++ (SCCheckLatestVersionRspBuilder*) builder;
++ (SCCheckLatestVersionRspBuilder*) builderWithPrototype:(SCCheckLatestVersionRsp*) prototype;
+- (SCCheckLatestVersionRspBuilder*) toBuilder;
+
++ (SCCheckLatestVersionRsp*) parseFromData:(NSData*) data;
++ (SCCheckLatestVersionRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCheckLatestVersionRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCCheckLatestVersionRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCheckLatestVersionRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCCheckLatestVersionRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCCheckLatestVersionRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCCheckLatestVersionRsp* result;
+}
+
+- (SCCheckLatestVersionRsp*) defaultInstance;
+
+- (SCCheckLatestVersionRspBuilder*) clear;
+- (SCCheckLatestVersionRspBuilder*) clone;
+
+- (SCCheckLatestVersionRsp*) build;
+- (SCCheckLatestVersionRsp*) buildPartial;
+
+- (SCCheckLatestVersionRspBuilder*) mergeFrom:(SCCheckLatestVersionRsp*) other;
+- (SCCheckLatestVersionRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCCheckLatestVersionRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCCheckLatestVersionRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCCheckLatestVersionRspBuilder*) clearEErrCode;
 @end
 
 

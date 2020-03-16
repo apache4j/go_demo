@@ -66,6 +66,8 @@
 @class CSCancelGameBuilder;
 @class CSCheckClubNameStatus;
 @class CSCheckClubNameStatusBuilder;
+@class CSCheckLatestVersion;
+@class CSCheckLatestVersionBuilder;
 @class CSCheckNicknameStatus;
 @class CSCheckNicknameStatusBuilder;
 @class CSClubAction;
@@ -702,6 +704,8 @@
 @class SCCancelGameRspBuilder;
 @class SCCheckClubNameStatusRsp;
 @class SCCheckClubNameStatusRspBuilder;
+@class SCCheckLatestVersionRsp;
+@class SCCheckLatestVersionRspBuilder;
 @class SCCheckNicknameStatusRsp;
 @class SCCheckNicknameStatusRspBuilder;
 @class SCClubActionRsp;
