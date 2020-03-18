@@ -438,6 +438,7 @@ message LeagueInviteActionRequest
     required int64 lActionedClubdID=4;                          //发出加入请求的俱乐部ID
     required LEAGUE_ACT eLeagueAct=5;                           //处理动作
     optional string sHint=6;                                    //备注，拒绝理由
+    optional int32  iChannel=7;                                 //来源 0或1app 2cms 3oms     
 };
 
 message LeagueInviteActionResponse
