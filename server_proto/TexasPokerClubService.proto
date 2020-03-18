@@ -107,6 +107,7 @@ message DeleteClubMemberRequest
     required int64 lClubID=1;                                           //俱乐部ID
     required int64 uuid = 2;                                            //要删除的用户
     optional int32 iType = 3;                                           //默认0为管理员踢出，1为玩家主动退出
+    optional int32  iChannel=4;                                         //来源 0或1app 2cms 3oms     
 };
 
 message DeleteClubMemberResponse
