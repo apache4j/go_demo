@@ -117,6 +117,7 @@ message CMSMTTGameInfo{
     optional int32 iCreditType=51;                                                                 //货币类型，0默认德扑币1为联盟币
     optional string sFromClubName=52;                                                              //来此俱乐部名称
     optional UserBaseInfoNet stCreateUserBaseInfo=53;                                              //创建房间的用户，也即房主信息
+    optional int64 lMTTGameRoomID=54;                                                              //比赛id
 }
 
 //创建牌局
