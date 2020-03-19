@@ -456,4 +456,5 @@ message SCPrepareSignUpMatchGameRoomRsp {
     required ERROR_CODE_TYPE eErrCode=1;
     optional int64 lMTTGameRoomID = 2;                                                             //牌局ID
     repeated UserClubCreditCoinAndTicket vUserClubCreditCoinAndTicket = 3;                      //玩家所在俱乐部的联盟币数量和该牌局可用的门票数量
+    optional int64 lRegistrationFee=4;                                                             //MTT报名费
 };
