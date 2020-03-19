@@ -5189,16 +5189,20 @@ BOOL MTT_GAME_ROOM_MESSAGE_TYPEIsValidValue(MTT_GAME_ROOM_MESSAGE_TYPE value);
 @interface SCPrepareSignUpMatchGameRoomRsp : PBGeneratedMessage {
 @private
   BOOL hasLMttgameRoomId_:1;
+  BOOL hasLRegistrationFee_:1;
   BOOL hasEErrCode_:1;
   SInt64 lMttgameRoomId;
+  SInt64 lRegistrationFee;
   ERROR_CODE_TYPE eErrCode;
   NSMutableArray * vUserClubCreditCoinAndTicketArray;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasLMttgameRoomId;
+- (BOOL) hasLRegistrationFee;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lMttgameRoomId;
 @property (readonly, strong) NSArray * vUserClubCreditCoinAndTicket;
+@property (readonly) SInt64 lRegistrationFee;
 - (UserClubCreditCoinAndTicket*)vUserClubCreditCoinAndTicketAtIndex:(NSUInteger)index;
 
 + (SCPrepareSignUpMatchGameRoomRsp*) defaultInstance;
@@ -5251,6 +5255,11 @@ BOOL MTT_GAME_ROOM_MESSAGE_TYPEIsValidValue(MTT_GAME_ROOM_MESSAGE_TYPE value);
 - (SCPrepareSignUpMatchGameRoomRspBuilder *)addVUserClubCreditCoinAndTicket:(UserClubCreditCoinAndTicket*)value;
 - (SCPrepareSignUpMatchGameRoomRspBuilder *)setVUserClubCreditCoinAndTicketArray:(NSArray *)array;
 - (SCPrepareSignUpMatchGameRoomRspBuilder *)clearVUserClubCreditCoinAndTicket;
+
+- (BOOL) hasLRegistrationFee;
+- (SInt64) lRegistrationFee;
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) setLRegistrationFee:(SInt64) value;
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) clearLRegistrationFee;
 @end
 
 

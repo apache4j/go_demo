@@ -48201,6 +48201,23 @@ public final class TexasPokerMTT {
      */
     com.texaspoker.moment.TexasPokerMTT.UserClubCreditCoinAndTicketOrBuilder getVUserClubCreditCoinAndTicketOrBuilder(
         int index);
+
+    /**
+     * <code>optional int64 lRegistrationFee = 4;</code>
+     *
+     * <pre>
+     *MTT报名费
+     * </pre>
+     */
+    boolean hasLRegistrationFee();
+    /**
+     * <code>optional int64 lRegistrationFee = 4;</code>
+     *
+     * <pre>
+     *MTT报名费
+     * </pre>
+     */
+    long getLRegistrationFee();
   }
   /**
    * Protobuf type {@code texaspoker.SCPrepareSignUpMatchGameRoomRsp}
@@ -48276,6 +48293,11 @@ public final class TexasPokerMTT {
                 mutable_bitField0_ |= 0x00000004;
               }
               vUserClubCreditCoinAndTicket_.add(input.readMessage(com.texaspoker.moment.TexasPokerMTT.UserClubCreditCoinAndTicket.PARSER, extensionRegistry));
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000004;
+              lRegistrationFee_ = input.readInt64();
               break;
             }
           }
@@ -48414,10 +48436,34 @@ public final class TexasPokerMTT {
       return vUserClubCreditCoinAndTicket_.get(index);
     }
 
+    public static final int LREGISTRATIONFEE_FIELD_NUMBER = 4;
+    private long lRegistrationFee_;
+    /**
+     * <code>optional int64 lRegistrationFee = 4;</code>
+     *
+     * <pre>
+     *MTT报名费
+     * </pre>
+     */
+    public boolean hasLRegistrationFee() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int64 lRegistrationFee = 4;</code>
+     *
+     * <pre>
+     *MTT报名费
+     * </pre>
+     */
+    public long getLRegistrationFee() {
+      return lRegistrationFee_;
+    }
+
     private void initFields() {
       eErrCode_ = com.texaspoker.moment.TexasPokerCommon.ERROR_CODE_TYPE.ERROR_CODE_TYPE_SUCCESS;
       lMTTGameRoomID_ = 0L;
       vUserClubCreditCoinAndTicket_ = java.util.Collections.emptyList();
+      lRegistrationFee_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -48445,6 +48491,9 @@ public final class TexasPokerMTT {
       for (int i = 0; i < vUserClubCreditCoinAndTicket_.size(); i++) {
         output.writeMessage(3, vUserClubCreditCoinAndTicket_.get(i));
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(4, lRegistrationFee_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -48465,6 +48514,10 @@ public final class TexasPokerMTT {
       for (int i = 0; i < vUserClubCreditCoinAndTicket_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, vUserClubCreditCoinAndTicket_.get(i));
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(4, lRegistrationFee_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -48594,6 +48647,8 @@ public final class TexasPokerMTT {
         } else {
           vUserClubCreditCoinAndTicketBuilder_.clear();
         }
+        lRegistrationFee_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -48639,6 +48694,10 @@ public final class TexasPokerMTT {
         } else {
           result.vUserClubCreditCoinAndTicket_ = vUserClubCreditCoinAndTicketBuilder_.build();
         }
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.lRegistrationFee_ = lRegistrationFee_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -48686,6 +48745,9 @@ public final class TexasPokerMTT {
               vUserClubCreditCoinAndTicketBuilder_.addAllMessages(other.vUserClubCreditCoinAndTicket_);
             }
           }
+        }
+        if (other.hasLRegistrationFee()) {
+          setLRegistrationFee(other.getLRegistrationFee());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -49111,6 +49173,54 @@ public final class TexasPokerMTT {
           vUserClubCreditCoinAndTicket_ = null;
         }
         return vUserClubCreditCoinAndTicketBuilder_;
+      }
+
+      private long lRegistrationFee_ ;
+      /**
+       * <code>optional int64 lRegistrationFee = 4;</code>
+       *
+       * <pre>
+       *MTT报名费
+       * </pre>
+       */
+      public boolean hasLRegistrationFee() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int64 lRegistrationFee = 4;</code>
+       *
+       * <pre>
+       *MTT报名费
+       * </pre>
+       */
+      public long getLRegistrationFee() {
+        return lRegistrationFee_;
+      }
+      /**
+       * <code>optional int64 lRegistrationFee = 4;</code>
+       *
+       * <pre>
+       *MTT报名费
+       * </pre>
+       */
+      public Builder setLRegistrationFee(long value) {
+        bitField0_ |= 0x00000008;
+        lRegistrationFee_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 lRegistrationFee = 4;</code>
+       *
+       * <pre>
+       *MTT报名费
+       * </pre>
+       */
+      public Builder clearLRegistrationFee() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        lRegistrationFee_ = 0L;
+        onChanged();
+        return this;
       }
 
       // @@protoc_insertion_point(builder_scope:texaspoker.SCPrepareSignUpMatchGameRoomRsp)
@@ -49602,24 +49712,25 @@ public final class TexasPokerMTT {
       "ClubName\030\003 \001(\t\022\023\n\013lCreditCoin\030\004 \001(\003\022\022\n\ni" +
       "TicketNum\030\005 \001(\005\"D\n\034CSPrepareSignUpMatchG" +
       "ameRoom\022\014\n\004uuid\030\001 \002(\003\022\026\n\016lMTTGameRoomID\030" +
-      "\002 \002(\003\"\267\001\n\037SCPrepareSignUpMatchGameRoomRs",
+      "\002 \002(\003\"\321\001\n\037SCPrepareSignUpMatchGameRoomRs",
       "p\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
       "ODE_TYPE\022\026\n\016lMTTGameRoomID\030\002 \001(\003\022M\n\034vUse" +
       "rClubCreditCoinAndTicket\030\003 \003(\0132\'.texaspo" +
-      "ker.UserClubCreditCoinAndTicket*\326\003\n\032MTT_" +
-      "GAME_ROOM_MESSAGE_TYPE\022#\n\037MTT_GAME_ROOM_" +
-      "MESSAGE_MTT_START\020\001\022#\n\037MTT_GAME_ROOM_MES" +
-      "SAGE_MTT_BREAK\020\002\022&\n\"MTT_GAME_ROOM_MESSAG" +
-      "E_MTT_SAMETIME\020\003\022\'\n#MTT_GAME_ROOM_MESSAG" +
-      "E_MTT_MOVETABLE\020\004\022)\n%MTT_GAME_ROOM_MESSA" +
-      "GE_MTT_READYTOPLAY\020\005\022%\n!MTT_GAME_ROOM_ME",
-      "SSAGE_MTT_BLINDUP\020\006\022$\n MTT_GAME_ROOM_MES" +
-      "SAGE_MTT_CANCEL\020\007\022\"\n\036MTT_GAME_ROOM_MESSA" +
-      "GE_MTT_RANK\020\010\0221\n-MTT_GAME_ROOM_MESSAGE_M" +
-      "TT_AUTO_REENTRY_FAILED\020\t\022*\n&MTT_GAME_ROO" +
-      "M_MESSAGE_MTT_NEED_REENTRY\020\n\022\"\n\036MTT_GAME" +
-      "_ROOM_MESSAGE_MTT_OVER\020\013B&\n\025com.texaspok" +
-      "er.momentB\rTexasPokerMTT"
+      "ker.UserClubCreditCoinAndTicket\022\030\n\020lRegi" +
+      "strationFee\030\004 \001(\003*\326\003\n\032MTT_GAME_ROOM_MESS" +
+      "AGE_TYPE\022#\n\037MTT_GAME_ROOM_MESSAGE_MTT_ST" +
+      "ART\020\001\022#\n\037MTT_GAME_ROOM_MESSAGE_MTT_BREAK" +
+      "\020\002\022&\n\"MTT_GAME_ROOM_MESSAGE_MTT_SAMETIME" +
+      "\020\003\022\'\n#MTT_GAME_ROOM_MESSAGE_MTT_MOVETABL" +
+      "E\020\004\022)\n%MTT_GAME_ROOM_MESSAGE_MTT_READYTO",
+      "PLAY\020\005\022%\n!MTT_GAME_ROOM_MESSAGE_MTT_BLIN" +
+      "DUP\020\006\022$\n MTT_GAME_ROOM_MESSAGE_MTT_CANCE" +
+      "L\020\007\022\"\n\036MTT_GAME_ROOM_MESSAGE_MTT_RANK\020\010\022" +
+      "1\n-MTT_GAME_ROOM_MESSAGE_MTT_AUTO_REENTR" +
+      "Y_FAILED\020\t\022*\n&MTT_GAME_ROOM_MESSAGE_MTT_" +
+      "NEED_REENTRY\020\n\022\"\n\036MTT_GAME_ROOM_MESSAGE_" +
+      "MTT_OVER\020\013B&\n\025com.texaspoker.momentB\rTex" +
+      "asPokerMTT"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -49970,7 +50081,7 @@ public final class TexasPokerMTT {
     internal_static_texaspoker_SCPrepareSignUpMatchGameRoomRsp_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SCPrepareSignUpMatchGameRoomRsp_descriptor,
-        new java.lang.String[] { "EErrCode", "LMTTGameRoomID", "VUserClubCreditCoinAndTicket", });
+        new java.lang.String[] { "EErrCode", "LMTTGameRoomID", "VUserClubCreditCoinAndTicket", "LRegistrationFee", });
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
     com.texaspoker.moment.TexasPoker.getDescriptor();
   }

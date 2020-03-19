@@ -19191,6 +19191,7 @@ static CSPrepareSignUpMatchGameRoom* defaultCSPrepareSignUpMatchGameRoomInstance
 @property ERROR_CODE_TYPE eErrCode;
 @property SInt64 lMttgameRoomId;
 @property (strong) NSMutableArray * vUserClubCreditCoinAndTicketArray;
+@property SInt64 lRegistrationFee;
 @end
 
 @implementation SCPrepareSignUpMatchGameRoomRsp
@@ -19211,10 +19212,18 @@ static CSPrepareSignUpMatchGameRoom* defaultCSPrepareSignUpMatchGameRoomInstance
 @synthesize lMttgameRoomId;
 @synthesize vUserClubCreditCoinAndTicketArray;
 @dynamic vUserClubCreditCoinAndTicket;
+- (BOOL) hasLRegistrationFee {
+  return !!hasLRegistrationFee_;
+}
+- (void) setHasLRegistrationFee:(BOOL) value_ {
+  hasLRegistrationFee_ = !!value_;
+}
+@synthesize lRegistrationFee;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.lMttgameRoomId = 0L;
+    self.lRegistrationFee = 0L;
   }
   return self;
 }
@@ -19252,6 +19261,9 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
   [self.vUserClubCreditCoinAndTicketArray enumerateObjectsUsingBlock:^(UserClubCreditCoinAndTicket *element, NSUInteger idx, BOOL *stop) {
     [output writeMessage:3 value:element];
   }];
+  if (self.hasLRegistrationFee) {
+    [output writeInt64:4 value:self.lRegistrationFee];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -19270,6 +19282,9 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
   [self.vUserClubCreditCoinAndTicketArray enumerateObjectsUsingBlock:^(UserClubCreditCoinAndTicket *element, NSUInteger idx, BOOL *stop) {
     size_ += computeMessageSize(3, element);
   }];
+  if (self.hasLRegistrationFee) {
+    size_ += computeInt64Size(4, self.lRegistrationFee);
+  }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
   return size_;
@@ -19317,6 +19332,9 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
                      withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }];
+  if (self.hasLRegistrationFee) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRegistrationFee", [NSNumber numberWithLongLong:self.lRegistrationFee]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -19333,6 +19351,8 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
       self.hasLMttgameRoomId == otherMessage.hasLMttgameRoomId &&
       (!self.hasLMttgameRoomId || self.lMttgameRoomId == otherMessage.lMttgameRoomId) &&
       [self.vUserClubCreditCoinAndTicketArray isEqualToArray:otherMessage.vUserClubCreditCoinAndTicketArray] &&
+      self.hasLRegistrationFee == otherMessage.hasLRegistrationFee &&
+      (!self.hasLRegistrationFee || self.lRegistrationFee == otherMessage.lRegistrationFee) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -19346,6 +19366,9 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
   [self.vUserClubCreditCoinAndTicketArray enumerateObjectsUsingBlock:^(UserClubCreditCoinAndTicket *element, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [element hash];
   }];
+  if (self.hasLRegistrationFee) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRegistrationFee] hash];
+  }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -19402,6 +19425,9 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
       [result.vUserClubCreditCoinAndTicketArray addObjectsFromArray:other.vUserClubCreditCoinAndTicketArray];
     }
   }
+  if (other.hasLRegistrationFee) {
+    [self setLRegistrationFee:other.lRegistrationFee];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -19440,6 +19466,10 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
         UserClubCreditCoinAndTicketBuilder* subBuilder = [UserClubCreditCoinAndTicket builder];
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self addVUserClubCreditCoinAndTicket:[subBuilder buildPartial]];
+        break;
+      }
+      case 32: {
+        [self setLRegistrationFee:[input readInt64]];
         break;
       }
     }
@@ -19496,6 +19526,22 @@ static SCPrepareSignUpMatchGameRoomRsp* defaultSCPrepareSignUpMatchGameRoomRspIn
 }
 - (SCPrepareSignUpMatchGameRoomRspBuilder *)clearVUserClubCreditCoinAndTicket {
   result.vUserClubCreditCoinAndTicketArray = nil;
+  return self;
+}
+- (BOOL) hasLRegistrationFee {
+  return result.hasLRegistrationFee;
+}
+- (SInt64) lRegistrationFee {
+  return result.lRegistrationFee;
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) setLRegistrationFee:(SInt64) value {
+  result.hasLRegistrationFee = YES;
+  result.lRegistrationFee = value;
+  return self;
+}
+- (SCPrepareSignUpMatchGameRoomRspBuilder*) clearLRegistrationFee {
+  result.hasLRegistrationFee = NO;
+  result.lRegistrationFee = 0L;
   return self;
 }
 @end
