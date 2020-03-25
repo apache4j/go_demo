@@ -590,6 +590,17 @@ message GetLimitMTTClubsResponse{
     repeated int64 vClubIDs=2;                                                                      //可见俱乐部的clubid列表
 };
 
+//获取CMS自建的MTT比赛基本信息
+message GetCmsMTTGameRoomBaseInfosRequest{
+    required int64 uuid=1;
+    repeated int64 leagueid=2;
+};
+
+message GetCmsMTTGameRoomBaseInfosResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    repeated MTTGameRoomBaseInfo vMTTGameRoomBaseInfos=2;
+};
+
 
 service MTTGameService {
     rpc createMTTGameRoom(CreateMTTGameRoomRequest) returns (CreateMTTGameRoomResponse);
@@ -641,6 +652,8 @@ service MTTGameService {
     //MTT可见范围相关
     rpc clubLimitMTT(ClubLimitMTTRequest) returns (ClubLimitMTTResponse);
     rpc getLimitMTTClubsRequest(GetLimitMTTClubsRequest) returns (GetLimitMTTClubsResponse);
+
+    rpc getCmsMTTGameRoomBaseInfos(GetCmsMTTGameRoomBaseInfosRequest) returns (GetCmsMTTGameRoomBaseInfosResponse);
 };
 
 option java_generic_services = true;
