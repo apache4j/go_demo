@@ -4922,6 +4922,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   NSMutableArray * vCrbGameRoomBaseInfoArray;
   NSMutableArray * vCowBoyGameRoomBaseInfoArray;
   NSMutableArray * vBullGameRoomBaseInfoArray;
+  NSMutableArray * vMttgameRoomBaseInfosArray;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasStClubBaseInfos;
@@ -4933,12 +4934,14 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @property (readonly, strong) NSArray * vCrbGameRoomBaseInfo;
 @property (readonly, strong) NSArray * vCowBoyGameRoomBaseInfo;
 @property (readonly, strong) NSArray * vBullGameRoomBaseInfo;
+@property (readonly, strong) NSArray * vMttgameRoomBaseInfos;
 - (GameRoomBaseInfo*)vGameRoomBaseInfosAtIndex:(NSUInteger)index;
 - (SNGGameRoomBaseInfo*)vSnggameRoomBaseInfosAtIndex:(NSUInteger)index;
 - (OfcGameRoomBaseInfo*)vOfcGameRoomBaseInfoAtIndex:(NSUInteger)index;
 - (CrbGameRoomBaseInfo*)vCrbGameRoomBaseInfoAtIndex:(NSUInteger)index;
 - (CowBoyGameRoomBaseInfo*)vCowBoyGameRoomBaseInfoAtIndex:(NSUInteger)index;
 - (BullGameRoomBaseInfo*)vBullGameRoomBaseInfoAtIndex:(NSUInteger)index;
+- (MTTGameRoomBaseInfo*)vMttgameRoomBaseInfosAtIndex:(NSUInteger)index;
 
 + (SCGetClubGamesByClubIDRsp*) defaultInstance;
 - (SCGetClubGamesByClubIDRsp*) defaultInstance;
@@ -5022,6 +5025,12 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SCGetClubGamesByClubIDRspBuilder *)addVBullGameRoomBaseInfo:(BullGameRoomBaseInfo*)value;
 - (SCGetClubGamesByClubIDRspBuilder *)setVBullGameRoomBaseInfoArray:(NSArray *)array;
 - (SCGetClubGamesByClubIDRspBuilder *)clearVBullGameRoomBaseInfo;
+
+- (NSMutableArray *)vMttgameRoomBaseInfos;
+- (MTTGameRoomBaseInfo*)vMttgameRoomBaseInfosAtIndex:(NSUInteger)index;
+- (SCGetClubGamesByClubIDRspBuilder *)addVMttgameRoomBaseInfos:(MTTGameRoomBaseInfo*)value;
+- (SCGetClubGamesByClubIDRspBuilder *)setVMttgameRoomBaseInfosArray:(NSArray *)array;
+- (SCGetClubGamesByClubIDRspBuilder *)clearVMttgameRoomBaseInfos;
 @end
 
 @interface CSGetRecommendClubs : PBGeneratedMessage {
