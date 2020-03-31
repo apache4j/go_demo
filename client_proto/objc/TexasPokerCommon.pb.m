@@ -21772,6 +21772,7 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
 @property SInt64 lToUuid;
 @property SInt64 leagueid;
 @property (strong) NSString* createmark;
+@property SInt32 iMatchType;
 @end
 
 @implementation TicketInfo
@@ -21902,6 +21903,13 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
   hasCreatemark_ = !!value_;
 }
 @synthesize createmark;
+- (BOOL) hasIMatchType {
+  return !!hasIMatchType_;
+}
+- (void) setHasIMatchType:(BOOL) value_ {
+  hasIMatchType_ = !!value_;
+}
+@synthesize iMatchType;
 - (id) init {
   if ((self = [super init])) {
     self.sTicketId = @"";
@@ -21922,6 +21930,7 @@ static BullGameRoomBaseInfo* defaultBullGameRoomBaseInfoInstance = nil;
     self.lToUuid = 0L;
     self.leagueid = 0L;
     self.createmark = @"";
+    self.iMatchType = 0;
   }
   return self;
 }
@@ -22016,6 +22025,9 @@ static TicketInfo* defaultTicketInfoInstance = nil;
   if (self.hasCreatemark) {
     [output writeString:18 value:self.createmark];
   }
+  if (self.hasIMatchType) {
+    [output writeInt32:19 value:self.iMatchType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -22078,6 +22090,9 @@ static TicketInfo* defaultTicketInfoInstance = nil;
   }
   if (self.hasCreatemark) {
     size_ += computeStringSize(18, self.createmark);
+  }
+  if (self.hasIMatchType) {
+    size_ += computeInt32Size(19, self.iMatchType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -22168,6 +22183,9 @@ static TicketInfo* defaultTicketInfoInstance = nil;
   if (self.hasCreatemark) {
     [output appendFormat:@"%@%@: %@\n", indent, @"createmark", self.createmark];
   }
+  if (self.hasIMatchType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iMatchType", [NSNumber numberWithInteger:self.iMatchType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -22215,6 +22233,8 @@ static TicketInfo* defaultTicketInfoInstance = nil;
       (!self.hasLeagueid || self.leagueid == otherMessage.leagueid) &&
       self.hasCreatemark == otherMessage.hasCreatemark &&
       (!self.hasCreatemark || [self.createmark isEqual:otherMessage.createmark]) &&
+      self.hasIMatchType == otherMessage.hasIMatchType &&
+      (!self.hasIMatchType || self.iMatchType == otherMessage.iMatchType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -22272,6 +22292,9 @@ static TicketInfo* defaultTicketInfoInstance = nil;
   }
   if (self.hasCreatemark) {
     hashCode = hashCode * 31 + [self.createmark hash];
+  }
+  if (self.hasIMatchType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iMatchType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -22370,6 +22393,9 @@ static TicketInfo* defaultTicketInfoInstance = nil;
   if (other.hasCreatemark) {
     [self setCreatemark:other.createmark];
   }
+  if (other.hasIMatchType) {
+    [self setIMatchType:other.iMatchType];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -22461,6 +22487,10 @@ static TicketInfo* defaultTicketInfoInstance = nil;
       }
       case 146: {
         [self setCreatemark:[input readString]];
+        break;
+      }
+      case 152: {
+        [self setIMatchType:[input readInt32]];
         break;
       }
     }
@@ -22752,6 +22782,22 @@ static TicketInfo* defaultTicketInfoInstance = nil;
 - (TicketInfoBuilder*) clearCreatemark {
   result.hasCreatemark = NO;
   result.createmark = @"";
+  return self;
+}
+- (BOOL) hasIMatchType {
+  return result.hasIMatchType;
+}
+- (SInt32) iMatchType {
+  return result.iMatchType;
+}
+- (TicketInfoBuilder*) setIMatchType:(SInt32) value {
+  result.hasIMatchType = YES;
+  result.iMatchType = value;
+  return self;
+}
+- (TicketInfoBuilder*) clearIMatchType {
+  result.hasIMatchType = NO;
+  result.iMatchType = 0;
   return self;
 }
 @end

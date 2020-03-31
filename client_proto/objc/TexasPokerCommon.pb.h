@@ -4793,6 +4793,7 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
   BOOL hasICirculationUsedNums_:1;
   BOOL hasIUsedTag_:1;
   BOOL hasIHistoryType_:1;
+  BOOL hasIMatchType_:1;
   BOOL hasSTicketId_:1;
   BOOL hasSTicketTypeName_:1;
   BOOL hasSTicketName_:1;
@@ -4811,6 +4812,7 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
   SInt32 iCirculationUsedNums;
   SInt32 iUsedTag;
   SInt32 iHistoryType;
+  SInt32 iMatchType;
   NSString* sTicketId;
   NSString* sTicketTypeName;
   NSString* sTicketName;
@@ -4837,6 +4839,7 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 - (BOOL) hasLToUuid;
 - (BOOL) hasLeagueid;
 - (BOOL) hasCreatemark;
+- (BOOL) hasIMatchType;
 @property (readonly, strong) NSString* sTicketId;
 @property (readonly, strong) NSString* sTicketTypeName;
 @property (readonly) SInt32 iTicketTypeId;
@@ -4855,6 +4858,7 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 @property (readonly) SInt64 lToUuid;
 @property (readonly) SInt64 leagueid;
 @property (readonly, strong) NSString* createmark;
+@property (readonly) SInt32 iMatchType;
 
 + (TicketInfo*) defaultInstance;
 - (TicketInfo*) defaultInstance;
@@ -4980,6 +4984,11 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 - (NSString*) createmark;
 - (TicketInfoBuilder*) setCreatemark:(NSString*) value;
 - (TicketInfoBuilder*) clearCreatemark;
+
+- (BOOL) hasIMatchType;
+- (SInt32) iMatchType;
+- (TicketInfoBuilder*) setIMatchType:(SInt32) value;
+- (TicketInfoBuilder*) clearIMatchType;
 @end
 
 @interface ClubMessagePushInfo : PBGeneratedMessage {
