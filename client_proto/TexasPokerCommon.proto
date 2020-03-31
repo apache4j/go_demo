@@ -841,7 +841,7 @@ message TicketInfo{
     optional int64 lToUuid = 16;                                                                     //门票被转赠者
     optional int64 leagueid = 17;                                                                    //门票所属联盟Id
     optional string createmark = 18;                                                                 //门票创建标识(一次创建,一次生成)
-
+    optional int32 iMatchType = 19;                                                                  //门票类型，0默认MTT，1为SNG
 };
 ///////////////////////////////////////////////////////////////////////////
 //CLUB MESSAGE PUSH相关功能
