@@ -118,6 +118,7 @@ message CMSMTTGameInfo{
     optional string sFromClubName=52;                                                              //来此俱乐部名称
     optional UserBaseInfoNet stCreateUserBaseInfo=53;                                              //创建房间的用户，也即房主信息
     optional int64 lMTTGameRoomID=54;                                                              //比赛id
+    optional int32 iSeatFeeRate=55;                                                                //座位消耗 10000倍,收10%手续费，则传值1000
 }
 
 //创建牌局
