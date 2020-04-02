@@ -15820,6 +15820,7 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
 @property (strong) PBAppendableArray * vTicketIdsArray;
 @property (strong) NSString* sFromClubName;
 @property (strong) UserBaseInfoNet* stCreateUserBaseInfo;
+@property SInt32 iSeatFeeRate;
 @end
 
 @implementation MTTGameRoomBaseInfo
@@ -16071,6 +16072,13 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   hasStCreateUserBaseInfo_ = !!value_;
 }
 @synthesize stCreateUserBaseInfo;
+- (BOOL) hasISeatFeeRate {
+  return !!hasISeatFeeRate_;
+}
+- (void) setHasISeatFeeRate:(BOOL) value_ {
+  hasISeatFeeRate_ = !!value_;
+}
+@synthesize iSeatFeeRate;
 - (id) init {
   if ((self = [super init])) {
     self.lMttgameRoomId = 0L;
@@ -16108,6 +16116,7 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
     self.iCreditType = 0;
     self.sFromClubName = @"";
     self.stCreateUserBaseInfo = [UserBaseInfoNet defaultInstance];
+    self.iSeatFeeRate = 0;
   }
   return self;
 }
@@ -16295,6 +16304,9 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   if (self.hasStCreateUserBaseInfo) {
     [output writeMessage:36 value:self.stCreateUserBaseInfo];
   }
+  if (self.hasISeatFeeRate) {
+    [output writeInt32:37 value:self.iSeatFeeRate];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -16418,6 +16430,9 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   }
   if (self.hasStCreateUserBaseInfo) {
     size_ += computeMessageSize(36, self.stCreateUserBaseInfo);
+  }
+  if (self.hasISeatFeeRate) {
+    size_ += computeInt32Size(37, self.iSeatFeeRate);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -16565,6 +16580,9 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasISeatFeeRate) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iSeatFeeRate", [NSNumber numberWithInteger:self.iSeatFeeRate]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -16647,6 +16665,8 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
       (!self.hasSFromClubName || [self.sFromClubName isEqual:otherMessage.sFromClubName]) &&
       self.hasStCreateUserBaseInfo == otherMessage.hasStCreateUserBaseInfo &&
       (!self.hasStCreateUserBaseInfo || [self.stCreateUserBaseInfo isEqual:otherMessage.stCreateUserBaseInfo]) &&
+      self.hasISeatFeeRate == otherMessage.hasISeatFeeRate &&
+      (!self.hasISeatFeeRate || self.iSeatFeeRate == otherMessage.iSeatFeeRate) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -16758,6 +16778,9 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   }
   if (self.hasStCreateUserBaseInfo) {
     hashCode = hashCode * 31 + [self.stCreateUserBaseInfo hash];
+  }
+  if (self.hasISeatFeeRate) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iSeatFeeRate] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -16913,6 +16936,9 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   }
   if (other.hasStCreateUserBaseInfo) {
     [self mergeStCreateUserBaseInfo:other.stCreateUserBaseInfo];
+  }
+  if (other.hasISeatFeeRate) {
+    [self setISeatFeeRate:other.iSeatFeeRate];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -17102,6 +17128,10 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStCreateUserBaseInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 296: {
+        [self setISeatFeeRate:[input readInt32]];
         break;
       }
     }
@@ -17704,6 +17734,22 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
 - (MTTGameRoomBaseInfoBuilder*) clearStCreateUserBaseInfo {
   result.hasStCreateUserBaseInfo = NO;
   result.stCreateUserBaseInfo = [UserBaseInfoNet defaultInstance];
+  return self;
+}
+- (BOOL) hasISeatFeeRate {
+  return result.hasISeatFeeRate;
+}
+- (SInt32) iSeatFeeRate {
+  return result.iSeatFeeRate;
+}
+- (MTTGameRoomBaseInfoBuilder*) setISeatFeeRate:(SInt32) value {
+  result.hasISeatFeeRate = YES;
+  result.iSeatFeeRate = value;
+  return self;
+}
+- (MTTGameRoomBaseInfoBuilder*) clearISeatFeeRate {
+  result.hasISeatFeeRate = NO;
+  result.iSeatFeeRate = 0;
   return self;
 }
 @end
