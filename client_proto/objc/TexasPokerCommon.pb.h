@@ -3769,7 +3769,7 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 @property (readonly, strong) NSString* sFromClubName;
 @property (readonly, strong) UserBaseInfoNet* stCreateUserBaseInfo;
 @property (readonly) SInt32 iSeatFeeRate;
-- (SInt64)vTicketIdsAtIndex:(NSUInteger)index;
+- (SInt32)vTicketIdsAtIndex:(NSUInteger)index;
 
 + (MTTGameRoomBaseInfo*) defaultInstance;
 - (MTTGameRoomBaseInfo*) defaultInstance;
@@ -3972,10 +3972,10 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 - (MTTGameRoomBaseInfoBuilder*) clearICreditType;
 
 - (PBAppendableArray *)vTicketIds;
-- (SInt64)vTicketIdsAtIndex:(NSUInteger)index;
-- (MTTGameRoomBaseInfoBuilder *)addVTicketIds:(SInt64)value;
+- (SInt32)vTicketIdsAtIndex:(NSUInteger)index;
+- (MTTGameRoomBaseInfoBuilder *)addVTicketIds:(SInt32)value;
 - (MTTGameRoomBaseInfoBuilder *)setVTicketIdsArray:(NSArray *)array;
-- (MTTGameRoomBaseInfoBuilder *)setVTicketIdsValues:(const SInt64 *)values count:(NSUInteger)count;
+- (MTTGameRoomBaseInfoBuilder *)setVTicketIdsValues:(const SInt32 *)values count:(NSUInteger)count;
 - (MTTGameRoomBaseInfoBuilder *)clearVTicketIds;
 
 - (BOOL) hasSFromClubName;
