@@ -338,6 +338,8 @@ typedef enum {
   ERROR_CODE_TYPEErrorCodeTypeBeyondTheLimit = 192,
   ERROR_CODE_TYPEErrorCodeTypeTheIllegalBuying = 193,
   ERROR_CODE_TYPEErrorCodeTypeTransferLimit = 194,
+  ERROR_CODE_TYPEErrorCodeTypeSignupNoAlcFee = 195,
+  ERROR_CODE_TYPEErrorCodeTypeReentryNoAlcFee = 196,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser = 9001,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney = 9002,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd = 9003,
