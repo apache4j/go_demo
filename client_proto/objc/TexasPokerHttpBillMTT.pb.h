@@ -456,6 +456,8 @@
   BOOL hasIBounsLimit_:1;
   BOOL hasBRebuy_:1;
   BOOL hasBSatellite_:1;
+  BOOL hasICreditType_:1;
+  BOOL hasIMatchType_:1;
   BOOL hasSMttgameName_:1;
   BOOL hasSTotalBounds_:1;
   BOOL hasSBillUrl_:1;
@@ -474,6 +476,8 @@
   SInt32 iBounsLimit;
   SInt32 bRebuy;
   SInt32 bSatellite;
+  SInt32 iCreditType;
+  SInt32 iMatchType;
   NSString* sMttgameName;
   NSString* sTotalBounds;
   NSString* sBillUrl;
@@ -501,6 +505,8 @@
 - (BOOL) hasSClubName;
 - (BOOL) hasLLeagueId;
 - (BOOL) hasSLeagueName;
+- (BOOL) hasICreditType;
+- (BOOL) hasIMatchType;
 @property (readonly) SInt64 lBillId;
 @property (readonly) SInt32 bOwnerDeleted;
 @property (readonly, strong) NSString* sMttgameName;
@@ -520,6 +526,8 @@
 @property (readonly, strong) NSString* sClubName;
 @property (readonly) SInt64 lLeagueId;
 @property (readonly, strong) NSString* sLeagueName;
+@property (readonly) SInt32 iCreditType;
+@property (readonly) SInt32 iMatchType;
 - (MTTUserBillInfoNet*)vTopThreeUserBillInfosAtIndex:(NSUInteger)index;
 
 + (MTTBaseBillInfoNet*) defaultInstance;
@@ -654,6 +662,16 @@
 - (NSString*) sLeagueName;
 - (MTTBaseBillInfoNetBuilder*) setSLeagueName:(NSString*) value;
 - (MTTBaseBillInfoNetBuilder*) clearSLeagueName;
+
+- (BOOL) hasICreditType;
+- (SInt32) iCreditType;
+- (MTTBaseBillInfoNetBuilder*) setICreditType:(SInt32) value;
+- (MTTBaseBillInfoNetBuilder*) clearICreditType;
+
+- (BOOL) hasIMatchType;
+- (SInt32) iMatchType;
+- (MTTBaseBillInfoNetBuilder*) setIMatchType:(SInt32) value;
+- (MTTBaseBillInfoNetBuilder*) clearIMatchType;
 @end
 
 @interface MTTBillInfoNet : PBGeneratedMessage {
@@ -1080,20 +1098,24 @@
   BOOL hasUuid_:1;
   BOOL hasLNewestTime_:1;
   BOOL hasINum_:1;
+  BOOL hasIMatchType_:1;
   BOOL hasSTimeZoneId_:1;
   SInt64 uuid;
   SInt64 lNewestTime;
   SInt32 iNum;
+  SInt32 iMatchType;
   NSString* sTimeZoneId;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasLNewestTime;
 - (BOOL) hasINum;
 - (BOOL) hasSTimeZoneId;
+- (BOOL) hasIMatchType;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lNewestTime;
 @property (readonly) SInt32 iNum;
 @property (readonly, strong) NSString* sTimeZoneId;
+@property (readonly) SInt32 iMatchType;
 
 + (CSGetMTTBillInfos*) defaultInstance;
 - (CSGetMTTBillInfos*) defaultInstance;
@@ -1149,16 +1171,23 @@
 - (NSString*) sTimeZoneId;
 - (CSGetMTTBillInfosBuilder*) setSTimeZoneId:(NSString*) value;
 - (CSGetMTTBillInfosBuilder*) clearSTimeZoneId;
+
+- (BOOL) hasIMatchType;
+- (SInt32) iMatchType;
+- (CSGetMTTBillInfosBuilder*) setIMatchType:(SInt32) value;
+- (CSGetMTTBillInfosBuilder*) clearIMatchType;
 @end
 
 @interface SCGetMTTBillInfosRsp : PBGeneratedMessage {
 @private
   BOOL hasLNewestTime_:1;
   BOOL hasIUnReadNum_:1;
+  BOOL hasIMatchType_:1;
   BOOL hasStUserStatisticsInfoNetTournaments_:1;
   BOOL hasEErrCode_:1;
   SInt64 lNewestTime;
   SInt32 iUnReadNum;
+  SInt32 iMatchType;
   UserStatisticsInfoNetTournaments* stUserStatisticsInfoNetTournaments;
   ERROR_CODE_TYPE eErrCode;
   NSMutableArray * vMttbaseBillInfoNetsArray;
@@ -1167,11 +1196,13 @@
 - (BOOL) hasIUnReadNum;
 - (BOOL) hasLNewestTime;
 - (BOOL) hasStUserStatisticsInfoNetTournaments;
+- (BOOL) hasIMatchType;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) NSArray * vMttbaseBillInfoNets;
 @property (readonly) SInt32 iUnReadNum;
 @property (readonly) SInt64 lNewestTime;
 @property (readonly, strong) UserStatisticsInfoNetTournaments* stUserStatisticsInfoNetTournaments;
+@property (readonly) SInt32 iMatchType;
 - (MTTBaseBillInfoNet*)vMttbaseBillInfoNetsAtIndex:(NSUInteger)index;
 
 + (SCGetMTTBillInfosRsp*) defaultInstance;
@@ -1236,6 +1267,11 @@
 - (SCGetMTTBillInfosRspBuilder*) setStUserStatisticsInfoNetTournamentsBuilder:(UserStatisticsInfoNetTournamentsBuilder*) builderForValue;
 - (SCGetMTTBillInfosRspBuilder*) mergeStUserStatisticsInfoNetTournaments:(UserStatisticsInfoNetTournaments*) value;
 - (SCGetMTTBillInfosRspBuilder*) clearStUserStatisticsInfoNetTournaments;
+
+- (BOOL) hasIMatchType;
+- (SInt32) iMatchType;
+- (SCGetMTTBillInfosRspBuilder*) setIMatchType:(SInt32) value;
+- (SCGetMTTBillInfosRspBuilder*) clearIMatchType;
 @end
 
 

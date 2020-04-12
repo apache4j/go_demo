@@ -620,6 +620,8 @@ static MTTUserBillInfoNet* defaultMTTUserBillInfoNetInstance = nil;
 @property (strong) NSString* sClubName;
 @property SInt64 lLeagueId;
 @property (strong) NSString* sLeagueName;
+@property SInt32 iCreditType;
+@property SInt32 iMatchType;
 @end
 
 @implementation MTTBaseBillInfoNet
@@ -752,6 +754,20 @@ static MTTUserBillInfoNet* defaultMTTUserBillInfoNetInstance = nil;
   hasSLeagueName_ = !!value_;
 }
 @synthesize sLeagueName;
+- (BOOL) hasICreditType {
+  return !!hasICreditType_;
+}
+- (void) setHasICreditType:(BOOL) value_ {
+  hasICreditType_ = !!value_;
+}
+@synthesize iCreditType;
+- (BOOL) hasIMatchType {
+  return !!hasIMatchType_;
+}
+- (void) setHasIMatchType:(BOOL) value_ {
+  hasIMatchType_ = !!value_;
+}
+@synthesize iMatchType;
 - (id) init {
   if ((self = [super init])) {
     self.lBillId = 0L;
@@ -772,6 +788,8 @@ static MTTUserBillInfoNet* defaultMTTUserBillInfoNetInstance = nil;
     self.sClubName = @"";
     self.lLeagueId = 0L;
     self.sLeagueName = @"";
+    self.iCreditType = 0;
+    self.iMatchType = 0;
   }
   return self;
 }
@@ -885,6 +903,12 @@ static MTTBaseBillInfoNet* defaultMTTBaseBillInfoNetInstance = nil;
   if (self.hasSLeagueName) {
     [output writeString:19 value:self.sLeagueName];
   }
+  if (self.hasICreditType) {
+    [output writeInt32:20 value:self.iCreditType];
+  }
+  if (self.hasIMatchType) {
+    [output writeInt32:21 value:self.iMatchType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -950,6 +974,12 @@ static MTTBaseBillInfoNet* defaultMTTBaseBillInfoNetInstance = nil;
   }
   if (self.hasSLeagueName) {
     size_ += computeStringSize(19, self.sLeagueName);
+  }
+  if (self.hasICreditType) {
+    size_ += computeInt32Size(20, self.iCreditType);
+  }
+  if (self.hasIMatchType) {
+    size_ += computeInt32Size(21, self.iMatchType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1049,6 +1079,12 @@ static MTTBaseBillInfoNet* defaultMTTBaseBillInfoNetInstance = nil;
   if (self.hasSLeagueName) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sLeagueName", self.sLeagueName];
   }
+  if (self.hasICreditType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iCreditType", [NSNumber numberWithInteger:self.iCreditType]];
+  }
+  if (self.hasIMatchType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iMatchType", [NSNumber numberWithInteger:self.iMatchType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1097,6 +1133,10 @@ static MTTBaseBillInfoNet* defaultMTTBaseBillInfoNetInstance = nil;
       (!self.hasLLeagueId || self.lLeagueId == otherMessage.lLeagueId) &&
       self.hasSLeagueName == otherMessage.hasSLeagueName &&
       (!self.hasSLeagueName || [self.sLeagueName isEqual:otherMessage.sLeagueName]) &&
+      self.hasICreditType == otherMessage.hasICreditType &&
+      (!self.hasICreditType || self.iCreditType == otherMessage.iCreditType) &&
+      self.hasIMatchType == otherMessage.hasIMatchType &&
+      (!self.hasIMatchType || self.iMatchType == otherMessage.iMatchType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1157,6 +1197,12 @@ static MTTBaseBillInfoNet* defaultMTTBaseBillInfoNetInstance = nil;
   }
   if (self.hasSLeagueName) {
     hashCode = hashCode * 31 + [self.sLeagueName hash];
+  }
+  if (self.hasICreditType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCreditType] hash];
+  }
+  if (self.hasIMatchType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iMatchType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1261,6 +1307,12 @@ static MTTBaseBillInfoNet* defaultMTTBaseBillInfoNetInstance = nil;
   }
   if (other.hasSLeagueName) {
     [self setSLeagueName:other.sLeagueName];
+  }
+  if (other.hasICreditType) {
+    [self setICreditType:other.iCreditType];
+  }
+  if (other.hasIMatchType) {
+    [self setIMatchType:other.iMatchType];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -1369,6 +1421,14 @@ static MTTBaseBillInfoNet* defaultMTTBaseBillInfoNetInstance = nil;
       }
       case 154: {
         [self setSLeagueName:[input readString]];
+        break;
+      }
+      case 160: {
+        [self setICreditType:[input readInt32]];
+        break;
+      }
+      case 168: {
+        [self setIMatchType:[input readInt32]];
         break;
       }
     }
@@ -1695,6 +1755,38 @@ static MTTBaseBillInfoNet* defaultMTTBaseBillInfoNetInstance = nil;
 - (MTTBaseBillInfoNetBuilder*) clearSLeagueName {
   result.hasSLeagueName = NO;
   result.sLeagueName = @"";
+  return self;
+}
+- (BOOL) hasICreditType {
+  return result.hasICreditType;
+}
+- (SInt32) iCreditType {
+  return result.iCreditType;
+}
+- (MTTBaseBillInfoNetBuilder*) setICreditType:(SInt32) value {
+  result.hasICreditType = YES;
+  result.iCreditType = value;
+  return self;
+}
+- (MTTBaseBillInfoNetBuilder*) clearICreditType {
+  result.hasICreditType = NO;
+  result.iCreditType = 0;
+  return self;
+}
+- (BOOL) hasIMatchType {
+  return result.hasIMatchType;
+}
+- (SInt32) iMatchType {
+  return result.iMatchType;
+}
+- (MTTBaseBillInfoNetBuilder*) setIMatchType:(SInt32) value {
+  result.hasIMatchType = YES;
+  result.iMatchType = value;
+  return self;
+}
+- (MTTBaseBillInfoNetBuilder*) clearIMatchType {
+  result.hasIMatchType = NO;
+  result.iMatchType = 0;
   return self;
 }
 @end
@@ -3660,6 +3752,7 @@ static SCRemoveMTTBillRsp* defaultSCRemoveMTTBillRspInstance = nil;
 @property SInt64 lNewestTime;
 @property SInt32 iNum;
 @property (strong) NSString* sTimeZoneId;
+@property SInt32 iMatchType;
 @end
 
 @implementation CSGetMTTBillInfos
@@ -3692,12 +3785,20 @@ static SCRemoveMTTBillRsp* defaultSCRemoveMTTBillRspInstance = nil;
   hasSTimeZoneId_ = !!value_;
 }
 @synthesize sTimeZoneId;
+- (BOOL) hasIMatchType {
+  return !!hasIMatchType_;
+}
+- (void) setHasIMatchType:(BOOL) value_ {
+  hasIMatchType_ = !!value_;
+}
+@synthesize iMatchType;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lNewestTime = 0L;
     self.iNum = 0;
     self.sTimeZoneId = @"";
+    self.iMatchType = 0;
   }
   return self;
 }
@@ -3735,6 +3836,9 @@ static CSGetMTTBillInfos* defaultCSGetMTTBillInfosInstance = nil;
   if (self.hasSTimeZoneId) {
     [output writeString:4 value:self.sTimeZoneId];
   }
+  if (self.hasIMatchType) {
+    [output writeInt32:5 value:self.iMatchType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -3755,6 +3859,9 @@ static CSGetMTTBillInfos* defaultCSGetMTTBillInfosInstance = nil;
   }
   if (self.hasSTimeZoneId) {
     size_ += computeStringSize(4, self.sTimeZoneId);
+  }
+  if (self.hasIMatchType) {
+    size_ += computeInt32Size(5, self.iMatchType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -3803,6 +3910,9 @@ static CSGetMTTBillInfos* defaultCSGetMTTBillInfosInstance = nil;
   if (self.hasSTimeZoneId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sTimeZoneId", self.sTimeZoneId];
   }
+  if (self.hasIMatchType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iMatchType", [NSNumber numberWithInteger:self.iMatchType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -3822,6 +3932,8 @@ static CSGetMTTBillInfos* defaultCSGetMTTBillInfosInstance = nil;
       (!self.hasINum || self.iNum == otherMessage.iNum) &&
       self.hasSTimeZoneId == otherMessage.hasSTimeZoneId &&
       (!self.hasSTimeZoneId || [self.sTimeZoneId isEqual:otherMessage.sTimeZoneId]) &&
+      self.hasIMatchType == otherMessage.hasIMatchType &&
+      (!self.hasIMatchType || self.iMatchType == otherMessage.iMatchType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -3837,6 +3949,9 @@ static CSGetMTTBillInfos* defaultCSGetMTTBillInfosInstance = nil;
   }
   if (self.hasSTimeZoneId) {
     hashCode = hashCode * 31 + [self.sTimeZoneId hash];
+  }
+  if (self.hasIMatchType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iMatchType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -3893,6 +4008,9 @@ static CSGetMTTBillInfos* defaultCSGetMTTBillInfosInstance = nil;
   if (other.hasSTimeZoneId) {
     [self setSTimeZoneId:other.sTimeZoneId];
   }
+  if (other.hasIMatchType) {
+    [self setIMatchType:other.iMatchType];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -3928,6 +4046,10 @@ static CSGetMTTBillInfos* defaultCSGetMTTBillInfosInstance = nil;
       }
       case 34: {
         [self setSTimeZoneId:[input readString]];
+        break;
+      }
+      case 40: {
+        [self setIMatchType:[input readInt32]];
         break;
       }
     }
@@ -3997,6 +4119,22 @@ static CSGetMTTBillInfos* defaultCSGetMTTBillInfosInstance = nil;
   result.sTimeZoneId = @"";
   return self;
 }
+- (BOOL) hasIMatchType {
+  return result.hasIMatchType;
+}
+- (SInt32) iMatchType {
+  return result.iMatchType;
+}
+- (CSGetMTTBillInfosBuilder*) setIMatchType:(SInt32) value {
+  result.hasIMatchType = YES;
+  result.iMatchType = value;
+  return self;
+}
+- (CSGetMTTBillInfosBuilder*) clearIMatchType {
+  result.hasIMatchType = NO;
+  result.iMatchType = 0;
+  return self;
+}
 @end
 
 @interface SCGetMTTBillInfosRsp ()
@@ -4005,6 +4143,7 @@ static CSGetMTTBillInfos* defaultCSGetMTTBillInfosInstance = nil;
 @property SInt32 iUnReadNum;
 @property SInt64 lNewestTime;
 @property (strong) UserStatisticsInfoNetTournaments* stUserStatisticsInfoNetTournaments;
+@property SInt32 iMatchType;
 @end
 
 @implementation SCGetMTTBillInfosRsp
@@ -4039,12 +4178,20 @@ static CSGetMTTBillInfos* defaultCSGetMTTBillInfosInstance = nil;
   hasStUserStatisticsInfoNetTournaments_ = !!value_;
 }
 @synthesize stUserStatisticsInfoNetTournaments;
+- (BOOL) hasIMatchType {
+  return !!hasIMatchType_;
+}
+- (void) setHasIMatchType:(BOOL) value_ {
+  hasIMatchType_ = !!value_;
+}
+@synthesize iMatchType;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
     self.iUnReadNum = 0;
     self.lNewestTime = 0L;
     self.stUserStatisticsInfoNetTournaments = [UserStatisticsInfoNetTournaments defaultInstance];
+    self.iMatchType = 0;
   }
   return self;
 }
@@ -4101,6 +4248,9 @@ static SCGetMTTBillInfosRsp* defaultSCGetMTTBillInfosRspInstance = nil;
   if (self.hasStUserStatisticsInfoNetTournaments) {
     [output writeMessage:5 value:self.stUserStatisticsInfoNetTournaments];
   }
+  if (self.hasIMatchType) {
+    [output writeInt32:6 value:self.iMatchType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -4124,6 +4274,9 @@ static SCGetMTTBillInfosRsp* defaultSCGetMTTBillInfosRspInstance = nil;
   }
   if (self.hasStUserStatisticsInfoNetTournaments) {
     size_ += computeMessageSize(5, self.stUserStatisticsInfoNetTournaments);
+  }
+  if (self.hasIMatchType) {
+    size_ += computeInt32Size(6, self.iMatchType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -4181,6 +4334,9 @@ static SCGetMTTBillInfosRsp* defaultSCGetMTTBillInfosRspInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasIMatchType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iMatchType", [NSNumber numberWithInteger:self.iMatchType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -4201,6 +4357,8 @@ static SCGetMTTBillInfosRsp* defaultSCGetMTTBillInfosRspInstance = nil;
       (!self.hasLNewestTime || self.lNewestTime == otherMessage.lNewestTime) &&
       self.hasStUserStatisticsInfoNetTournaments == otherMessage.hasStUserStatisticsInfoNetTournaments &&
       (!self.hasStUserStatisticsInfoNetTournaments || [self.stUserStatisticsInfoNetTournaments isEqual:otherMessage.stUserStatisticsInfoNetTournaments]) &&
+      self.hasIMatchType == otherMessage.hasIMatchType &&
+      (!self.hasIMatchType || self.iMatchType == otherMessage.iMatchType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -4219,6 +4377,9 @@ static SCGetMTTBillInfosRsp* defaultSCGetMTTBillInfosRspInstance = nil;
   }
   if (self.hasStUserStatisticsInfoNetTournaments) {
     hashCode = hashCode * 31 + [self.stUserStatisticsInfoNetTournaments hash];
+  }
+  if (self.hasIMatchType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iMatchType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -4282,6 +4443,9 @@ static SCGetMTTBillInfosRsp* defaultSCGetMTTBillInfosRspInstance = nil;
   if (other.hasStUserStatisticsInfoNetTournaments) {
     [self mergeStUserStatisticsInfoNetTournaments:other.stUserStatisticsInfoNetTournaments];
   }
+  if (other.hasIMatchType) {
+    [self setIMatchType:other.iMatchType];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -4333,6 +4497,10 @@ static SCGetMTTBillInfosRsp* defaultSCGetMTTBillInfosRspInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStUserStatisticsInfoNetTournaments:[subBuilder buildPartial]];
+        break;
+      }
+      case 48: {
+        [self setIMatchType:[input readInt32]];
         break;
       }
     }
@@ -4435,6 +4603,22 @@ static SCGetMTTBillInfosRsp* defaultSCGetMTTBillInfosRspInstance = nil;
 - (SCGetMTTBillInfosRspBuilder*) clearStUserStatisticsInfoNetTournaments {
   result.hasStUserStatisticsInfoNetTournaments = NO;
   result.stUserStatisticsInfoNetTournaments = [UserStatisticsInfoNetTournaments defaultInstance];
+  return self;
+}
+- (BOOL) hasIMatchType {
+  return result.hasIMatchType;
+}
+- (SInt32) iMatchType {
+  return result.iMatchType;
+}
+- (SCGetMTTBillInfosRspBuilder*) setIMatchType:(SInt32) value {
+  result.hasIMatchType = YES;
+  result.iMatchType = value;
+  return self;
+}
+- (SCGetMTTBillInfosRspBuilder*) clearIMatchType {
+  result.hasIMatchType = NO;
+  result.iMatchType = 0;
   return self;
 }
 @end
