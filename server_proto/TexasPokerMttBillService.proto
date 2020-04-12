@@ -112,6 +112,7 @@ message LoadMttBillIDsByUuidRequest{
     required int64 uuid = 1;
     required int64 lNewestTime = 2;
     required int32 iNums = 3;
+    optional int32  iMatchType = 4;                             //是否是SNG
 };
 
 message LoadMttBillIDsByUuidResponse{
