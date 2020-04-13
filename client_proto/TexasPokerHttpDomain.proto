@@ -8,7 +8,7 @@ package texaspoker;
 option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerHttpDomain";
 
-
+q
 // 拉取备用域名列表
 message CSGetPortalDomain {
     required string strID = 1;
@@ -29,5 +29,6 @@ message SCGetPortalDomainRsp {
     repeated string firstDomain = 2;// 优先二级域名列表
     repeated string ordinaryDomain = 3;// 普通二级域名列表
     repeated int32 vPorts = 4;//端口号
+    optional string strMd5Key=5; //md5时间秘钥
 };
 
