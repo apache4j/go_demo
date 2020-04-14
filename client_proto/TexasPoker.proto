@@ -563,7 +563,8 @@ message CSLogin
     optional int32 iLanguageType = 12;                      //用户使用的语言包
     optional int32 iAppType = 13;
     optional string strPhoneLanguage = 14;                  //系统语言
-    optional string sEmail =15;                             //字段赋值为使用邮箱登录                               
+    optional string sEmail =15;                             //字段赋值为使用邮箱登录      
+    optional string sVerifyCode =16;                        //验证字符串                   
 };
 
 message SCLoginRsp
@@ -591,7 +592,8 @@ message CSLoginThirdParty{
     optional string sExtra = 13;
     optional int32 iLanguageType = 14;                      //用户使用的语言包
     optional int32 iAppType = 15;
-    optional string strPhoneLanguage = 16;                  //系统语言                        
+    optional string strPhoneLanguage = 16;                  //系统语言 
+    optional string sVerifyCode =17;                        //验证字符串                              
 }
 
 message SCLoginThirdPartyRsp{
