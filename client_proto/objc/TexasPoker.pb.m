@@ -14870,6 +14870,7 @@ static SCRegetVerifyCodeByEmailRsp* defaultSCRegetVerifyCodeByEmailRspInstance =
 @property SInt32 iAppType;
 @property (strong) NSString* strPhoneLanguage;
 @property (strong) NSString* sEmail;
+@property (strong) NSString* sVerifyCode;
 @end
 
 @implementation CSLogin
@@ -14979,6 +14980,13 @@ static SCRegetVerifyCodeByEmailRsp* defaultSCRegetVerifyCodeByEmailRspInstance =
   hasSEmail_ = !!value_;
 }
 @synthesize sEmail;
+- (BOOL) hasSVerifyCode {
+  return !!hasSVerifyCode_;
+}
+- (void) setHasSVerifyCode:(BOOL) value_ {
+  hasSVerifyCode_ = !!value_;
+}
+@synthesize sVerifyCode;
 - (id) init {
   if ((self = [super init])) {
     self.strId = @"";
@@ -14996,6 +15004,7 @@ static SCRegetVerifyCodeByEmailRsp* defaultSCRegetVerifyCodeByEmailRspInstance =
     self.iAppType = 0;
     self.strPhoneLanguage = @"";
     self.sEmail = @"";
+    self.sVerifyCode = @"";
   }
   return self;
 }
@@ -15069,6 +15078,9 @@ static CSLogin* defaultCSLoginInstance = nil;
   if (self.hasSEmail) {
     [output writeString:15 value:self.sEmail];
   }
+  if (self.hasSVerifyCode) {
+    [output writeString:16 value:self.sVerifyCode];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -15122,6 +15134,9 @@ static CSLogin* defaultCSLoginInstance = nil;
   }
   if (self.hasSEmail) {
     size_ += computeStringSize(15, self.sEmail);
+  }
+  if (self.hasSVerifyCode) {
+    size_ += computeStringSize(16, self.sVerifyCode);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -15203,6 +15218,9 @@ static CSLogin* defaultCSLoginInstance = nil;
   if (self.hasSEmail) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sEmail", self.sEmail];
   }
+  if (self.hasSVerifyCode) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sVerifyCode", self.sVerifyCode];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -15244,6 +15262,8 @@ static CSLogin* defaultCSLoginInstance = nil;
       (!self.hasStrPhoneLanguage || [self.strPhoneLanguage isEqual:otherMessage.strPhoneLanguage]) &&
       self.hasSEmail == otherMessage.hasSEmail &&
       (!self.hasSEmail || [self.sEmail isEqual:otherMessage.sEmail]) &&
+      self.hasSVerifyCode == otherMessage.hasSVerifyCode &&
+      (!self.hasSVerifyCode || [self.sVerifyCode isEqual:otherMessage.sVerifyCode]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -15292,6 +15312,9 @@ static CSLogin* defaultCSLoginInstance = nil;
   }
   if (self.hasSEmail) {
     hashCode = hashCode * 31 + [self.sEmail hash];
+  }
+  if (self.hasSVerifyCode) {
+    hashCode = hashCode * 31 + [self.sVerifyCode hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -15380,6 +15403,9 @@ static CSLogin* defaultCSLoginInstance = nil;
   }
   if (other.hasSEmail) {
     [self setSEmail:other.sEmail];
+  }
+  if (other.hasSVerifyCode) {
+    [self setSVerifyCode:other.sVerifyCode];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -15470,6 +15496,10 @@ static CSLogin* defaultCSLoginInstance = nil;
       }
       case 122: {
         [self setSEmail:[input readString]];
+        break;
+      }
+      case 130: {
+        [self setSVerifyCode:[input readString]];
         break;
       }
     }
@@ -15713,6 +15743,22 @@ static CSLogin* defaultCSLoginInstance = nil;
 - (CSLoginBuilder*) clearSEmail {
   result.hasSEmail = NO;
   result.sEmail = @"";
+  return self;
+}
+- (BOOL) hasSVerifyCode {
+  return result.hasSVerifyCode;
+}
+- (NSString*) sVerifyCode {
+  return result.sVerifyCode;
+}
+- (CSLoginBuilder*) setSVerifyCode:(NSString*) value {
+  result.hasSVerifyCode = YES;
+  result.sVerifyCode = value;
+  return self;
+}
+- (CSLoginBuilder*) clearSVerifyCode {
+  result.hasSVerifyCode = NO;
+  result.sVerifyCode = @"";
   return self;
 }
 @end
@@ -16180,6 +16226,7 @@ static SCLoginRsp* defaultSCLoginRspInstance = nil;
 @property SInt32 iLanguageType;
 @property SInt32 iAppType;
 @property (strong) NSString* strPhoneLanguage;
+@property (strong) NSString* sVerifyCode;
 @end
 
 @implementation CSLoginThirdParty
@@ -16296,6 +16343,13 @@ static SCLoginRsp* defaultSCLoginRspInstance = nil;
   hasStrPhoneLanguage_ = !!value_;
 }
 @synthesize strPhoneLanguage;
+- (BOOL) hasSVerifyCode {
+  return !!hasSVerifyCode_;
+}
+- (void) setHasSVerifyCode:(BOOL) value_ {
+  hasSVerifyCode_ = !!value_;
+}
+@synthesize sVerifyCode;
 - (id) init {
   if ((self = [super init])) {
     self.strId = @"";
@@ -16314,6 +16368,7 @@ static SCLoginRsp* defaultSCLoginRspInstance = nil;
     self.iLanguageType = 0;
     self.iAppType = 0;
     self.strPhoneLanguage = @"";
+    self.sVerifyCode = @"";
   }
   return self;
 }
@@ -16390,6 +16445,9 @@ static CSLoginThirdParty* defaultCSLoginThirdPartyInstance = nil;
   if (self.hasStrPhoneLanguage) {
     [output writeString:16 value:self.strPhoneLanguage];
   }
+  if (self.hasSVerifyCode) {
+    [output writeString:17 value:self.sVerifyCode];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -16446,6 +16504,9 @@ static CSLoginThirdParty* defaultCSLoginThirdPartyInstance = nil;
   }
   if (self.hasStrPhoneLanguage) {
     size_ += computeStringSize(16, self.strPhoneLanguage);
+  }
+  if (self.hasSVerifyCode) {
+    size_ += computeStringSize(17, self.sVerifyCode);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -16530,6 +16591,9 @@ static CSLoginThirdParty* defaultCSLoginThirdPartyInstance = nil;
   if (self.hasStrPhoneLanguage) {
     [output appendFormat:@"%@%@: %@\n", indent, @"strPhoneLanguage", self.strPhoneLanguage];
   }
+  if (self.hasSVerifyCode) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sVerifyCode", self.sVerifyCode];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -16573,6 +16637,8 @@ static CSLoginThirdParty* defaultCSLoginThirdPartyInstance = nil;
       (!self.hasIAppType || self.iAppType == otherMessage.iAppType) &&
       self.hasStrPhoneLanguage == otherMessage.hasStrPhoneLanguage &&
       (!self.hasStrPhoneLanguage || [self.strPhoneLanguage isEqual:otherMessage.strPhoneLanguage]) &&
+      self.hasSVerifyCode == otherMessage.hasSVerifyCode &&
+      (!self.hasSVerifyCode || [self.sVerifyCode isEqual:otherMessage.sVerifyCode]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -16624,6 +16690,9 @@ static CSLoginThirdParty* defaultCSLoginThirdPartyInstance = nil;
   }
   if (self.hasStrPhoneLanguage) {
     hashCode = hashCode * 31 + [self.strPhoneLanguage hash];
+  }
+  if (self.hasSVerifyCode) {
+    hashCode = hashCode * 31 + [self.sVerifyCode hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -16715,6 +16784,9 @@ static CSLoginThirdParty* defaultCSLoginThirdPartyInstance = nil;
   }
   if (other.hasStrPhoneLanguage) {
     [self setStrPhoneLanguage:other.strPhoneLanguage];
+  }
+  if (other.hasSVerifyCode) {
+    [self setSVerifyCode:other.sVerifyCode];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -16814,6 +16886,10 @@ static CSLoginThirdParty* defaultCSLoginThirdPartyInstance = nil;
       }
       case 130: {
         [self setStrPhoneLanguage:[input readString]];
+        break;
+      }
+      case 138: {
+        [self setSVerifyCode:[input readString]];
         break;
       }
     }
@@ -17073,6 +17149,22 @@ static CSLoginThirdParty* defaultCSLoginThirdPartyInstance = nil;
 - (CSLoginThirdPartyBuilder*) clearStrPhoneLanguage {
   result.hasStrPhoneLanguage = NO;
   result.strPhoneLanguage = @"";
+  return self;
+}
+- (BOOL) hasSVerifyCode {
+  return result.hasSVerifyCode;
+}
+- (NSString*) sVerifyCode {
+  return result.sVerifyCode;
+}
+- (CSLoginThirdPartyBuilder*) setSVerifyCode:(NSString*) value {
+  result.hasSVerifyCode = YES;
+  result.sVerifyCode = value;
+  return self;
+}
+- (CSLoginThirdPartyBuilder*) clearSVerifyCode {
+  result.hasSVerifyCode = NO;
+  result.sVerifyCode = @"";
   return self;
 }
 @end

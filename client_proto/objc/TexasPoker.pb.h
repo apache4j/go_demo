@@ -4242,6 +4242,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasSExtra_:1;
   BOOL hasStrPhoneLanguage_:1;
   BOOL hasSEmail_:1;
+  BOOL hasSVerifyCode_:1;
   BOOL hasEDeviceType_:1;
   BOOL hasELanguageType_:1;
   SInt32 iLanguageType;
@@ -4257,6 +4258,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   NSString* sExtra;
   NSString* strPhoneLanguage;
   NSString* sEmail;
+  NSString* sVerifyCode;
   DEVICE_TYPE eDeviceType;
   LANGUAGE_TYPE eLanguageType;
 }
@@ -4275,6 +4277,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasIAppType;
 - (BOOL) hasStrPhoneLanguage;
 - (BOOL) hasSEmail;
+- (BOOL) hasSVerifyCode;
 @property (readonly, strong) NSString* strId;
 @property (readonly, strong) NSString* strPwd;
 @property (readonly, strong) NSString* strIosToken;
@@ -4290,6 +4293,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 iAppType;
 @property (readonly, strong) NSString* strPhoneLanguage;
 @property (readonly, strong) NSString* sEmail;
+@property (readonly, strong) NSString* sVerifyCode;
 
 + (CSLogin*) defaultInstance;
 - (CSLogin*) defaultInstance;
@@ -4400,6 +4404,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) sEmail;
 - (CSLoginBuilder*) setSEmail:(NSString*) value;
 - (CSLoginBuilder*) clearSEmail;
+
+- (BOOL) hasSVerifyCode;
+- (NSString*) sVerifyCode;
+- (CSLoginBuilder*) setSVerifyCode:(NSString*) value;
+- (CSLoginBuilder*) clearSVerifyCode;
 @end
 
 @interface SCLoginRsp : PBGeneratedMessage {
@@ -4506,6 +4515,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasStrNick_:1;
   BOOL hasSExtra_:1;
   BOOL hasStrPhoneLanguage_:1;
+  BOOL hasSVerifyCode_:1;
   BOOL hasEIdtype_:1;
   BOOL hasEDeviceType_:1;
   BOOL hasELanguageType_:1;
@@ -4522,6 +4532,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   NSString* strNick;
   NSString* sExtra;
   NSString* strPhoneLanguage;
+  NSString* sVerifyCode;
   ID_TYPE eIdtype;
   DEVICE_TYPE eDeviceType;
   LANGUAGE_TYPE eLanguageType;
@@ -4542,6 +4553,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasILanguageType;
 - (BOOL) hasIAppType;
 - (BOOL) hasStrPhoneLanguage;
+- (BOOL) hasSVerifyCode;
 @property (readonly, strong) NSString* strId;
 @property (readonly) ID_TYPE eIdtype;
 @property (readonly) DEVICE_TYPE eDeviceType;
@@ -4558,6 +4570,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 iLanguageType;
 @property (readonly) SInt32 iAppType;
 @property (readonly, strong) NSString* strPhoneLanguage;
+@property (readonly, strong) NSString* sVerifyCode;
 
 + (CSLoginThirdParty*) defaultInstance;
 - (CSLoginThirdParty*) defaultInstance;
@@ -4673,6 +4686,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) strPhoneLanguage;
 - (CSLoginThirdPartyBuilder*) setStrPhoneLanguage:(NSString*) value;
 - (CSLoginThirdPartyBuilder*) clearStrPhoneLanguage;
+
+- (BOOL) hasSVerifyCode;
+- (NSString*) sVerifyCode;
+- (CSLoginThirdPartyBuilder*) setSVerifyCode:(NSString*) value;
+- (CSLoginThirdPartyBuilder*) clearSVerifyCode;
 @end
 
 @interface SCLoginThirdPartyRsp : PBGeneratedMessage {
