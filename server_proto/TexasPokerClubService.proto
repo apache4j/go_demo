@@ -1853,6 +1853,7 @@ message MttDispatchRequest{
     optional string sRoomName = 3;
     repeated DrawUserCreditInfo vDrawUserCreditInfos= 4;
     optional int32 iGameRoomType = 5;                               //游戏类型，和common协议中GAME_ROOM_TYPE枚举对应
+    optional int64 lTicketTotalCredit = 6 ;                              //所有玩家门票费用总数 
 }
 
 message MttDispatchResponse{
