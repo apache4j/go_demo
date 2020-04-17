@@ -73,7 +73,7 @@ message GetTicketHistoryRequest{
     required int64 uuid=1;                                                      //操作的用户的uuid
     required int32 iOffset=2;                                                   //偏移量
     required int32 iNum=3;                                                      //数量
-    required string ticketId = 4;                                               //门票ID
+    optional string ticketId = 4;                                               //门票ID
 };
 
 message GetTicketHistoryResponse{
