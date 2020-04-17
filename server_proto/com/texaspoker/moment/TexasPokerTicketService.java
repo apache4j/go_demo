@@ -6399,7 +6399,7 @@ public final class TexasPokerTicketService {
     int getINum();
 
     /**
-     * <code>required string ticketId = 4;</code>
+     * <code>optional string ticketId = 4;</code>
      *
      * <pre>
      *门票ID
@@ -6407,7 +6407,7 @@ public final class TexasPokerTicketService {
      */
     boolean hasTicketId();
     /**
-     * <code>required string ticketId = 4;</code>
+     * <code>optional string ticketId = 4;</code>
      *
      * <pre>
      *门票ID
@@ -6415,7 +6415,7 @@ public final class TexasPokerTicketService {
      */
     java.lang.String getTicketId();
     /**
-     * <code>required string ticketId = 4;</code>
+     * <code>optional string ticketId = 4;</code>
      *
      * <pre>
      *门票ID
@@ -6613,7 +6613,7 @@ public final class TexasPokerTicketService {
     public static final int TICKETID_FIELD_NUMBER = 4;
     private java.lang.Object ticketId_;
     /**
-     * <code>required string ticketId = 4;</code>
+     * <code>optional string ticketId = 4;</code>
      *
      * <pre>
      *门票ID
@@ -6623,7 +6623,7 @@ public final class TexasPokerTicketService {
       return ((bitField0_ & 0x00000008) == 0x00000008);
     }
     /**
-     * <code>required string ticketId = 4;</code>
+     * <code>optional string ticketId = 4;</code>
      *
      * <pre>
      *门票ID
@@ -6644,7 +6644,7 @@ public final class TexasPokerTicketService {
       }
     }
     /**
-     * <code>required string ticketId = 4;</code>
+     * <code>optional string ticketId = 4;</code>
      *
      * <pre>
      *门票ID
@@ -6685,10 +6685,6 @@ public final class TexasPokerTicketService {
         return false;
       }
       if (!hasINum()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasTicketId()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -6956,10 +6952,6 @@ public final class TexasPokerTicketService {
           
           return false;
         }
-        if (!hasTicketId()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -7128,7 +7120,7 @@ public final class TexasPokerTicketService {
 
       private java.lang.Object ticketId_ = "";
       /**
-       * <code>required string ticketId = 4;</code>
+       * <code>optional string ticketId = 4;</code>
        *
        * <pre>
        *门票ID
@@ -7138,7 +7130,7 @@ public final class TexasPokerTicketService {
         return ((bitField0_ & 0x00000008) == 0x00000008);
       }
       /**
-       * <code>required string ticketId = 4;</code>
+       * <code>optional string ticketId = 4;</code>
        *
        * <pre>
        *门票ID
@@ -7159,7 +7151,7 @@ public final class TexasPokerTicketService {
         }
       }
       /**
-       * <code>required string ticketId = 4;</code>
+       * <code>optional string ticketId = 4;</code>
        *
        * <pre>
        *门票ID
@@ -7179,7 +7171,7 @@ public final class TexasPokerTicketService {
         }
       }
       /**
-       * <code>required string ticketId = 4;</code>
+       * <code>optional string ticketId = 4;</code>
        *
        * <pre>
        *门票ID
@@ -7196,7 +7188,7 @@ public final class TexasPokerTicketService {
         return this;
       }
       /**
-       * <code>required string ticketId = 4;</code>
+       * <code>optional string ticketId = 4;</code>
        *
        * <pre>
        *门票ID
@@ -7209,7 +7201,7 @@ public final class TexasPokerTicketService {
         return this;
       }
       /**
-       * <code>required string ticketId = 4;</code>
+       * <code>optional string ticketId = 4;</code>
        *
        * <pre>
        *门票ID
@@ -26535,7 +26527,7 @@ public final class TexasPokerTicketService {
       "emPackage\030\002 \001(\0132\027.texaspoker.ItemPackage" +
       "\"X\n\027GetTicketHistoryRequest\022\014\n\004uuid\030\001 \002(" +
       "\003\022\017\n\007iOffset\030\002 \002(\005\022\014\n\004iNum\030\003 \002(\005\022\020\n\010tick",
-      "etId\030\004 \002(\t\"\241\001\n\030GetTicketHistoryResponse\022" +
+      "etId\030\004 \001(\t\"\241\001\n\030GetTicketHistoryResponse\022" +
       "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
       "E_TYPE\0222\n\017vTicketHistorys\030\002 \003(\0132\031.texasp" +
       "oker.TicketHistory\022\017\n\007iOffset\030\003 \002(\005\022\021\n\ti" +
