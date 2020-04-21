@@ -603,8 +603,6 @@ message ClubBaseInfo{
     optional int32 bOpenVoiceLimt = 40;                                 //默认为0隐藏声纹，1时打开
 }
 
-
-1000020482
 // [开局的房间的类型]
 enum CREATE_ROOM_TYPE
 {
