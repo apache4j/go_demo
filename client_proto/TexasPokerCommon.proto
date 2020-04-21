@@ -496,8 +496,6 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_THE_ILLEGAL_BUYING=193;                 //非法买入(只能从一个俱乐部买入,玩家之前已经在某个俱乐部买过)
 
     ERROR_CODE_TYPE_TRANSFER_LIMIT = 194;                   //门票流转次数达到上限
-    ERROR_CODE_TYPE_SIGNUP_NO_ALC_FEE = 195;                //无门票或等值俱乐部币，无法报名
-    ERROR_CODE_TYPE_REENTRY_NO_ALC_FEE = 196;               //无门票或等值俱乐部币，无法重进
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
     ERROR_CODE_TYPE_MINI_GAME_NO_MONEY = 9002;              //余额不足
@@ -602,6 +600,7 @@ message ClubBaseInfo{
 }
 
 
+1000020482
 // [开局的房间的类型]
 enum CREATE_ROOM_TYPE
 {
@@ -708,10 +707,10 @@ message MTTGameRoomBaseInfo{
     optional int64 lSignUpClubID = 31;                                                             //玩家报名俱乐部ID
     optional int32 iMatchType=32;                                                                  //比赛类型，0默认MTT，1为SNG
     optional int32 iCreditType=33;                                                                 //货币类型，0默认德扑币1为联盟币
-    repeated int32 vTicketIds=34;                                                                  //可报名门票ID列表
+    repeated int64 vTicketIds=34;                                                                  //可报名门票ID列表
     optional string sFromClubName=35;                                                              //来此俱乐部名称
     optional UserBaseInfoNet stCreateUserBaseInfo=36;                                              //创建房间的用户，也即房主信息
-    optional int32 iSeatFeeRate=37;                                                                //座位消耗 10000倍,收10%手续费，则传值1000
+    optional int32 bPlayerReEnter =37;                                                             //玩家是否可以重进
 };
 
 // 大菠萝(OFC)房间基本属性
@@ -844,7 +843,7 @@ message TicketInfo{
     optional int64 lToUuid = 16;                                                                     //门票被转赠者
     optional int64 leagueid = 17;                                                                    //门票所属联盟Id
     optional string createmark = 18;                                                                 //门票创建标识(一次创建,一次生成)
-    optional int32 iMatchType = 19;                                                                  //门票类型，0默认MTT，1为SNG
+
 };
 ///////////////////////////////////////////////////////////////////////////
 //CLUB MESSAGE PUSH相关功能
