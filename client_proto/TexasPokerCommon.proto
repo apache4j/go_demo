@@ -497,6 +497,10 @@ enum ERROR_CODE_TYPE{
 
     ERROR_CODE_TYPE_TRANSFER_LIMIT = 194;                   //门票流转次数达到上限
 
+    ERROR_CODE_TYPE_SIGNUP_NO_ALC_FEE = 195;                //无门票或等值俱乐部币，无法报名
+    ERROR_CODE_TYPE_REENTRY_NO_ALC_FEE = 196;               //无门票或等值俱乐部币，无法重进
+
+
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
     ERROR_CODE_TYPE_MINI_GAME_NO_MONEY = 9002;              //余额不足
     ERROR_CODE_TYPE_MINI_GAME_INVALID_CMD = 9003;           //非法命令
@@ -843,6 +847,7 @@ message TicketInfo{
     optional int64 lToUuid = 16;                                                                     //门票被转赠者
     optional int64 leagueid = 17;                                                                    //门票所属联盟Id
     optional string createmark = 18;                                                                 //门票创建标识(一次创建,一次生成)
+    optional int32 iMatchType = 19;                                                                  //门票类型，0默认MTT，1为SNG
 
 };
 ///////////////////////////////////////////////////////////////////////////
