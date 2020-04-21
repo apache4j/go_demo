@@ -52084,15 +52084,15 @@ public final class TexasPokerCommon {
     int getICreditType();
 
     /**
-     * <code>repeated int64 vTicketIds = 34;</code>
+     * <code>repeated int32 vTicketIds = 34;</code>
      *
      * <pre>
      *可报名门票ID列表
      * </pre>
      */
-    java.util.List<java.lang.Long> getVTicketIdsList();
+    java.util.List<java.lang.Integer> getVTicketIdsList();
     /**
-     * <code>repeated int64 vTicketIds = 34;</code>
+     * <code>repeated int32 vTicketIds = 34;</code>
      *
      * <pre>
      *可报名门票ID列表
@@ -52100,13 +52100,13 @@ public final class TexasPokerCommon {
      */
     int getVTicketIdsCount();
     /**
-     * <code>repeated int64 vTicketIds = 34;</code>
+     * <code>repeated int32 vTicketIds = 34;</code>
      *
      * <pre>
      *可报名门票ID列表
      * </pre>
      */
-    long getVTicketIds(int index);
+    int getVTicketIds(int index);
 
     /**
      * <code>optional string sFromClubName = 35;</code>
@@ -52444,21 +52444,21 @@ public final class TexasPokerCommon {
             }
             case 272: {
               if (!((mutable_bitField1_ & 0x00000002) == 0x00000002)) {
-                vTicketIds_ = new java.util.ArrayList<java.lang.Long>();
+                vTicketIds_ = new java.util.ArrayList<java.lang.Integer>();
                 mutable_bitField1_ |= 0x00000002;
               }
-              vTicketIds_.add(input.readInt64());
+              vTicketIds_.add(input.readInt32());
               break;
             }
             case 274: {
               int length = input.readRawVarint32();
               int limit = input.pushLimit(length);
               if (!((mutable_bitField1_ & 0x00000002) == 0x00000002) && input.getBytesUntilLimit() > 0) {
-                vTicketIds_ = new java.util.ArrayList<java.lang.Long>();
+                vTicketIds_ = new java.util.ArrayList<java.lang.Integer>();
                 mutable_bitField1_ |= 0x00000002;
               }
               while (input.getBytesUntilLimit() > 0) {
-                vTicketIds_.add(input.readInt64());
+                vTicketIds_.add(input.readInt32());
               }
               input.popLimit(limit);
               break;
@@ -53389,20 +53389,20 @@ public final class TexasPokerCommon {
     }
 
     public static final int VTICKETIDS_FIELD_NUMBER = 34;
-    private java.util.List<java.lang.Long> vTicketIds_;
+    private java.util.List<java.lang.Integer> vTicketIds_;
     /**
-     * <code>repeated int64 vTicketIds = 34;</code>
+     * <code>repeated int32 vTicketIds = 34;</code>
      *
      * <pre>
      *可报名门票ID列表
      * </pre>
      */
-    public java.util.List<java.lang.Long>
+    public java.util.List<java.lang.Integer>
         getVTicketIdsList() {
       return vTicketIds_;
     }
     /**
-     * <code>repeated int64 vTicketIds = 34;</code>
+     * <code>repeated int32 vTicketIds = 34;</code>
      *
      * <pre>
      *可报名门票ID列表
@@ -53412,13 +53412,13 @@ public final class TexasPokerCommon {
       return vTicketIds_.size();
     }
     /**
-     * <code>repeated int64 vTicketIds = 34;</code>
+     * <code>repeated int32 vTicketIds = 34;</code>
      *
      * <pre>
      *可报名门票ID列表
      * </pre>
      */
-    public long getVTicketIds(int index) {
+    public int getVTicketIds(int index) {
       return vTicketIds_.get(index);
     }
 
@@ -53774,7 +53774,7 @@ public final class TexasPokerCommon {
         output.writeInt32(33, iCreditType_);
       }
       for (int i = 0; i < vTicketIds_.size(); i++) {
-        output.writeInt64(34, vTicketIds_.get(i));
+        output.writeInt32(34, vTicketIds_.get(i));
       }
       if (((bitField1_ & 0x00000002) == 0x00000002)) {
         output.writeBytes(35, getSFromClubNameBytes());
@@ -53933,7 +53933,7 @@ public final class TexasPokerCommon {
         int dataSize = 0;
         for (int i = 0; i < vTicketIds_.size(); i++) {
           dataSize += com.google.protobuf.CodedOutputStream
-            .computeInt64SizeNoTag(vTicketIds_.get(i));
+            .computeInt32SizeNoTag(vTicketIds_.get(i));
         }
         size += dataSize;
         size += 2 * getVTicketIdsList().size();
@@ -56335,26 +56335,26 @@ public final class TexasPokerCommon {
         return this;
       }
 
-      private java.util.List<java.lang.Long> vTicketIds_ = java.util.Collections.emptyList();
+      private java.util.List<java.lang.Integer> vTicketIds_ = java.util.Collections.emptyList();
       private void ensureVTicketIdsIsMutable() {
         if (!((bitField1_ & 0x00000002) == 0x00000002)) {
-          vTicketIds_ = new java.util.ArrayList<java.lang.Long>(vTicketIds_);
+          vTicketIds_ = new java.util.ArrayList<java.lang.Integer>(vTicketIds_);
           bitField1_ |= 0x00000002;
          }
       }
       /**
-       * <code>repeated int64 vTicketIds = 34;</code>
+       * <code>repeated int32 vTicketIds = 34;</code>
        *
        * <pre>
        *可报名门票ID列表
        * </pre>
        */
-      public java.util.List<java.lang.Long>
+      public java.util.List<java.lang.Integer>
           getVTicketIdsList() {
         return java.util.Collections.unmodifiableList(vTicketIds_);
       }
       /**
-       * <code>repeated int64 vTicketIds = 34;</code>
+       * <code>repeated int32 vTicketIds = 34;</code>
        *
        * <pre>
        *可报名门票ID列表
@@ -56364,51 +56364,51 @@ public final class TexasPokerCommon {
         return vTicketIds_.size();
       }
       /**
-       * <code>repeated int64 vTicketIds = 34;</code>
+       * <code>repeated int32 vTicketIds = 34;</code>
        *
        * <pre>
        *可报名门票ID列表
        * </pre>
        */
-      public long getVTicketIds(int index) {
+      public int getVTicketIds(int index) {
         return vTicketIds_.get(index);
       }
       /**
-       * <code>repeated int64 vTicketIds = 34;</code>
+       * <code>repeated int32 vTicketIds = 34;</code>
        *
        * <pre>
        *可报名门票ID列表
        * </pre>
        */
       public Builder setVTicketIds(
-          int index, long value) {
+          int index, int value) {
         ensureVTicketIdsIsMutable();
         vTicketIds_.set(index, value);
         onChanged();
         return this;
       }
       /**
-       * <code>repeated int64 vTicketIds = 34;</code>
+       * <code>repeated int32 vTicketIds = 34;</code>
        *
        * <pre>
        *可报名门票ID列表
        * </pre>
        */
-      public Builder addVTicketIds(long value) {
+      public Builder addVTicketIds(int value) {
         ensureVTicketIdsIsMutable();
         vTicketIds_.add(value);
         onChanged();
         return this;
       }
       /**
-       * <code>repeated int64 vTicketIds = 34;</code>
+       * <code>repeated int32 vTicketIds = 34;</code>
        *
        * <pre>
        *可报名门票ID列表
        * </pre>
        */
       public Builder addAllVTicketIds(
-          java.lang.Iterable<? extends java.lang.Long> values) {
+          java.lang.Iterable<? extends java.lang.Integer> values) {
         ensureVTicketIdsIsMutable();
         com.google.protobuf.AbstractMessageLite.Builder.addAll(
             values, vTicketIds_);
@@ -56416,7 +56416,7 @@ public final class TexasPokerCommon {
         return this;
       }
       /**
-       * <code>repeated int64 vTicketIds = 34;</code>
+       * <code>repeated int32 vTicketIds = 34;</code>
        *
        * <pre>
        *可报名门票ID列表
@@ -98684,7 +98684,7 @@ public final class TexasPokerCommon {
       "\017\n\007lClubID\030\034 \001(\003\022\021\n\tlLeagueID\030\035 \001(\003\022\023\n\013s" +
       "LeagueName\030\036 \001(\t\022\025\n\rlSignUpClubID\030\037 \001(\003\022",
       "\022\n\niMatchType\030  \001(\005\022\023\n\013iCreditType\030! \001(\005" +
-      "\022\022\n\nvTicketIds\030\" \003(\003\022\025\n\rsFromClubName\030# " +
+      "\022\022\n\nvTicketIds\030\" \003(\005\022\025\n\rsFromClubName\030# " +
       "\001(\t\0229\n\024stCreateUserBaseInfo\030$ \001(\0132\033.texa" +
       "spoker.UserBaseInfoNet\022\024\n\014iSeatFeeRate\030%" +
       " \001(\005\022\026\n\016bPlayerReEnter\030& \001(\005\"\322\010\n\023OfcGame" +

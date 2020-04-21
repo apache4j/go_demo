@@ -16146,8 +16146,8 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
 - (PBArray *)vTicketIds {
   return vTicketIdsArray;
 }
-- (SInt64)vTicketIdsAtIndex:(NSUInteger)index {
-  return [vTicketIdsArray int64AtIndex:index];
+- (SInt32)vTicketIdsAtIndex:(NSUInteger)index {
+  return [vTicketIdsArray int32AtIndex:index];
 }
 - (BOOL) isInitialized {
   if (!self.hasLMttgameRoomId) {
@@ -16304,9 +16304,9 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   }
   const NSUInteger vTicketIdsArrayCount = self.vTicketIdsArray.count;
   if (vTicketIdsArrayCount > 0) {
-    const SInt64 *values = (const SInt64 *)self.vTicketIdsArray.data;
+    const SInt32 *values = (const SInt32 *)self.vTicketIdsArray.data;
     for (NSUInteger i = 0; i < vTicketIdsArrayCount; ++i) {
-      [output writeInt64:34 value:values[i]];
+      [output writeInt32:34 value:values[i]];
     }
   }
   if (self.hasSFromClubName) {
@@ -16432,9 +16432,9 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   {
     __block SInt32 dataSize = 0;
     const NSUInteger count = self.vTicketIdsArray.count;
-    const SInt64 *values = (const SInt64 *)self.vTicketIdsArray.data;
+    const SInt32 *values = (const SInt32 *)self.vTicketIdsArray.data;
     for (NSUInteger i = 0; i < count; ++i) {
-      dataSize += computeInt64SizeNoTag(values[i]);
+      dataSize += computeInt32SizeNoTag(values[i]);
     }
     size_ += dataSize;
     size_ += (SInt32)(2 * count);
@@ -17142,7 +17142,7 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
         break;
       }
       case 272: {
-        [self addVTicketIds:[input readInt64]];
+        [self addVTicketIds:[input readInt32]];
         break;
       }
       case 282: {
@@ -17700,22 +17700,22 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
 - (PBAppendableArray *)vTicketIds {
   return result.vTicketIdsArray;
 }
-- (SInt64)vTicketIdsAtIndex:(NSUInteger)index {
+- (SInt32)vTicketIdsAtIndex:(NSUInteger)index {
   return [result vTicketIdsAtIndex:index];
 }
-- (MTTGameRoomBaseInfoBuilder *)addVTicketIds:(SInt64)value {
+- (MTTGameRoomBaseInfoBuilder *)addVTicketIds:(SInt32)value {
   if (result.vTicketIdsArray == nil) {
-    result.vTicketIdsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt64];
+    result.vTicketIdsArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
   }
-  [result.vTicketIdsArray addInt64:value];
+  [result.vTicketIdsArray addInt32:value];
   return self;
 }
 - (MTTGameRoomBaseInfoBuilder *)setVTicketIdsArray:(NSArray *)array {
-  result.vTicketIdsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt64];
+  result.vTicketIdsArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
   return self;
 }
-- (MTTGameRoomBaseInfoBuilder *)setVTicketIdsValues:(const SInt64 *)values count:(NSUInteger)count {
-  result.vTicketIdsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt64];
+- (MTTGameRoomBaseInfoBuilder *)setVTicketIdsValues:(const SInt32 *)values count:(NSUInteger)count {
+  result.vTicketIdsArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
   return self;
 }
 - (MTTGameRoomBaseInfoBuilder *)clearVTicketIds {
