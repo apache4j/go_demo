@@ -15824,6 +15824,7 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
 @property (strong) UserBaseInfoNet* stCreateUserBaseInfo;
 @property SInt32 iSeatFeeRate;
 @property SInt32 bPlayerReEnter;
+@property (strong) NSString* sFromClubIconUrl;
 @end
 
 @implementation MTTGameRoomBaseInfo
@@ -16089,6 +16090,13 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
   hasBPlayerReEnter_ = !!value_;
 }
 @synthesize bPlayerReEnter;
+- (BOOL) hasSFromClubIconUrl {
+  return !!hasSFromClubIconUrl_;
+}
+- (void) setHasSFromClubIconUrl:(BOOL) value_ {
+  hasSFromClubIconUrl_ = !!value_;
+}
+@synthesize sFromClubIconUrl;
 - (id) init {
   if ((self = [super init])) {
     self.lMttgameRoomId = 0L;
@@ -16128,6 +16136,7 @@ static ClubBaseInfo* defaultClubBaseInfoInstance = nil;
     self.stCreateUserBaseInfo = [UserBaseInfoNet defaultInstance];
     self.iSeatFeeRate = 0;
     self.bPlayerReEnter = 0;
+    self.sFromClubIconUrl = @"";
   }
   return self;
 }
@@ -16321,6 +16330,9 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   if (self.hasBPlayerReEnter) {
     [output writeInt32:38 value:self.bPlayerReEnter];
   }
+  if (self.hasSFromClubIconUrl) {
+    [output writeString:39 value:self.sFromClubIconUrl];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -16450,6 +16462,9 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBPlayerReEnter) {
     size_ += computeInt32Size(38, self.bPlayerReEnter);
+  }
+  if (self.hasSFromClubIconUrl) {
+    size_ += computeStringSize(39, self.sFromClubIconUrl);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -16603,6 +16618,9 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   if (self.hasBPlayerReEnter) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bPlayerReEnter", [NSNumber numberWithInteger:self.bPlayerReEnter]];
   }
+  if (self.hasSFromClubIconUrl) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sFromClubIconUrl", self.sFromClubIconUrl];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -16689,6 +16707,8 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
       (!self.hasISeatFeeRate || self.iSeatFeeRate == otherMessage.iSeatFeeRate) &&
       self.hasBPlayerReEnter == otherMessage.hasBPlayerReEnter &&
       (!self.hasBPlayerReEnter || self.bPlayerReEnter == otherMessage.bPlayerReEnter) &&
+      self.hasSFromClubIconUrl == otherMessage.hasSFromClubIconUrl &&
+      (!self.hasSFromClubIconUrl || [self.sFromClubIconUrl isEqual:otherMessage.sFromClubIconUrl]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -16806,6 +16826,9 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBPlayerReEnter) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPlayerReEnter] hash];
+  }
+  if (self.hasSFromClubIconUrl) {
+    hashCode = hashCode * 31 + [self.sFromClubIconUrl hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -16967,6 +16990,9 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBPlayerReEnter) {
     [self setBPlayerReEnter:other.bPlayerReEnter];
+  }
+  if (other.hasSFromClubIconUrl) {
+    [self setSFromClubIconUrl:other.sFromClubIconUrl];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -17164,6 +17190,10 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
       }
       case 304: {
         [self setBPlayerReEnter:[input readInt32]];
+        break;
+      }
+      case 314: {
+        [self setSFromClubIconUrl:[input readString]];
         break;
       }
     }
@@ -17798,6 +17828,22 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
 - (MTTGameRoomBaseInfoBuilder*) clearBPlayerReEnter {
   result.hasBPlayerReEnter = NO;
   result.bPlayerReEnter = 0;
+  return self;
+}
+- (BOOL) hasSFromClubIconUrl {
+  return result.hasSFromClubIconUrl;
+}
+- (NSString*) sFromClubIconUrl {
+  return result.sFromClubIconUrl;
+}
+- (MTTGameRoomBaseInfoBuilder*) setSFromClubIconUrl:(NSString*) value {
+  result.hasSFromClubIconUrl = YES;
+  result.sFromClubIconUrl = value;
+  return self;
+}
+- (MTTGameRoomBaseInfoBuilder*) clearSFromClubIconUrl {
+  result.hasSFromClubIconUrl = NO;
+  result.sFromClubIconUrl = @"";
   return self;
 }
 @end
