@@ -6570,6 +6570,7 @@ BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value);
   BOOL hasUuid_:1;
   BOOL hasLCreateTime_:1;
   BOOL hasITicketNum_:1;
+  BOOL hasICreditType_:1;
   BOOL hasSNickName_:1;
   BOOL hasSShowId_:1;
   BOOL hasSTicketName_:1;
@@ -6579,6 +6580,7 @@ BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value);
   SInt64 uuid;
   SInt64 lCreateTime;
   SInt32 iTicketNum;
+  SInt32 iCreditType;
   NSString* sNickName;
   NSString* sShowId;
   NSString* sTicketName;
@@ -6594,6 +6596,7 @@ BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value);
 - (BOOL) hasITicketNum;
 - (BOOL) hasSRedeemCode;
 - (BOOL) hasLCreateTime;
+- (BOOL) hasICreditType;
 @property (readonly) SInt64 lMsgId;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sNickName;
@@ -6603,6 +6606,7 @@ BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value);
 @property (readonly) SInt32 iTicketNum;
 @property (readonly, strong) NSString* sRedeemCode;
 @property (readonly) SInt64 lCreateTime;
+@property (readonly) SInt32 iCreditType;
 
 + (TicketHistory*) defaultInstance;
 - (TicketHistory*) defaultInstance;
@@ -6683,6 +6687,11 @@ BOOL TICKET_HISTORY_TYPEIsValidValue(TICKET_HISTORY_TYPE value);
 - (SInt64) lCreateTime;
 - (TicketHistoryBuilder*) setLCreateTime:(SInt64) value;
 - (TicketHistoryBuilder*) clearLCreateTime;
+
+- (BOOL) hasICreditType;
+- (SInt32) iCreditType;
+- (TicketHistoryBuilder*) setICreditType:(SInt32) value;
+- (TicketHistoryBuilder*) clearICreditType;
 @end
 
 @interface CSGetTicketHistory : PBGeneratedMessage {

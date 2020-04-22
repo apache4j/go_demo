@@ -24155,6 +24155,7 @@ static SCUploadUserAddressInfoRsp* defaultSCUploadUserAddressInfoRspInstance = n
 @property SInt32 iTicketNum;
 @property (strong) NSString* sRedeemCode;
 @property SInt64 lCreateTime;
+@property SInt32 iCreditType;
 @end
 
 @implementation TicketHistory
@@ -24222,6 +24223,13 @@ static SCUploadUserAddressInfoRsp* defaultSCUploadUserAddressInfoRspInstance = n
   hasLCreateTime_ = !!value_;
 }
 @synthesize lCreateTime;
+- (BOOL) hasICreditType {
+  return !!hasICreditType_;
+}
+- (void) setHasICreditType:(BOOL) value_ {
+  hasICreditType_ = !!value_;
+}
+@synthesize iCreditType;
 - (id) init {
   if ((self = [super init])) {
     self.lMsgId = 0L;
@@ -24233,6 +24241,7 @@ static SCUploadUserAddressInfoRsp* defaultSCUploadUserAddressInfoRspInstance = n
     self.iTicketNum = 0;
     self.sRedeemCode = @"";
     self.lCreateTime = 0L;
+    self.iCreditType = 0;
   }
   return self;
 }
@@ -24294,6 +24303,9 @@ static TicketHistory* defaultTicketHistoryInstance = nil;
   if (self.hasLCreateTime) {
     [output writeInt64:9 value:self.lCreateTime];
   }
+  if (self.hasICreditType) {
+    [output writeInt32:10 value:self.iCreditType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -24329,6 +24341,9 @@ static TicketHistory* defaultTicketHistoryInstance = nil;
   }
   if (self.hasLCreateTime) {
     size_ += computeInt64Size(9, self.lCreateTime);
+  }
+  if (self.hasICreditType) {
+    size_ += computeInt32Size(10, self.iCreditType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -24392,6 +24407,9 @@ static TicketHistory* defaultTicketHistoryInstance = nil;
   if (self.hasLCreateTime) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lCreateTime", [NSNumber numberWithLongLong:self.lCreateTime]];
   }
+  if (self.hasICreditType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iCreditType", [NSNumber numberWithInteger:self.iCreditType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -24421,6 +24439,8 @@ static TicketHistory* defaultTicketHistoryInstance = nil;
       (!self.hasSRedeemCode || [self.sRedeemCode isEqual:otherMessage.sRedeemCode]) &&
       self.hasLCreateTime == otherMessage.hasLCreateTime &&
       (!self.hasLCreateTime || self.lCreateTime == otherMessage.lCreateTime) &&
+      self.hasICreditType == otherMessage.hasICreditType &&
+      (!self.hasICreditType || self.iCreditType == otherMessage.iCreditType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -24451,6 +24471,9 @@ static TicketHistory* defaultTicketHistoryInstance = nil;
   }
   if (self.hasLCreateTime) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreateTime] hash];
+  }
+  if (self.hasICreditType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iCreditType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -24522,6 +24545,9 @@ static TicketHistory* defaultTicketHistoryInstance = nil;
   if (other.hasLCreateTime) {
     [self setLCreateTime:other.lCreateTime];
   }
+  if (other.hasICreditType) {
+    [self setICreditType:other.iCreditType];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -24582,6 +24608,10 @@ static TicketHistory* defaultTicketHistoryInstance = nil;
       }
       case 72: {
         [self setLCreateTime:[input readInt64]];
+        break;
+      }
+      case 80: {
+        [self setICreditType:[input readInt32]];
         break;
       }
     }
@@ -24729,6 +24759,22 @@ static TicketHistory* defaultTicketHistoryInstance = nil;
 - (TicketHistoryBuilder*) clearLCreateTime {
   result.hasLCreateTime = NO;
   result.lCreateTime = 0L;
+  return self;
+}
+- (BOOL) hasICreditType {
+  return result.hasICreditType;
+}
+- (SInt32) iCreditType {
+  return result.iCreditType;
+}
+- (TicketHistoryBuilder*) setICreditType:(SInt32) value {
+  result.hasICreditType = YES;
+  result.iCreditType = value;
+  return self;
+}
+- (TicketHistoryBuilder*) clearICreditType {
+  result.hasICreditType = NO;
+  result.iCreditType = 0;
   return self;
 }
 @end
