@@ -607,6 +607,7 @@ message TicketHistory{
     required int32 iTicketNum=7;                                                //门票数量
     optional string sRedeemCode=8;                                              //门票兑换码，当类型是TICKET_HISTORY_EXCHANGE有效
     optional int64 lCreateTime = 9;                                             //赠送时间或者被赠送时间，兑换时间
+    optional int32 iCreditType=10;                                              //货币类型，0默认德扑币1为联盟币
 };
 
 //获取门票商城列表
