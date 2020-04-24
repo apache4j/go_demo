@@ -602,6 +602,15 @@ message GetCmsMTTGameRoomBaseInfosResponse{
     repeated MTTGameRoomBaseInfo vMTTGameRoomBaseInfos=2;
 };
 
+//重启结算所有游戏
+message ClearAllGameRequest{
+    required int64 uuid = 1;                                                                      //用户的uuid
+};
+
+message ClearAllGameResponse{
+    required ERROR_CODE_TYPE eErrCode=1;
+};
+
 
 service MTTGameService {
     rpc createMTTGameRoom(CreateMTTGameRoomRequest) returns (CreateMTTGameRoomResponse);
@@ -655,6 +664,8 @@ service MTTGameService {
     rpc getLimitMTTClubsRequest(GetLimitMTTClubsRequest) returns (GetLimitMTTClubsResponse);
 
     rpc getCmsMTTGameRoomBaseInfos(GetCmsMTTGameRoomBaseInfosRequest) returns (GetCmsMTTGameRoomBaseInfosResponse);
+    //重启结算所有游戏
+    rpc clearAllGame(ClearAllGameRequest) returns (ClearAllGameResponse);
 };
 
 option java_generic_services = true;
