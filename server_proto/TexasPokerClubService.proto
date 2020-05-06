@@ -1875,7 +1875,45 @@ message MttSystemDrawResponse{
      required int32 iErrorCode = 1;                                  // 0失败 1成功
 }
 
+//---------------2.6.33---------------------------------
 
+
+//cms 授信联盟设置gps ip冻结
+message UpdateCreditLeagueLimitRequest{
+    required int64 type =1;                                           //1 uuid(目前走原接口)  2 gps  3ip 
+    repeated string sValue = 2;                                       // 要设置的值 批量调用
+    required int64 lClubID = 3 ;       
+    required int64 lOperatUuid =4 ;                                    //操作uuid
+    required int64 lOperatClubID =5 ;                                  //操作人俱乐部id
+    optional int64 lLeagueID =6 ; 
+    optional int32 bFroze =7;                                         //0解除  1添加
+}
+message UpdateCreditLeagueLimitResponse{
+    required int32 iErrorCode = 1;                                      //成功码 0成功
+}
+
+
+//cms 联盟引用/删除 官方黑名单
+message SetCreditLeagueSynListRequest{
+    required int64 lLeagueID =1 ; 
+    optional int32 bOpen =7;                                         //0 解除引用  1添加引用
+}
+message SetCreditLeagueSynListResponse{
+    required int32 iErrorCode = 1;                                      //成功码 0成功
+}
+
+
+
+//oms 设置官方黑名单
+message UpdateOfficialLimitListRequest{
+    required int64 type =1;                                           // 1 uuid  2 gps  3ip 
+    repeated string sValue = 2;                                       // 要设置的值 批量调用
+    required int64 lOperatUuid =4 ;                                   // 操作uuid
+    optional int32 bFroze =7;                                         // 0解除  1添加
+}
+message UpdateOfficialLimitListResponse{
+    required int32 iErrorCode = 1;                                      //成功码 0成功
+}
 
 
 
@@ -2048,6 +2086,13 @@ service ClubService {
     rpc mttDispatch(MttDispatchRequest) returns(MttDispatchResponse);
 
     rpc mttSystemDraw(MttSystemDrawRequest) returns(MttSystemDrawResponse);
+
+
+    //黑名单
+
+    rpc updateCreditLeagueLimit(UpdateCreditLeagueLimitRequest) returns(UpdateCreditLeagueLimitResponse);
+    rpc setCreditLeagueSynList(SetCreditLeagueSynListRequest) returns(SetCreditLeagueSynListResponse);
+    rpc updateOfficialLimitList(UpdateOfficialLimitListRequest) returns(UpdateOfficialLimitListResponse);
 
 
     //调试接口
