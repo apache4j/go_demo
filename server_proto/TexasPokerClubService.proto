@@ -1896,7 +1896,8 @@ message UpdateCreditLeagueLimitResponse{
 //cms 联盟引用/删除 官方黑名单
 message SetCreditLeagueSynListRequest{
     required int64 lLeagueID =1 ; 
-    optional int32 bOpen =7;                                         //0 解除引用  1添加引用
+    optional int32 bOpen = 2;                                         //0 解除引用  1添加引用
+    optional int32 type = 3 ;                                         //1 uuid  2 gps  3ip 
 }
 message SetCreditLeagueSynListResponse{
     required int32 iErrorCode = 1;                                      //成功码 1成功
@@ -1908,8 +1909,8 @@ message SetCreditLeagueSynListResponse{
 message UpdateOfficialLimitListRequest{
     required int64 type =1;                                           // 1 uuid  2 gps  3ip 
     repeated string sValue = 2;                                       // 要设置的值 批量调用
-    required int64 lOperatUuid =4 ;                                   // 操作uuid
-    optional int32 bFroze =7;                                         // 0解除  1添加
+    required int64 lOperatUuid = 3  ;                                   // 操作uuid
+    optional int32 bFroze = 4  ;                                         // 0解除  1添加
 }
 message UpdateOfficialLimitListResponse{
     required int32 iErrorCode = 1;                                      //成功码 1成功
