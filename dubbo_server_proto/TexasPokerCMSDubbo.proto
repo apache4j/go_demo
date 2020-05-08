@@ -1696,7 +1696,7 @@ message UpdateCMSCreditLeagueLimitResponse{
 
 //cms 联盟引用/删除 官方黑名单
 message SetCMSCreditLeagueSynListRequest{
-    required int61 lOperateUuid = 1;                                  //操作人uuid
+    required int64 lOperateUuid = 1;                                  //操作人uuid
     required int64 lLeagueID =2 ; 
     optional int32 bOpen = 3;                                         //0 解除引用  1添加引用
     optional int32 type = 4 ;                                         //1 uuid  2 gps  3ip 
