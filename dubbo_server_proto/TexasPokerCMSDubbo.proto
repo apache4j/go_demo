@@ -906,7 +906,7 @@ message SetClubClearTimeResponse{
 message SetDiamondToClubGemFundRequest{
     required int64 uuid=1;                                                                  //发放人uuid
     required int64 lLeagueId=2;                                                             //联盟ID
-    required int64 lClubId=3;                                                               //要发放的俱乐部ID
+    required int64 lClubId=3;                                                                          //要发放的俱乐部ID
     required int64 lDiamond=4;                                                              //发放的钻石数量
 };
 
@@ -1431,7 +1431,7 @@ message SetCMSCommonProportionRequest{
     optional int64 lLeagueID =2; 
     optional double dLeagueRate =3;
     optional double dClubRate =4;
-    optional int32 iType=5 ;                                           //1 野保险  2 牛牛 
+    optional int32 iType=5 ;                                           //1 野保险  2 牛牛 3 sng 4 mtt
     
 }
 message SetCMSCommonProportionResponse{
@@ -1674,6 +1674,41 @@ message TransferDiamondToUserResponse{
     required int32 iErrCode = 1;                                    //错误码;
 }
 
+
+
+
+///////////////////////黑名单//////////////
+
+//cms 授信联盟设置gps ip冻结
+message UpdateCMSCreditLeagueLimitRequest{
+    required int64 type =1;                                           //1 uuid(目前走原接口)  2 gps  3ip 
+    repeated string sValue = 2;                                       // 要设置的值 批量调用
+    required int64 lClubID = 3 ;       
+    required int64 lOperatUuid =4 ;                                    //操作uuid
+    required int64 lOperatClubID =5 ;                                  //操作人俱乐部id
+    optional int64 lLeagueID =6 ; 
+    optional int32 bFroze =7;                                         //0解除  1添加
+}
+message UpdateCMSCreditLeagueLimitResponse{
+    required int32 iErrorCode = 1;                                      //成功码 1成功
+}
+
+
+//cms 联盟引用/删除 官方黑名单
+message SetCMSCreditLeagueSynListRequest{
+    required int61 lOperateUuid = 1;                                  //操作人uuid
+    required int64 lLeagueID =2 ; 
+    optional int32 bOpen = 3;                                         //0 解除引用  1添加引用
+    optional int32 type = 4 ;                                         //1 uuid  2 gps  3ip 
+    optional int64  lClubId = 5;                                      //操作俱乐部id
+}
+message SetCMSCreditLeagueSynListResponse{
+    required int32 iErrorCode = 1;                                      //成功码 1成功
+}
+
+
+
+
 service CMSService {
     rpc removeClubUser(RemoveClubUserRequest) returns (RemoveClubUserResponse);
     rpc setClubFund(SetClubFundRequest) returns (SetClubFundResponse);
@@ -1781,6 +1816,11 @@ service CMSService {
 
     //钻石转账给玩家
     rpc transferDiamondToUser(TransferDiamondToUserRequest) returns (TransferDiamondToUserResponse);
+
+    //黑名单
+    rpc UpdateCMSCreditLeagueLimit(UpdateCMSCreditLeagueLimitRequest) returns (UpdateCMSCreditLeagueLimitResponse);
+
+    rpc SetCMSCreditLeagueSynList(SetCMSCreditLeagueSynListRequest) returns (SetCMSCreditLeagueSynListResponse);
 
 }
 
