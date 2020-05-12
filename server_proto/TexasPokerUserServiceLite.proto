@@ -1,0 +1,58 @@
+import "client_proto/TexasPokerCommon.proto";
+package texaspoker;
+
+option java_package = "com.texaspoker.moment";
+option java_outer_classname = "TexasPokerUserServiceLite";
+
+message GetUuidByStridRequest{
+    required string sPhoneNumber = 1;
+    optional string sCountryCode = 2;
+};
+message GetUuidByStridResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 uuid = 2;
+};
+
+message GetStridByUuidRequest{
+    required int64 uuid = 1;
+};
+message GetStridByUuidResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required string sPhoneNumber = 2;
+};
+
+
+message GetUuidByShowIdRequest{
+    required string sShowid = 1;
+};
+message GetUuidByShowIdResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required int64 uuid = 2;
+};
+
+
+message GetAndCreateUidByUUIDRequest{
+    required int64 uuid = 1;
+};
+message GetAndCreateUidByUUIDResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required string sUid = 2;
+};
+
+message GetUidByUUIDRequest{
+    required int64 uuid = 1;
+};
+message GetUidByUUIDResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+    required string sUid = 2;
+};
+
+service UserServiceLite{
+    rpc getUuidByStrid(GetUuidByStridRequest) returns (GetUuidByStridResponse);
+    rpc getStridByUuid(GetStridByUuidRequest) returns (GetStridByUuidResponse);
+    rpc getUuidByShowid(GetUuidByShowIdRequest) returns (GetUuidByShowIdResponse);
+    rpc getAndCreateUidByUUID(GetAndCreateUidByUUIDRequest) returns (GetAndCreateUidByUUIDResponse);
+    rpc getUidByUUID(GetUidByUUIDRequest) returns (GetUidByUUIDResponse);
+}
+
+option java_generic_services = true;
