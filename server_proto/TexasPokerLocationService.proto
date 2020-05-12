@@ -82,6 +82,27 @@ message VerifyTablesLocationRsp {
 }
 
 
+
+// 批量拉去gps/ip请求
+message GetUsersLocationReq {
+    repeated int64 uuids = 1;              // 一桌的UUID
+    required int32 iType = 2 ;             // 0 gps/ip都拉去    1 只拉取gps 2 只拉取ip
+}
+
+
+message GetUsersLocationRsp {
+     required int32 iErrorCode = 1;             // 0 失败 1成功
+     repeated UserLocationInfo userinfos = 2;
+}
+
+
+message UserLocationInfo{
+    required int64 uuid = 0;
+    optional string  strIp = 1;
+    optional string  strGps = 2;
+}
+
+
 service LocationService {
     rpc setUserIPInfo(SetUserIPInfoReq) returns(SetUserIPInfoRsp);
     rpc setUserLocationInfo(SetUserLocationInfoReq) returns(SetUserLocationInfoRsp);
@@ -92,6 +113,8 @@ service LocationService {
     rpc getLocationDistance(getLocationDistanceReq) returns (getLocationDistanceRsp);
 
     rpc verifyTablesLocation(VerifyTablesLocationReq) returns (VerifyTablesLocationRsp);
+
+    rpc getUsersLocation(GetUsersLocationReq) returns (GetUsersLocationRsp);
 }
 
 option java_generic_services = true;
