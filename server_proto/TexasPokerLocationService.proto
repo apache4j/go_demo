@@ -97,9 +97,9 @@ message GetUsersLocationRsp {
 
 
 message UserLocationInfo{
-    required int64 uuid = 0;
-    optional string  strIp = 1;
-    optional string  strGps = 2;
+    required int64 uuid = 1;
+    optional string  strIp = 2;
+    optional string  strGps = 3;
 }
 
 
