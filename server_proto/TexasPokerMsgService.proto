@@ -502,6 +502,17 @@ message PushTcpPushMsgResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
 }
 
+//oms 设置官方GPS-IP黑名单
+message UpdateGpsIpBlackListRequest{
+    required int64 type =1;                                           // 1 、gps 2、ip
+    repeated string sValue = 2;                                       // 要设置的值 批量调用
+    required int64 lOperatUuid =3 ;                                   // 操作uuid
+    optional int32 bFroze =4;                                         // 0解除  1添加
+}
+message UpdateGpsIpBlackListResponse{
+    required int32 iErrorCode = 1;                                    //成功码 1成功
+}
+
 service MsgService {
     rpc pushFriendMsg(FriendMsgRequest) returns (FriendMsgResponse);
     rpc pushClubMsg(ClubMsgRequest) returns (ClubMsgResponse);
@@ -569,6 +580,8 @@ service MsgService {
     rpc pushUserStacks(PushUserStacksRequest) returns (PushUserStacksResponse);
     //TCP用户之间发消息
     rpc pushTcpPushMsg(PushTcpPushMsgRequest) returns (PushTcpPushMsgResponse);
+    //OMS设置官方黑名单
+    rpc updateGpsIpBlackList(UpdateGpsIpBlackListRequest) returns (UpdateGpsIpBlackListResponse);
 };
 
 option java_generic_services = true;
