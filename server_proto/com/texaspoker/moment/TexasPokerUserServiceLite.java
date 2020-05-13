@@ -6119,12 +6119,12 @@ public final class TexasPokerUserServiceLite {
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserServiceLite.GetUidByUUIDResponse> done);
 
       /**
-       * <code>rpc lockUserByType(.texaspoker.LockUserByTypeRequest) returns (.texaspoker.LockUserByTypeRequest);</code>
+       * <code>rpc lockUserByType(.texaspoker.LockUserByTypeRequest) returns (.texaspoker.LockUserByTypeResponse);</code>
        */
       public abstract void lockUserByType(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest> done);
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeResponse> done);
 
     }
 
@@ -6175,7 +6175,7 @@ public final class TexasPokerUserServiceLite {
         public  void lockUserByType(
             com.google.protobuf.RpcController controller,
             com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest request,
-            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest> done) {
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeResponse> done) {
           impl.lockUserByType(controller, request, done);
         }
 
@@ -6264,7 +6264,7 @@ public final class TexasPokerUserServiceLite {
             case 4:
               return com.texaspoker.moment.TexasPokerUserServiceLite.GetUidByUUIDResponse.getDefaultInstance();
             case 5:
-              return com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest.getDefaultInstance();
+              return com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -6314,12 +6314,12 @@ public final class TexasPokerUserServiceLite {
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserServiceLite.GetUidByUUIDResponse> done);
 
     /**
-     * <code>rpc lockUserByType(.texaspoker.LockUserByTypeRequest) returns (.texaspoker.LockUserByTypeRequest);</code>
+     * <code>rpc lockUserByType(.texaspoker.LockUserByTypeRequest) returns (.texaspoker.LockUserByTypeResponse);</code>
      */
     public abstract void lockUserByType(
         com.google.protobuf.RpcController controller,
         com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest request,
-        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest> done);
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeResponse> done);
 
     public static final
         com.google.protobuf.Descriptors.ServiceDescriptor
@@ -6370,7 +6370,7 @@ public final class TexasPokerUserServiceLite {
           return;
         case 5:
           this.lockUserByType(controller, (com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest)request,
-            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest>specializeCallback(
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeResponse>specializeCallback(
               done));
           return;
         default:
@@ -6424,7 +6424,7 @@ public final class TexasPokerUserServiceLite {
         case 4:
           return com.texaspoker.moment.TexasPokerUserServiceLite.GetUidByUUIDResponse.getDefaultInstance();
         case 5:
-          return com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest.getDefaultInstance();
+          return com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -6524,16 +6524,16 @@ public final class TexasPokerUserServiceLite {
       public  void lockUserByType(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest request,
-          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest> done) {
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeResponse> done) {
         channel.callMethod(
           getDescriptor().getMethods().get(5),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest.getDefaultInstance(),
+          com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeResponse.getDefaultInstance(),
           com.google.protobuf.RpcUtil.generalizeCallback(
             done,
-            com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest.class,
-            com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest.getDefaultInstance()));
+            com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeResponse.class,
+            com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeResponse.getDefaultInstance()));
       }
     }
 
@@ -6568,7 +6568,7 @@ public final class TexasPokerUserServiceLite {
           com.texaspoker.moment.TexasPokerUserServiceLite.GetUidByUUIDRequest request)
           throws com.google.protobuf.ServiceException;
 
-      public com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest lockUserByType(
+      public com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeResponse lockUserByType(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest request)
           throws com.google.protobuf.ServiceException;
@@ -6641,15 +6641,15 @@ public final class TexasPokerUserServiceLite {
       }
 
 
-      public com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest lockUserByType(
+      public com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeResponse lockUserByType(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest request)
           throws com.google.protobuf.ServiceException {
-        return (com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest) channel.callBlockingMethod(
+        return (com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeResponse) channel.callBlockingMethod(
           getDescriptor().getMethods().get(5),
           controller,
           request,
-          com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeRequest.getDefaultInstance());
+          com.texaspoker.moment.TexasPokerUserServiceLite.LockUserByTypeResponse.getDefaultInstance());
       }
 
     }
@@ -6748,7 +6748,7 @@ public final class TexasPokerUserServiceLite {
       "TYPE\022\014\n\004sUid\030\002 \002(\t\"4\n\025LockUserByTypeRequ",
       "est\022\014\n\004uuid\030\001 \002(\003\022\r\n\005iType\030\002 \002(\005\"G\n\026Lock" +
       "UserByTypeResponse\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
-      "exaspoker.ERROR_CODE_TYPE2\270\004\n\017UserServic" +
+      "exaspoker.ERROR_CODE_TYPE2\271\004\n\017UserServic" +
       "eLite\022W\n\016getUuidByStrid\022!.texaspoker.Get" +
       "UuidByStridRequest\032\".texaspoker.GetUuidB" +
       "yStridResponse\022W\n\016getStridByUuid\022!.texas" +
@@ -6760,11 +6760,11 @@ public final class TexasPokerUserServiceLite {
       "CreateUidByUUIDRequest\032).texaspoker.GetA" +
       "ndCreateUidByUUIDResponse\022Q\n\014getUidByUUI" +
       "D\022\037.texaspoker.GetUidByUUIDRequest\032 .tex" +
-      "aspoker.GetUidByUUIDResponse\022V\n\016lockUser" +
+      "aspoker.GetUidByUUIDResponse\022W\n\016lockUser" +
       "ByType\022!.texaspoker.LockUserByTypeReques" +
-      "t\032!.texaspoker.LockUserByTypeRequestB5\n\025" +
-      "com.texaspoker.momentB\031TexasPokerUserSer" +
-      "viceLite\210\001\001"
+      "t\032\".texaspoker.LockUserByTypeResponseB5\n" +
+      "\025com.texaspoker.momentB\031TexasPokerUserSe" +
+      "rviceLite\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
