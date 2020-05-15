@@ -2,6 +2,7 @@ package texaspoker;
 
 option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerMttDubbo";
+import "client_proto/TexasPokerCommon.proto";
 ////////////////////////////////////////////////////////////////////////////
 // MTT创建
 ////////////////////////////////////////////////////////////////////////////
@@ -61,14 +62,25 @@ message GetUserRankInfoByPageRequest{
     optional int32 iNum=4;                                                                          //获取单页玩家的数量
     optional int64 leagueid = 5;
     optional int32 eventTag = 6 ;                       //1-未结束 0-已结束
-}
+};
 
 message GetUserRankInfoByPageResponse{
     required int32 iErrorCode = 1;                                                                 //1调用成功
     repeated EventUserRankInfo vEventUserRankInfos = 2;                                            //玩家游戏信息集合
     optional int32 iOffset=3;                                                                      //原路返还
     optional int32 iTotal=4;                                                                       //玩家总数量
-}
+};
+//cms赠送门票
+message GiveTicketsRequest{
+    required int64 lFromUuid=1;                     //赠送人的uuid
+    required int64 lToUuid=2;                       //被增送人的uuid
+    required string createmark=3;                   //赠送门票的创建标识
+    optional int32 iNum=4;                          //赠送的数量
+};
+
+message GiveTicketResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;
+};
 
 service MttService {
     //创建比赛
@@ -79,6 +91,8 @@ service MttService {
     rpc getUserRankInfoByPage(GetUserRankInfoByPageRequest)returns(GetUserRankInfoByPageResponse);
     //创建门票
     rpc createTicket(CreateTicketRequest) returns(CreateTicketResponse);
+    //赠送门票
+    rpc giveTickets(GiveTicketsRequest)  returns(GiveTicketResponse);
 }
 
 option java_generic_services = true;
