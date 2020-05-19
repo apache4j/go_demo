@@ -47,6 +47,8 @@
 @class GameItemInfoBuilder;
 @class GameRoomFilterSetting;
 @class GameRoomFilterSettingBuilder;
+@class GivingTicketInfos;
+@class GivingTicketInfosBuilder;
 @class Header;
 @class HeaderBuilder;
 @class MTTGameRoomBaseInfo;

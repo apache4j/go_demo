@@ -440,6 +440,8 @@
 @class GameUserStatisticsInfoNetBuilder;
 @class GiveMoneyPushMsg;
 @class GiveMoneyPushMsgBuilder;
+@class GivingTicketInfos;
+@class GivingTicketInfosBuilder;
 @class GlobalDefaultSettingInfoNet;
 @class GlobalDefaultSettingInfoNetBuilder;
 @class Header;

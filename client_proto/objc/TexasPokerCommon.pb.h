@@ -45,6 +45,8 @@
 @class GameItemInfoBuilder;
 @class GameRoomFilterSetting;
 @class GameRoomFilterSettingBuilder;
+@class GivingTicketInfos;
+@class GivingTicketInfosBuilder;
 @class Header;
 @class HeaderBuilder;
 @class MTTGameRoomBaseInfo;
@@ -7028,6 +7030,73 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 - (SInt32) iShow;
 - (UnRecommendGameRoomBuilder*) setIShow:(SInt32) value;
 - (UnRecommendGameRoomBuilder*) clearIShow;
+@end
+
+@interface GivingTicketInfos : PBGeneratedMessage {
+@private
+  BOOL hasLFromUuid_:1;
+  BOOL hasLToUuid_:1;
+  BOOL hasINum_:1;
+  SInt64 lFromUuid;
+  SInt64 lToUuid;
+  SInt32 iNum;
+}
+- (BOOL) hasLFromUuid;
+- (BOOL) hasLToUuid;
+- (BOOL) hasINum;
+@property (readonly) SInt64 lFromUuid;
+@property (readonly) SInt64 lToUuid;
+@property (readonly) SInt32 iNum;
+
++ (GivingTicketInfos*) defaultInstance;
+- (GivingTicketInfos*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (GivingTicketInfosBuilder*) builder;
++ (GivingTicketInfosBuilder*) builder;
++ (GivingTicketInfosBuilder*) builderWithPrototype:(GivingTicketInfos*) prototype;
+- (GivingTicketInfosBuilder*) toBuilder;
+
++ (GivingTicketInfos*) parseFromData:(NSData*) data;
++ (GivingTicketInfos*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (GivingTicketInfos*) parseFromInputStream:(NSInputStream*) input;
++ (GivingTicketInfos*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (GivingTicketInfos*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (GivingTicketInfos*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface GivingTicketInfosBuilder : PBGeneratedMessageBuilder {
+@private
+  GivingTicketInfos* result;
+}
+
+- (GivingTicketInfos*) defaultInstance;
+
+- (GivingTicketInfosBuilder*) clear;
+- (GivingTicketInfosBuilder*) clone;
+
+- (GivingTicketInfos*) build;
+- (GivingTicketInfos*) buildPartial;
+
+- (GivingTicketInfosBuilder*) mergeFrom:(GivingTicketInfos*) other;
+- (GivingTicketInfosBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (GivingTicketInfosBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLFromUuid;
+- (SInt64) lFromUuid;
+- (GivingTicketInfosBuilder*) setLFromUuid:(SInt64) value;
+- (GivingTicketInfosBuilder*) clearLFromUuid;
+
+- (BOOL) hasLToUuid;
+- (SInt64) lToUuid;
+- (GivingTicketInfosBuilder*) setLToUuid:(SInt64) value;
+- (GivingTicketInfosBuilder*) clearLToUuid;
+
+- (BOOL) hasINum;
+- (SInt32) iNum;
+- (GivingTicketInfosBuilder*) setINum:(SInt32) value;
+- (GivingTicketInfosBuilder*) clearINum;
 @end
 
 

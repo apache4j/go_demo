@@ -135,6 +135,8 @@
 @class GameRoomFilterSettingBuilder;
 @class GameUserStatisticsInfoNet;
 @class GameUserStatisticsInfoNetBuilder;
+@class GivingTicketInfos;
+@class GivingTicketInfosBuilder;
 @class Header;
 @class HeaderBuilder;
 @class ItemPackage;

@@ -7704,671 +7704,6 @@ public final class TexasPokerMttDubbo {
     // @@protoc_insertion_point(class_scope:texaspoker.GetUserRankInfoByPageResponse)
   }
 
-  public interface GivingTicketInfosOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:texaspoker.GivingTicketInfos)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>required int64 lFromUuid = 1;</code>
-     *
-     * <pre>
-     *赠送人的uuid
-     * </pre>
-     */
-    boolean hasLFromUuid();
-    /**
-     * <code>required int64 lFromUuid = 1;</code>
-     *
-     * <pre>
-     *赠送人的uuid
-     * </pre>
-     */
-    long getLFromUuid();
-
-    /**
-     * <code>required int64 lToUuid = 2;</code>
-     *
-     * <pre>
-     *被增送人的uuid
-     * </pre>
-     */
-    boolean hasLToUuid();
-    /**
-     * <code>required int64 lToUuid = 2;</code>
-     *
-     * <pre>
-     *被增送人的uuid
-     * </pre>
-     */
-    long getLToUuid();
-
-    /**
-     * <code>optional int32 iNum = 3;</code>
-     *
-     * <pre>
-     *赠送的数量
-     * </pre>
-     */
-    boolean hasINum();
-    /**
-     * <code>optional int32 iNum = 3;</code>
-     *
-     * <pre>
-     *赠送的数量
-     * </pre>
-     */
-    int getINum();
-  }
-  /**
-   * Protobuf type {@code texaspoker.GivingTicketInfos}
-   */
-  public static final class GivingTicketInfos extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:texaspoker.GivingTicketInfos)
-      GivingTicketInfosOrBuilder {
-    // Use GivingTicketInfos.newBuilder() to construct.
-    private GivingTicketInfos(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-      this.unknownFields = builder.getUnknownFields();
-    }
-    private GivingTicketInfos(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
-
-    private static final GivingTicketInfos defaultInstance;
-    public static GivingTicketInfos getDefaultInstance() {
-      return defaultInstance;
-    }
-
-    public GivingTicketInfos getDefaultInstanceForType() {
-      return defaultInstance;
-    }
-
-    private final com.google.protobuf.UnknownFieldSet unknownFields;
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-        getUnknownFields() {
-      return this.unknownFields;
-    }
-    private GivingTicketInfos(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      initFields();
-      int mutable_bitField0_ = 0;
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            default: {
-              if (!parseUnknownField(input, unknownFields,
-                                     extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-            case 8: {
-              bitField0_ |= 0x00000001;
-              lFromUuid_ = input.readInt64();
-              break;
-            }
-            case 16: {
-              bitField0_ |= 0x00000002;
-              lToUuid_ = input.readInt64();
-              break;
-            }
-            case 24: {
-              bitField0_ |= 0x00000004;
-              iNum_ = input.readInt32();
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e.getMessage()).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return com.texaspoker.moment.TexasPokerMttDubbo.internal_static_texaspoker_GivingTicketInfos_descriptor;
-    }
-
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return com.texaspoker.moment.TexasPokerMttDubbo.internal_static_texaspoker_GivingTicketInfos_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.class, com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.Builder.class);
-    }
-
-    public static com.google.protobuf.Parser<GivingTicketInfos> PARSER =
-        new com.google.protobuf.AbstractParser<GivingTicketInfos>() {
-      public GivingTicketInfos parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new GivingTicketInfos(input, extensionRegistry);
-      }
-    };
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<GivingTicketInfos> getParserForType() {
-      return PARSER;
-    }
-
-    private int bitField0_;
-    public static final int LFROMUUID_FIELD_NUMBER = 1;
-    private long lFromUuid_;
-    /**
-     * <code>required int64 lFromUuid = 1;</code>
-     *
-     * <pre>
-     *赠送人的uuid
-     * </pre>
-     */
-    public boolean hasLFromUuid() {
-      return ((bitField0_ & 0x00000001) == 0x00000001);
-    }
-    /**
-     * <code>required int64 lFromUuid = 1;</code>
-     *
-     * <pre>
-     *赠送人的uuid
-     * </pre>
-     */
-    public long getLFromUuid() {
-      return lFromUuid_;
-    }
-
-    public static final int LTOUUID_FIELD_NUMBER = 2;
-    private long lToUuid_;
-    /**
-     * <code>required int64 lToUuid = 2;</code>
-     *
-     * <pre>
-     *被增送人的uuid
-     * </pre>
-     */
-    public boolean hasLToUuid() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
-    }
-    /**
-     * <code>required int64 lToUuid = 2;</code>
-     *
-     * <pre>
-     *被增送人的uuid
-     * </pre>
-     */
-    public long getLToUuid() {
-      return lToUuid_;
-    }
-
-    public static final int INUM_FIELD_NUMBER = 3;
-    private int iNum_;
-    /**
-     * <code>optional int32 iNum = 3;</code>
-     *
-     * <pre>
-     *赠送的数量
-     * </pre>
-     */
-    public boolean hasINum() {
-      return ((bitField0_ & 0x00000004) == 0x00000004);
-    }
-    /**
-     * <code>optional int32 iNum = 3;</code>
-     *
-     * <pre>
-     *赠送的数量
-     * </pre>
-     */
-    public int getINum() {
-      return iNum_;
-    }
-
-    private void initFields() {
-      lFromUuid_ = 0L;
-      lToUuid_ = 0L;
-      iNum_ = 0;
-    }
-    private byte memoizedIsInitialized = -1;
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      if (!hasLFromUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasLToUuid()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      getSerializedSize();
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt64(1, lFromUuid_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeInt64(2, lToUuid_);
-      }
-      if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        output.writeInt32(3, iNum_);
-      }
-      getUnknownFields().writeTo(output);
-    }
-
-    private int memoizedSerializedSize = -1;
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(1, lFromUuid_);
-      }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(2, lToUuid_);
-      }
-      if (((bitField0_ & 0x00000004) == 0x00000004)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(3, iNum_);
-      }
-      size += getUnknownFields().getSerializedSize();
-      memoizedSerializedSize = size;
-      return size;
-    }
-
-    private static final long serialVersionUID = 0L;
-    @java.lang.Override
-    protected java.lang.Object writeReplace()
-        throws java.io.ObjectStreamException {
-      return super.writeReplace();
-    }
-
-    public static com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseDelimitedFrom(input, extensionRegistry);
-    }
-    public static com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input);
-    }
-    public static com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return PARSER.parseFrom(input, extensionRegistry);
-    }
-
-    public static Builder newBuilder() { return Builder.create(); }
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder(com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos prototype) {
-      return newBuilder().mergeFrom(prototype);
-    }
-    public Builder toBuilder() { return newBuilder(this); }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code texaspoker.GivingTicketInfos}
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:texaspoker.GivingTicketInfos)
-        com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfosOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return com.texaspoker.moment.TexasPokerMttDubbo.internal_static_texaspoker_GivingTicketInfos_descriptor;
-      }
-
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return com.texaspoker.moment.TexasPokerMttDubbo.internal_static_texaspoker_GivingTicketInfos_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.class, com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.Builder.class);
-      }
-
-      // Construct using com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
-        }
-      }
-      private static Builder create() {
-        return new Builder();
-      }
-
-      public Builder clear() {
-        super.clear();
-        lFromUuid_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000001);
-        lToUuid_ = 0L;
-        bitField0_ = (bitField0_ & ~0x00000002);
-        iNum_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000004);
-        return this;
-      }
-
-      public Builder clone() {
-        return create().mergeFrom(buildPartial());
-      }
-
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return com.texaspoker.moment.TexasPokerMttDubbo.internal_static_texaspoker_GivingTicketInfos_descriptor;
-      }
-
-      public com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos getDefaultInstanceForType() {
-        return com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.getDefaultInstance();
-      }
-
-      public com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos build() {
-        com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      public com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos buildPartial() {
-        com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos result = new com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos(this);
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
-          to_bitField0_ |= 0x00000001;
-        }
-        result.lFromUuid_ = lFromUuid_;
-        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
-          to_bitField0_ |= 0x00000002;
-        }
-        result.lToUuid_ = lToUuid_;
-        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
-          to_bitField0_ |= 0x00000004;
-        }
-        result.iNum_ = iNum_;
-        result.bitField0_ = to_bitField0_;
-        onBuilt();
-        return result;
-      }
-
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos) {
-          return mergeFrom((com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos other) {
-        if (other == com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.getDefaultInstance()) return this;
-        if (other.hasLFromUuid()) {
-          setLFromUuid(other.getLFromUuid());
-        }
-        if (other.hasLToUuid()) {
-          setLToUuid(other.getLToUuid());
-        }
-        if (other.hasINum()) {
-          setINum(other.getINum());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        return this;
-      }
-
-      public final boolean isInitialized() {
-        if (!hasLFromUuid()) {
-          
-          return false;
-        }
-        if (!hasLToUuid()) {
-          
-          return false;
-        }
-        return true;
-      }
-
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos) e.getUnfinishedMessage();
-          throw e;
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int bitField0_;
-
-      private long lFromUuid_ ;
-      /**
-       * <code>required int64 lFromUuid = 1;</code>
-       *
-       * <pre>
-       *赠送人的uuid
-       * </pre>
-       */
-      public boolean hasLFromUuid() {
-        return ((bitField0_ & 0x00000001) == 0x00000001);
-      }
-      /**
-       * <code>required int64 lFromUuid = 1;</code>
-       *
-       * <pre>
-       *赠送人的uuid
-       * </pre>
-       */
-      public long getLFromUuid() {
-        return lFromUuid_;
-      }
-      /**
-       * <code>required int64 lFromUuid = 1;</code>
-       *
-       * <pre>
-       *赠送人的uuid
-       * </pre>
-       */
-      public Builder setLFromUuid(long value) {
-        bitField0_ |= 0x00000001;
-        lFromUuid_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int64 lFromUuid = 1;</code>
-       *
-       * <pre>
-       *赠送人的uuid
-       * </pre>
-       */
-      public Builder clearLFromUuid() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        lFromUuid_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private long lToUuid_ ;
-      /**
-       * <code>required int64 lToUuid = 2;</code>
-       *
-       * <pre>
-       *被增送人的uuid
-       * </pre>
-       */
-      public boolean hasLToUuid() {
-        return ((bitField0_ & 0x00000002) == 0x00000002);
-      }
-      /**
-       * <code>required int64 lToUuid = 2;</code>
-       *
-       * <pre>
-       *被增送人的uuid
-       * </pre>
-       */
-      public long getLToUuid() {
-        return lToUuid_;
-      }
-      /**
-       * <code>required int64 lToUuid = 2;</code>
-       *
-       * <pre>
-       *被增送人的uuid
-       * </pre>
-       */
-      public Builder setLToUuid(long value) {
-        bitField0_ |= 0x00000002;
-        lToUuid_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>required int64 lToUuid = 2;</code>
-       *
-       * <pre>
-       *被增送人的uuid
-       * </pre>
-       */
-      public Builder clearLToUuid() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        lToUuid_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private int iNum_ ;
-      /**
-       * <code>optional int32 iNum = 3;</code>
-       *
-       * <pre>
-       *赠送的数量
-       * </pre>
-       */
-      public boolean hasINum() {
-        return ((bitField0_ & 0x00000004) == 0x00000004);
-      }
-      /**
-       * <code>optional int32 iNum = 3;</code>
-       *
-       * <pre>
-       *赠送的数量
-       * </pre>
-       */
-      public int getINum() {
-        return iNum_;
-      }
-      /**
-       * <code>optional int32 iNum = 3;</code>
-       *
-       * <pre>
-       *赠送的数量
-       * </pre>
-       */
-      public Builder setINum(int value) {
-        bitField0_ |= 0x00000004;
-        iNum_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional int32 iNum = 3;</code>
-       *
-       * <pre>
-       *赠送的数量
-       * </pre>
-       */
-      public Builder clearINum() {
-        bitField0_ = (bitField0_ & ~0x00000004);
-        iNum_ = 0;
-        onChanged();
-        return this;
-      }
-
-      // @@protoc_insertion_point(builder_scope:texaspoker.GivingTicketInfos)
-    }
-
-    static {
-      defaultInstance = new GivingTicketInfos(true);
-      defaultInstance.initFields();
-    }
-
-    // @@protoc_insertion_point(class_scope:texaspoker.GivingTicketInfos)
-  }
-
   public interface GiveTicketsByCmsRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:texaspoker.GiveTicketsByCmsRequest)
       com.google.protobuf.MessageOrBuilder {
@@ -8380,7 +7715,7 @@ public final class TexasPokerMttDubbo {
      *赠送信息
      * </pre>
      */
-    java.util.List<com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos> 
+    java.util.List<com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos> 
         getVTicketInfosList();
     /**
      * <code>repeated .texaspoker.GivingTicketInfos vTicketInfos = 1;</code>
@@ -8389,7 +7724,7 @@ public final class TexasPokerMttDubbo {
      *赠送信息
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos getVTicketInfos(int index);
+    com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos getVTicketInfos(int index);
     /**
      * <code>repeated .texaspoker.GivingTicketInfos vTicketInfos = 1;</code>
      *
@@ -8405,7 +7740,7 @@ public final class TexasPokerMttDubbo {
      *赠送信息
      * </pre>
      */
-    java.util.List<? extends com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfosOrBuilder> 
+    java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.GivingTicketInfosOrBuilder> 
         getVTicketInfosOrBuilderList();
     /**
      * <code>repeated .texaspoker.GivingTicketInfos vTicketInfos = 1;</code>
@@ -8414,7 +7749,7 @@ public final class TexasPokerMttDubbo {
      *赠送信息
      * </pre>
      */
-    com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfosOrBuilder getVTicketInfosOrBuilder(
+    com.texaspoker.moment.TexasPokerCommon.GivingTicketInfosOrBuilder getVTicketInfosOrBuilder(
         int index);
 
     /**
@@ -8501,10 +7836,10 @@ public final class TexasPokerMttDubbo {
             }
             case 10: {
               if (!((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
-                vTicketInfos_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos>();
+                vTicketInfos_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos>();
                 mutable_bitField0_ |= 0x00000001;
               }
-              vTicketInfos_.add(input.readMessage(com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.PARSER, extensionRegistry));
+              vTicketInfos_.add(input.readMessage(com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos.PARSER, extensionRegistry));
               break;
             }
             case 18: {
@@ -8557,7 +7892,7 @@ public final class TexasPokerMttDubbo {
 
     private int bitField0_;
     public static final int VTICKETINFOS_FIELD_NUMBER = 1;
-    private java.util.List<com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos> vTicketInfos_;
+    private java.util.List<com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos> vTicketInfos_;
     /**
      * <code>repeated .texaspoker.GivingTicketInfos vTicketInfos = 1;</code>
      *
@@ -8565,7 +7900,7 @@ public final class TexasPokerMttDubbo {
      *赠送信息
      * </pre>
      */
-    public java.util.List<com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos> getVTicketInfosList() {
+    public java.util.List<com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos> getVTicketInfosList() {
       return vTicketInfos_;
     }
     /**
@@ -8575,7 +7910,7 @@ public final class TexasPokerMttDubbo {
      *赠送信息
      * </pre>
      */
-    public java.util.List<? extends com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfosOrBuilder> 
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.GivingTicketInfosOrBuilder> 
         getVTicketInfosOrBuilderList() {
       return vTicketInfos_;
     }
@@ -8596,7 +7931,7 @@ public final class TexasPokerMttDubbo {
      *赠送信息
      * </pre>
      */
-    public com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos getVTicketInfos(int index) {
+    public com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos getVTicketInfos(int index) {
       return vTicketInfos_.get(index);
     }
     /**
@@ -8606,7 +7941,7 @@ public final class TexasPokerMttDubbo {
      *赠送信息
      * </pre>
      */
-    public com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfosOrBuilder getVTicketInfosOrBuilder(
+    public com.texaspoker.moment.TexasPokerCommon.GivingTicketInfosOrBuilder getVTicketInfosOrBuilder(
         int index) {
       return vTicketInfos_.get(index);
     }
@@ -8970,17 +8305,17 @@ public final class TexasPokerMttDubbo {
       }
       private int bitField0_;
 
-      private java.util.List<com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos> vTicketInfos_ =
+      private java.util.List<com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos> vTicketInfos_ =
         java.util.Collections.emptyList();
       private void ensureVTicketInfosIsMutable() {
         if (!((bitField0_ & 0x00000001) == 0x00000001)) {
-          vTicketInfos_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos>(vTicketInfos_);
+          vTicketInfos_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos>(vTicketInfos_);
           bitField0_ |= 0x00000001;
          }
       }
 
       private com.google.protobuf.RepeatedFieldBuilder<
-          com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos, com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.Builder, com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfosOrBuilder> vTicketInfosBuilder_;
+          com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos, com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos.Builder, com.texaspoker.moment.TexasPokerCommon.GivingTicketInfosOrBuilder> vTicketInfosBuilder_;
 
       /**
        * <code>repeated .texaspoker.GivingTicketInfos vTicketInfos = 1;</code>
@@ -8989,7 +8324,7 @@ public final class TexasPokerMttDubbo {
        *赠送信息
        * </pre>
        */
-      public java.util.List<com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos> getVTicketInfosList() {
+      public java.util.List<com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos> getVTicketInfosList() {
         if (vTicketInfosBuilder_ == null) {
           return java.util.Collections.unmodifiableList(vTicketInfos_);
         } else {
@@ -9017,7 +8352,7 @@ public final class TexasPokerMttDubbo {
        *赠送信息
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos getVTicketInfos(int index) {
+      public com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos getVTicketInfos(int index) {
         if (vTicketInfosBuilder_ == null) {
           return vTicketInfos_.get(index);
         } else {
@@ -9032,7 +8367,7 @@ public final class TexasPokerMttDubbo {
        * </pre>
        */
       public Builder setVTicketInfos(
-          int index, com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos value) {
+          int index, com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos value) {
         if (vTicketInfosBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
@@ -9053,7 +8388,7 @@ public final class TexasPokerMttDubbo {
        * </pre>
        */
       public Builder setVTicketInfos(
-          int index, com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.Builder builderForValue) {
+          int index, com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos.Builder builderForValue) {
         if (vTicketInfosBuilder_ == null) {
           ensureVTicketInfosIsMutable();
           vTicketInfos_.set(index, builderForValue.build());
@@ -9070,7 +8405,7 @@ public final class TexasPokerMttDubbo {
        *赠送信息
        * </pre>
        */
-      public Builder addVTicketInfos(com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos value) {
+      public Builder addVTicketInfos(com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos value) {
         if (vTicketInfosBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
@@ -9091,7 +8426,7 @@ public final class TexasPokerMttDubbo {
        * </pre>
        */
       public Builder addVTicketInfos(
-          int index, com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos value) {
+          int index, com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos value) {
         if (vTicketInfosBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
@@ -9112,7 +8447,7 @@ public final class TexasPokerMttDubbo {
        * </pre>
        */
       public Builder addVTicketInfos(
-          com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.Builder builderForValue) {
+          com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos.Builder builderForValue) {
         if (vTicketInfosBuilder_ == null) {
           ensureVTicketInfosIsMutable();
           vTicketInfos_.add(builderForValue.build());
@@ -9130,7 +8465,7 @@ public final class TexasPokerMttDubbo {
        * </pre>
        */
       public Builder addVTicketInfos(
-          int index, com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.Builder builderForValue) {
+          int index, com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos.Builder builderForValue) {
         if (vTicketInfosBuilder_ == null) {
           ensureVTicketInfosIsMutable();
           vTicketInfos_.add(index, builderForValue.build());
@@ -9148,7 +8483,7 @@ public final class TexasPokerMttDubbo {
        * </pre>
        */
       public Builder addAllVTicketInfos(
-          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos> values) {
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos> values) {
         if (vTicketInfosBuilder_ == null) {
           ensureVTicketInfosIsMutable();
           com.google.protobuf.AbstractMessageLite.Builder.addAll(
@@ -9200,7 +8535,7 @@ public final class TexasPokerMttDubbo {
        *赠送信息
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.Builder getVTicketInfosBuilder(
+      public com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos.Builder getVTicketInfosBuilder(
           int index) {
         return getVTicketInfosFieldBuilder().getBuilder(index);
       }
@@ -9211,7 +8546,7 @@ public final class TexasPokerMttDubbo {
        *赠送信息
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfosOrBuilder getVTicketInfosOrBuilder(
+      public com.texaspoker.moment.TexasPokerCommon.GivingTicketInfosOrBuilder getVTicketInfosOrBuilder(
           int index) {
         if (vTicketInfosBuilder_ == null) {
           return vTicketInfos_.get(index);  } else {
@@ -9225,7 +8560,7 @@ public final class TexasPokerMttDubbo {
        *赠送信息
        * </pre>
        */
-      public java.util.List<? extends com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfosOrBuilder> 
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerCommon.GivingTicketInfosOrBuilder> 
            getVTicketInfosOrBuilderList() {
         if (vTicketInfosBuilder_ != null) {
           return vTicketInfosBuilder_.getMessageOrBuilderList();
@@ -9240,9 +8575,9 @@ public final class TexasPokerMttDubbo {
        *赠送信息
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.Builder addVTicketInfosBuilder() {
+      public com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos.Builder addVTicketInfosBuilder() {
         return getVTicketInfosFieldBuilder().addBuilder(
-            com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.getDefaultInstance());
+            com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos.getDefaultInstance());
       }
       /**
        * <code>repeated .texaspoker.GivingTicketInfos vTicketInfos = 1;</code>
@@ -9251,10 +8586,10 @@ public final class TexasPokerMttDubbo {
        *赠送信息
        * </pre>
        */
-      public com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.Builder addVTicketInfosBuilder(
+      public com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos.Builder addVTicketInfosBuilder(
           int index) {
         return getVTicketInfosFieldBuilder().addBuilder(
-            index, com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.getDefaultInstance());
+            index, com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos.getDefaultInstance());
       }
       /**
        * <code>repeated .texaspoker.GivingTicketInfos vTicketInfos = 1;</code>
@@ -9263,16 +8598,16 @@ public final class TexasPokerMttDubbo {
        *赠送信息
        * </pre>
        */
-      public java.util.List<com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.Builder> 
+      public java.util.List<com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos.Builder> 
            getVTicketInfosBuilderList() {
         return getVTicketInfosFieldBuilder().getBuilderList();
       }
       private com.google.protobuf.RepeatedFieldBuilder<
-          com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos, com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.Builder, com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfosOrBuilder> 
+          com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos, com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos.Builder, com.texaspoker.moment.TexasPokerCommon.GivingTicketInfosOrBuilder> 
           getVTicketInfosFieldBuilder() {
         if (vTicketInfosBuilder_ == null) {
           vTicketInfosBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
-              com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos, com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfos.Builder, com.texaspoker.moment.TexasPokerMttDubbo.GivingTicketInfosOrBuilder>(
+              com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos, com.texaspoker.moment.TexasPokerCommon.GivingTicketInfos.Builder, com.texaspoker.moment.TexasPokerCommon.GivingTicketInfosOrBuilder>(
                   vTicketInfos_,
                   ((bitField0_ & 0x00000001) == 0x00000001),
                   getParentForChildren(),
@@ -10409,11 +9744,6 @@ public final class TexasPokerMttDubbo {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_GetUserRankInfoByPageResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_texaspoker_GivingTicketInfos_descriptor;
-  private static
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_texaspoker_GivingTicketInfos_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_GiveTicketsByCmsRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -10457,26 +9787,24 @@ public final class TexasPokerMttDubbo {
       "foByPageResponse\022\022\n\niErrorCode\030\001 \002(\005\022:\n\023" +
       "vEventUserRankInfos\030\002 \003(\0132\035.texaspoker.E" +
       "ventUserRankInfo\022\017\n\007iOffset\030\003 \001(\005\022\016\n\006iTo" +
-      "tal\030\004 \001(\005\"E\n\021GivingTicketInfos\022\021\n\tlFromU" +
-      "uid\030\001 \002(\003\022\017\n\007lToUuid\030\002 \002(\003\022\014\n\004iNum\030\003 \001(\005" +
-      "\"b\n\027GiveTicketsByCmsRequest\0223\n\014vTicketIn" +
-      "fos\030\001 \003(\0132\035.texaspoker.GivingTicketInfos" +
-      "\022\022\n\ncreatemark\030\002 \002(\t\"K\n\030GiveTicketsByCms",
-      "Response\022/\n\neErrorCode\030\001 \002(\0162\033.texaspoke" +
-      "r.ERROR_CODE_TYPE2\331\003\n\nMttService\022W\n\016crea" +
-      "teCmsEvent\022!.texaspoker.CreateCmsEventRe" +
-      "quest\032\".texaspoker.CreateCmsEventRespons" +
-      "e\022W\n\016cancelCmsEvent\022!.texaspoker.CancelC" +
-      "msEventRequest\032\".texaspoker.CancelCmsEve" +
-      "ntResponse\022l\n\025getUserRankInfoByPage\022(.te" +
-      "xaspoker.GetUserRankInfoByPageRequest\032)." +
-      "texaspoker.GetUserRankInfoByPageResponse" +
-      "\022Q\n\014createTicket\022\037.texaspoker.CreateTick",
-      "etRequest\032 .texaspoker.CreateTicketRespo" +
-      "nse\022X\n\013giveTickets\022#.texaspoker.GiveTick" +
-      "etsByCmsRequest\032$.texaspoker.GiveTickets" +
-      "ByCmsResponseB.\n\025com.texaspoker.momentB\022" +
-      "TexasPokerMttDubbo\210\001\001"
+      "tal\030\004 \001(\005\"b\n\027GiveTicketsByCmsRequest\0223\n\014" +
+      "vTicketInfos\030\001 \003(\0132\035.texaspoker.GivingTi" +
+      "cketInfos\022\022\n\ncreatemark\030\002 \002(\t\"K\n\030GiveTic" +
+      "ketsByCmsResponse\022/\n\neErrorCode\030\001 \002(\0162\033." +
+      "texaspoker.ERROR_CODE_TYPE2\331\003\n\nMttServic",
+      "e\022W\n\016createCmsEvent\022!.texaspoker.CreateC" +
+      "msEventRequest\032\".texaspoker.CreateCmsEve" +
+      "ntResponse\022W\n\016cancelCmsEvent\022!.texaspoke" +
+      "r.CancelCmsEventRequest\032\".texaspoker.Can" +
+      "celCmsEventResponse\022l\n\025getUserRankInfoBy" +
+      "Page\022(.texaspoker.GetUserRankInfoByPageR" +
+      "equest\032).texaspoker.GetUserRankInfoByPag" +
+      "eResponse\022Q\n\014createTicket\022\037.texaspoker.C" +
+      "reateTicketRequest\032 .texaspoker.CreateTi" +
+      "cketResponse\022X\n\013giveTickets\022#.texaspoker",
+      ".GiveTicketsByCmsRequest\032$.texaspoker.Gi" +
+      "veTicketsByCmsResponseB.\n\025com.texaspoker" +
+      ".momentB\022TexasPokerMttDubbo\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -10545,20 +9873,14 @@ public final class TexasPokerMttDubbo {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetUserRankInfoByPageResponse_descriptor,
         new java.lang.String[] { "IErrorCode", "VEventUserRankInfos", "IOffset", "ITotal", });
-    internal_static_texaspoker_GivingTicketInfos_descriptor =
-      getDescriptor().getMessageTypes().get(9);
-    internal_static_texaspoker_GivingTicketInfos_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_texaspoker_GivingTicketInfos_descriptor,
-        new java.lang.String[] { "LFromUuid", "LToUuid", "INum", });
     internal_static_texaspoker_GiveTicketsByCmsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(10);
+      getDescriptor().getMessageTypes().get(9);
     internal_static_texaspoker_GiveTicketsByCmsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GiveTicketsByCmsRequest_descriptor,
         new java.lang.String[] { "VTicketInfos", "Createmark", });
     internal_static_texaspoker_GiveTicketsByCmsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(11);
+      getDescriptor().getMessageTypes().get(10);
     internal_static_texaspoker_GiveTicketsByCmsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GiveTicketsByCmsResponse_descriptor,

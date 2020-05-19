@@ -32823,5 +32823,303 @@ static UnRecommendGameRoom* defaultUnRecommendGameRoomInstance = nil;
 }
 @end
 
+@interface GivingTicketInfos ()
+@property SInt64 lFromUuid;
+@property SInt64 lToUuid;
+@property SInt32 iNum;
+@end
+
+@implementation GivingTicketInfos
+
+- (BOOL) hasLFromUuid {
+  return !!hasLFromUuid_;
+}
+- (void) setHasLFromUuid:(BOOL) value_ {
+  hasLFromUuid_ = !!value_;
+}
+@synthesize lFromUuid;
+- (BOOL) hasLToUuid {
+  return !!hasLToUuid_;
+}
+- (void) setHasLToUuid:(BOOL) value_ {
+  hasLToUuid_ = !!value_;
+}
+@synthesize lToUuid;
+- (BOOL) hasINum {
+  return !!hasINum_;
+}
+- (void) setHasINum:(BOOL) value_ {
+  hasINum_ = !!value_;
+}
+@synthesize iNum;
+- (id) init {
+  if ((self = [super init])) {
+    self.lFromUuid = 0L;
+    self.lToUuid = 0L;
+    self.iNum = 0;
+  }
+  return self;
+}
+static GivingTicketInfos* defaultGivingTicketInfosInstance = nil;
++ (void) initialize {
+  if (self == [GivingTicketInfos class]) {
+    defaultGivingTicketInfosInstance = [[GivingTicketInfos alloc] init];
+  }
+}
++ (GivingTicketInfos*) defaultInstance {
+  return defaultGivingTicketInfosInstance;
+}
+- (GivingTicketInfos*) defaultInstance {
+  return defaultGivingTicketInfosInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasLFromUuid) {
+    return NO;
+  }
+  if (!self.hasLToUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasLFromUuid) {
+    [output writeInt64:1 value:self.lFromUuid];
+  }
+  if (self.hasLToUuid) {
+    [output writeInt64:2 value:self.lToUuid];
+  }
+  if (self.hasINum) {
+    [output writeInt32:3 value:self.iNum];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasLFromUuid) {
+    size_ += computeInt64Size(1, self.lFromUuid);
+  }
+  if (self.hasLToUuid) {
+    size_ += computeInt64Size(2, self.lToUuid);
+  }
+  if (self.hasINum) {
+    size_ += computeInt32Size(3, self.iNum);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (GivingTicketInfos*) parseFromData:(NSData*) data {
+  return (GivingTicketInfos*)[[[GivingTicketInfos builder] mergeFromData:data] build];
+}
++ (GivingTicketInfos*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (GivingTicketInfos*)[[[GivingTicketInfos builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (GivingTicketInfos*) parseFromInputStream:(NSInputStream*) input {
+  return (GivingTicketInfos*)[[[GivingTicketInfos builder] mergeFromInputStream:input] build];
+}
++ (GivingTicketInfos*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (GivingTicketInfos*)[[[GivingTicketInfos builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (GivingTicketInfos*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (GivingTicketInfos*)[[[GivingTicketInfos builder] mergeFromCodedInputStream:input] build];
+}
++ (GivingTicketInfos*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (GivingTicketInfos*)[[[GivingTicketInfos builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (GivingTicketInfosBuilder*) builder {
+  return [[GivingTicketInfosBuilder alloc] init];
+}
++ (GivingTicketInfosBuilder*) builderWithPrototype:(GivingTicketInfos*) prototype {
+  return [[GivingTicketInfos builder] mergeFrom:prototype];
+}
+- (GivingTicketInfosBuilder*) builder {
+  return [GivingTicketInfos builder];
+}
+- (GivingTicketInfosBuilder*) toBuilder {
+  return [GivingTicketInfos builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasLFromUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lFromUuid", [NSNumber numberWithLongLong:self.lFromUuid]];
+  }
+  if (self.hasLToUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lToUuid", [NSNumber numberWithLongLong:self.lToUuid]];
+  }
+  if (self.hasINum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iNum", [NSNumber numberWithInteger:self.iNum]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[GivingTicketInfos class]]) {
+    return NO;
+  }
+  GivingTicketInfos *otherMessage = other;
+  return
+      self.hasLFromUuid == otherMessage.hasLFromUuid &&
+      (!self.hasLFromUuid || self.lFromUuid == otherMessage.lFromUuid) &&
+      self.hasLToUuid == otherMessage.hasLToUuid &&
+      (!self.hasLToUuid || self.lToUuid == otherMessage.lToUuid) &&
+      self.hasINum == otherMessage.hasINum &&
+      (!self.hasINum || self.iNum == otherMessage.iNum) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasLFromUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lFromUuid] hash];
+  }
+  if (self.hasLToUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lToUuid] hash];
+  }
+  if (self.hasINum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iNum] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface GivingTicketInfosBuilder()
+@property (strong) GivingTicketInfos* result;
+@end
+
+@implementation GivingTicketInfosBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[GivingTicketInfos alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (GivingTicketInfosBuilder*) clear {
+  self.result = [[GivingTicketInfos alloc] init];
+  return self;
+}
+- (GivingTicketInfosBuilder*) clone {
+  return [GivingTicketInfos builderWithPrototype:result];
+}
+- (GivingTicketInfos*) defaultInstance {
+  return [GivingTicketInfos defaultInstance];
+}
+- (GivingTicketInfos*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (GivingTicketInfos*) buildPartial {
+  GivingTicketInfos* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (GivingTicketInfosBuilder*) mergeFrom:(GivingTicketInfos*) other {
+  if (other == [GivingTicketInfos defaultInstance]) {
+    return self;
+  }
+  if (other.hasLFromUuid) {
+    [self setLFromUuid:other.lFromUuid];
+  }
+  if (other.hasLToUuid) {
+    [self setLToUuid:other.lToUuid];
+  }
+  if (other.hasINum) {
+    [self setINum:other.iNum];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (GivingTicketInfosBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (GivingTicketInfosBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setLFromUuid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLToUuid:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setINum:[input readInt32]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasLFromUuid {
+  return result.hasLFromUuid;
+}
+- (SInt64) lFromUuid {
+  return result.lFromUuid;
+}
+- (GivingTicketInfosBuilder*) setLFromUuid:(SInt64) value {
+  result.hasLFromUuid = YES;
+  result.lFromUuid = value;
+  return self;
+}
+- (GivingTicketInfosBuilder*) clearLFromUuid {
+  result.hasLFromUuid = NO;
+  result.lFromUuid = 0L;
+  return self;
+}
+- (BOOL) hasLToUuid {
+  return result.hasLToUuid;
+}
+- (SInt64) lToUuid {
+  return result.lToUuid;
+}
+- (GivingTicketInfosBuilder*) setLToUuid:(SInt64) value {
+  result.hasLToUuid = YES;
+  result.lToUuid = value;
+  return self;
+}
+- (GivingTicketInfosBuilder*) clearLToUuid {
+  result.hasLToUuid = NO;
+  result.lToUuid = 0L;
+  return self;
+}
+- (BOOL) hasINum {
+  return result.hasINum;
+}
+- (SInt32) iNum {
+  return result.iNum;
+}
+- (GivingTicketInfosBuilder*) setINum:(SInt32) value {
+  result.hasINum = YES;
+  result.iNum = value;
+  return self;
+}
+- (GivingTicketInfosBuilder*) clearINum {
+  result.hasINum = NO;
+  result.iNum = 0;
+  return self;
+}
+@end
+
 
 // @@protoc_insertion_point(global_scope)
