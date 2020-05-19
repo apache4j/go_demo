@@ -58,11 +58,6 @@ message GiveTicketResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;
 };
 
-message GivingTicketInfos{
-    required int64 lFromUuid=1;                     //赠送人的uuid
-    required int64 lToUuid=2;                       //被增送人的uuid
-    optional int32 iNum=3;                          //赠送的数量
-};
 //cms赠送门票
 message GiveTicketsByCmsRequest{
     repeated GivingTicketInfos vTicketInfos = 1;    //赠送信息
