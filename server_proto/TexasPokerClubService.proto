@@ -840,11 +840,14 @@ message SetLeagueIsCreditResponse{
 //获取俱乐部实时数据
 message GetCreditClubDataRequest{
     required int64 lClubID =1;
+    optional int32 iType = 2;                                           //0 默认值 只获取club信息 1只获取牛仔和德州买入
 }
 message GetCreditClubDataResponse{
     required int32 iErrorCode = 1;                                      //成功码 0成功
     optional ClubBaseInfo stClubBaseInfo = 2;                           //俱乐部信息  
     optional int64 lcurrentBuyIn=3;                                     //当前买入
+    optional int64 lcurrentPokerBuyIn=4;                                //当前德州类买入
+    optional int64 lcurrentCowBuyIn=5;                                  //当前牛仔买入
 }
 
 
