@@ -1,6 +1,7 @@
 package texaspoker;
 
 import "dubbo_server_proto/TexasPokerCMSCommonDubbo.proto";
+import "client_proto/TexasPokerCommon.proto";
 
 
 option java_package = "com.texaspoker.moment";
