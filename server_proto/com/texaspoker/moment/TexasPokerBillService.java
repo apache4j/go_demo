@@ -31027,6 +31027,2362 @@ public final class TexasPokerBillService {
     // @@protoc_insertion_point(class_scope:texaspoker.SetPotDrawCreditResponse)
   }
 
+  public interface ForceOverBillRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.ForceOverBillRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    boolean hasUuid();
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    long getUuid();
+
+    /**
+     * <code>required int64 lGameRoomID = 2;</code>
+     */
+    boolean hasLGameRoomID();
+    /**
+     * <code>required int64 lGameRoomID = 2;</code>
+     */
+    long getLGameRoomID();
+
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+     *
+     * <pre>
+     *最后一手玩家的筹码
+     * </pre>
+     */
+    java.util.List<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw> 
+        getVUserRemainStackAfterDrawsList();
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+     *
+     * <pre>
+     *最后一手玩家的筹码
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw getVUserRemainStackAfterDraws(int index);
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+     *
+     * <pre>
+     *最后一手玩家的筹码
+     * </pre>
+     */
+    int getVUserRemainStackAfterDrawsCount();
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+     *
+     * <pre>
+     *最后一手玩家的筹码
+     * </pre>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder> 
+        getVUserRemainStackAfterDrawsOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+     *
+     * <pre>
+     *最后一手玩家的筹码
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder getVUserRemainStackAfterDrawsOrBuilder(
+        int index);
+
+    /**
+     * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+     *
+     * <pre>
+     *如果是底池抽水，携带底池抽水数据
+     * </pre>
+     */
+    java.util.List<com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo> 
+        getVUserPotDrawInfosList();
+    /**
+     * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+     *
+     * <pre>
+     *如果是底池抽水，携带底池抽水数据
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo getVUserPotDrawInfos(int index);
+    /**
+     * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+     *
+     * <pre>
+     *如果是底池抽水，携带底池抽水数据
+     * </pre>
+     */
+    int getVUserPotDrawInfosCount();
+    /**
+     * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+     *
+     * <pre>
+     *如果是底池抽水，携带底池抽水数据
+     * </pre>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfoOrBuilder> 
+        getVUserPotDrawInfosOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+     *
+     * <pre>
+     *如果是底池抽水，携带底池抽水数据
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfoOrBuilder getVUserPotDrawInfosOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code texaspoker.ForceOverBillRequest}
+   *
+   * <pre>
+   *强制结束房间
+   * </pre>
+   */
+  public static final class ForceOverBillRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.ForceOverBillRequest)
+      ForceOverBillRequestOrBuilder {
+    // Use ForceOverBillRequest.newBuilder() to construct.
+    private ForceOverBillRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private ForceOverBillRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final ForceOverBillRequest defaultInstance;
+    public static ForceOverBillRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public ForceOverBillRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private ForceOverBillRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              uuid_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              lGameRoomID_ = input.readInt64();
+              break;
+            }
+            case 26: {
+              if (!((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+                vUserRemainStackAfterDraws_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw>();
+                mutable_bitField0_ |= 0x00000004;
+              }
+              vUserRemainStackAfterDraws_.add(input.readMessage(com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.PARSER, extensionRegistry));
+              break;
+            }
+            case 34: {
+              if (!((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+                vUserPotDrawInfos_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo>();
+                mutable_bitField0_ |= 0x00000008;
+              }
+              vUserPotDrawInfos_.add(input.readMessage(com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo.PARSER, extensionRegistry));
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+          vUserRemainStackAfterDraws_ = java.util.Collections.unmodifiableList(vUserRemainStackAfterDraws_);
+        }
+        if (((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+          vUserPotDrawInfos_ = java.util.Collections.unmodifiableList(vUserPotDrawInfos_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerBillService.internal_static_texaspoker_ForceOverBillRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerBillService.internal_static_texaspoker_ForceOverBillRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest.class, com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<ForceOverBillRequest> PARSER =
+        new com.google.protobuf.AbstractParser<ForceOverBillRequest>() {
+      public ForceOverBillRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new ForceOverBillRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ForceOverBillRequest> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int UUID_FIELD_NUMBER = 1;
+    private long uuid_;
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public boolean hasUuid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public long getUuid() {
+      return uuid_;
+    }
+
+    public static final int LGAMEROOMID_FIELD_NUMBER = 2;
+    private long lGameRoomID_;
+    /**
+     * <code>required int64 lGameRoomID = 2;</code>
+     */
+    public boolean hasLGameRoomID() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int64 lGameRoomID = 2;</code>
+     */
+    public long getLGameRoomID() {
+      return lGameRoomID_;
+    }
+
+    public static final int VUSERREMAINSTACKAFTERDRAWS_FIELD_NUMBER = 3;
+    private java.util.List<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw> vUserRemainStackAfterDraws_;
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+     *
+     * <pre>
+     *最后一手玩家的筹码
+     * </pre>
+     */
+    public java.util.List<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw> getVUserRemainStackAfterDrawsList() {
+      return vUserRemainStackAfterDraws_;
+    }
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+     *
+     * <pre>
+     *最后一手玩家的筹码
+     * </pre>
+     */
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder> 
+        getVUserRemainStackAfterDrawsOrBuilderList() {
+      return vUserRemainStackAfterDraws_;
+    }
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+     *
+     * <pre>
+     *最后一手玩家的筹码
+     * </pre>
+     */
+    public int getVUserRemainStackAfterDrawsCount() {
+      return vUserRemainStackAfterDraws_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+     *
+     * <pre>
+     *最后一手玩家的筹码
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw getVUserRemainStackAfterDraws(int index) {
+      return vUserRemainStackAfterDraws_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+     *
+     * <pre>
+     *最后一手玩家的筹码
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder getVUserRemainStackAfterDrawsOrBuilder(
+        int index) {
+      return vUserRemainStackAfterDraws_.get(index);
+    }
+
+    public static final int VUSERPOTDRAWINFOS_FIELD_NUMBER = 4;
+    private java.util.List<com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo> vUserPotDrawInfos_;
+    /**
+     * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+     *
+     * <pre>
+     *如果是底池抽水，携带底池抽水数据
+     * </pre>
+     */
+    public java.util.List<com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo> getVUserPotDrawInfosList() {
+      return vUserPotDrawInfos_;
+    }
+    /**
+     * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+     *
+     * <pre>
+     *如果是底池抽水，携带底池抽水数据
+     * </pre>
+     */
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfoOrBuilder> 
+        getVUserPotDrawInfosOrBuilderList() {
+      return vUserPotDrawInfos_;
+    }
+    /**
+     * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+     *
+     * <pre>
+     *如果是底池抽水，携带底池抽水数据
+     * </pre>
+     */
+    public int getVUserPotDrawInfosCount() {
+      return vUserPotDrawInfos_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+     *
+     * <pre>
+     *如果是底池抽水，携带底池抽水数据
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo getVUserPotDrawInfos(int index) {
+      return vUserPotDrawInfos_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+     *
+     * <pre>
+     *如果是底池抽水，携带底池抽水数据
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfoOrBuilder getVUserPotDrawInfosOrBuilder(
+        int index) {
+      return vUserPotDrawInfos_.get(index);
+    }
+
+    private void initFields() {
+      uuid_ = 0L;
+      lGameRoomID_ = 0L;
+      vUserRemainStackAfterDraws_ = java.util.Collections.emptyList();
+      vUserPotDrawInfos_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasUuid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLGameRoomID()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      for (int i = 0; i < getVUserRemainStackAfterDrawsCount(); i++) {
+        if (!getVUserRemainStackAfterDraws(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      for (int i = 0; i < getVUserPotDrawInfosCount(); i++) {
+        if (!getVUserPotDrawInfos(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, lGameRoomID_);
+      }
+      for (int i = 0; i < vUserRemainStackAfterDraws_.size(); i++) {
+        output.writeMessage(3, vUserRemainStackAfterDraws_.get(i));
+      }
+      for (int i = 0; i < vUserPotDrawInfos_.size(); i++) {
+        output.writeMessage(4, vUserPotDrawInfos_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, lGameRoomID_);
+      }
+      for (int i = 0; i < vUserRemainStackAfterDraws_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, vUserRemainStackAfterDraws_.get(i));
+      }
+      for (int i = 0; i < vUserPotDrawInfos_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, vUserPotDrawInfos_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.ForceOverBillRequest}
+     *
+     * <pre>
+     *强制结束房间
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.ForceOverBillRequest)
+        com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerBillService.internal_static_texaspoker_ForceOverBillRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerBillService.internal_static_texaspoker_ForceOverBillRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest.class, com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getVUserRemainStackAfterDrawsFieldBuilder();
+          getVUserPotDrawInfosFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        uuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        lGameRoomID_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          vUserRemainStackAfterDraws_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+        } else {
+          vUserRemainStackAfterDrawsBuilder_.clear();
+        }
+        if (vUserPotDrawInfosBuilder_ == null) {
+          vUserPotDrawInfos_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000008);
+        } else {
+          vUserPotDrawInfosBuilder_.clear();
+        }
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerBillService.internal_static_texaspoker_ForceOverBillRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest build() {
+        com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest result = new com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.uuid_ = uuid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.lGameRoomID_ = lGameRoomID_;
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) == 0x00000004)) {
+            vUserRemainStackAfterDraws_ = java.util.Collections.unmodifiableList(vUserRemainStackAfterDraws_);
+            bitField0_ = (bitField0_ & ~0x00000004);
+          }
+          result.vUserRemainStackAfterDraws_ = vUserRemainStackAfterDraws_;
+        } else {
+          result.vUserRemainStackAfterDraws_ = vUserRemainStackAfterDrawsBuilder_.build();
+        }
+        if (vUserPotDrawInfosBuilder_ == null) {
+          if (((bitField0_ & 0x00000008) == 0x00000008)) {
+            vUserPotDrawInfos_ = java.util.Collections.unmodifiableList(vUserPotDrawInfos_);
+            bitField0_ = (bitField0_ & ~0x00000008);
+          }
+          result.vUserPotDrawInfos_ = vUserPotDrawInfos_;
+        } else {
+          result.vUserPotDrawInfos_ = vUserPotDrawInfosBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest.getDefaultInstance()) return this;
+        if (other.hasUuid()) {
+          setUuid(other.getUuid());
+        }
+        if (other.hasLGameRoomID()) {
+          setLGameRoomID(other.getLGameRoomID());
+        }
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          if (!other.vUserRemainStackAfterDraws_.isEmpty()) {
+            if (vUserRemainStackAfterDraws_.isEmpty()) {
+              vUserRemainStackAfterDraws_ = other.vUserRemainStackAfterDraws_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+            } else {
+              ensureVUserRemainStackAfterDrawsIsMutable();
+              vUserRemainStackAfterDraws_.addAll(other.vUserRemainStackAfterDraws_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vUserRemainStackAfterDraws_.isEmpty()) {
+            if (vUserRemainStackAfterDrawsBuilder_.isEmpty()) {
+              vUserRemainStackAfterDrawsBuilder_.dispose();
+              vUserRemainStackAfterDrawsBuilder_ = null;
+              vUserRemainStackAfterDraws_ = other.vUserRemainStackAfterDraws_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+              vUserRemainStackAfterDrawsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVUserRemainStackAfterDrawsFieldBuilder() : null;
+            } else {
+              vUserRemainStackAfterDrawsBuilder_.addAllMessages(other.vUserRemainStackAfterDraws_);
+            }
+          }
+        }
+        if (vUserPotDrawInfosBuilder_ == null) {
+          if (!other.vUserPotDrawInfos_.isEmpty()) {
+            if (vUserPotDrawInfos_.isEmpty()) {
+              vUserPotDrawInfos_ = other.vUserPotDrawInfos_;
+              bitField0_ = (bitField0_ & ~0x00000008);
+            } else {
+              ensureVUserPotDrawInfosIsMutable();
+              vUserPotDrawInfos_.addAll(other.vUserPotDrawInfos_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vUserPotDrawInfos_.isEmpty()) {
+            if (vUserPotDrawInfosBuilder_.isEmpty()) {
+              vUserPotDrawInfosBuilder_.dispose();
+              vUserPotDrawInfosBuilder_ = null;
+              vUserPotDrawInfos_ = other.vUserPotDrawInfos_;
+              bitField0_ = (bitField0_ & ~0x00000008);
+              vUserPotDrawInfosBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVUserPotDrawInfosFieldBuilder() : null;
+            } else {
+              vUserPotDrawInfosBuilder_.addAllMessages(other.vUserPotDrawInfos_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasUuid()) {
+          
+          return false;
+        }
+        if (!hasLGameRoomID()) {
+          
+          return false;
+        }
+        for (int i = 0; i < getVUserRemainStackAfterDrawsCount(); i++) {
+          if (!getVUserRemainStackAfterDraws(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        for (int i = 0; i < getVUserPotDrawInfosCount(); i++) {
+          if (!getVUserPotDrawInfos(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long uuid_ ;
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public boolean hasUuid() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public long getUuid() {
+        return uuid_;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder setUuid(long value) {
+        bitField0_ |= 0x00000001;
+        uuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder clearUuid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        uuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lGameRoomID_ ;
+      /**
+       * <code>required int64 lGameRoomID = 2;</code>
+       */
+      public boolean hasLGameRoomID() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int64 lGameRoomID = 2;</code>
+       */
+      public long getLGameRoomID() {
+        return lGameRoomID_;
+      }
+      /**
+       * <code>required int64 lGameRoomID = 2;</code>
+       */
+      public Builder setLGameRoomID(long value) {
+        bitField0_ |= 0x00000002;
+        lGameRoomID_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lGameRoomID = 2;</code>
+       */
+      public Builder clearLGameRoomID() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        lGameRoomID_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw> vUserRemainStackAfterDraws_ =
+        java.util.Collections.emptyList();
+      private void ensureVUserRemainStackAfterDrawsIsMutable() {
+        if (!((bitField0_ & 0x00000004) == 0x00000004)) {
+          vUserRemainStackAfterDraws_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw>(vUserRemainStackAfterDraws_);
+          bitField0_ |= 0x00000004;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder> vUserRemainStackAfterDrawsBuilder_;
+
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw> getVUserRemainStackAfterDrawsList() {
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(vUserRemainStackAfterDraws_);
+        } else {
+          return vUserRemainStackAfterDrawsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public int getVUserRemainStackAfterDrawsCount() {
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          return vUserRemainStackAfterDraws_.size();
+        } else {
+          return vUserRemainStackAfterDrawsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw getVUserRemainStackAfterDraws(int index) {
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          return vUserRemainStackAfterDraws_.get(index);
+        } else {
+          return vUserRemainStackAfterDrawsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public Builder setVUserRemainStackAfterDraws(
+          int index, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw value) {
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVUserRemainStackAfterDrawsIsMutable();
+          vUserRemainStackAfterDraws_.set(index, value);
+          onChanged();
+        } else {
+          vUserRemainStackAfterDrawsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public Builder setVUserRemainStackAfterDraws(
+          int index, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder builderForValue) {
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          ensureVUserRemainStackAfterDrawsIsMutable();
+          vUserRemainStackAfterDraws_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          vUserRemainStackAfterDrawsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public Builder addVUserRemainStackAfterDraws(com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw value) {
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVUserRemainStackAfterDrawsIsMutable();
+          vUserRemainStackAfterDraws_.add(value);
+          onChanged();
+        } else {
+          vUserRemainStackAfterDrawsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public Builder addVUserRemainStackAfterDraws(
+          int index, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw value) {
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVUserRemainStackAfterDrawsIsMutable();
+          vUserRemainStackAfterDraws_.add(index, value);
+          onChanged();
+        } else {
+          vUserRemainStackAfterDrawsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public Builder addVUserRemainStackAfterDraws(
+          com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder builderForValue) {
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          ensureVUserRemainStackAfterDrawsIsMutable();
+          vUserRemainStackAfterDraws_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vUserRemainStackAfterDrawsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public Builder addVUserRemainStackAfterDraws(
+          int index, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder builderForValue) {
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          ensureVUserRemainStackAfterDrawsIsMutable();
+          vUserRemainStackAfterDraws_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vUserRemainStackAfterDrawsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public Builder addAllVUserRemainStackAfterDraws(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw> values) {
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          ensureVUserRemainStackAfterDrawsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vUserRemainStackAfterDraws_);
+          onChanged();
+        } else {
+          vUserRemainStackAfterDrawsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public Builder clearVUserRemainStackAfterDraws() {
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          vUserRemainStackAfterDraws_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          onChanged();
+        } else {
+          vUserRemainStackAfterDrawsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public Builder removeVUserRemainStackAfterDraws(int index) {
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          ensureVUserRemainStackAfterDrawsIsMutable();
+          vUserRemainStackAfterDraws_.remove(index);
+          onChanged();
+        } else {
+          vUserRemainStackAfterDrawsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder getVUserRemainStackAfterDrawsBuilder(
+          int index) {
+        return getVUserRemainStackAfterDrawsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder getVUserRemainStackAfterDrawsOrBuilder(
+          int index) {
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          return vUserRemainStackAfterDraws_.get(index);  } else {
+          return vUserRemainStackAfterDrawsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder> 
+           getVUserRemainStackAfterDrawsOrBuilderList() {
+        if (vUserRemainStackAfterDrawsBuilder_ != null) {
+          return vUserRemainStackAfterDrawsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vUserRemainStackAfterDraws_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder addVUserRemainStackAfterDrawsBuilder() {
+        return getVUserRemainStackAfterDrawsFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder addVUserRemainStackAfterDrawsBuilder(
+          int index) {
+        return getVUserRemainStackAfterDrawsFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3;</code>
+       *
+       * <pre>
+       *最后一手玩家的筹码
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder> 
+           getVUserRemainStackAfterDrawsBuilderList() {
+        return getVUserRemainStackAfterDrawsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder> 
+          getVUserRemainStackAfterDrawsFieldBuilder() {
+        if (vUserRemainStackAfterDrawsBuilder_ == null) {
+          vUserRemainStackAfterDrawsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder>(
+                  vUserRemainStackAfterDraws_,
+                  ((bitField0_ & 0x00000004) == 0x00000004),
+                  getParentForChildren(),
+                  isClean());
+          vUserRemainStackAfterDraws_ = null;
+        }
+        return vUserRemainStackAfterDrawsBuilder_;
+      }
+
+      private java.util.List<com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo> vUserPotDrawInfos_ =
+        java.util.Collections.emptyList();
+      private void ensureVUserPotDrawInfosIsMutable() {
+        if (!((bitField0_ & 0x00000008) == 0x00000008)) {
+          vUserPotDrawInfos_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo>(vUserPotDrawInfos_);
+          bitField0_ |= 0x00000008;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo, com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo.Builder, com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfoOrBuilder> vUserPotDrawInfosBuilder_;
+
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo> getVUserPotDrawInfosList() {
+        if (vUserPotDrawInfosBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(vUserPotDrawInfos_);
+        } else {
+          return vUserPotDrawInfosBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public int getVUserPotDrawInfosCount() {
+        if (vUserPotDrawInfosBuilder_ == null) {
+          return vUserPotDrawInfos_.size();
+        } else {
+          return vUserPotDrawInfosBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo getVUserPotDrawInfos(int index) {
+        if (vUserPotDrawInfosBuilder_ == null) {
+          return vUserPotDrawInfos_.get(index);
+        } else {
+          return vUserPotDrawInfosBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public Builder setVUserPotDrawInfos(
+          int index, com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo value) {
+        if (vUserPotDrawInfosBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVUserPotDrawInfosIsMutable();
+          vUserPotDrawInfos_.set(index, value);
+          onChanged();
+        } else {
+          vUserPotDrawInfosBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public Builder setVUserPotDrawInfos(
+          int index, com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo.Builder builderForValue) {
+        if (vUserPotDrawInfosBuilder_ == null) {
+          ensureVUserPotDrawInfosIsMutable();
+          vUserPotDrawInfos_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          vUserPotDrawInfosBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public Builder addVUserPotDrawInfos(com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo value) {
+        if (vUserPotDrawInfosBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVUserPotDrawInfosIsMutable();
+          vUserPotDrawInfos_.add(value);
+          onChanged();
+        } else {
+          vUserPotDrawInfosBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public Builder addVUserPotDrawInfos(
+          int index, com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo value) {
+        if (vUserPotDrawInfosBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVUserPotDrawInfosIsMutable();
+          vUserPotDrawInfos_.add(index, value);
+          onChanged();
+        } else {
+          vUserPotDrawInfosBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public Builder addVUserPotDrawInfos(
+          com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo.Builder builderForValue) {
+        if (vUserPotDrawInfosBuilder_ == null) {
+          ensureVUserPotDrawInfosIsMutable();
+          vUserPotDrawInfos_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vUserPotDrawInfosBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public Builder addVUserPotDrawInfos(
+          int index, com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo.Builder builderForValue) {
+        if (vUserPotDrawInfosBuilder_ == null) {
+          ensureVUserPotDrawInfosIsMutable();
+          vUserPotDrawInfos_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vUserPotDrawInfosBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public Builder addAllVUserPotDrawInfos(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo> values) {
+        if (vUserPotDrawInfosBuilder_ == null) {
+          ensureVUserPotDrawInfosIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vUserPotDrawInfos_);
+          onChanged();
+        } else {
+          vUserPotDrawInfosBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public Builder clearVUserPotDrawInfos() {
+        if (vUserPotDrawInfosBuilder_ == null) {
+          vUserPotDrawInfos_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000008);
+          onChanged();
+        } else {
+          vUserPotDrawInfosBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public Builder removeVUserPotDrawInfos(int index) {
+        if (vUserPotDrawInfosBuilder_ == null) {
+          ensureVUserPotDrawInfosIsMutable();
+          vUserPotDrawInfos_.remove(index);
+          onChanged();
+        } else {
+          vUserPotDrawInfosBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo.Builder getVUserPotDrawInfosBuilder(
+          int index) {
+        return getVUserPotDrawInfosFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfoOrBuilder getVUserPotDrawInfosOrBuilder(
+          int index) {
+        if (vUserPotDrawInfosBuilder_ == null) {
+          return vUserPotDrawInfos_.get(index);  } else {
+          return vUserPotDrawInfosBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfoOrBuilder> 
+           getVUserPotDrawInfosOrBuilderList() {
+        if (vUserPotDrawInfosBuilder_ != null) {
+          return vUserPotDrawInfosBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vUserPotDrawInfos_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo.Builder addVUserPotDrawInfosBuilder() {
+        return getVUserPotDrawInfosFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo.Builder addVUserPotDrawInfosBuilder(
+          int index) {
+        return getVUserPotDrawInfosFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.UserPotDrawInfo vUserPotDrawInfos = 4;</code>
+       *
+       * <pre>
+       *如果是底池抽水，携带底池抽水数据
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo.Builder> 
+           getVUserPotDrawInfosBuilderList() {
+        return getVUserPotDrawInfosFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo, com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo.Builder, com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfoOrBuilder> 
+          getVUserPotDrawInfosFieldBuilder() {
+        if (vUserPotDrawInfosBuilder_ == null) {
+          vUserPotDrawInfosBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo, com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo.Builder, com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfoOrBuilder>(
+                  vUserPotDrawInfos_,
+                  ((bitField0_ & 0x00000008) == 0x00000008),
+                  getParentForChildren(),
+                  isClean());
+          vUserPotDrawInfos_ = null;
+        }
+        return vUserPotDrawInfosBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.ForceOverBillRequest)
+    }
+
+    static {
+      defaultInstance = new ForceOverBillRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.ForceOverBillRequest)
+  }
+
+  public interface ForceOverBillResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.ForceOverBillResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     */
+    boolean hasIErrorCode();
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     */
+    int getIErrorCode();
+
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+     *
+     * <pre>
+     *如果是战绩抽水，返回玩家抽水后筹码
+     * </pre>
+     */
+    java.util.List<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw> 
+        getVUserRemainstackAfterDrawsList();
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+     *
+     * <pre>
+     *如果是战绩抽水，返回玩家抽水后筹码
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw getVUserRemainstackAfterDraws(int index);
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+     *
+     * <pre>
+     *如果是战绩抽水，返回玩家抽水后筹码
+     * </pre>
+     */
+    int getVUserRemainstackAfterDrawsCount();
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+     *
+     * <pre>
+     *如果是战绩抽水，返回玩家抽水后筹码
+     * </pre>
+     */
+    java.util.List<? extends com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder> 
+        getVUserRemainstackAfterDrawsOrBuilderList();
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+     *
+     * <pre>
+     *如果是战绩抽水，返回玩家抽水后筹码
+     * </pre>
+     */
+    com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder getVUserRemainstackAfterDrawsOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code texaspoker.ForceOverBillResponse}
+   */
+  public static final class ForceOverBillResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.ForceOverBillResponse)
+      ForceOverBillResponseOrBuilder {
+    // Use ForceOverBillResponse.newBuilder() to construct.
+    private ForceOverBillResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private ForceOverBillResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final ForceOverBillResponse defaultInstance;
+    public static ForceOverBillResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public ForceOverBillResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private ForceOverBillResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              iErrorCode_ = input.readInt32();
+              break;
+            }
+            case 18: {
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+                vUserRemainstackAfterDraws_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              vUserRemainstackAfterDraws_.add(input.readMessage(com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.PARSER, extensionRegistry));
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+          vUserRemainstackAfterDraws_ = java.util.Collections.unmodifiableList(vUserRemainstackAfterDraws_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerBillService.internal_static_texaspoker_ForceOverBillResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerBillService.internal_static_texaspoker_ForceOverBillResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse.class, com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<ForceOverBillResponse> PARSER =
+        new com.google.protobuf.AbstractParser<ForceOverBillResponse>() {
+      public ForceOverBillResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new ForceOverBillResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ForceOverBillResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int IERRORCODE_FIELD_NUMBER = 1;
+    private int iErrorCode_;
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     */
+    public boolean hasIErrorCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     */
+    public int getIErrorCode() {
+      return iErrorCode_;
+    }
+
+    public static final int VUSERREMAINSTACKAFTERDRAWS_FIELD_NUMBER = 2;
+    private java.util.List<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw> vUserRemainstackAfterDraws_;
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+     *
+     * <pre>
+     *如果是战绩抽水，返回玩家抽水后筹码
+     * </pre>
+     */
+    public java.util.List<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw> getVUserRemainstackAfterDrawsList() {
+      return vUserRemainstackAfterDraws_;
+    }
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+     *
+     * <pre>
+     *如果是战绩抽水，返回玩家抽水后筹码
+     * </pre>
+     */
+    public java.util.List<? extends com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder> 
+        getVUserRemainstackAfterDrawsOrBuilderList() {
+      return vUserRemainstackAfterDraws_;
+    }
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+     *
+     * <pre>
+     *如果是战绩抽水，返回玩家抽水后筹码
+     * </pre>
+     */
+    public int getVUserRemainstackAfterDrawsCount() {
+      return vUserRemainstackAfterDraws_.size();
+    }
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+     *
+     * <pre>
+     *如果是战绩抽水，返回玩家抽水后筹码
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw getVUserRemainstackAfterDraws(int index) {
+      return vUserRemainstackAfterDraws_.get(index);
+    }
+    /**
+     * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+     *
+     * <pre>
+     *如果是战绩抽水，返回玩家抽水后筹码
+     * </pre>
+     */
+    public com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder getVUserRemainstackAfterDrawsOrBuilder(
+        int index) {
+      return vUserRemainstackAfterDraws_.get(index);
+    }
+
+    private void initFields() {
+      iErrorCode_ = 0;
+      vUserRemainstackAfterDraws_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasIErrorCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      for (int i = 0; i < getVUserRemainstackAfterDrawsCount(); i++) {
+        if (!getVUserRemainstackAfterDraws(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, iErrorCode_);
+      }
+      for (int i = 0; i < vUserRemainstackAfterDraws_.size(); i++) {
+        output.writeMessage(2, vUserRemainstackAfterDraws_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, iErrorCode_);
+      }
+      for (int i = 0; i < vUserRemainstackAfterDraws_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, vUserRemainstackAfterDraws_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.ForceOverBillResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.ForceOverBillResponse)
+        com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerBillService.internal_static_texaspoker_ForceOverBillResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerBillService.internal_static_texaspoker_ForceOverBillResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse.class, com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getVUserRemainstackAfterDrawsFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        iErrorCode_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          vUserRemainstackAfterDraws_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+        } else {
+          vUserRemainstackAfterDrawsBuilder_.clear();
+        }
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerBillService.internal_static_texaspoker_ForceOverBillResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse build() {
+        com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse result = new com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.iErrorCode_ = iErrorCode_;
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) == 0x00000002)) {
+            vUserRemainstackAfterDraws_ = java.util.Collections.unmodifiableList(vUserRemainstackAfterDraws_);
+            bitField0_ = (bitField0_ & ~0x00000002);
+          }
+          result.vUserRemainstackAfterDraws_ = vUserRemainstackAfterDraws_;
+        } else {
+          result.vUserRemainstackAfterDraws_ = vUserRemainstackAfterDrawsBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse.getDefaultInstance()) return this;
+        if (other.hasIErrorCode()) {
+          setIErrorCode(other.getIErrorCode());
+        }
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          if (!other.vUserRemainstackAfterDraws_.isEmpty()) {
+            if (vUserRemainstackAfterDraws_.isEmpty()) {
+              vUserRemainstackAfterDraws_ = other.vUserRemainstackAfterDraws_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+            } else {
+              ensureVUserRemainstackAfterDrawsIsMutable();
+              vUserRemainstackAfterDraws_.addAll(other.vUserRemainstackAfterDraws_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.vUserRemainstackAfterDraws_.isEmpty()) {
+            if (vUserRemainstackAfterDrawsBuilder_.isEmpty()) {
+              vUserRemainstackAfterDrawsBuilder_.dispose();
+              vUserRemainstackAfterDrawsBuilder_ = null;
+              vUserRemainstackAfterDraws_ = other.vUserRemainstackAfterDraws_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+              vUserRemainstackAfterDrawsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getVUserRemainstackAfterDrawsFieldBuilder() : null;
+            } else {
+              vUserRemainstackAfterDrawsBuilder_.addAllMessages(other.vUserRemainstackAfterDraws_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasIErrorCode()) {
+          
+          return false;
+        }
+        for (int i = 0; i < getVUserRemainstackAfterDrawsCount(); i++) {
+          if (!getVUserRemainstackAfterDraws(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int iErrorCode_ ;
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       */
+      public boolean hasIErrorCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       */
+      public int getIErrorCode() {
+        return iErrorCode_;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       */
+      public Builder setIErrorCode(int value) {
+        bitField0_ |= 0x00000001;
+        iErrorCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       */
+      public Builder clearIErrorCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iErrorCode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw> vUserRemainstackAfterDraws_ =
+        java.util.Collections.emptyList();
+      private void ensureVUserRemainstackAfterDrawsIsMutable() {
+        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
+          vUserRemainstackAfterDraws_ = new java.util.ArrayList<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw>(vUserRemainstackAfterDraws_);
+          bitField0_ |= 0x00000002;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder> vUserRemainstackAfterDrawsBuilder_;
+
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw> getVUserRemainstackAfterDrawsList() {
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(vUserRemainstackAfterDraws_);
+        } else {
+          return vUserRemainstackAfterDrawsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public int getVUserRemainstackAfterDrawsCount() {
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          return vUserRemainstackAfterDraws_.size();
+        } else {
+          return vUserRemainstackAfterDrawsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw getVUserRemainstackAfterDraws(int index) {
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          return vUserRemainstackAfterDraws_.get(index);
+        } else {
+          return vUserRemainstackAfterDrawsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public Builder setVUserRemainstackAfterDraws(
+          int index, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw value) {
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVUserRemainstackAfterDrawsIsMutable();
+          vUserRemainstackAfterDraws_.set(index, value);
+          onChanged();
+        } else {
+          vUserRemainstackAfterDrawsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public Builder setVUserRemainstackAfterDraws(
+          int index, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder builderForValue) {
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          ensureVUserRemainstackAfterDrawsIsMutable();
+          vUserRemainstackAfterDraws_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          vUserRemainstackAfterDrawsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public Builder addVUserRemainstackAfterDraws(com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw value) {
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVUserRemainstackAfterDrawsIsMutable();
+          vUserRemainstackAfterDraws_.add(value);
+          onChanged();
+        } else {
+          vUserRemainstackAfterDrawsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public Builder addVUserRemainstackAfterDraws(
+          int index, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw value) {
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureVUserRemainstackAfterDrawsIsMutable();
+          vUserRemainstackAfterDraws_.add(index, value);
+          onChanged();
+        } else {
+          vUserRemainstackAfterDrawsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public Builder addVUserRemainstackAfterDraws(
+          com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder builderForValue) {
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          ensureVUserRemainstackAfterDrawsIsMutable();
+          vUserRemainstackAfterDraws_.add(builderForValue.build());
+          onChanged();
+        } else {
+          vUserRemainstackAfterDrawsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public Builder addVUserRemainstackAfterDraws(
+          int index, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder builderForValue) {
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          ensureVUserRemainstackAfterDrawsIsMutable();
+          vUserRemainstackAfterDraws_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          vUserRemainstackAfterDrawsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public Builder addAllVUserRemainstackAfterDraws(
+          java.lang.Iterable<? extends com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw> values) {
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          ensureVUserRemainstackAfterDrawsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, vUserRemainstackAfterDraws_);
+          onChanged();
+        } else {
+          vUserRemainstackAfterDrawsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public Builder clearVUserRemainstackAfterDraws() {
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          vUserRemainstackAfterDraws_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+          onChanged();
+        } else {
+          vUserRemainstackAfterDrawsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public Builder removeVUserRemainstackAfterDraws(int index) {
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          ensureVUserRemainstackAfterDrawsIsMutable();
+          vUserRemainstackAfterDraws_.remove(index);
+          onChanged();
+        } else {
+          vUserRemainstackAfterDrawsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder getVUserRemainstackAfterDrawsBuilder(
+          int index) {
+        return getVUserRemainstackAfterDrawsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder getVUserRemainstackAfterDrawsOrBuilder(
+          int index) {
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          return vUserRemainstackAfterDraws_.get(index);  } else {
+          return vUserRemainstackAfterDrawsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public java.util.List<? extends com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder> 
+           getVUserRemainstackAfterDrawsOrBuilderList() {
+        if (vUserRemainstackAfterDrawsBuilder_ != null) {
+          return vUserRemainstackAfterDrawsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(vUserRemainstackAfterDraws_);
+        }
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder addVUserRemainstackAfterDrawsBuilder() {
+        return getVUserRemainstackAfterDrawsFieldBuilder().addBuilder(
+            com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder addVUserRemainstackAfterDrawsBuilder(
+          int index) {
+        return getVUserRemainstackAfterDrawsFieldBuilder().addBuilder(
+            index, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .texaspoker.UserRemainstackAfterDraw vUserRemainstackAfterDraws = 2;</code>
+       *
+       * <pre>
+       *如果是战绩抽水，返回玩家抽水后筹码
+       * </pre>
+       */
+      public java.util.List<com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder> 
+           getVUserRemainstackAfterDrawsBuilderList() {
+        return getVUserRemainstackAfterDrawsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder> 
+          getVUserRemainstackAfterDrawsFieldBuilder() {
+        if (vUserRemainstackAfterDrawsBuilder_ == null) {
+          vUserRemainstackAfterDrawsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDraw.Builder, com.texaspoker.moment.TexasPokerBillService.UserRemainstackAfterDrawOrBuilder>(
+                  vUserRemainstackAfterDraws_,
+                  ((bitField0_ & 0x00000002) == 0x00000002),
+                  getParentForChildren(),
+                  isClean());
+          vUserRemainstackAfterDraws_ = null;
+        }
+        return vUserRemainstackAfterDrawsBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.ForceOverBillResponse)
+    }
+
+    static {
+      defaultInstance = new ForceOverBillResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.ForceOverBillResponse)
+  }
+
   /**
    * Protobuf service {@code texaspoker.BillService}
    */
@@ -31247,6 +33603,14 @@ public final class TexasPokerBillService {
           com.texaspoker.moment.TexasPokerBillService.SetPotDrawCreditRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBillService.SetPotDrawCreditResponse> done);
 
+      /**
+       * <code>rpc forceOverBill(.texaspoker.ForceOverBillRequest) returns (.texaspoker.ForceOverBillResponse);</code>
+       */
+      public abstract void forceOverBill(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse> done);
+
     }
 
     public static com.google.protobuf.Service newReflectiveService(
@@ -31460,6 +33824,14 @@ public final class TexasPokerBillService {
           impl.setPotDrawCredit(controller, request, done);
         }
 
+        @java.lang.Override
+        public  void forceOverBill(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse> done) {
+          impl.forceOverBill(controller, request, done);
+        }
+
       };
     }
 
@@ -31534,6 +33906,8 @@ public final class TexasPokerBillService {
               return impl.sitDownToBill(controller, (com.texaspoker.moment.TexasPokerBillService.SitDownToBillRequest)request);
             case 25:
               return impl.setPotDrawCredit(controller, (com.texaspoker.moment.TexasPokerBillService.SetPotDrawCreditRequest)request);
+            case 26:
+              return impl.forceOverBill(controller, (com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -31600,6 +33974,8 @@ public final class TexasPokerBillService {
               return com.texaspoker.moment.TexasPokerBillService.SitDownToBillRequest.getDefaultInstance();
             case 25:
               return com.texaspoker.moment.TexasPokerBillService.SetPotDrawCreditRequest.getDefaultInstance();
+            case 26:
+              return com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -31666,6 +34042,8 @@ public final class TexasPokerBillService {
               return com.texaspoker.moment.TexasPokerBillService.SitDownToBillResponse.getDefaultInstance();
             case 25:
               return com.texaspoker.moment.TexasPokerBillService.SetPotDrawCreditResponse.getDefaultInstance();
+            case 26:
+              return com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -31886,6 +34264,14 @@ public final class TexasPokerBillService {
         com.texaspoker.moment.TexasPokerBillService.SetPotDrawCreditRequest request,
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBillService.SetPotDrawCreditResponse> done);
 
+    /**
+     * <code>rpc forceOverBill(.texaspoker.ForceOverBillRequest) returns (.texaspoker.ForceOverBillResponse);</code>
+     */
+    public abstract void forceOverBill(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse> done);
+
     public static final
         com.google.protobuf.Descriptors.ServiceDescriptor
         getDescriptor() {
@@ -32038,6 +34424,11 @@ public final class TexasPokerBillService {
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerBillService.SetPotDrawCreditResponse>specializeCallback(
               done));
           return;
+        case 26:
+          this.forceOverBill(controller, (com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse>specializeCallback(
+              done));
+          return;
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -32104,6 +34495,8 @@ public final class TexasPokerBillService {
           return com.texaspoker.moment.TexasPokerBillService.SitDownToBillRequest.getDefaultInstance();
         case 25:
           return com.texaspoker.moment.TexasPokerBillService.SetPotDrawCreditRequest.getDefaultInstance();
+        case 26:
+          return com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -32170,6 +34563,8 @@ public final class TexasPokerBillService {
           return com.texaspoker.moment.TexasPokerBillService.SitDownToBillResponse.getDefaultInstance();
         case 25:
           return com.texaspoker.moment.TexasPokerBillService.SetPotDrawCreditResponse.getDefaultInstance();
+        case 26:
+          return com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -32580,6 +34975,21 @@ public final class TexasPokerBillService {
             com.texaspoker.moment.TexasPokerBillService.SetPotDrawCreditResponse.class,
             com.texaspoker.moment.TexasPokerBillService.SetPotDrawCreditResponse.getDefaultInstance()));
       }
+
+      public  void forceOverBill(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(26),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse.class,
+            com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse.getDefaultInstance()));
+      }
     }
 
     public static BlockingInterface newBlockingStub(
@@ -32716,6 +35126,11 @@ public final class TexasPokerBillService {
       public com.texaspoker.moment.TexasPokerBillService.SetPotDrawCreditResponse setPotDrawCredit(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerBillService.SetPotDrawCreditRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse forceOverBill(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest request)
           throws com.google.protobuf.ServiceException;
     }
 
@@ -33037,6 +35452,18 @@ public final class TexasPokerBillService {
           com.texaspoker.moment.TexasPokerBillService.SetPotDrawCreditResponse.getDefaultInstance());
       }
 
+
+      public com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse forceOverBill(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerBillService.ForceOverBillRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(26),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerBillService.ForceOverBillResponse.getDefaultInstance());
+      }
+
     }
 
     // @@protoc_insertion_point(class_scope:texaspoker.BillService)
@@ -33312,6 +35739,16 @@ public final class TexasPokerBillService {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_SetPotDrawCreditResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_ForceOverBillRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_ForceOverBillRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_ForceOverBillResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_ForceOverBillResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -33427,71 +35864,81 @@ public final class TexasPokerBillService {
       " \001(\003\"f\n\027SetPotDrawCreditRequest\022\023\n\013lGame" +
       "RoomID\030\001 \001(\003\0226\n\021vUserPotDrawInfos\030\002 \003(\0132" +
       "\033.texaspoker.UserPotDrawInfo\".\n\030SetPotDr" +
-      "awCreditResponse\022\022\n\niErrorCode\030\001 \002(\0052\277\023\n" +
-      "\013BillService\022Z\n\017getUserBillInfo\022\".texasp" +
-      "oker.GetUserBillInfoRequest\032#.texaspoker" +
-      ".GetUserBillInfoResponse\022f\n\023getUserBillI",
-      "nfoOver\022&.texaspoker.GetUserBillInfoOver" +
-      "Request\032\'.texaspoker.GetUserBillInfoOver" +
-      "Response\022c\n\022removeUserBillInfo\022%.texaspo" +
-      "ker.RemoveUserBillInfoRequest\032&.texaspok" +
-      "er.RemoveUserBillInfoResponse\022Z\n\017addUser" +
-      "BillInfo\022\".texaspoker.AddUserBillInfoReq" +
-      "uest\032#.texaspoker.AddUserBillInfoRespons" +
-      "e\022Z\n\017getRoomBillInfo\022\".texaspoker.GetRoo" +
-      "mBillInfoRequest\032#.texaspoker.GetRoomBil" +
-      "lInfoResponse\022W\n\016removeBillInfo\022!.texasp",
-      "oker.RemoveBillInfoRequest\032\".texaspoker." +
-      "RemoveBillInfoResponse\022W\n\016createBillInfo" +
-      "\022!.texaspoker.CreateBillInfoRequest\032\".te" +
-      "xaspoker.CreateBillInfoResponse\022W\n\016buySt" +
-      "ackInRoom\022!.texaspoker.BuyStackInRoomReq" +
-      "uest\032\".texaspoker.BuyStackInRoomResponse" +
-      "\022i\n\024setFinalStacksInRoom\022\'.texaspoker.Se" +
-      "tFinalStacksInRoomRequest\032(.texaspoker.S" +
-      "etFinalStacksInRoomResponse\022o\n\026setCurren" +
-      "tStacksInRoom\022).texaspoker.SetCurrentSta",
-      "cksInRoomRequest\032*.texaspoker.SetCurrent" +
-      "StacksInRoomResponse\022W\n\016setGameOverTag\022!" +
-      ".texaspoker.SetGameOverTagRequest\032\".texa" +
-      "spoker.SetGameOverTagResponse\022i\n\024addInsu" +
-      "ranceGetStack\022\'.texaspoker.AddInsuranceG" +
-      "etStackRequest\032(.texaspoker.AddInsurance" +
-      "GetStackResponse\022`\n\021addInsuranceBuyin\022$." +
-      "texaspoker.AddInsuranceBuyinRequest\032%.te" +
-      "xaspoker.AddInsuranceBuyinResponse\022l\n\025se" +
-      "tFinalInsuranceInfo\022(.texaspoker.SetFina",
-      "lInsuranceInfoRequest\032).texaspoker.SetFi" +
-      "nalInsuranceInfoResponse\022`\n\021loadBillIDsB" +
-      "yUuid\022$.texaspoker.LoadBillIDsByUuidRequ" +
-      "est\032%.texaspoker.LoadBillIDsByUuidRespon" +
-      "se\022Z\n\017getAllBillUsers\022\".texaspoker.GetAl" +
-      "lBillUsersRequest\032#.texaspoker.GetAllBil" +
-      "lUsersResponse\022r\n\027finishGameRoomAndRetur" +
-      "n\022*.texaspoker.FinishGameRoomAndReturnRe" +
-      "quest\032+.texaspoker.FinishGameRoomAndRetu" +
-      "rnResponse\022Z\n\017getAverage50Win\022\".texaspok",
-      "er.GetAverage50WinRequest\032#.texaspoker.G" +
-      "etAverage50WinResponse\022]\n\020getAverage50Lo" +
-      "se\022#.texaspoker.GetAverage50LoseRequest\032" +
-      "$.texaspoker.GetAverage50LoseResponse\022Z\n" +
-      "\017getBillUserClub\022\".texaspoker.GetBillUse" +
-      "rClubRequest\032#.texaspoker.GetBillUserClu" +
-      "bResponse\022f\n\023getRoomBillBaseInfo\022&.texas" +
-      "poker.GetRoomBillBaseInfoRequest\032\'.texas" +
-      "poker.GetRoomBillBaseInfoResponse\022Q\n\014che" +
-      "ckOutBill\022\037.texaspoker.CheckOutBillReque",
-      "st\032 .texaspoker.CheckOutBillResponse\022E\n\010" +
-      "drawBill\022\033.texaspoker.DrawBillRequest\032\034." +
-      "texaspoker.DrawBillResponse\022T\n\rstandUpTo" +
-      "Bill\022 .texaspoker.StandUpToBillRequest\032!" +
-      ".texaspoker.StandUpToBillResponse\022T\n\rsit" +
-      "DownToBill\022 .texaspoker.SitDownToBillReq" +
-      "uest\032!.texaspoker.SitDownToBillResponse\022" +
-      "]\n\020setPotDrawCredit\022#.texaspoker.SetPotD" +
-      "rawCreditRequest\032$.texaspoker.SetPotDraw" +
-      "CreditResponseB1\n\025com.texaspoker.momentB",
-      "\025TexasPokerBillService\210\001\001"
+      "awCreditResponse\022\022\n\niErrorCode\030\001 \002(\005\"\273\001\n" +
+      "\024ForceOverBillRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013l" +
+      "GameRoomID\030\002 \002(\003\022H\n\032vUserRemainStackAfte" +
+      "rDraws\030\003 \003(\0132$.texaspoker.UserRemainstac",
+      "kAfterDraw\0226\n\021vUserPotDrawInfos\030\004 \003(\0132\033." +
+      "texaspoker.UserPotDrawInfo\"u\n\025ForceOverB" +
+      "illResponse\022\022\n\niErrorCode\030\001 \002(\005\022H\n\032vUser" +
+      "RemainstackAfterDraws\030\002 \003(\0132$.texaspoker" +
+      ".UserRemainstackAfterDraw2\225\024\n\013BillServic" +
+      "e\022Z\n\017getUserBillInfo\022\".texaspoker.GetUse" +
+      "rBillInfoRequest\032#.texaspoker.GetUserBil" +
+      "lInfoResponse\022f\n\023getUserBillInfoOver\022&.t" +
+      "exaspoker.GetUserBillInfoOverRequest\032\'.t" +
+      "exaspoker.GetUserBillInfoOverResponse\022c\n",
+      "\022removeUserBillInfo\022%.texaspoker.RemoveU" +
+      "serBillInfoRequest\032&.texaspoker.RemoveUs" +
+      "erBillInfoResponse\022Z\n\017addUserBillInfo\022\"." +
+      "texaspoker.AddUserBillInfoRequest\032#.texa" +
+      "spoker.AddUserBillInfoResponse\022Z\n\017getRoo" +
+      "mBillInfo\022\".texaspoker.GetRoomBillInfoRe" +
+      "quest\032#.texaspoker.GetRoomBillInfoRespon" +
+      "se\022W\n\016removeBillInfo\022!.texaspoker.Remove" +
+      "BillInfoRequest\032\".texaspoker.RemoveBillI" +
+      "nfoResponse\022W\n\016createBillInfo\022!.texaspok",
+      "er.CreateBillInfoRequest\032\".texaspoker.Cr" +
+      "eateBillInfoResponse\022W\n\016buyStackInRoom\022!" +
+      ".texaspoker.BuyStackInRoomRequest\032\".texa" +
+      "spoker.BuyStackInRoomResponse\022i\n\024setFina" +
+      "lStacksInRoom\022\'.texaspoker.SetFinalStack" +
+      "sInRoomRequest\032(.texaspoker.SetFinalStac" +
+      "ksInRoomResponse\022o\n\026setCurrentStacksInRo" +
+      "om\022).texaspoker.SetCurrentStacksInRoomRe" +
+      "quest\032*.texaspoker.SetCurrentStacksInRoo" +
+      "mResponse\022W\n\016setGameOverTag\022!.texaspoker",
+      ".SetGameOverTagRequest\032\".texaspoker.SetG" +
+      "ameOverTagResponse\022i\n\024addInsuranceGetSta" +
+      "ck\022\'.texaspoker.AddInsuranceGetStackRequ" +
+      "est\032(.texaspoker.AddInsuranceGetStackRes" +
+      "ponse\022`\n\021addInsuranceBuyin\022$.texaspoker." +
+      "AddInsuranceBuyinRequest\032%.texaspoker.Ad" +
+      "dInsuranceBuyinResponse\022l\n\025setFinalInsur" +
+      "anceInfo\022(.texaspoker.SetFinalInsuranceI" +
+      "nfoRequest\032).texaspoker.SetFinalInsuranc" +
+      "eInfoResponse\022`\n\021loadBillIDsByUuid\022$.tex",
+      "aspoker.LoadBillIDsByUuidRequest\032%.texas" +
+      "poker.LoadBillIDsByUuidResponse\022Z\n\017getAl" +
+      "lBillUsers\022\".texaspoker.GetAllBillUsersR" +
+      "equest\032#.texaspoker.GetAllBillUsersRespo" +
+      "nse\022r\n\027finishGameRoomAndReturn\022*.texaspo" +
+      "ker.FinishGameRoomAndReturnRequest\032+.tex" +
+      "aspoker.FinishGameRoomAndReturnResponse\022" +
+      "Z\n\017getAverage50Win\022\".texaspoker.GetAvera" +
+      "ge50WinRequest\032#.texaspoker.GetAverage50" +
+      "WinResponse\022]\n\020getAverage50Lose\022#.texasp",
+      "oker.GetAverage50LoseRequest\032$.texaspoke" +
+      "r.GetAverage50LoseResponse\022Z\n\017getBillUse" +
+      "rClub\022\".texaspoker.GetBillUserClubReques" +
+      "t\032#.texaspoker.GetBillUserClubResponse\022f" +
+      "\n\023getRoomBillBaseInfo\022&.texaspoker.GetRo" +
+      "omBillBaseInfoRequest\032\'.texaspoker.GetRo" +
+      "omBillBaseInfoResponse\022Q\n\014checkOutBill\022\037" +
+      ".texaspoker.CheckOutBillRequest\032 .texasp" +
+      "oker.CheckOutBillResponse\022E\n\010drawBill\022\033." +
+      "texaspoker.DrawBillRequest\032\034.texaspoker.",
+      "DrawBillResponse\022T\n\rstandUpToBill\022 .texa" +
+      "spoker.StandUpToBillRequest\032!.texaspoker" +
+      ".StandUpToBillResponse\022T\n\rsitDownToBill\022" +
+      " .texaspoker.SitDownToBillRequest\032!.texa" +
+      "spoker.SitDownToBillResponse\022]\n\020setPotDr" +
+      "awCredit\022#.texaspoker.SetPotDrawCreditRe" +
+      "quest\032$.texaspoker.SetPotDrawCreditRespo" +
+      "nse\022T\n\rforceOverBill\022 .texaspoker.ForceO" +
+      "verBillRequest\032!.texaspoker.ForceOverBil" +
+      "lResponseB1\n\025com.texaspoker.momentB\025Texa",
+      "sPokerBillService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -33832,6 +36279,18 @@ public final class TexasPokerBillService {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetPotDrawCreditResponse_descriptor,
         new java.lang.String[] { "IErrorCode", });
+    internal_static_texaspoker_ForceOverBillRequest_descriptor =
+      getDescriptor().getMessageTypes().get(54);
+    internal_static_texaspoker_ForceOverBillRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_ForceOverBillRequest_descriptor,
+        new java.lang.String[] { "Uuid", "LGameRoomID", "VUserRemainStackAfterDraws", "VUserPotDrawInfos", });
+    internal_static_texaspoker_ForceOverBillResponse_descriptor =
+      getDescriptor().getMessageTypes().get(55);
+    internal_static_texaspoker_ForceOverBillResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_ForceOverBillResponse_descriptor,
+        new java.lang.String[] { "IErrorCode", "VUserRemainstackAfterDraws", });
     com.texaspoker.moment.TexasPoker.getDescriptor();
     com.texaspoker.moment.TexasPokerHttpBill.getDescriptor();
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
