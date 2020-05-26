@@ -313,6 +313,18 @@ message SetPotDrawCreditResponse{
     required int32 iErrorCode = 1;                                    //成功码 0成功          
 }
 
+//强制结束房间
+message ForceOverBillRequest{
+    required int64 uuid = 1;
+    required int64 lGameRoomID = 2;
+    repeated UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3 ;    //最后一手玩家的筹码
+    repeated UserPotDrawInfo vUserPotDrawInfos = 4;                       //如果是底池抽水，携带底池抽水数据
+};
+message ForceOverBillResponse{
+    required int32 iErrorCode = 1;
+    repeated UserRemainstackAfterDraw vUserRemainstackAfterDraws= 2 ;     //如果是战绩抽水，返回玩家抽水后筹码
+};
+
 service BillService {
     rpc getUserBillInfo(GetUserBillInfoRequest) returns (GetUserBillInfoResponse);
     rpc getUserBillInfoOver(GetUserBillInfoOverRequest) returns (GetUserBillInfoOverResponse);
@@ -349,6 +361,8 @@ service BillService {
     rpc standUpToBill(StandUpToBillRequest) returns (StandUpToBillResponse);
     rpc sitDownToBill(SitDownToBillRequest) returns (SitDownToBillResponse);
     rpc setPotDrawCredit(SetPotDrawCreditRequest) returns (SetPotDrawCreditResponse);
+
+    rpc forceOverBill(ForceOverBillRequest) returns (ForceOverBillResponse);
 };
 
 option java_generic_services = true;
