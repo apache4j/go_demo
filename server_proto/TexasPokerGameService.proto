@@ -649,6 +649,16 @@ message SetUserVoiceStatusResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
 }
 
+//强制结束游戏
+message ForceOverGameRequest{
+    required int64 roomid = 1;
+    required int64 uuid = 2;
+}
+
+message ForceOverGameResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
+
 
 
 service GameService {
@@ -726,6 +736,7 @@ service GameService {
     rpc verificationVoicePrint(VerificationVoicePrintRequest) returns (VerificationVoicePrintResponse);
     //设置玩家声纹验证的状态
     rpc setUserVoiceStatus(SetUserVoiceStatusRequest) returns (SetUserVoiceStatusResponse);
+    rpc forceOverGame(ForceOverGameRequest) returns (ForceOverGameResponse);
 };
 
 option java_generic_services = true;
