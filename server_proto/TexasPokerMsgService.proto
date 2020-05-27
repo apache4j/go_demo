@@ -513,6 +513,15 @@ message UpdateGpsIpBlackListResponse{
     required int32 iErrorCode = 1;                                    //成功码 1成功
 }
 
+//强制结束游戏(德州系)
+message OverGameByForceRequest{
+    required int64 roomId = 1;
+    required int64 uuid = 2;
+}
+message OverGameByForceResponse{
+    required int32 iErrorCode = 1;                                    //成功码 1成功
+}
+
 service MsgService {
     rpc pushFriendMsg(FriendMsgRequest) returns (FriendMsgResponse);
     rpc pushClubMsg(ClubMsgRequest) returns (ClubMsgResponse);
@@ -582,6 +591,8 @@ service MsgService {
     rpc pushTcpPushMsg(PushTcpPushMsgRequest) returns (PushTcpPushMsgResponse);
     //OMS设置官方黑名单
     rpc updateGpsIpBlackList(UpdateGpsIpBlackListRequest) returns (UpdateGpsIpBlackListResponse);
+    //OMS强制结束德州系游戏
+    rpc overGameByForce(OverGameByForceRequest) returns (OverGameByForceResponse);
 };
 
 option java_generic_services = true;
