@@ -500,6 +500,8 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_SIGNUP_NO_ALC_FEE = 195;                //无门票或等值俱乐部币，无法报名
     ERROR_CODE_TYPE_REENTRY_NO_ALC_FEE = 196;               //无门票或等值俱乐部币，无法重进
 
+    ERROR_CODE_TYPE_APP_PIRACY = 197  ;                     //请使用正版app
+
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
     ERROR_CODE_TYPE_MINI_GAME_NO_MONEY = 9002;              //余额不足
