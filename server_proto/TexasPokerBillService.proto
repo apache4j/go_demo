@@ -319,6 +319,8 @@ message ForceOverBillRequest{
     required int64 lGameRoomID = 2;
     repeated UserRemainstackAfterDraw vUserRemainStackAfterDraws = 3 ;    //最后一手玩家的筹码
     repeated UserPotDrawInfo vUserPotDrawInfos = 4;                       //如果是底池抽水，携带底池抽水数据
+    required int64 lMaxpot = 5;
+    required int64 lTotalgamenum = 6;
 };
 message ForceOverBillResponse{
     required int32 iErrorCode = 1;
