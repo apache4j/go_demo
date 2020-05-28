@@ -31136,6 +31136,24 @@ public final class TexasPokerBillService {
      */
     com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfoOrBuilder getVUserPotDrawInfosOrBuilder(
         int index);
+
+    /**
+     * <code>required int64 lMaxpot = 5;</code>
+     */
+    boolean hasLMaxpot();
+    /**
+     * <code>required int64 lMaxpot = 5;</code>
+     */
+    long getLMaxpot();
+
+    /**
+     * <code>required int64 lTotalgamenum = 6;</code>
+     */
+    boolean hasLTotalgamenum();
+    /**
+     * <code>required int64 lTotalgamenum = 6;</code>
+     */
+    long getLTotalgamenum();
   }
   /**
    * Protobuf type {@code texaspoker.ForceOverBillRequest}
@@ -31217,6 +31235,16 @@ public final class TexasPokerBillService {
                 mutable_bitField0_ |= 0x00000008;
               }
               vUserPotDrawInfos_.add(input.readMessage(com.texaspoker.moment.TexasPokerBillService.UserPotDrawInfo.PARSER, extensionRegistry));
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000004;
+              lMaxpot_ = input.readInt64();
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000008;
+              lTotalgamenum_ = input.readInt64();
               break;
             }
           }
@@ -31405,11 +31433,43 @@ public final class TexasPokerBillService {
       return vUserPotDrawInfos_.get(index);
     }
 
+    public static final int LMAXPOT_FIELD_NUMBER = 5;
+    private long lMaxpot_;
+    /**
+     * <code>required int64 lMaxpot = 5;</code>
+     */
+    public boolean hasLMaxpot() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required int64 lMaxpot = 5;</code>
+     */
+    public long getLMaxpot() {
+      return lMaxpot_;
+    }
+
+    public static final int LTOTALGAMENUM_FIELD_NUMBER = 6;
+    private long lTotalgamenum_;
+    /**
+     * <code>required int64 lTotalgamenum = 6;</code>
+     */
+    public boolean hasLTotalgamenum() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>required int64 lTotalgamenum = 6;</code>
+     */
+    public long getLTotalgamenum() {
+      return lTotalgamenum_;
+    }
+
     private void initFields() {
       uuid_ = 0L;
       lGameRoomID_ = 0L;
       vUserRemainStackAfterDraws_ = java.util.Collections.emptyList();
       vUserPotDrawInfos_ = java.util.Collections.emptyList();
+      lMaxpot_ = 0L;
+      lTotalgamenum_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -31422,6 +31482,14 @@ public final class TexasPokerBillService {
         return false;
       }
       if (!hasLGameRoomID()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLMaxpot()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLTotalgamenum()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -31456,6 +31524,12 @@ public final class TexasPokerBillService {
       for (int i = 0; i < vUserPotDrawInfos_.size(); i++) {
         output.writeMessage(4, vUserPotDrawInfos_.get(i));
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(5, lMaxpot_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt64(6, lTotalgamenum_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -31480,6 +31554,14 @@ public final class TexasPokerBillService {
       for (int i = 0; i < vUserPotDrawInfos_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(4, vUserPotDrawInfos_.get(i));
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(5, lMaxpot_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(6, lTotalgamenum_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -31620,6 +31702,10 @@ public final class TexasPokerBillService {
         } else {
           vUserPotDrawInfosBuilder_.clear();
         }
+        lMaxpot_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        lTotalgamenum_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000020);
         return this;
       }
 
@@ -31674,6 +31760,14 @@ public final class TexasPokerBillService {
         } else {
           result.vUserPotDrawInfos_ = vUserPotDrawInfosBuilder_.build();
         }
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.lMaxpot_ = lMaxpot_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.lTotalgamenum_ = lTotalgamenum_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -31748,6 +31842,12 @@ public final class TexasPokerBillService {
             }
           }
         }
+        if (other.hasLMaxpot()) {
+          setLMaxpot(other.getLMaxpot());
+        }
+        if (other.hasLTotalgamenum()) {
+          setLTotalgamenum(other.getLTotalgamenum());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -31758,6 +31858,14 @@ public final class TexasPokerBillService {
           return false;
         }
         if (!hasLGameRoomID()) {
+          
+          return false;
+        }
+        if (!hasLMaxpot()) {
+          
+          return false;
+        }
+        if (!hasLTotalgamenum()) {
           
           return false;
         }
@@ -32481,6 +32589,70 @@ public final class TexasPokerBillService {
           vUserPotDrawInfos_ = null;
         }
         return vUserPotDrawInfosBuilder_;
+      }
+
+      private long lMaxpot_ ;
+      /**
+       * <code>required int64 lMaxpot = 5;</code>
+       */
+      public boolean hasLMaxpot() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>required int64 lMaxpot = 5;</code>
+       */
+      public long getLMaxpot() {
+        return lMaxpot_;
+      }
+      /**
+       * <code>required int64 lMaxpot = 5;</code>
+       */
+      public Builder setLMaxpot(long value) {
+        bitField0_ |= 0x00000010;
+        lMaxpot_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lMaxpot = 5;</code>
+       */
+      public Builder clearLMaxpot() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        lMaxpot_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long lTotalgamenum_ ;
+      /**
+       * <code>required int64 lTotalgamenum = 6;</code>
+       */
+      public boolean hasLTotalgamenum() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>required int64 lTotalgamenum = 6;</code>
+       */
+      public long getLTotalgamenum() {
+        return lTotalgamenum_;
+      }
+      /**
+       * <code>required int64 lTotalgamenum = 6;</code>
+       */
+      public Builder setLTotalgamenum(long value) {
+        bitField0_ |= 0x00000020;
+        lTotalgamenum_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 lTotalgamenum = 6;</code>
+       */
+      public Builder clearLTotalgamenum() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        lTotalgamenum_ = 0L;
+        onChanged();
+        return this;
       }
 
       // @@protoc_insertion_point(builder_scope:texaspoker.ForceOverBillRequest)
@@ -35864,20 +36036,21 @@ public final class TexasPokerBillService {
       " \001(\003\"f\n\027SetPotDrawCreditRequest\022\023\n\013lGame" +
       "RoomID\030\001 \001(\003\0226\n\021vUserPotDrawInfos\030\002 \003(\0132" +
       "\033.texaspoker.UserPotDrawInfo\".\n\030SetPotDr" +
-      "awCreditResponse\022\022\n\niErrorCode\030\001 \002(\005\"\273\001\n" +
+      "awCreditResponse\022\022\n\niErrorCode\030\001 \002(\005\"\343\001\n" +
       "\024ForceOverBillRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013l" +
       "GameRoomID\030\002 \002(\003\022H\n\032vUserRemainStackAfte" +
       "rDraws\030\003 \003(\0132$.texaspoker.UserRemainstac",
       "kAfterDraw\0226\n\021vUserPotDrawInfos\030\004 \003(\0132\033." +
-      "texaspoker.UserPotDrawInfo\"u\n\025ForceOverB" +
+      "texaspoker.UserPotDrawInfo\022\017\n\007lMaxpot\030\005 " +
+      "\002(\003\022\025\n\rlTotalgamenum\030\006 \002(\003\"u\n\025ForceOverB" +
       "illResponse\022\022\n\niErrorCode\030\001 \002(\005\022H\n\032vUser" +
       "RemainstackAfterDraws\030\002 \003(\0132$.texaspoker" +
       ".UserRemainstackAfterDraw2\225\024\n\013BillServic" +
       "e\022Z\n\017getUserBillInfo\022\".texaspoker.GetUse" +
       "rBillInfoRequest\032#.texaspoker.GetUserBil" +
       "lInfoResponse\022f\n\023getUserBillInfoOver\022&.t" +
-      "exaspoker.GetUserBillInfoOverRequest\032\'.t" +
-      "exaspoker.GetUserBillInfoOverResponse\022c\n",
+      "exaspoker.GetUserBillInfoOverRequest\032\'.t",
+      "exaspoker.GetUserBillInfoOverResponse\022c\n" +
       "\022removeUserBillInfo\022%.texaspoker.RemoveU" +
       "serBillInfoRequest\032&.texaspoker.RemoveUs" +
       "erBillInfoResponse\022Z\n\017addUserBillInfo\022\"." +
@@ -35886,8 +36059,8 @@ public final class TexasPokerBillService {
       "mBillInfo\022\".texaspoker.GetRoomBillInfoRe" +
       "quest\032#.texaspoker.GetRoomBillInfoRespon" +
       "se\022W\n\016removeBillInfo\022!.texaspoker.Remove" +
-      "BillInfoRequest\032\".texaspoker.RemoveBillI" +
-      "nfoResponse\022W\n\016createBillInfo\022!.texaspok",
+      "BillInfoRequest\032\".texaspoker.RemoveBillI",
+      "nfoResponse\022W\n\016createBillInfo\022!.texaspok" +
       "er.CreateBillInfoRequest\032\".texaspoker.Cr" +
       "eateBillInfoResponse\022W\n\016buyStackInRoom\022!" +
       ".texaspoker.BuyStackInRoomRequest\032\".texa" +
@@ -35896,8 +36069,8 @@ public final class TexasPokerBillService {
       "sInRoomRequest\032(.texaspoker.SetFinalStac" +
       "ksInRoomResponse\022o\n\026setCurrentStacksInRo" +
       "om\022).texaspoker.SetCurrentStacksInRoomRe" +
-      "quest\032*.texaspoker.SetCurrentStacksInRoo" +
-      "mResponse\022W\n\016setGameOverTag\022!.texaspoker",
+      "quest\032*.texaspoker.SetCurrentStacksInRoo",
+      "mResponse\022W\n\016setGameOverTag\022!.texaspoker" +
       ".SetGameOverTagRequest\032\".texaspoker.SetG" +
       "ameOverTagResponse\022i\n\024addInsuranceGetSta" +
       "ck\022\'.texaspoker.AddInsuranceGetStackRequ" +
@@ -35906,8 +36079,8 @@ public final class TexasPokerBillService {
       "AddInsuranceBuyinRequest\032%.texaspoker.Ad" +
       "dInsuranceBuyinResponse\022l\n\025setFinalInsur" +
       "anceInfo\022(.texaspoker.SetFinalInsuranceI" +
-      "nfoRequest\032).texaspoker.SetFinalInsuranc" +
-      "eInfoResponse\022`\n\021loadBillIDsByUuid\022$.tex",
+      "nfoRequest\032).texaspoker.SetFinalInsuranc",
+      "eInfoResponse\022`\n\021loadBillIDsByUuid\022$.tex" +
       "aspoker.LoadBillIDsByUuidRequest\032%.texas" +
       "poker.LoadBillIDsByUuidResponse\022Z\n\017getAl" +
       "lBillUsers\022\".texaspoker.GetAllBillUsersR" +
@@ -35916,8 +36089,8 @@ public final class TexasPokerBillService {
       "ker.FinishGameRoomAndReturnRequest\032+.tex" +
       "aspoker.FinishGameRoomAndReturnResponse\022" +
       "Z\n\017getAverage50Win\022\".texaspoker.GetAvera" +
-      "ge50WinRequest\032#.texaspoker.GetAverage50" +
-      "WinResponse\022]\n\020getAverage50Lose\022#.texasp",
+      "ge50WinRequest\032#.texaspoker.GetAverage50",
+      "WinResponse\022]\n\020getAverage50Lose\022#.texasp" +
       "oker.GetAverage50LoseRequest\032$.texaspoke" +
       "r.GetAverage50LoseResponse\022Z\n\017getBillUse" +
       "rClub\022\".texaspoker.GetBillUserClubReques" +
@@ -35926,8 +36099,8 @@ public final class TexasPokerBillService {
       "omBillBaseInfoRequest\032\'.texaspoker.GetRo" +
       "omBillBaseInfoResponse\022Q\n\014checkOutBill\022\037" +
       ".texaspoker.CheckOutBillRequest\032 .texasp" +
-      "oker.CheckOutBillResponse\022E\n\010drawBill\022\033." +
-      "texaspoker.DrawBillRequest\032\034.texaspoker.",
+      "oker.CheckOutBillResponse\022E\n\010drawBill\022\033.",
+      "texaspoker.DrawBillRequest\032\034.texaspoker." +
       "DrawBillResponse\022T\n\rstandUpToBill\022 .texa" +
       "spoker.StandUpToBillRequest\032!.texaspoker" +
       ".StandUpToBillResponse\022T\n\rsitDownToBill\022" +
@@ -35936,8 +36109,8 @@ public final class TexasPokerBillService {
       "awCredit\022#.texaspoker.SetPotDrawCreditRe" +
       "quest\032$.texaspoker.SetPotDrawCreditRespo" +
       "nse\022T\n\rforceOverBill\022 .texaspoker.ForceO" +
-      "verBillRequest\032!.texaspoker.ForceOverBil" +
-      "lResponseB1\n\025com.texaspoker.momentB\025Texa",
+      "verBillRequest\032!.texaspoker.ForceOverBil",
+      "lResponseB1\n\025com.texaspoker.momentB\025Texa" +
       "sPokerBillService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
@@ -36284,7 +36457,7 @@ public final class TexasPokerBillService {
     internal_static_texaspoker_ForceOverBillRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_ForceOverBillRequest_descriptor,
-        new java.lang.String[] { "Uuid", "LGameRoomID", "VUserRemainStackAfterDraws", "VUserPotDrawInfos", });
+        new java.lang.String[] { "Uuid", "LGameRoomID", "VUserRemainStackAfterDraws", "VUserPotDrawInfos", "LMaxpot", "LTotalgamenum", });
     internal_static_texaspoker_ForceOverBillResponse_descriptor =
       getDescriptor().getMessageTypes().get(55);
     internal_static_texaspoker_ForceOverBillResponse_fieldAccessorTable = new
