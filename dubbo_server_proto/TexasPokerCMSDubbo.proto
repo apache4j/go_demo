@@ -81,6 +81,7 @@ message CMSUserGameInfo{
     optional int32 bInTable=7;                                                             //是否在牌桌上
     optional int32 bTableIndex=8;                                                          //牌桌顺序
     optional int32 bGameDealer = 9;                                                        //是否是dealer判断
+    optional int64 lBuyinClubId = 10;                                                      //买入俱乐部id
 };
 
 
