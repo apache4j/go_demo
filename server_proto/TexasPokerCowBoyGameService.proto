@@ -542,6 +542,7 @@ service CowBoyGameService {
     rpc getCowBoyGameRoomInfosDebug(GetCowBoyGameRoomInfosRequest) returns (GetCowBoyGameRoomInfosResponse);
 
     //买入限红
+    //特定俱乐部买入限红
     rpc setCMSClubLimitBuying(SetCMSClubLimitBuyingRequest) returns (SetCMSClubLimitBuyingResponse);
     // CMS获取俱乐部特定买入限红
     rpc getCMSClubLimitBuying(GetCMSClubLimitBuyingRequest) returns (GetCMSClubLimitBuyingResponse);
@@ -552,7 +553,7 @@ service CowBoyGameService {
     // CMS移除俱乐部的特定买入限红
     rpc removeCMSClubLimitBuying(RemoveCMSClubLimitBuyingRequest) returns (RemoveCMSClubLimitBuyingResponse);
     // CMS移除俱乐部某个用户的特定买入限红
-    rpc removeCMSClubUserLimitBuying(RemoveCMSClubUserLimitBuyingRequest) returns (RemoveCMSClubUserLimitBuyingResponse)
+    rpc removeCMSClubUserLimitBuying(RemoveCMSClubUserLimitBuyingRequest) returns (RemoveCMSClubUserLimitBuyingResponse);
 };
 
 option java_generic_services = true;
