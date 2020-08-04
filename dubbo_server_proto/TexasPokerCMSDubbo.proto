@@ -1675,7 +1675,73 @@ message TransferDiamondToUserResponse{
     required int32 iErrCode = 1;                                    //错误码;
 }
 
+//////////////////限制总代入
+//设置俱乐部级别限红(买入)
+message SetCMSClubLimitBuyingRequest{
+    required int64 lClubId = 1;                                     // 设置的俱乐部ID
+    required int64 lLimitBuying = 2;                                   // 限定的买入值
+}
+message SetCMSClubLimitBuyingResponse{
+    required int32 iErrCode = 1;                          			// 错误码
+    required int64 lClubId = 2;                                     // 设置的俱乐部ID
+}
 
+// 查询俱乐部级别限红(买入)
+message GetCMSClubLimitBuyingRequest{
+    required int64 lClubId = 1;                                     // 设置的俱乐部ID
+}
+message GetCMSClubLimitBuyingResponse{
+    required int32 iErrCode = 1;                          			// 错误码
+    required int64 lClubId = 2;                                     // 设置的俱乐部ID
+    required int64 lLimitBuying = 3;                                   // 限定的买入值
+}
+
+// 设置俱乐部玩家买入限红
+message SetCMSClubUserLimitBuyingRequest{
+    required int64 lClubId = 1;                                     // 设置的俱乐部ID
+    required int64 uuid = 2;                                        // 设置的玩家uuid
+    required int64 lLimitBuying = 3;                                   // 限定的买入值
+    required int64 operator = 4;                                    // 操作人
+}
+message SetCMSClubUserLimitBuyingResponse{
+    required int32 iErrCode = 1;                          			// 错误码
+    required int64 lClubId = 2;                                     // 设置的俱乐部ID
+    required int64 uuid = 3;                                        // 设置的玩家uuid
+}
+
+// 查询俱乐部玩家买入限红
+message GetCMSClubUserLimitBuyingRequest{
+    required int64 lClubId = 1;                                     // 设置的俱乐部ID
+    required int64 uuid = 2;                                        // 设置的玩家uuid
+}
+message GetCMSClubUserLimitBuyingResponse{
+    required int32 iErrCode = 1;                          			// 错误码
+    required int64 lClubId = 2;                                     // 设置的俱乐部ID
+    required int64 uuid = 3;                                        // 设置的玩家uuid
+    optional int64 lLimitBuying = 4;                                   // 限定的下注值
+    optional int64 operator = 5;                                    // 操作人
+}
+
+// 删除俱乐部的特定买入限红
+message RemoveCMSClubLimitBuyingRequest{
+    required int64 lClubId = 1;                                     // 俱乐部ID
+    optional int64 operator = 2;                                    // 操作人
+}
+message RemoveCMSClubLimitBuyingResponse{
+    required int32 iErrCode = 1;                          			// 错误码
+    required int64 lClubId = 2;                                     // 俱乐部ID
+}
+
+// 删除俱乐部玩家的特定买入限红
+message RemoveCMSClubUserLimitBuyingRequest{
+    required int64 lClubId = 1;                                     // 俱乐部ID
+    optional int64 uuid = 2;                                        // 删除的玩家
+    optional int64 operator = 3;                                    // 操作人
+}
+message RemoveCMSClubUserLimitBuyingResponse{
+    required int32 iErrCode = 1;                          			// 错误码
+    required int64 lClubId = 2;                                     // 俱乐部ID
+}
 
 
 ///////////////////////黑名单//////////////
@@ -1835,6 +1901,20 @@ service CMSService {
 
     rpc SetCMSCreditLeagueSynList(SetCMSCreditLeagueSynListRequest) returns (SetCMSCreditLeagueSynListResponse);
     rpc getCreditClubData(GetCreditClubDataRequest) returns(GetCreditClubDataResponse);
+    
+    //总代入相关
+    // 特定俱乐部买入限红
+    rpc setCMSClubLimitBuying(SetCMSClubLimitBuyingRequest) returns (SetCMSClubLimitBuyingResponse);
+    // CMS获取俱乐部特定买入限红
+    rpc getCMSClubLimitBuying(GetCMSClubLimitBuyingRequest) returns (GetCMSClubLimitBuyingResponse);
+    // CMS设置俱乐部玩家特定买入限红
+    rpc setCMSClubUserLimitBuying(SetCMSClubUserLimitBuyingRequest) returns (SetCMSClubUserLimitBuyingResponse);
+    // CMS获取俱乐部玩家特定买入限红
+    rpc getCMSClubUserLimitBuying(GetCMSClubUserLimitBuyingRequest) returns (GetCMSClubUserLimitBuyingResponse);
+    // CMS移除俱乐部的特定买入限红
+    rpc removeCMSClubLimitBuying(RemoveCMSClubLimitBuyingRequest) returns (RemoveCMSClubLimitBuyingResponse);
+    // CMS移除俱乐部某个用户的特定买入限红
+    rpc removeCMSClubUserLimitBuying(RemoveCMSClubUserLimitBuyingRequest) returns (RemoveCMSClubUserLimitBuyingResponse);
 
 }
 
