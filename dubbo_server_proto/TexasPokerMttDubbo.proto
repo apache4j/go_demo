@@ -81,6 +81,17 @@ message GiveTicketsByCmsResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;
 };
 
+//验证码发送
+message sendVerifyCodeByEmailRequest{
+    required int64 uuid=1;
+    optional string code=2;                   //验证码
+};
+
+message sendVerifyCodeByEmailResponse{
+    required ERROR_CODE_TYPE eErrorCode = 1;
+};
+
+
 service MttService {
     //创建比赛
     rpc createCmsEvent(CreateCmsEventRequest)returns(CreateCmsEventResponse);
@@ -92,6 +103,8 @@ service MttService {
     rpc createTicket(CreateTicketRequest) returns(CreateTicketResponse);
     //赠送门票
     rpc giveTickets(GiveTicketsByCmsRequest)  returns(GiveTicketsByCmsResponse);
+    //发送验证码
+    rpc sendCode(sendVerifyCodeByEmailRequest)  returns(sendVerifyCodeByEmailResponse);
 }
 
 option java_generic_services = true;
