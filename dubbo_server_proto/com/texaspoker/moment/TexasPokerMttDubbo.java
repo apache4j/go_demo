@@ -9185,7 +9185,7 @@ public final class TexasPokerMttDubbo {
    * Protobuf type {@code texaspoker.sendVerifyCodeByEmailRequest}
    *
    * <pre>
-   *验证码发送
+   *验证码发送&lt;废弃&gt;
    * </pre>
    */
   public static final class sendVerifyCodeByEmailRequest extends
@@ -9483,7 +9483,7 @@ public final class TexasPokerMttDubbo {
      * Protobuf type {@code texaspoker.sendVerifyCodeByEmailRequest}
      *
      * <pre>
-     *验证码发送
+     *验证码发送&lt;废弃&gt;
      * </pre>
      */
     public static final class Builder extends
@@ -10246,7 +10246,7 @@ public final class TexasPokerMttDubbo {
        * <code>rpc sendCode(.texaspoker.sendVerifyCodeByEmailRequest) returns (.texaspoker.sendVerifyCodeByEmailResponse);</code>
        *
        * <pre>
-       *发送验证码
+       *发送验证码&lt;废弃&gt;
        * </pre>
        */
       public abstract void sendCode(
@@ -10465,7 +10465,7 @@ public final class TexasPokerMttDubbo {
      * <code>rpc sendCode(.texaspoker.sendVerifyCodeByEmailRequest) returns (.texaspoker.sendVerifyCodeByEmailResponse);</code>
      *
      * <pre>
-     *发送验证码
+     *发送验证码&lt;废弃&gt;
      * </pre>
      */
     public abstract void sendCode(
