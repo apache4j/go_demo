@@ -1790,6 +1790,16 @@ message GetCreditClubDataResponse{
     optional int64 lcurrentCowBuyIn=5;                                  //当前牛仔买入
 }
 
+//验证码发送
+message sendVerifyCodeByEmailRequest{
+    required int64 uuid=1;
+    optional string code=2;                   //验证码
+};
+
+message sendVerifyCodeByEmailResponse{
+    required int32 iErrorCode = 1;
+};
+
 
 
 service CMSService {
@@ -1919,6 +1929,9 @@ service CMSService {
     rpc removeCMSClubLimitBuying(RemoveCMSClubLimitBuyingRequest) returns (RemoveCMSClubLimitBuyingResponse);
     // CMS移除俱乐部某个用户的总代入限红
     rpc removeCMSClubUserLimitBuying(RemoveCMSClubUserLimitBuyingRequest) returns (RemoveCMSClubUserLimitBuyingResponse);
+
+    //发送验证码
+    rpc sendCode(sendVerifyCodeByEmailRequest)  returns(sendVerifyCodeByEmailResponse);
 
 }
 

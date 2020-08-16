@@ -81,7 +81,7 @@ message GiveTicketsByCmsResponse{
     required ERROR_CODE_TYPE eErrorCode = 1;
 };
 
-//验证码发送
+//验证码发送<废弃>
 message sendVerifyCodeByEmailRequest{
     required int64 uuid=1;
     optional string code=2;                   //验证码
@@ -103,7 +103,7 @@ service MttService {
     rpc createTicket(CreateTicketRequest) returns(CreateTicketResponse);
     //赠送门票
     rpc giveTickets(GiveTicketsByCmsRequest)  returns(GiveTicketsByCmsResponse);
-    //发送验证码
+    //发送验证码<废弃>
     rpc sendCode(sendVerifyCodeByEmailRequest)  returns(sendVerifyCodeByEmailResponse);
 }
 
