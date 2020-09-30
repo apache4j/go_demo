@@ -343,6 +343,8 @@ typedef enum {
   ERROR_CODE_TYPEErrorCodeTypeSignupNoAlcFee = 195,
   ERROR_CODE_TYPEErrorCodeTypeReentryNoAlcFee = 196,
   ERROR_CODE_TYPEErrorCodeTypeAppPiracy = 197,
+  ERROR_CODE_TYPEErrorCodeTypeMustLatestVersion = 198,
+  ERROR_CODE_TYPEErrorCodeTypeAccountBlocked = 199,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser = 9001,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney = 9002,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd = 9003,

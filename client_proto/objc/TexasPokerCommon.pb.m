@@ -264,6 +264,8 @@ BOOL ERROR_CODE_TYPEIsValidValue(ERROR_CODE_TYPE value) {
     case ERROR_CODE_TYPEErrorCodeTypeSignupNoAlcFee:
     case ERROR_CODE_TYPEErrorCodeTypeReentryNoAlcFee:
     case ERROR_CODE_TYPEErrorCodeTypeAppPiracy:
+    case ERROR_CODE_TYPEErrorCodeTypeMustLatestVersion:
+    case ERROR_CODE_TYPEErrorCodeTypeAccountBlocked:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd:
