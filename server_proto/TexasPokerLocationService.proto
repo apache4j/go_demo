@@ -81,26 +81,34 @@ message VerifyTablesLocationRsp {
     repeated int64 doubtUuids = 2;              // 不合格的uuid，本字段仅在不成功时使用
 }
 
-
-
 // 批量拉去gps/ip请求
 message GetUsersLocationReq {
     repeated int64 uuids = 1;              // 一桌的UUID
     required int32 iType = 2 ;             // 0 gps/ip都拉去    1 只拉取gps 2 只拉取ip
 }
 
-
 message GetUsersLocationRsp {
      required int32 iErrorCode = 1;             // 0 失败 1成功
      repeated UserLocationInfo userinfos = 2;
 }
-
 
 message UserLocationInfo{
     required int64 uuid = 1;
     optional string  strIp = 2;
     optional string  strGps = 3;
 }
+
+// 清理用户IP和GPS信息
+message ClearUserLocationReq {
+    required int64 uuid = 1;              //用户ID
+    optional int32 bIP = 2 ;              //默认0，1表示清理IP
+    optional int32 bGPS = 3 ;             //默认0，1表示清理GPS
+}
+
+message ClearUserLocationRsp {
+    required int32 iErrorCode = 1;             // 0 失败 1成功
+}
+
 
 
 service LocationService {
@@ -115,6 +123,7 @@ service LocationService {
     rpc verifyTablesLocation(VerifyTablesLocationReq) returns (VerifyTablesLocationRsp);
 
     rpc getUsersLocation(GetUsersLocationReq) returns (GetUsersLocationRsp);
+    rpc clearUserLocation(ClearUserLocationReq) returns (ClearUserLocationRsp);
 }
 
 option java_generic_services = true;

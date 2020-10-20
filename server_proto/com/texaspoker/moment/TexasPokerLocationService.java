@@ -10256,6 +10256,1108 @@ public final class TexasPokerLocationService {
     // @@protoc_insertion_point(class_scope:texaspoker.UserLocationInfo)
   }
 
+  public interface ClearUserLocationReqOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.ClearUserLocationReq)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 uuid = 1;</code>
+     *
+     * <pre>
+     *用户ID
+     * </pre>
+     */
+    boolean hasUuid();
+    /**
+     * <code>required int64 uuid = 1;</code>
+     *
+     * <pre>
+     *用户ID
+     * </pre>
+     */
+    long getUuid();
+
+    /**
+     * <code>optional int32 bIP = 2;</code>
+     *
+     * <pre>
+     *默认0，1表示清理IP
+     * </pre>
+     */
+    boolean hasBIP();
+    /**
+     * <code>optional int32 bIP = 2;</code>
+     *
+     * <pre>
+     *默认0，1表示清理IP
+     * </pre>
+     */
+    int getBIP();
+
+    /**
+     * <code>optional int32 bGPS = 3;</code>
+     *
+     * <pre>
+     *默认0，1表示清理GPS
+     * </pre>
+     */
+    boolean hasBGPS();
+    /**
+     * <code>optional int32 bGPS = 3;</code>
+     *
+     * <pre>
+     *默认0，1表示清理GPS
+     * </pre>
+     */
+    int getBGPS();
+  }
+  /**
+   * Protobuf type {@code texaspoker.ClearUserLocationReq}
+   *
+   * <pre>
+   * 清理用户IP和GPS信息
+   * </pre>
+   */
+  public static final class ClearUserLocationReq extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.ClearUserLocationReq)
+      ClearUserLocationReqOrBuilder {
+    // Use ClearUserLocationReq.newBuilder() to construct.
+    private ClearUserLocationReq(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private ClearUserLocationReq(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final ClearUserLocationReq defaultInstance;
+    public static ClearUserLocationReq getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public ClearUserLocationReq getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private ClearUserLocationReq(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              uuid_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              bIP_ = input.readInt32();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              bGPS_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerLocationService.internal_static_texaspoker_ClearUserLocationReq_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerLocationService.internal_static_texaspoker_ClearUserLocationReq_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq.class, com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<ClearUserLocationReq> PARSER =
+        new com.google.protobuf.AbstractParser<ClearUserLocationReq>() {
+      public ClearUserLocationReq parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new ClearUserLocationReq(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ClearUserLocationReq> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int UUID_FIELD_NUMBER = 1;
+    private long uuid_;
+    /**
+     * <code>required int64 uuid = 1;</code>
+     *
+     * <pre>
+     *用户ID
+     * </pre>
+     */
+    public boolean hasUuid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 uuid = 1;</code>
+     *
+     * <pre>
+     *用户ID
+     * </pre>
+     */
+    public long getUuid() {
+      return uuid_;
+    }
+
+    public static final int BIP_FIELD_NUMBER = 2;
+    private int bIP_;
+    /**
+     * <code>optional int32 bIP = 2;</code>
+     *
+     * <pre>
+     *默认0，1表示清理IP
+     * </pre>
+     */
+    public boolean hasBIP() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int32 bIP = 2;</code>
+     *
+     * <pre>
+     *默认0，1表示清理IP
+     * </pre>
+     */
+    public int getBIP() {
+      return bIP_;
+    }
+
+    public static final int BGPS_FIELD_NUMBER = 3;
+    private int bGPS_;
+    /**
+     * <code>optional int32 bGPS = 3;</code>
+     *
+     * <pre>
+     *默认0，1表示清理GPS
+     * </pre>
+     */
+    public boolean hasBGPS() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 bGPS = 3;</code>
+     *
+     * <pre>
+     *默认0，1表示清理GPS
+     * </pre>
+     */
+    public int getBGPS() {
+      return bGPS_;
+    }
+
+    private void initFields() {
+      uuid_ = 0L;
+      bIP_ = 0;
+      bGPS_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasUuid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, bIP_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, bGPS_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, bIP_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, bGPS_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.ClearUserLocationReq}
+     *
+     * <pre>
+     * 清理用户IP和GPS信息
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.ClearUserLocationReq)
+        com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReqOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerLocationService.internal_static_texaspoker_ClearUserLocationReq_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerLocationService.internal_static_texaspoker_ClearUserLocationReq_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq.class, com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        uuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        bIP_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        bGPS_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerLocationService.internal_static_texaspoker_ClearUserLocationReq_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq build() {
+        com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq buildPartial() {
+        com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq result = new com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.uuid_ = uuid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.bIP_ = bIP_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.bGPS_ = bGPS_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq other) {
+        if (other == com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq.getDefaultInstance()) return this;
+        if (other.hasUuid()) {
+          setUuid(other.getUuid());
+        }
+        if (other.hasBIP()) {
+          setBIP(other.getBIP());
+        }
+        if (other.hasBGPS()) {
+          setBGPS(other.getBGPS());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasUuid()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long uuid_ ;
+      /**
+       * <code>required int64 uuid = 1;</code>
+       *
+       * <pre>
+       *用户ID
+       * </pre>
+       */
+      public boolean hasUuid() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       *
+       * <pre>
+       *用户ID
+       * </pre>
+       */
+      public long getUuid() {
+        return uuid_;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       *
+       * <pre>
+       *用户ID
+       * </pre>
+       */
+      public Builder setUuid(long value) {
+        bitField0_ |= 0x00000001;
+        uuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       *
+       * <pre>
+       *用户ID
+       * </pre>
+       */
+      public Builder clearUuid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        uuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int bIP_ ;
+      /**
+       * <code>optional int32 bIP = 2;</code>
+       *
+       * <pre>
+       *默认0，1表示清理IP
+       * </pre>
+       */
+      public boolean hasBIP() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int32 bIP = 2;</code>
+       *
+       * <pre>
+       *默认0，1表示清理IP
+       * </pre>
+       */
+      public int getBIP() {
+        return bIP_;
+      }
+      /**
+       * <code>optional int32 bIP = 2;</code>
+       *
+       * <pre>
+       *默认0，1表示清理IP
+       * </pre>
+       */
+      public Builder setBIP(int value) {
+        bitField0_ |= 0x00000002;
+        bIP_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 bIP = 2;</code>
+       *
+       * <pre>
+       *默认0，1表示清理IP
+       * </pre>
+       */
+      public Builder clearBIP() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        bIP_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int bGPS_ ;
+      /**
+       * <code>optional int32 bGPS = 3;</code>
+       *
+       * <pre>
+       *默认0，1表示清理GPS
+       * </pre>
+       */
+      public boolean hasBGPS() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 bGPS = 3;</code>
+       *
+       * <pre>
+       *默认0，1表示清理GPS
+       * </pre>
+       */
+      public int getBGPS() {
+        return bGPS_;
+      }
+      /**
+       * <code>optional int32 bGPS = 3;</code>
+       *
+       * <pre>
+       *默认0，1表示清理GPS
+       * </pre>
+       */
+      public Builder setBGPS(int value) {
+        bitField0_ |= 0x00000004;
+        bGPS_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 bGPS = 3;</code>
+       *
+       * <pre>
+       *默认0，1表示清理GPS
+       * </pre>
+       */
+      public Builder clearBGPS() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        bGPS_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.ClearUserLocationReq)
+    }
+
+    static {
+      defaultInstance = new ClearUserLocationReq(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.ClearUserLocationReq)
+  }
+
+  public interface ClearUserLocationRspOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.ClearUserLocationRsp)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     * 0 失败 1成功
+     * </pre>
+     */
+    boolean hasIErrorCode();
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     * 0 失败 1成功
+     * </pre>
+     */
+    int getIErrorCode();
+  }
+  /**
+   * Protobuf type {@code texaspoker.ClearUserLocationRsp}
+   */
+  public static final class ClearUserLocationRsp extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.ClearUserLocationRsp)
+      ClearUserLocationRspOrBuilder {
+    // Use ClearUserLocationRsp.newBuilder() to construct.
+    private ClearUserLocationRsp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private ClearUserLocationRsp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final ClearUserLocationRsp defaultInstance;
+    public static ClearUserLocationRsp getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public ClearUserLocationRsp getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private ClearUserLocationRsp(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              iErrorCode_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerLocationService.internal_static_texaspoker_ClearUserLocationRsp_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerLocationService.internal_static_texaspoker_ClearUserLocationRsp_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp.class, com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<ClearUserLocationRsp> PARSER =
+        new com.google.protobuf.AbstractParser<ClearUserLocationRsp>() {
+      public ClearUserLocationRsp parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new ClearUserLocationRsp(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ClearUserLocationRsp> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int IERRORCODE_FIELD_NUMBER = 1;
+    private int iErrorCode_;
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     * 0 失败 1成功
+     * </pre>
+     */
+    public boolean hasIErrorCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     * 0 失败 1成功
+     * </pre>
+     */
+    public int getIErrorCode() {
+      return iErrorCode_;
+    }
+
+    private void initFields() {
+      iErrorCode_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasIErrorCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, iErrorCode_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, iErrorCode_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.ClearUserLocationRsp}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.ClearUserLocationRsp)
+        com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRspOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerLocationService.internal_static_texaspoker_ClearUserLocationRsp_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerLocationService.internal_static_texaspoker_ClearUserLocationRsp_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp.class, com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        iErrorCode_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerLocationService.internal_static_texaspoker_ClearUserLocationRsp_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp build() {
+        com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp buildPartial() {
+        com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp result = new com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.iErrorCode_ = iErrorCode_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp other) {
+        if (other == com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp.getDefaultInstance()) return this;
+        if (other.hasIErrorCode()) {
+          setIErrorCode(other.getIErrorCode());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasIErrorCode()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int iErrorCode_ ;
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       * 0 失败 1成功
+       * </pre>
+       */
+      public boolean hasIErrorCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       * 0 失败 1成功
+       * </pre>
+       */
+      public int getIErrorCode() {
+        return iErrorCode_;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       * 0 失败 1成功
+       * </pre>
+       */
+      public Builder setIErrorCode(int value) {
+        bitField0_ |= 0x00000001;
+        iErrorCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       * 0 失败 1成功
+       * </pre>
+       */
+      public Builder clearIErrorCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iErrorCode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.ClearUserLocationRsp)
+    }
+
+    static {
+      defaultInstance = new ClearUserLocationRsp(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.ClearUserLocationRsp)
+  }
+
   /**
    * Protobuf service {@code texaspoker.LocationService}
    */
@@ -10320,6 +11422,14 @@ public final class TexasPokerLocationService {
           com.texaspoker.moment.TexasPokerLocationService.GetUsersLocationReq request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerLocationService.GetUsersLocationRsp> done);
 
+      /**
+       * <code>rpc clearUserLocation(.texaspoker.ClearUserLocationReq) returns (.texaspoker.ClearUserLocationRsp);</code>
+       */
+      public abstract void clearUserLocation(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp> done);
+
     }
 
     public static com.google.protobuf.Service newReflectiveService(
@@ -10381,6 +11491,14 @@ public final class TexasPokerLocationService {
           impl.getUsersLocation(controller, request, done);
         }
 
+        @java.lang.Override
+        public  void clearUserLocation(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp> done) {
+          impl.clearUserLocation(controller, request, done);
+        }
+
       };
     }
 
@@ -10417,6 +11535,8 @@ public final class TexasPokerLocationService {
               return impl.verifyTablesLocation(controller, (com.texaspoker.moment.TexasPokerLocationService.VerifyTablesLocationReq)request);
             case 6:
               return impl.getUsersLocation(controller, (com.texaspoker.moment.TexasPokerLocationService.GetUsersLocationReq)request);
+            case 7:
+              return impl.clearUserLocation(controller, (com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -10445,6 +11565,8 @@ public final class TexasPokerLocationService {
               return com.texaspoker.moment.TexasPokerLocationService.VerifyTablesLocationReq.getDefaultInstance();
             case 6:
               return com.texaspoker.moment.TexasPokerLocationService.GetUsersLocationReq.getDefaultInstance();
+            case 7:
+              return com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -10473,6 +11595,8 @@ public final class TexasPokerLocationService {
               return com.texaspoker.moment.TexasPokerLocationService.VerifyTablesLocationRsp.getDefaultInstance();
             case 6:
               return com.texaspoker.moment.TexasPokerLocationService.GetUsersLocationRsp.getDefaultInstance();
+            case 7:
+              return com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
           }
@@ -10537,6 +11661,14 @@ public final class TexasPokerLocationService {
         com.texaspoker.moment.TexasPokerLocationService.GetUsersLocationReq request,
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerLocationService.GetUsersLocationRsp> done);
 
+    /**
+     * <code>rpc clearUserLocation(.texaspoker.ClearUserLocationReq) returns (.texaspoker.ClearUserLocationRsp);</code>
+     */
+    public abstract void clearUserLocation(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp> done);
+
     public static final
         com.google.protobuf.Descriptors.ServiceDescriptor
         getDescriptor() {
@@ -10594,6 +11726,11 @@ public final class TexasPokerLocationService {
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerLocationService.GetUsersLocationRsp>specializeCallback(
               done));
           return;
+        case 7:
+          this.clearUserLocation(controller, (com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp>specializeCallback(
+              done));
+          return;
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -10622,6 +11759,8 @@ public final class TexasPokerLocationService {
           return com.texaspoker.moment.TexasPokerLocationService.VerifyTablesLocationReq.getDefaultInstance();
         case 6:
           return com.texaspoker.moment.TexasPokerLocationService.GetUsersLocationReq.getDefaultInstance();
+        case 7:
+          return com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -10650,6 +11789,8 @@ public final class TexasPokerLocationService {
           return com.texaspoker.moment.TexasPokerLocationService.VerifyTablesLocationRsp.getDefaultInstance();
         case 6:
           return com.texaspoker.moment.TexasPokerLocationService.GetUsersLocationRsp.getDefaultInstance();
+        case 7:
+          return com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
       }
@@ -10775,6 +11916,21 @@ public final class TexasPokerLocationService {
             com.texaspoker.moment.TexasPokerLocationService.GetUsersLocationRsp.class,
             com.texaspoker.moment.TexasPokerLocationService.GetUsersLocationRsp.getDefaultInstance()));
       }
+
+      public  void clearUserLocation(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(7),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp.class,
+            com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp.getDefaultInstance()));
+      }
     }
 
     public static BlockingInterface newBlockingStub(
@@ -10816,6 +11972,11 @@ public final class TexasPokerLocationService {
       public com.texaspoker.moment.TexasPokerLocationService.GetUsersLocationRsp getUsersLocation(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerLocationService.GetUsersLocationReq request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp clearUserLocation(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq request)
           throws com.google.protobuf.ServiceException;
     }
 
@@ -10909,6 +12070,18 @@ public final class TexasPokerLocationService {
           com.texaspoker.moment.TexasPokerLocationService.GetUsersLocationRsp.getDefaultInstance());
       }
 
+
+      public com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp clearUserLocation(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationReq request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(7),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerLocationService.ClearUserLocationRsp.getDefaultInstance());
+      }
+
     }
 
     // @@protoc_insertion_point(class_scope:texaspoker.LocationService)
@@ -10989,6 +12162,16 @@ public final class TexasPokerLocationService {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_UserLocationInfo_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_ClearUserLocationReq_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_ClearUserLocationReq_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_ClearUserLocationRsp_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_ClearUserLocationRsp_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -11031,25 +12214,30 @@ public final class TexasPokerLocationService {
       "\niErrorCode\030\001 \002(\005\022/\n\tuserinfos\030\002 \003(\0132\034.t" +
       "exaspoker.UserLocationInfo\"?\n\020UserLocati" +
       "onInfo\022\014\n\004uuid\030\001 \002(\003\022\r\n\005strIp\030\002 \001(\t\022\016\n\006s" +
-      "trGps\030\003 \001(\t2\236\005\n\017LocationService\022K\n\rsetUs" +
-      "erIPInfo\022\034.texaspoker.SetUserIPInfoReq\032\034" +
-      ".texaspoker.SetUserIPInfoRsp\022]\n\023setUserL" +
-      "ocationInfo\022\".texaspoker.SetUserLocation" +
-      "InfoReq\032\".texaspoker.SetUserLocationInfo" +
-      "Rsp\022`\n\024VerifyIPInfoToOthers\022#.texaspoker" +
-      ".VerifyIPInfoToOthersReq\032#.texaspoker.Ve",
-      "rifyIPInfoToOthersRsp\022f\n\026VerifyLocationT" +
-      "oOthers\022%.texaspoker.VerifyLocationToOth" +
-      "ersReq\032%.texaspoker.VerifyLocationToOthe" +
-      "rsRsp\022]\n\023getLocationDistance\022\".texaspoke" +
-      "r.getLocationDistanceReq\032\".texaspoker.ge" +
-      "tLocationDistanceRsp\022`\n\024verifyTablesLoca" +
-      "tion\022#.texaspoker.VerifyTablesLocationRe" +
-      "q\032#.texaspoker.VerifyTablesLocationRsp\022T" +
-      "\n\020getUsersLocation\022\037.texaspoker.GetUsers" +
-      "LocationReq\032\037.texaspoker.GetUsersLocatio",
-      "nRspB5\n\025com.texaspoker.momentB\031TexasPoke" +
-      "rLocationService\210\001\001"
+      "trGps\030\003 \001(\t\"?\n\024ClearUserLocationReq\022\014\n\004u" +
+      "uid\030\001 \002(\003\022\013\n\003bIP\030\002 \001(\005\022\014\n\004bGPS\030\003 \001(\005\"*\n\024" +
+      "ClearUserLocationRsp\022\022\n\niErrorCode\030\001 \002(\005" +
+      "2\367\005\n\017LocationService\022K\n\rsetUserIPInfo\022\034." +
+      "texaspoker.SetUserIPInfoReq\032\034.texaspoker" +
+      ".SetUserIPInfoRsp\022]\n\023setUserLocationInfo" +
+      "\022\".texaspoker.SetUserLocationInfoReq\032\".t",
+      "exaspoker.SetUserLocationInfoRsp\022`\n\024Veri" +
+      "fyIPInfoToOthers\022#.texaspoker.VerifyIPIn" +
+      "foToOthersReq\032#.texaspoker.VerifyIPInfoT" +
+      "oOthersRsp\022f\n\026VerifyLocationToOthers\022%.t" +
+      "exaspoker.VerifyLocationToOthersReq\032%.te" +
+      "xaspoker.VerifyLocationToOthersRsp\022]\n\023ge" +
+      "tLocationDistance\022\".texaspoker.getLocati" +
+      "onDistanceReq\032\".texaspoker.getLocationDi" +
+      "stanceRsp\022`\n\024verifyTablesLocation\022#.texa" +
+      "spoker.VerifyTablesLocationReq\032#.texaspo",
+      "ker.VerifyTablesLocationRsp\022T\n\020getUsersL" +
+      "ocation\022\037.texaspoker.GetUsersLocationReq" +
+      "\032\037.texaspoker.GetUsersLocationRsp\022W\n\021cle" +
+      "arUserLocation\022 .texaspoker.ClearUserLoc" +
+      "ationReq\032 .texaspoker.ClearUserLocationR" +
+      "spB5\n\025com.texaspoker.momentB\031TexasPokerL" +
+      "ocationService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -11154,6 +12342,18 @@ public final class TexasPokerLocationService {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_UserLocationInfo_descriptor,
         new java.lang.String[] { "Uuid", "StrIp", "StrGps", });
+    internal_static_texaspoker_ClearUserLocationReq_descriptor =
+      getDescriptor().getMessageTypes().get(15);
+    internal_static_texaspoker_ClearUserLocationReq_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_ClearUserLocationReq_descriptor,
+        new java.lang.String[] { "Uuid", "BIP", "BGPS", });
+    internal_static_texaspoker_ClearUserLocationRsp_descriptor =
+      getDescriptor().getMessageTypes().get(16);
+    internal_static_texaspoker_ClearUserLocationRsp_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_ClearUserLocationRsp_descriptor,
+        new java.lang.String[] { "IErrorCode", });
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
   }
 

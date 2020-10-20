@@ -7,10 +7,11 @@ option java_outer_classname = "TexasPokerTelegramBotService";
 message SendTextReq {
     required string botName = 1;                    // 机器人名称
     required string content = 2;                    // 文本信息
+    required string chatId = 3;                     //群聊id
 
 }
 
-// 设定玩家IP信息回包
+// 发送文本消息回包
 message SendTextRsp {
     required int32 eErrCode = 1;      // 错误码  0 成功 1 失败
 }

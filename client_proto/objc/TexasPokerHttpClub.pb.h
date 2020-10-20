@@ -3984,12 +3984,14 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @private
   BOOL hasLCreateTime_:1;
   BOOL hasLFund_:1;
+  BOOL hasLFundBalance_:1;
   BOOL hasStClubInfo_:1;
   BOOL hasStBillInfoNet_:1;
   BOOL hasEFundBillType_:1;
   BOOL hasEFundBillToType_:1;
   SInt64 lCreateTime;
   SInt64 lFund;
+  SInt64 lFundBalance;
   ClubInfo* stClubInfo;
   BillInfoNet* stBillInfoNet;
   FUND_BILL_TYPE eFundBillType;
@@ -4002,6 +4004,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (BOOL) hasEFundBillToType;
 - (BOOL) hasStClubInfo;
 - (BOOL) hasStBillInfoNet;
+- (BOOL) hasLFundBalance;
 @property (readonly) SInt64 lCreateTime;
 @property (readonly) FUND_BILL_TYPE eFundBillType;
 @property (readonly) SInt64 lFund;
@@ -4009,6 +4012,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @property (readonly, strong) NSArray * stUserBaseInfoNet;
 @property (readonly, strong) ClubInfo* stClubInfo;
 @property (readonly, strong) BillInfoNet* stBillInfoNet;
+@property (readonly) SInt64 lFundBalance;
 - (UserBaseInfoNet*)stUserBaseInfoNetAtIndex:(NSUInteger)index;
 
 + (FundBillInfo*) defaultInstance;
@@ -4085,6 +4089,11 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (FundBillInfoBuilder*) setStBillInfoNetBuilder:(BillInfoNetBuilder*) builderForValue;
 - (FundBillInfoBuilder*) mergeStBillInfoNet:(BillInfoNet*) value;
 - (FundBillInfoBuilder*) clearStBillInfoNet;
+
+- (BOOL) hasLFundBalance;
+- (SInt64) lFundBalance;
+- (FundBillInfoBuilder*) setLFundBalance:(SInt64) value;
+- (FundBillInfoBuilder*) clearLFundBalance;
 @end
 
 @interface CSGetFundBillInfos : PBGeneratedMessage {

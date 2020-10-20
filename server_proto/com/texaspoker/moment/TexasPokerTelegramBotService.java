@@ -63,6 +63,32 @@ public final class TexasPokerTelegramBotService {
      */
     com.google.protobuf.ByteString
         getContentBytes();
+
+    /**
+     * <code>required string chatId = 3;</code>
+     *
+     * <pre>
+     *群聊id
+     * </pre>
+     */
+    boolean hasChatId();
+    /**
+     * <code>required string chatId = 3;</code>
+     *
+     * <pre>
+     *群聊id
+     * </pre>
+     */
+    java.lang.String getChatId();
+    /**
+     * <code>required string chatId = 3;</code>
+     *
+     * <pre>
+     *群聊id
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getChatIdBytes();
   }
   /**
    * Protobuf type {@code texaspoker.SendTextReq}
@@ -130,6 +156,12 @@ public final class TexasPokerTelegramBotService {
               com.google.protobuf.ByteString bs = input.readBytes();
               bitField0_ |= 0x00000002;
               content_ = bs;
+              break;
+            }
+            case 26: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000004;
+              chatId_ = bs;
               break;
             }
           }
@@ -280,9 +312,64 @@ public final class TexasPokerTelegramBotService {
       }
     }
 
+    public static final int CHATID_FIELD_NUMBER = 3;
+    private java.lang.Object chatId_;
+    /**
+     * <code>required string chatId = 3;</code>
+     *
+     * <pre>
+     *群聊id
+     * </pre>
+     */
+    public boolean hasChatId() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required string chatId = 3;</code>
+     *
+     * <pre>
+     *群聊id
+     * </pre>
+     */
+    public java.lang.String getChatId() {
+      java.lang.Object ref = chatId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          chatId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string chatId = 3;</code>
+     *
+     * <pre>
+     *群聊id
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getChatIdBytes() {
+      java.lang.Object ref = chatId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        chatId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       botName_ = "";
       content_ = "";
+      chatId_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -298,6 +385,10 @@ public final class TexasPokerTelegramBotService {
         memoizedIsInitialized = 0;
         return false;
       }
+      if (!hasChatId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -310,6 +401,9 @@ public final class TexasPokerTelegramBotService {
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeBytes(2, getContentBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(3, getChatIdBytes());
       }
       getUnknownFields().writeTo(output);
     }
@@ -327,6 +421,10 @@ public final class TexasPokerTelegramBotService {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(2, getContentBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, getChatIdBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -453,6 +551,8 @@ public final class TexasPokerTelegramBotService {
         bitField0_ = (bitField0_ & ~0x00000001);
         content_ = "";
         bitField0_ = (bitField0_ & ~0x00000002);
+        chatId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -489,6 +589,10 @@ public final class TexasPokerTelegramBotService {
           to_bitField0_ |= 0x00000002;
         }
         result.content_ = content_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.chatId_ = chatId_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -515,6 +619,11 @@ public final class TexasPokerTelegramBotService {
           content_ = other.content_;
           onChanged();
         }
+        if (other.hasChatId()) {
+          bitField0_ |= 0x00000004;
+          chatId_ = other.chatId_;
+          onChanged();
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -525,6 +634,10 @@ public final class TexasPokerTelegramBotService {
           return false;
         }
         if (!hasContent()) {
+          
+          return false;
+        }
+        if (!hasChatId()) {
           
           return false;
         }
@@ -750,6 +863,106 @@ public final class TexasPokerTelegramBotService {
         return this;
       }
 
+      private java.lang.Object chatId_ = "";
+      /**
+       * <code>required string chatId = 3;</code>
+       *
+       * <pre>
+       *群聊id
+       * </pre>
+       */
+      public boolean hasChatId() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required string chatId = 3;</code>
+       *
+       * <pre>
+       *群聊id
+       * </pre>
+       */
+      public java.lang.String getChatId() {
+        java.lang.Object ref = chatId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            chatId_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string chatId = 3;</code>
+       *
+       * <pre>
+       *群聊id
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getChatIdBytes() {
+        java.lang.Object ref = chatId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          chatId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string chatId = 3;</code>
+       *
+       * <pre>
+       *群聊id
+       * </pre>
+       */
+      public Builder setChatId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        chatId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string chatId = 3;</code>
+       *
+       * <pre>
+       *群聊id
+       * </pre>
+       */
+      public Builder clearChatId() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        chatId_ = getDefaultInstance().getChatId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string chatId = 3;</code>
+       *
+       * <pre>
+       *群聊id
+       * </pre>
+       */
+      public Builder setChatIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        chatId_ = value;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:texaspoker.SendTextReq)
     }
 
@@ -786,7 +999,7 @@ public final class TexasPokerTelegramBotService {
    * Protobuf type {@code texaspoker.SendTextRsp}
    *
    * <pre>
-   * 设定玩家IP信息回包
+   * 发送文本消息回包
    * </pre>
    */
   public static final class SendTextRsp extends
@@ -1024,7 +1237,7 @@ public final class TexasPokerTelegramBotService {
      * Protobuf type {@code texaspoker.SendTextRsp}
      *
      * <pre>
-     * 设定玩家IP信息回包
+     * 发送文本消息回包
      * </pre>
      */
     public static final class Builder extends
@@ -1458,13 +1671,13 @@ public final class TexasPokerTelegramBotService {
   static {
     java.lang.String[] descriptorData = {
       "\n/server_proto/TexasPokerTelegramBotServ" +
-      "ice.proto\022\ntexaspoker\"/\n\013SendTextReq\022\017\n\007" +
-      "botName\030\001 \002(\t\022\017\n\007content\030\002 \002(\t\"\037\n\013SendTe" +
-      "xtRsp\022\020\n\010eErrCode\030\001 \002(\0052R\n\022TelegramBotSe" +
-      "rvice\022<\n\010SendText\022\027.texaspoker.SendTextR" +
-      "eq\032\027.texaspoker.SendTextRspB8\n\025com.texas" +
-      "poker.momentB\034TexasPokerTelegramBotServi" +
-      "ce\210\001\001"
+      "ice.proto\022\ntexaspoker\"?\n\013SendTextReq\022\017\n\007" +
+      "botName\030\001 \002(\t\022\017\n\007content\030\002 \002(\t\022\016\n\006chatId" +
+      "\030\003 \002(\t\"\037\n\013SendTextRsp\022\020\n\010eErrCode\030\001 \002(\0052" +
+      "R\n\022TelegramBotService\022<\n\010SendText\022\027.texa" +
+      "spoker.SendTextReq\032\027.texaspoker.SendText" +
+      "RspB8\n\025com.texaspoker.momentB\034TexasPoker" +
+      "TelegramBotService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -1483,7 +1696,7 @@ public final class TexasPokerTelegramBotService {
     internal_static_texaspoker_SendTextReq_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SendTextReq_descriptor,
-        new java.lang.String[] { "BotName", "Content", });
+        new java.lang.String[] { "BotName", "Content", "ChatId", });
     internal_static_texaspoker_SendTextRsp_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_texaspoker_SendTextRsp_fieldAccessorTable = new

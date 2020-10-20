@@ -12580,6 +12580,7 @@ static SCQuitClubRsp* defaultSCQuitClubRspInstance = nil;
 @property (strong) NSMutableArray * stUserBaseInfoNetArray;
 @property (strong) ClubInfo* stClubInfo;
 @property (strong) BillInfoNet* stBillInfoNet;
+@property SInt64 lFundBalance;
 @end
 
 @implementation FundBillInfo
@@ -12628,6 +12629,13 @@ static SCQuitClubRsp* defaultSCQuitClubRspInstance = nil;
   hasStBillInfoNet_ = !!value_;
 }
 @synthesize stBillInfoNet;
+- (BOOL) hasLFundBalance {
+  return !!hasLFundBalance_;
+}
+- (void) setHasLFundBalance:(BOOL) value_ {
+  hasLFundBalance_ = !!value_;
+}
+@synthesize lFundBalance;
 - (id) init {
   if ((self = [super init])) {
     self.lCreateTime = 0L;
@@ -12636,6 +12644,7 @@ static SCQuitClubRsp* defaultSCQuitClubRspInstance = nil;
     self.eFundBillToType = FUND_BILL_TO_TYPEFundBillToTypeUser;
     self.stClubInfo = [ClubInfo defaultInstance];
     self.stBillInfoNet = [BillInfoNet defaultInstance];
+    self.lFundBalance = 0L;
   }
   return self;
 }
@@ -12712,6 +12721,9 @@ static FundBillInfo* defaultFundBillInfoInstance = nil;
   if (self.hasStBillInfoNet) {
     [output writeMessage:7 value:self.stBillInfoNet];
   }
+  if (self.hasLFundBalance) {
+    [output writeInt64:8 value:self.lFundBalance];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -12741,6 +12753,9 @@ static FundBillInfo* defaultFundBillInfoInstance = nil;
   }
   if (self.hasStBillInfoNet) {
     size_ += computeMessageSize(7, self.stBillInfoNet);
+  }
+  if (self.hasLFundBalance) {
+    size_ += computeInt64Size(8, self.lFundBalance);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -12807,6 +12822,9 @@ static FundBillInfo* defaultFundBillInfoInstance = nil;
                          withIndent:[NSString stringWithFormat:@"%@  ", indent]];
     [output appendFormat:@"%@}\n", indent];
   }
+  if (self.hasLFundBalance) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lFundBalance", [NSNumber numberWithLongLong:self.lFundBalance]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -12831,6 +12849,8 @@ static FundBillInfo* defaultFundBillInfoInstance = nil;
       (!self.hasStClubInfo || [self.stClubInfo isEqual:otherMessage.stClubInfo]) &&
       self.hasStBillInfoNet == otherMessage.hasStBillInfoNet &&
       (!self.hasStBillInfoNet || [self.stBillInfoNet isEqual:otherMessage.stBillInfoNet]) &&
+      self.hasLFundBalance == otherMessage.hasLFundBalance &&
+      (!self.hasLFundBalance || self.lFundBalance == otherMessage.lFundBalance) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -12855,6 +12875,9 @@ static FundBillInfo* defaultFundBillInfoInstance = nil;
   }
   if (self.hasStBillInfoNet) {
     hashCode = hashCode * 31 + [self.stBillInfoNet hash];
+  }
+  if (self.hasLFundBalance) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lFundBalance] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -12923,6 +12946,9 @@ static FundBillInfo* defaultFundBillInfoInstance = nil;
   }
   if (other.hasStBillInfoNet) {
     [self mergeStBillInfoNet:other.stBillInfoNet];
+  }
+  if (other.hasLFundBalance) {
+    [self setLFundBalance:other.lFundBalance];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -12993,6 +13019,10 @@ static FundBillInfo* defaultFundBillInfoInstance = nil;
         }
         [input readMessage:subBuilder extensionRegistry:extensionRegistry];
         [self setStBillInfoNet:[subBuilder buildPartial]];
+        break;
+      }
+      case 64: {
+        [self setLFundBalance:[input readInt64]];
         break;
       }
     }
@@ -13141,6 +13171,22 @@ static FundBillInfo* defaultFundBillInfoInstance = nil;
 - (FundBillInfoBuilder*) clearStBillInfoNet {
   result.hasStBillInfoNet = NO;
   result.stBillInfoNet = [BillInfoNet defaultInstance];
+  return self;
+}
+- (BOOL) hasLFundBalance {
+  return result.hasLFundBalance;
+}
+- (SInt64) lFundBalance {
+  return result.lFundBalance;
+}
+- (FundBillInfoBuilder*) setLFundBalance:(SInt64) value {
+  result.hasLFundBalance = YES;
+  result.lFundBalance = value;
+  return self;
+}
+- (FundBillInfoBuilder*) clearLFundBalance {
+  result.hasLFundBalance = NO;
+  result.lFundBalance = 0L;
   return self;
 }
 @end

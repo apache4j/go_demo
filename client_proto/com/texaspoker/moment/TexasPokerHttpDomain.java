@@ -3156,20 +3156,19 @@ public final class TexasPokerHttpDomain {
     java.lang.String[] descriptorData = {
       "\n\'client_proto/TexasPokerHttpDomain.prot" +
       "o\022\ntexaspoker\032#client_proto/TexasPokerCo" +
-      "mmon.proto\032\035client_proto/TexasPoker.prot" +
-      "o\"\255\002\n\021CSGetPortalDomain\022\r\n\005strID\030\001 \002(\t\022\023" +
-      "\n\013strSSOToken\030\002 \001(\t\022\025\n\rstrSysVersion\030\003 \001" +
-      "(\t\022\024\n\014strPhoneType\030\004 \001(\t\022,\n\013eDeviceType\030" +
-      "\005 \001(\0162\027.texaspoker.DEVICE_TYPE\0220\n\reLangu" +
-      "ageType\030\006 \001(\0162\031.texaspoker.LANGUAGE_TYPE" +
-      "\022\024\n\014sCountryCode\030\007 \001(\t\022\025\n\riLanguageType\030" +
-      "\010 \001(\005\022\020\n\010iAppType\030\t \001(\005\022\030\n\020strPhoneLangu",
-      "age\030\n \001(\t\022\016\n\006sEmail\030\013 \001(\t\"\202\001\n\024SCGetPorta" +
-      "lDomainRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
-      "r.ERROR_CODE_TYPE\022\023\n\013firstDomain\030\002 \003(\t\022\026" +
-      "\n\016ordinaryDomain\030\003 \003(\t\022\016\n\006vPorts\030\004 \003(\005B-" +
-      "\n\025com.texaspoker.momentB\024TexasPokerHttpD" +
-      "omain"
+      "mmon.proto\"\255\002\n\021CSGetPortalDomain\022\r\n\005strI" +
+      "D\030\001 \002(\t\022\023\n\013strSSOToken\030\002 \001(\t\022\025\n\rstrSysVe" +
+      "rsion\030\003 \001(\t\022\024\n\014strPhoneType\030\004 \001(\t\022,\n\013eDe" +
+      "viceType\030\005 \001(\0162\027.texaspoker.DEVICE_TYPE\022" +
+      "0\n\reLanguageType\030\006 \001(\0162\031.texaspoker.LANG" +
+      "UAGE_TYPE\022\024\n\014sCountryCode\030\007 \001(\t\022\025\n\riLang" +
+      "uageType\030\010 \001(\005\022\020\n\010iAppType\030\t \001(\005\022\030\n\020strP" +
+      "honeLanguage\030\n \001(\t\022\016\n\006sEmail\030\013 \001(\t\"\202\001\n\024S",
+      "CGetPortalDomainRsp\022-\n\010eErrCode\030\001 \002(\0162\033." +
+      "texaspoker.ERROR_CODE_TYPE\022\023\n\013firstDomai" +
+      "n\030\002 \003(\t\022\026\n\016ordinaryDomain\030\003 \003(\t\022\016\n\006vPort" +
+      "s\030\004 \003(\005B-\n\025com.texaspoker.momentB\024TexasP" +
+      "okerHttpDomain"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -3183,7 +3182,6 @@ public final class TexasPokerHttpDomain {
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
           com.texaspoker.moment.TexasPokerCommon.getDescriptor(),
-          com.texaspoker.moment.TexasPoker.getDescriptor(),
         }, assigner);
     internal_static_texaspoker_CSGetPortalDomain_descriptor =
       getDescriptor().getMessageTypes().get(0);
@@ -3198,7 +3196,6 @@ public final class TexasPokerHttpDomain {
         internal_static_texaspoker_SCGetPortalDomainRsp_descriptor,
         new java.lang.String[] { "EErrCode", "FirstDomain", "OrdinaryDomain", "VPorts", });
     com.texaspoker.moment.TexasPokerCommon.getDescriptor();
-    com.texaspoker.moment.TexasPoker.getDescriptor();
   }
 
   // @@protoc_insertion_point(outer_class_scope)

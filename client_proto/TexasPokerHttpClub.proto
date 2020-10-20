@@ -320,6 +320,7 @@ message FundBillInfo{
     repeated UserBaseInfoNet stUserBaseInfoNet = 5;                 //如果基金账单是支出，则对人支出
     optional ClubInfo stClubInfo = 6;                               //俱乐部基本信息
     optional BillInfoNet stBillInfoNet = 7;                         //基金相关的账单
+    optional int64 lFundBalance = 8;                                //基金账单发生变化后的余额
 }
 
 message CSGetFundBillInfos{
