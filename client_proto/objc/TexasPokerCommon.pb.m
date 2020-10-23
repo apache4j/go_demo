@@ -266,6 +266,7 @@ BOOL ERROR_CODE_TYPEIsValidValue(ERROR_CODE_TYPE value) {
     case ERROR_CODE_TYPEErrorCodeTypeAppPiracy:
     case ERROR_CODE_TYPEErrorCodeTypeMustLatestVersion:
     case ERROR_CODE_TYPEErrorCodeTypeAccountBlocked:
+    case ERROR_CODE_TYPEErrorCodeTypeCanNotDealLeagueFrozeUser:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd:
@@ -959,6 +960,7 @@ static BannerInfo* defaultBannerInfoInstance = nil;
 @property SInt32 iSecurityStatus;
 @property SInt32 iSecurityProtectStatus;
 @property SInt32 iVoiceRecognition;
+@property (strong) NSString* sTimeZoneId;
 @end
 
 @implementation UserBaseInfoNet
@@ -1205,6 +1207,13 @@ static BannerInfo* defaultBannerInfoInstance = nil;
   hasIVoiceRecognition_ = !!value_;
 }
 @synthesize iVoiceRecognition;
+- (BOOL) hasSTimeZoneId {
+  return !!hasSTimeZoneId_;
+}
+- (void) setHasSTimeZoneId:(BOOL) value_ {
+  hasSTimeZoneId_ = !!value_;
+}
+@synthesize sTimeZoneId;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -1241,6 +1250,7 @@ static BannerInfo* defaultBannerInfoInstance = nil;
     self.iSecurityStatus = 0;
     self.iSecurityProtectStatus = 0;
     self.iVoiceRecognition = 0;
+    self.sTimeZoneId = @"";
   }
   return self;
 }
@@ -1392,6 +1402,9 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   if (self.hasIVoiceRecognition) {
     [output writeInt32:36 value:self.iVoiceRecognition];
   }
+  if (self.hasSTimeZoneId) {
+    [output writeString:37 value:self.sTimeZoneId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1520,6 +1533,9 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (self.hasIVoiceRecognition) {
     size_ += computeInt32Size(36, self.iVoiceRecognition);
+  }
+  if (self.hasSTimeZoneId) {
+    size_ += computeStringSize(37, self.sTimeZoneId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1664,6 +1680,9 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   if (self.hasIVoiceRecognition) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iVoiceRecognition", [NSNumber numberWithInteger:self.iVoiceRecognition]];
   }
+  if (self.hasSTimeZoneId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sTimeZoneId", self.sTimeZoneId];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1745,6 +1764,8 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
       (!self.hasISecurityProtectStatus || self.iSecurityProtectStatus == otherMessage.iSecurityProtectStatus) &&
       self.hasIVoiceRecognition == otherMessage.hasIVoiceRecognition &&
       (!self.hasIVoiceRecognition || self.iVoiceRecognition == otherMessage.iVoiceRecognition) &&
+      self.hasSTimeZoneId == otherMessage.hasSTimeZoneId &&
+      (!self.hasSTimeZoneId || [self.sTimeZoneId isEqual:otherMessage.sTimeZoneId]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1856,6 +1877,9 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (self.hasIVoiceRecognition) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iVoiceRecognition] hash];
+  }
+  if (self.hasSTimeZoneId) {
+    hashCode = hashCode * 31 + [self.sTimeZoneId hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -2015,6 +2039,9 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (other.hasIVoiceRecognition) {
     [self setIVoiceRecognition:other.iVoiceRecognition];
+  }
+  if (other.hasSTimeZoneId) {
+    [self setSTimeZoneId:other.sTimeZoneId];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -2199,6 +2226,10 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
       }
       case 288: {
         [self setIVoiceRecognition:[input readInt32]];
+        break;
+      }
+      case 298: {
+        [self setSTimeZoneId:[input readString]];
         break;
       }
     }
@@ -2788,6 +2819,22 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
 - (UserBaseInfoNetBuilder*) clearIVoiceRecognition {
   result.hasIVoiceRecognition = NO;
   result.iVoiceRecognition = 0;
+  return self;
+}
+- (BOOL) hasSTimeZoneId {
+  return result.hasSTimeZoneId;
+}
+- (NSString*) sTimeZoneId {
+  return result.sTimeZoneId;
+}
+- (UserBaseInfoNetBuilder*) setSTimeZoneId:(NSString*) value {
+  result.hasSTimeZoneId = YES;
+  result.sTimeZoneId = value;
+  return self;
+}
+- (UserBaseInfoNetBuilder*) clearSTimeZoneId {
+  result.hasSTimeZoneId = NO;
+  result.sTimeZoneId = @"";
   return self;
 }
 @end

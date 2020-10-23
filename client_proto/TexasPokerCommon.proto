@@ -91,6 +91,7 @@ message UserBaseInfoNet
     optional int32 iSecurityStatus = 34 ;       //是否开始安全码模式
     optional int32 iSecurityProtectStatus = 35 ;  //安全码模式保护开关  (在开启安全码模式下才生效) 
     optional int32 iVoiceRecognition = 36 ;       //声纹识别 0未录入 1 录入
+    optional string sTimeZoneId = 37;             //用户时区
 }
 
 // [玩家基本信息]
@@ -494,15 +495,14 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_BET_TIMEOUT_FAIL = 191;                 //牛仔下注超时失败
     ERROR_CODE_TYPE_BEYOND_THE_LIMIT=192;                   //下注区域超出上限
     ERROR_CODE_TYPE_THE_ILLEGAL_BUYING=193;                 //非法买入(只能从一个俱乐部买入,玩家之前已经在某个俱乐部买过)
-
     ERROR_CODE_TYPE_TRANSFER_LIMIT = 194;                   //门票流转次数达到上限
-
     ERROR_CODE_TYPE_SIGNUP_NO_ALC_FEE = 195;                //无门票或等值俱乐部币，无法报名
     ERROR_CODE_TYPE_REENTRY_NO_ALC_FEE = 196;               //无门票或等值俱乐部币，无法重进
 
     ERROR_CODE_TYPE_APP_PIRACY = 197  ;                     //请使用正版app(提示非官方版本)
     ERROR_CODE_TYPE_MUST_LATEST_VERSION = 198;              //提示下载最新版版
     ERROR_CODE_TYPE_ACCOUNT_BLOCKED = 199;                  //封禁账号登陆提示语修改
+    ERROR_CODE_TYPE_CAN_NOT_DEAL_LEAGUE_FROZE_USER =200;    //该玩家已被联盟冻结，不能修改
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
     ERROR_CODE_TYPE_MINI_GAME_NO_MONEY = 9002;              //余额不足

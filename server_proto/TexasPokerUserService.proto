@@ -808,7 +808,23 @@ message GetSuperVisaVesionInfoResponse{
 }
 
 
+message UpdateUserTimeZoneRequest{
+    required int64 uuid = 1;
+    required string sTimeZoneId = 2;                                       // 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+}
 
+message UpdateUserTimeZoneResponse{
+    required int32 iErrorCode = 1;                                          //成功码
+}
+
+message GetUserTimeZoneRequest{
+    required int64 uuid = 1;
+}
+
+message GetUserTimeZoneResponse{
+    required int32 iErrorCode = 1;                                          //成功码
+    optional string sTimeZoneId = 2;                                        //客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+}
 
 //debug接口 清理内存user信息
 message DebugClearUserInfoRequest{
@@ -923,9 +939,12 @@ service UserService {
     rpc updateSuperVisaVesion(UpdateSuperVisaVesionRequest) returns(UpdateSuperVisaVesionResponse);
     rpc getSuperVisaVesionInfo(GetSuperVisaVesionInfoRequest) returns(GetSuperVisaVesionInfoResponse);
 
+    //用户时区
+    rpc updateUserTimeZone(UpdateUserTimeZoneRequest) returns(UpdateUserTimeZoneResponse);
+    rpc getUserTimeZone(GetUserTimeZoneRequest) returns(GetUserTimeZoneResponse);
+
     rpc debugClearUserInfo(DebugClearUserInfoRequest) returns(DebugClearUserInfoResponse);
 
 }
 
 option java_generic_services = true;
-

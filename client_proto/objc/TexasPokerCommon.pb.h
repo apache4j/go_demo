@@ -345,6 +345,7 @@ typedef enum {
   ERROR_CODE_TYPEErrorCodeTypeAppPiracy = 197,
   ERROR_CODE_TYPEErrorCodeTypeMustLatestVersion = 198,
   ERROR_CODE_TYPEErrorCodeTypeAccountBlocked = 199,
+  ERROR_CODE_TYPEErrorCodeTypeCanNotDealLeagueFrozeUser = 200,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser = 9001,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney = 9002,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd = 9003,
@@ -636,73 +637,75 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 @interface UserBaseInfoNet : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
+  BOOL hasLLoginTime_:1;
+  BOOL hasLCoin_:1;
+  BOOL hasLPopularity_:1;
+  BOOL hasLViplimitTime_:1;
   BOOL hasLAndroidPopularity_:1;
   BOOL hasLAndroidCoin_:1;
-  BOOL hasLViplimitTime_:1;
-  BOOL hasLPopularity_:1;
-  BOOL hasLCoin_:1;
-  BOOL hasLLoginTime_:1;
+  BOOL hasIVoiceRecognition_:1;
+  BOOL hasISecurityProtectStatus_:1;
+  BOOL hasISecurityStatus_:1;
+  BOOL hasICreateGameLimit_:1;
+  BOOL hasICurrentVersion_:1;
+  BOOL hasIAppType_:1;
   BOOL hasIGender_:1;
+  BOOL hasILanguageType_:1;
   BOOL hasILevel_:1;
   BOOL hasIExperience_:1;
   BOOL hasIMute_:1;
   BOOL hasIVibrate_:1;
-  BOOL hasIVoiceRecognition_:1;
   BOOL hasIFriendInviteMute_:1;
-  BOOL hasILanguageType_:1;
-  BOOL hasIAppType_:1;
-  BOOL hasICurrentVersion_:1;
-  BOOL hasICreateGameLimit_:1;
-  BOOL hasISecurityStatus_:1;
-  BOOL hasISecurityProtectStatus_:1;
+  BOOL hasSTimeZoneId_:1;
+  BOOL hasSCountryCode_:1;
+  BOOL hasSRemark_:1;
+  BOOL hasStrSmallCover_:1;
+  BOOL hasSShowId_:1;
   BOOL hasStrDesc_:1;
   BOOL hasStrPhoneNumber_:1;
   BOOL hasStrNick_:1;
-  BOOL hasStrCover_:1;
-  BOOL hasStrSmallCover_:1;
-  BOOL hasStrId_:1;
-  BOOL hasSCountryCode_:1;
-  BOOL hasSRemark_:1;
-  BOOL hasSShowId_:1;
   BOOL hasSEmail_:1;
-  BOOL hasEVipType_:1;
-  BOOL hasEType_:1;
+  BOOL hasStrCover_:1;
+  BOOL hasStrId_:1;
   BOOL hasEDeviceType_:1;
   BOOL hasELanguageType_:1;
+  BOOL hasEVipType_:1;
+  BOOL hasEType_:1;
   SInt64 uuid;
+  SInt64 lLoginTime;
+  SInt64 lCoin;
+  SInt64 lPopularity;
+  SInt64 lViplimitTime;
   SInt64 lAndroidPopularity;
   SInt64 lAndroidCoin;
-  SInt64 lViplimitTime;
-  SInt64 lPopularity;
-  SInt64 lCoin;
-  SInt64 lLoginTime;
+  SInt32 iVoiceRecognition;
+  SInt32 iSecurityProtectStatus;
+  SInt32 iSecurityStatus;
+  SInt32 iCreateGameLimit;
+  SInt32 iCurrentVersion;
+  SInt32 iAppType;
   SInt32 iGender;
+  SInt32 iLanguageType;
   SInt32 iLevel;
   SInt32 iExperience;
   SInt32 iMute;
   SInt32 iVibrate;
-  SInt32 iVoiceRecognition;
   SInt32 iFriendInviteMute;
-  SInt32 iLanguageType;
-  SInt32 iAppType;
-  SInt32 iCurrentVersion;
-  SInt32 iCreateGameLimit;
-  SInt32 iSecurityStatus;
-  SInt32 iSecurityProtectStatus;
+  NSString* sTimeZoneId;
+  NSString* sCountryCode;
+  NSString* sRemark;
+  NSString* strSmallCover;
+  NSString* sShowId;
   NSString* strDesc;
   NSString* strPhoneNumber;
   NSString* strNick;
-  NSString* strCover;
-  NSString* strSmallCover;
-  NSString* strId;
-  NSString* sCountryCode;
-  NSString* sRemark;
-  NSString* sShowId;
   NSString* sEmail;
-  VIP_TYPE eVipType;
-  ID_TYPE eType;
+  NSString* strCover;
+  NSString* strId;
   DEVICE_TYPE eDeviceType;
   LANGUAGE_TYPE eLanguageType;
+  VIP_TYPE eVipType;
+  ID_TYPE eType;
   NSMutableArray * sBigAlbumsArray;
   NSMutableArray * sSmallAlbumsArray;
 }
@@ -740,6 +743,7 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 - (BOOL) hasISecurityStatus;
 - (BOOL) hasISecurityProtectStatus;
 - (BOOL) hasIVoiceRecognition;
+- (BOOL) hasSTimeZoneId;
 @property (readonly) SInt64 uuid;
 @property (readonly) ID_TYPE eType;
 @property (readonly, strong) NSString* strId;
@@ -776,6 +780,7 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 @property (readonly) SInt32 iSecurityStatus;
 @property (readonly) SInt32 iSecurityProtectStatus;
 @property (readonly) SInt32 iVoiceRecognition;
+@property (readonly, strong) NSString* sTimeZoneId;
 - (NSString*)sSmallAlbumsAtIndex:(NSUInteger)index;
 - (NSString*)sBigAlbumsAtIndex:(NSUInteger)index;
 
@@ -995,6 +1000,11 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 - (SInt32) iVoiceRecognition;
 - (UserBaseInfoNetBuilder*) setIVoiceRecognition:(SInt32) value;
 - (UserBaseInfoNetBuilder*) clearIVoiceRecognition;
+
+- (BOOL) hasSTimeZoneId;
+- (NSString*) sTimeZoneId;
+- (UserBaseInfoNetBuilder*) setSTimeZoneId:(NSString*) value;
+- (UserBaseInfoNetBuilder*) clearSTimeZoneId;
 @end
 
 @interface UserTokenInfoNet : PBGeneratedMessage {

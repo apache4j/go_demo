@@ -79077,6 +79077,2108 @@ public final class TexasPokerUserService {
     // @@protoc_insertion_point(class_scope:texaspoker.GetSuperVisaVesionInfoResponse)
   }
 
+  public interface UpdateUserTimeZoneRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.UpdateUserTimeZoneRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    boolean hasUuid();
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    long getUuid();
+
+    /**
+     * <code>required string sTimeZoneId = 2;</code>
+     *
+     * <pre>
+     * 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+     * </pre>
+     */
+    boolean hasSTimeZoneId();
+    /**
+     * <code>required string sTimeZoneId = 2;</code>
+     *
+     * <pre>
+     * 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+     * </pre>
+     */
+    java.lang.String getSTimeZoneId();
+    /**
+     * <code>required string sTimeZoneId = 2;</code>
+     *
+     * <pre>
+     * 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSTimeZoneIdBytes();
+  }
+  /**
+   * Protobuf type {@code texaspoker.UpdateUserTimeZoneRequest}
+   */
+  public static final class UpdateUserTimeZoneRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.UpdateUserTimeZoneRequest)
+      UpdateUserTimeZoneRequestOrBuilder {
+    // Use UpdateUserTimeZoneRequest.newBuilder() to construct.
+    private UpdateUserTimeZoneRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private UpdateUserTimeZoneRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final UpdateUserTimeZoneRequest defaultInstance;
+    public static UpdateUserTimeZoneRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public UpdateUserTimeZoneRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private UpdateUserTimeZoneRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              uuid_ = input.readInt64();
+              break;
+            }
+            case 18: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000002;
+              sTimeZoneId_ = bs;
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_UpdateUserTimeZoneRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_UpdateUserTimeZoneRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest.class, com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<UpdateUserTimeZoneRequest> PARSER =
+        new com.google.protobuf.AbstractParser<UpdateUserTimeZoneRequest>() {
+      public UpdateUserTimeZoneRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new UpdateUserTimeZoneRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<UpdateUserTimeZoneRequest> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int UUID_FIELD_NUMBER = 1;
+    private long uuid_;
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public boolean hasUuid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public long getUuid() {
+      return uuid_;
+    }
+
+    public static final int STIMEZONEID_FIELD_NUMBER = 2;
+    private java.lang.Object sTimeZoneId_;
+    /**
+     * <code>required string sTimeZoneId = 2;</code>
+     *
+     * <pre>
+     * 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+     * </pre>
+     */
+    public boolean hasSTimeZoneId() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required string sTimeZoneId = 2;</code>
+     *
+     * <pre>
+     * 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+     * </pre>
+     */
+    public java.lang.String getSTimeZoneId() {
+      java.lang.Object ref = sTimeZoneId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sTimeZoneId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string sTimeZoneId = 2;</code>
+     *
+     * <pre>
+     * 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSTimeZoneIdBytes() {
+      java.lang.Object ref = sTimeZoneId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sTimeZoneId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private void initFields() {
+      uuid_ = 0L;
+      sTimeZoneId_ = "";
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasUuid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasSTimeZoneId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeBytes(2, getSTimeZoneIdBytes());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, getSTimeZoneIdBytes());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.UpdateUserTimeZoneRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.UpdateUserTimeZoneRequest)
+        com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_UpdateUserTimeZoneRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_UpdateUserTimeZoneRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest.class, com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        uuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        sTimeZoneId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_UpdateUserTimeZoneRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest build() {
+        com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest result = new com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.uuid_ = uuid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.sTimeZoneId_ = sTimeZoneId_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest.getDefaultInstance()) return this;
+        if (other.hasUuid()) {
+          setUuid(other.getUuid());
+        }
+        if (other.hasSTimeZoneId()) {
+          bitField0_ |= 0x00000002;
+          sTimeZoneId_ = other.sTimeZoneId_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasUuid()) {
+          
+          return false;
+        }
+        if (!hasSTimeZoneId()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long uuid_ ;
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public boolean hasUuid() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public long getUuid() {
+        return uuid_;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder setUuid(long value) {
+        bitField0_ |= 0x00000001;
+        uuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder clearUuid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        uuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sTimeZoneId_ = "";
+      /**
+       * <code>required string sTimeZoneId = 2;</code>
+       *
+       * <pre>
+       * 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+       * </pre>
+       */
+      public boolean hasSTimeZoneId() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required string sTimeZoneId = 2;</code>
+       *
+       * <pre>
+       * 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+       * </pre>
+       */
+      public java.lang.String getSTimeZoneId() {
+        java.lang.Object ref = sTimeZoneId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sTimeZoneId_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string sTimeZoneId = 2;</code>
+       *
+       * <pre>
+       * 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSTimeZoneIdBytes() {
+        java.lang.Object ref = sTimeZoneId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sTimeZoneId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string sTimeZoneId = 2;</code>
+       *
+       * <pre>
+       * 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+       * </pre>
+       */
+      public Builder setSTimeZoneId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        sTimeZoneId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string sTimeZoneId = 2;</code>
+       *
+       * <pre>
+       * 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+       * </pre>
+       */
+      public Builder clearSTimeZoneId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        sTimeZoneId_ = getDefaultInstance().getSTimeZoneId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string sTimeZoneId = 2;</code>
+       *
+       * <pre>
+       * 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+       * </pre>
+       */
+      public Builder setSTimeZoneIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        sTimeZoneId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.UpdateUserTimeZoneRequest)
+    }
+
+    static {
+      defaultInstance = new UpdateUserTimeZoneRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.UpdateUserTimeZoneRequest)
+  }
+
+  public interface UpdateUserTimeZoneResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.UpdateUserTimeZoneResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *成功码
+     * </pre>
+     */
+    boolean hasIErrorCode();
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *成功码
+     * </pre>
+     */
+    int getIErrorCode();
+  }
+  /**
+   * Protobuf type {@code texaspoker.UpdateUserTimeZoneResponse}
+   */
+  public static final class UpdateUserTimeZoneResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.UpdateUserTimeZoneResponse)
+      UpdateUserTimeZoneResponseOrBuilder {
+    // Use UpdateUserTimeZoneResponse.newBuilder() to construct.
+    private UpdateUserTimeZoneResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private UpdateUserTimeZoneResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final UpdateUserTimeZoneResponse defaultInstance;
+    public static UpdateUserTimeZoneResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public UpdateUserTimeZoneResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private UpdateUserTimeZoneResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              iErrorCode_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_UpdateUserTimeZoneResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_UpdateUserTimeZoneResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse.class, com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<UpdateUserTimeZoneResponse> PARSER =
+        new com.google.protobuf.AbstractParser<UpdateUserTimeZoneResponse>() {
+      public UpdateUserTimeZoneResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new UpdateUserTimeZoneResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<UpdateUserTimeZoneResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int IERRORCODE_FIELD_NUMBER = 1;
+    private int iErrorCode_;
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *成功码
+     * </pre>
+     */
+    public boolean hasIErrorCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *成功码
+     * </pre>
+     */
+    public int getIErrorCode() {
+      return iErrorCode_;
+    }
+
+    private void initFields() {
+      iErrorCode_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasIErrorCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, iErrorCode_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, iErrorCode_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.UpdateUserTimeZoneResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.UpdateUserTimeZoneResponse)
+        com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_UpdateUserTimeZoneResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_UpdateUserTimeZoneResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse.class, com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        iErrorCode_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_UpdateUserTimeZoneResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse build() {
+        com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse result = new com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.iErrorCode_ = iErrorCode_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse.getDefaultInstance()) return this;
+        if (other.hasIErrorCode()) {
+          setIErrorCode(other.getIErrorCode());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasIErrorCode()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int iErrorCode_ ;
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *成功码
+       * </pre>
+       */
+      public boolean hasIErrorCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *成功码
+       * </pre>
+       */
+      public int getIErrorCode() {
+        return iErrorCode_;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *成功码
+       * </pre>
+       */
+      public Builder setIErrorCode(int value) {
+        bitField0_ |= 0x00000001;
+        iErrorCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *成功码
+       * </pre>
+       */
+      public Builder clearIErrorCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iErrorCode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.UpdateUserTimeZoneResponse)
+    }
+
+    static {
+      defaultInstance = new UpdateUserTimeZoneResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.UpdateUserTimeZoneResponse)
+  }
+
+  public interface GetUserTimeZoneRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetUserTimeZoneRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    boolean hasUuid();
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    long getUuid();
+  }
+  /**
+   * Protobuf type {@code texaspoker.GetUserTimeZoneRequest}
+   */
+  public static final class GetUserTimeZoneRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.GetUserTimeZoneRequest)
+      GetUserTimeZoneRequestOrBuilder {
+    // Use GetUserTimeZoneRequest.newBuilder() to construct.
+    private GetUserTimeZoneRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private GetUserTimeZoneRequest(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final GetUserTimeZoneRequest defaultInstance;
+    public static GetUserTimeZoneRequest getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public GetUserTimeZoneRequest getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private GetUserTimeZoneRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              uuid_ = input.readInt64();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_GetUserTimeZoneRequest_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_GetUserTimeZoneRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest.class, com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<GetUserTimeZoneRequest> PARSER =
+        new com.google.protobuf.AbstractParser<GetUserTimeZoneRequest>() {
+      public GetUserTimeZoneRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new GetUserTimeZoneRequest(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetUserTimeZoneRequest> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int UUID_FIELD_NUMBER = 1;
+    private long uuid_;
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public boolean hasUuid() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 uuid = 1;</code>
+     */
+    public long getUuid() {
+      return uuid_;
+    }
+
+    private void initFields() {
+      uuid_ = 0L;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasUuid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, uuid_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, uuid_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.GetUserTimeZoneRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetUserTimeZoneRequest)
+        com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_GetUserTimeZoneRequest_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_GetUserTimeZoneRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest.class, com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        uuid_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_GetUserTimeZoneRequest_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest build() {
+        com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest buildPartial() {
+        com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest result = new com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.uuid_ = uuid_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest other) {
+        if (other == com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest.getDefaultInstance()) return this;
+        if (other.hasUuid()) {
+          setUuid(other.getUuid());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasUuid()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long uuid_ ;
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public boolean hasUuid() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public long getUuid() {
+        return uuid_;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder setUuid(long value) {
+        bitField0_ |= 0x00000001;
+        uuid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 uuid = 1;</code>
+       */
+      public Builder clearUuid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        uuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetUserTimeZoneRequest)
+    }
+
+    static {
+      defaultInstance = new GetUserTimeZoneRequest(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.GetUserTimeZoneRequest)
+  }
+
+  public interface GetUserTimeZoneResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:texaspoker.GetUserTimeZoneResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *成功码
+     * </pre>
+     */
+    boolean hasIErrorCode();
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *成功码
+     * </pre>
+     */
+    int getIErrorCode();
+
+    /**
+     * <code>optional string sTimeZoneId = 2;</code>
+     *
+     * <pre>
+     *客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+     * </pre>
+     */
+    boolean hasSTimeZoneId();
+    /**
+     * <code>optional string sTimeZoneId = 2;</code>
+     *
+     * <pre>
+     *客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+     * </pre>
+     */
+    java.lang.String getSTimeZoneId();
+    /**
+     * <code>optional string sTimeZoneId = 2;</code>
+     *
+     * <pre>
+     *客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSTimeZoneIdBytes();
+  }
+  /**
+   * Protobuf type {@code texaspoker.GetUserTimeZoneResponse}
+   */
+  public static final class GetUserTimeZoneResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:texaspoker.GetUserTimeZoneResponse)
+      GetUserTimeZoneResponseOrBuilder {
+    // Use GetUserTimeZoneResponse.newBuilder() to construct.
+    private GetUserTimeZoneResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private GetUserTimeZoneResponse(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final GetUserTimeZoneResponse defaultInstance;
+    public static GetUserTimeZoneResponse getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public GetUserTimeZoneResponse getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private GetUserTimeZoneResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              iErrorCode_ = input.readInt32();
+              break;
+            }
+            case 18: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000002;
+              sTimeZoneId_ = bs;
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_GetUserTimeZoneResponse_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_GetUserTimeZoneResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse.class, com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<GetUserTimeZoneResponse> PARSER =
+        new com.google.protobuf.AbstractParser<GetUserTimeZoneResponse>() {
+      public GetUserTimeZoneResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new GetUserTimeZoneResponse(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetUserTimeZoneResponse> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int IERRORCODE_FIELD_NUMBER = 1;
+    private int iErrorCode_;
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *成功码
+     * </pre>
+     */
+    public boolean hasIErrorCode() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 iErrorCode = 1;</code>
+     *
+     * <pre>
+     *成功码
+     * </pre>
+     */
+    public int getIErrorCode() {
+      return iErrorCode_;
+    }
+
+    public static final int STIMEZONEID_FIELD_NUMBER = 2;
+    private java.lang.Object sTimeZoneId_;
+    /**
+     * <code>optional string sTimeZoneId = 2;</code>
+     *
+     * <pre>
+     *客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+     * </pre>
+     */
+    public boolean hasSTimeZoneId() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional string sTimeZoneId = 2;</code>
+     *
+     * <pre>
+     *客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+     * </pre>
+     */
+    public java.lang.String getSTimeZoneId() {
+      java.lang.Object ref = sTimeZoneId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sTimeZoneId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sTimeZoneId = 2;</code>
+     *
+     * <pre>
+     *客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSTimeZoneIdBytes() {
+      java.lang.Object ref = sTimeZoneId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sTimeZoneId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private void initFields() {
+      iErrorCode_ = 0;
+      sTimeZoneId_ = "";
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      if (!hasIErrorCode()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, iErrorCode_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeBytes(2, getSTimeZoneIdBytes());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, iErrorCode_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, getSTimeZoneIdBytes());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code texaspoker.GetUserTimeZoneResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:texaspoker.GetUserTimeZoneResponse)
+        com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_GetUserTimeZoneResponse_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_GetUserTimeZoneResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse.class, com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse.Builder.class);
+      }
+
+      // Construct using com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        iErrorCode_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        sTimeZoneId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.texaspoker.moment.TexasPokerUserService.internal_static_texaspoker_GetUserTimeZoneResponse_descriptor;
+      }
+
+      public com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse getDefaultInstanceForType() {
+        return com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse.getDefaultInstance();
+      }
+
+      public com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse build() {
+        com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse buildPartial() {
+        com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse result = new com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.iErrorCode_ = iErrorCode_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.sTimeZoneId_ = sTimeZoneId_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse) {
+          return mergeFrom((com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse other) {
+        if (other == com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse.getDefaultInstance()) return this;
+        if (other.hasIErrorCode()) {
+          setIErrorCode(other.getIErrorCode());
+        }
+        if (other.hasSTimeZoneId()) {
+          bitField0_ |= 0x00000002;
+          sTimeZoneId_ = other.sTimeZoneId_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasIErrorCode()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int iErrorCode_ ;
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *成功码
+       * </pre>
+       */
+      public boolean hasIErrorCode() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *成功码
+       * </pre>
+       */
+      public int getIErrorCode() {
+        return iErrorCode_;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *成功码
+       * </pre>
+       */
+      public Builder setIErrorCode(int value) {
+        bitField0_ |= 0x00000001;
+        iErrorCode_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 iErrorCode = 1;</code>
+       *
+       * <pre>
+       *成功码
+       * </pre>
+       */
+      public Builder clearIErrorCode() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        iErrorCode_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sTimeZoneId_ = "";
+      /**
+       * <code>optional string sTimeZoneId = 2;</code>
+       *
+       * <pre>
+       *客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+       * </pre>
+       */
+      public boolean hasSTimeZoneId() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional string sTimeZoneId = 2;</code>
+       *
+       * <pre>
+       *客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+       * </pre>
+       */
+      public java.lang.String getSTimeZoneId() {
+        java.lang.Object ref = sTimeZoneId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sTimeZoneId_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sTimeZoneId = 2;</code>
+       *
+       * <pre>
+       *客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSTimeZoneIdBytes() {
+        java.lang.Object ref = sTimeZoneId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sTimeZoneId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sTimeZoneId = 2;</code>
+       *
+       * <pre>
+       *客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+       * </pre>
+       */
+      public Builder setSTimeZoneId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        sTimeZoneId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sTimeZoneId = 2;</code>
+       *
+       * <pre>
+       *客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+       * </pre>
+       */
+      public Builder clearSTimeZoneId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        sTimeZoneId_ = getDefaultInstance().getSTimeZoneId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sTimeZoneId = 2;</code>
+       *
+       * <pre>
+       *客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
+       * </pre>
+       */
+      public Builder setSTimeZoneIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        sTimeZoneId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:texaspoker.GetUserTimeZoneResponse)
+    }
+
+    static {
+      defaultInstance = new GetUserTimeZoneResponse(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:texaspoker.GetUserTimeZoneResponse)
+  }
+
   public interface DebugClearUserInfoRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:texaspoker.DebugClearUserInfoRequest)
       com.google.protobuf.MessageOrBuilder {
@@ -80520,6 +82622,26 @@ public final class TexasPokerUserService {
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserService.GetSuperVisaVesionInfoResponse> done);
 
       /**
+       * <code>rpc updateUserTimeZone(.texaspoker.UpdateUserTimeZoneRequest) returns (.texaspoker.UpdateUserTimeZoneResponse);</code>
+       *
+       * <pre>
+       *用户时区
+       * </pre>
+       */
+      public abstract void updateUserTimeZone(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse> done);
+
+      /**
+       * <code>rpc getUserTimeZone(.texaspoker.GetUserTimeZoneRequest) returns (.texaspoker.GetUserTimeZoneResponse);</code>
+       */
+      public abstract void getUserTimeZone(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse> done);
+
+      /**
        * <code>rpc debugClearUserInfo(.texaspoker.DebugClearUserInfoRequest) returns (.texaspoker.DebugClearUserInfoResponse);</code>
        */
       public abstract void debugClearUserInfo(
@@ -81109,6 +83231,22 @@ public final class TexasPokerUserService {
         }
 
         @java.lang.Override
+        public  void updateUserTimeZone(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse> done) {
+          impl.updateUserTimeZone(controller, request, done);
+        }
+
+        @java.lang.Override
+        public  void getUserTimeZone(
+            com.google.protobuf.RpcController controller,
+            com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest request,
+            com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse> done) {
+          impl.getUserTimeZone(controller, request, done);
+        }
+
+        @java.lang.Override
         public  void debugClearUserInfo(
             com.google.protobuf.RpcController controller,
             com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoRequest request,
@@ -81283,6 +83421,10 @@ public final class TexasPokerUserService {
             case 71:
               return impl.getSuperVisaVesionInfo(controller, (com.texaspoker.moment.TexasPokerUserService.GetSuperVisaVesionInfoRequest)request);
             case 72:
+              return impl.updateUserTimeZone(controller, (com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest)request);
+            case 73:
+              return impl.getUserTimeZone(controller, (com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest)request);
+            case 74:
               return impl.debugClearUserInfo(controller, (com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoRequest)request);
             default:
               throw new java.lang.AssertionError("Can't get here.");
@@ -81443,6 +83585,10 @@ public final class TexasPokerUserService {
             case 71:
               return com.texaspoker.moment.TexasPokerUserService.GetSuperVisaVesionInfoRequest.getDefaultInstance();
             case 72:
+              return com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest.getDefaultInstance();
+            case 73:
+              return com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest.getDefaultInstance();
+            case 74:
               return com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoRequest.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
@@ -81603,6 +83749,10 @@ public final class TexasPokerUserService {
             case 71:
               return com.texaspoker.moment.TexasPokerUserService.GetSuperVisaVesionInfoResponse.getDefaultInstance();
             case 72:
+              return com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse.getDefaultInstance();
+            case 73:
+              return com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse.getDefaultInstance();
+            case 74:
               return com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoResponse.getDefaultInstance();
             default:
               throw new java.lang.AssertionError("Can't get here.");
@@ -82197,6 +84347,26 @@ public final class TexasPokerUserService {
         com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserService.GetSuperVisaVesionInfoResponse> done);
 
     /**
+     * <code>rpc updateUserTimeZone(.texaspoker.UpdateUserTimeZoneRequest) returns (.texaspoker.UpdateUserTimeZoneResponse);</code>
+     *
+     * <pre>
+     *用户时区
+     * </pre>
+     */
+    public abstract void updateUserTimeZone(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse> done);
+
+    /**
+     * <code>rpc getUserTimeZone(.texaspoker.GetUserTimeZoneRequest) returns (.texaspoker.GetUserTimeZoneResponse);</code>
+     */
+    public abstract void getUserTimeZone(
+        com.google.protobuf.RpcController controller,
+        com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest request,
+        com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse> done);
+
+    /**
      * <code>rpc debugClearUserInfo(.texaspoker.DebugClearUserInfoRequest) returns (.texaspoker.DebugClearUserInfoResponse);</code>
      */
     public abstract void debugClearUserInfo(
@@ -82587,6 +84757,16 @@ public final class TexasPokerUserService {
               done));
           return;
         case 72:
+          this.updateUserTimeZone(controller, (com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse>specializeCallback(
+              done));
+          return;
+        case 73:
+          this.getUserTimeZone(controller, (com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest)request,
+            com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse>specializeCallback(
+              done));
+          return;
+        case 74:
           this.debugClearUserInfo(controller, (com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoRequest)request,
             com.google.protobuf.RpcUtil.<com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoResponse>specializeCallback(
               done));
@@ -82750,6 +84930,10 @@ public final class TexasPokerUserService {
         case 71:
           return com.texaspoker.moment.TexasPokerUserService.GetSuperVisaVesionInfoRequest.getDefaultInstance();
         case 72:
+          return com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest.getDefaultInstance();
+        case 73:
+          return com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest.getDefaultInstance();
+        case 74:
           return com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoRequest.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
@@ -82910,6 +85094,10 @@ public final class TexasPokerUserService {
         case 71:
           return com.texaspoker.moment.TexasPokerUserService.GetSuperVisaVesionInfoResponse.getDefaultInstance();
         case 72:
+          return com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse.getDefaultInstance();
+        case 73:
+          return com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse.getDefaultInstance();
+        case 74:
           return com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoResponse.getDefaultInstance();
         default:
           throw new java.lang.AssertionError("Can't get here.");
@@ -84012,12 +86200,42 @@ public final class TexasPokerUserService {
             com.texaspoker.moment.TexasPokerUserService.GetSuperVisaVesionInfoResponse.getDefaultInstance()));
       }
 
+      public  void updateUserTimeZone(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(72),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse.class,
+            com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse.getDefaultInstance()));
+      }
+
+      public  void getUserTimeZone(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest request,
+          com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse> done) {
+        channel.callMethod(
+          getDescriptor().getMethods().get(73),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse.getDefaultInstance(),
+          com.google.protobuf.RpcUtil.generalizeCallback(
+            done,
+            com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse.class,
+            com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse.getDefaultInstance()));
+      }
+
       public  void debugClearUserInfo(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoRequest request,
           com.google.protobuf.RpcCallback<com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoResponse> done) {
         channel.callMethod(
-          getDescriptor().getMethods().get(72),
+          getDescriptor().getMethods().get(74),
           controller,
           request,
           com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoResponse.getDefaultInstance(),
@@ -84392,6 +86610,16 @@ public final class TexasPokerUserService {
       public com.texaspoker.moment.TexasPokerUserService.GetSuperVisaVesionInfoResponse getSuperVisaVesionInfo(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerUserService.GetSuperVisaVesionInfoRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse updateUserTimeZone(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest request)
+          throws com.google.protobuf.ServiceException;
+
+      public com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse getUserTimeZone(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest request)
           throws com.google.protobuf.ServiceException;
 
       public com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoResponse debugClearUserInfo(
@@ -85271,12 +87499,36 @@ public final class TexasPokerUserService {
       }
 
 
+      public com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse updateUserTimeZone(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(72),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerUserService.UpdateUserTimeZoneResponse.getDefaultInstance());
+      }
+
+
+      public com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse getUserTimeZone(
+          com.google.protobuf.RpcController controller,
+          com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneRequest request)
+          throws com.google.protobuf.ServiceException {
+        return (com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse) channel.callBlockingMethod(
+          getDescriptor().getMethods().get(73),
+          controller,
+          request,
+          com.texaspoker.moment.TexasPokerUserService.GetUserTimeZoneResponse.getDefaultInstance());
+      }
+
+
       public com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoResponse debugClearUserInfo(
           com.google.protobuf.RpcController controller,
           com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoRequest request)
           throws com.google.protobuf.ServiceException {
         return (com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoResponse) channel.callBlockingMethod(
-          getDescriptor().getMethods().get(72),
+          getDescriptor().getMethods().get(74),
           controller,
           request,
           com.texaspoker.moment.TexasPokerUserService.DebugClearUserInfoResponse.getDefaultInstance());
@@ -85988,6 +88240,26 @@ public final class TexasPokerUserService {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_texaspoker_GetSuperVisaVesionInfoResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_UpdateUserTimeZoneRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_UpdateUserTimeZoneRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_UpdateUserTimeZoneResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_UpdateUserTimeZoneResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_GetUserTimeZoneRequest_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_GetUserTimeZoneRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_texaspoker_GetUserTimeZoneResponse_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_texaspoker_GetUserTimeZoneResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_texaspoker_DebugClearUserInfoRequest_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -86249,193 +88521,204 @@ public final class TexasPokerUserService {
       " \002(\005\"-\n\035GetSuperVisaVesionInfoRequest\022\014\n" +
       "\004uuid\030\001 \002(\003\"G\n\036GetSuperVisaVesionInfoRes" +
       "ponse\022\022\n\niErrorCode\030\001 \002(\005\022\021\n\tvVersions\030\002" +
-      " \003(\003\")\n\031DebugClearUserInfoRequest\022\014\n\004uui" +
-      "d\030\001 \002(\003\"0\n\032DebugClearUserInfoResponse\022\022\n" +
-      "\niErrorCode\030\001 \002(\0052\2309\n\013UserService\022L\n\017get" +
-      "UserBaseInfo\022\034.texaspoker.UserBaseInfoUu" +
-      "id\032\033.texaspoker.UserBaseInfoNet\022r\n\027getUs" +
-      "erBaseInfoByShowID\022*.texaspoker.GetUserB" +
-      "aseInfoByShowIDRequest\032+.texaspoker.GetU",
-      "serBaseInfoByShowIDResponse\022c\n\022addNewUse" +
-      "rBaseInfo\022%.texaspoker.AddNewUserBaseInf" +
-      "oRequest\032&.texaspoker.AddNewUserBaseInfo" +
-      "Response\022`\n\021addUserPopularity\022$.texaspok" +
-      "er.UserAddPopularityRequest\032%.texaspoker" +
-      ".UserAddPopularityResponse\022N\n\013addUserCoi" +
-      "n\022\036.texaspoker.UserAddCoinRequest\032\037.texa" +
-      "spoker.UserAddCoinResponse\022l\n\025addUserPop" +
-      "ularityType\022(.texaspoker.AddUserPopulari" +
-      "tyTypeRequest\032).texaspoker.AddUserPopula",
-      "rityTypeResponse\022Z\n\017addUserCoinType\022\".te" +
-      "xaspoker.AddUserCoinTypeRequest\032#.texasp" +
-      "oker.AddUserCoinTypeResponse\022N\n\013setUserT" +
-      "ype\022\036.texaspoker.SetUserTypeRequest\032\037.te" +
-      "xaspoker.SetUserTypeResponse\022l\n\025setUserB" +
-      "aseInfoAlbume\022(.texaspoker.SetUserBaseIn" +
-      "foAlbumeRequest\032).texaspoker.SetUserBase" +
-      "InfoAlbumeResponse\022i\n\024setUserBaseInfoCov" +
-      "er\022\'.texaspoker.SetUserBaseInfoCoverRequ" +
-      "est\032(.texaspoker.SetUserBaseInfoCoverRes",
-      "ponse\022c\n\022setUserBaseInfoVIP\022%.texaspoker" +
-      ".SetUserBaseInfoVIPRequest\032&.texaspoker." +
-      "SetUserBaseInfoVIPResponse\022u\n\030setUserBas" +
-      "eInfoLoginTime\022+.texaspoker.SetUserBaseI" +
-      "nfoLoginTimeRequest\032,.texaspoker.SetUser" +
-      "BaseInfoLoginTimeResponse\022Y\n\026setUserBase" +
-      "InfoSetting\022\036.texaspoker.SetUserInfoRequ" +
-      "est\032\037.texaspoker.SetUserInfoResponse\022l\n\033" +
-      "setUserBaseInfoLocalSetting\022%.texaspoker" +
-      ".SetUserInfoSettingRequest\032&.texaspoker.",
-      "SetUserInfoSettingResponse\022o\n\026setUserBas" +
-      "eInfoAppType\022).texaspoker.SetUserBaseInf" +
-      "oAppTypeRequest\032*.texaspoker.SetUserBase" +
-      "InfoAppTypeResponse\022\204\001\n\035setUserBaseInfoC" +
-      "urrentVersion\0220.texaspoker.SetUserBaseIn" +
-      "foCurrentVersionRequest\0321.texaspoker.Set" +
-      "UserBaseInfoCurrentVersionResponse\022Z\n\017Up" +
-      "loadUserCover\022\".texaspoker.UploadUserCov" +
-      "erRequest\032#.texaspoker.UploadUserCoverRe" +
-      "sponse\022Z\n\017DeleteUserCover\022\".texaspoker.D",
-      "eleteUserCoverRequest\032#.texaspoker.Delet" +
-      "eUserCoverResponse\022Z\n\022setUserRegisterPWD" +
-      "\022!.texaspoker.SetUserRegisterPWDReq\032!.te" +
-      "xaspoker.SetUserRegisterPWDRsp\022Z\n\022getUse" +
-      "rRegisterPWD\022!.texaspoker.GetUserRegiste" +
-      "rPWDReq\032!.texaspoker.GetUserRegisterPWDR" +
-      "sp\022]\n\023setUserRegisterData\022\".texaspoker.S" +
-      "etUserRegisterDataReq\032\".texaspoker.SetUs" +
-      "erRegisterDataRsp\022]\n\023getUserRegisterData" +
-      "\022\".texaspoker.GetUserRegisterDataReq\032\".t",
-      "exaspoker.GetUserRegisterDataRsp\022o\n\031setU" +
-      "serRegisterVerifyCode\022(.texaspoker.SetUs" +
-      "erRegisterVerifyCodeReq\032(.texaspoker.Set" +
-      "UserRegisterVerifyCodeRsp\022o\n\031getUserRegi" +
-      "sterVerifyCode\022(.texaspoker.GetUserRegis" +
-      "terVerifyCodeReq\032(.texaspoker.GetUserReg" +
-      "isterVerifyCodeRsp\022H\n\ngetNewUuid\022\034.texas" +
-      "poker.UserBaseInfoUuid\032\034.texaspoker.User" +
-      "BaseInfoUuid\022p\n\026addUserCreateGameRooms\022)" +
-      ".texaspoker.AddUserCreateGameRoomsReques",
-      "t\032+.texaspoker.AddUserCreateGameRoomsReq" +
-      "sponse\022x\n\031removeUserCreateGameRooms\022,.te" +
-      "xaspoker.RemoveUserCreateGameRoomsReques" +
-      "t\032-.texaspoker.RemoveUserCreateGameRooms" +
-      "Response\022o\n\026getUserCreateGameRooms\022).tex" +
-      "aspoker.GetUserCreateGameRoomsRequest\032*." +
-      "texaspoker.GetUserCreateGameRoomsRespons" +
-      "e\022I\n\014addUserClubs\022\033.texaspoker.UserClubR" +
-      "equest\032\034.texaspoker.UserBaseInfoUuid\022F\n\014" +
-      "getUserClubs\022\034.texaspoker.UserBaseInfoUu",
-      "id\032\030.texaspoker.UserClubsNet\022L\n\017removeUs" +
-      "erClubs\022\033.texaspoker.UserClubRequest\032\034.t" +
-      "exaspoker.UserBaseInfoUuid\022]\n\020addUserCha" +
-      "tRooms\022#.texaspoker.AddUserChatRoomsRequ" +
-      "est\032$.texaspoker.AddUserChatRoomsRespons" +
-      "e\022f\n\023removeUserChatRooms\022&.texaspoker.Re" +
-      "moveUserChatRoomsRequest\032\'.texaspoker.Re" +
-      "moveUserChatRoomsResponse\022]\n\020getUserChat" +
-      "Rooms\022#.texaspoker.GetUserChatRoomsReque" +
-      "st\032$.texaspoker.GetUserChatRoomsResponse",
-      "\022W\n\016setUserInTable\022!.texaspoker.SetUserI" +
-      "nTableRequest\032\".texaspoker.SetUserInTabl" +
-      "eResponse\022`\n\021removeUserInTable\022$.texaspo" +
-      "ker.RemoveUserInTableRequest\032%.texaspoke" +
-      "r.RemoveUserInTableResponse\022W\n\016getUserIn" +
-      "Table\022!.texaspoker.GetUserInTableRequest" +
-      "\032\".texaspoker.GetUserInTableResponse\022]\n\020" +
-      "getUserTokenInfo\022#.texaspoker.GetUserTok" +
-      "enInfoRequest\032$.texaspoker.GetUserTokenI" +
-      "nfoResponse\022f\n\023setUserSSOTokenInfo\022&.tex",
-      "aspoker.SetUserSSOTokenInfoRequest\032\'.tex" +
-      "aspoker.SetUserSSOTokenInfoResponse\022f\n\023s" +
-      "etUserAPNTokenInfo\022&.texaspoker.SetUserA" +
-      "PNTokenInfoRequest\032\'.texaspoker.SetUserA" +
-      "PNTokenInfoResponse\022`\n\021clearAPNTokenInfo" +
-      "\022$.texaspoker.ClearAPNTokenInfoRequest\032%" +
-      ".texaspoker.ClearAPNTokenInfoResponse\022`\n" +
-      "\021setUserQuickRooms\022$.texaspoker.SetUserQ" +
-      "uickRoomsRequest\032%.texaspoker.SetUserQui" +
-      "ckRoomsResponse\022`\n\021getUserQuickRooms\022$.t",
-      "exaspoker.GetUserQuickRoomsRequest\032%.tex" +
-      "aspoker.GetUserQuickRoomsResponse\022i\n\024rem" +
-      "oveUserQuickRooms\022\'.texaspoker.RemoveUse" +
-      "rQuickRoomsRequest\032(.texaspoker.RemoveUs" +
-      "erQuickRoomsResponse\022f\n\023setUserStandByRo" +
-      "oms\022&.texaspoker.SetUserStandByRoomsRequ" +
-      "est\032\'.texaspoker.SetUserStandByRoomsResp" +
-      "onse\022o\n\026removeUserStandByRooms\022).texaspo" +
-      "ker.RemoveUserStandByRoomsRequest\032*.texa" +
-      "spoker.RemoveUserStandByRoomsResponse\022f\n",
-      "\023GetUserStandByRooms\022&.texaspoker.GetUse" +
-      "rStandByRoomsRequest\032\'.texaspoker.GetUse" +
-      "rStandByRoomsResponse\022`\n\021getUserBaseInfo" +
-      "ID\022$.texaspoker.GetUserBaseInfoIDRequest" +
-      "\032%.texaspoker.GetUserBaseInfoIDResponse\022" +
-      "c\n\022getUserAccessToken\022%.texaspoker.GetUs" +
-      "erAccessTokenRequest\032&.texaspoker.GetUse" +
-      "rAccessTokenResponse\022c\n\022setUserAccessTok" +
-      "en\022%.texaspoker.SetUserAccessTokenReques" +
-      "t\032&.texaspoker.SetUserAccessTokenRespons",
-      "e\022l\n\025removeUserAccessToken\022(.texaspoker." +
-      "RemoveUserAccessTokenRequest\032).texaspoke" +
-      "r.RemoveUserAccessTokenResponse\022Z\n\017getUs" +
-      "erCryptKey\022\".texaspoker.GetUserCryptKeyR" +
-      "equest\032#.texaspoker.GetUserCryptKeyRespo" +
-      "nse\022Z\n\017setUserCryptKey\022\".texaspoker.SetU" +
-      "serCryptKeyRequest\032#.texaspoker.SetUserC" +
-      "ryptKeyResponse\022c\n\022removeUserCryptKey\022%." +
-      "texaspoker.RemoveUserCryptKeyRequest\032&.t" +
-      "exaspoker.RemoveUserCryptKeyResponse\022T\n\r",
-      "checkUserCoin\022 .texaspoker.CheckUserCoin" +
-      "Request\032!.texaspoker.CheckUserCoinRespon" +
-      "se\022f\n\023checkUserPopularity\022&.texaspoker.C" +
-      "heckUserPopularityRequest\032\'.texaspoker.C" +
-      "heckUserPopularityResponse\022W\n\016addUserMTT" +
-      "Game\022!.texaspoker.AddUserMTTGameRequest\032" +
-      "\".texaspoker.AddUserMTTGameResponse\022`\n\021r" +
-      "emoveUserMTTGame\022$.texaspoker.RemoveUser" +
-      "MTTGameRequest\032%.texaspoker.RemoveUserMT" +
-      "TGameResponse\022Z\n\017getUserMTTGames\022\".texas",
-      "poker.GetUserMTTGamesRequest\032#.texaspoke" +
-      "r.GetUserMTTGamesResponse\022W\n\016getUuidBySt" +
-      "rid\022!.texaspoker.GetUuidByStridRequest\032\"" +
-      ".texaspoker.GetUuidByStridResponse\022r\n\027ge" +
-      "tUserBaseInfosByBatch\022*.texaspoker.GetUs" +
-      "erBaseInfosByBatchRequest\032+.texaspoker.G" +
-      "etUserBaseInfosByBatchResponse\022l\n\025setUse" +
-      "rSecurityStatus\022(.texaspoker.SetUserSecu" +
-      "rityStatusRequest\032).texaspoker.SetUserSe" +
-      "curityStatusResponse\022i\n\024setUserProtectSt",
-      "atus\022\'.texaspoker.SetUserProtectStatusRe" +
-      "quest\032(.texaspoker.SetUserProtectStatusR" +
-      "esponse\022f\n\023setUserSecurityCode\022&.texaspo" +
-      "ker.SetUserSecurityCodeRequest\032\'.texaspo" +
-      "ker.SetUserSecurityCodeResponse\022f\n\023getUs" +
-      "erSecurityCode\022&.texaspoker.GetUserSecur" +
-      "ityCodeRequest\032\'.texaspoker.GetUserSecur" +
-      "ityCodeResponse\022i\n\024updateUserLimitToken\022" +
-      "\'.texaspoker.UpdateUserLimitTokenRequest" +
-      "\032(.texaspoker.UpdateUserLimitTokenRespon",
-      "se\022l\n\025setLastUserLoginToken\022(.texaspoker" +
-      ".SetLastUserLoginTokenRequest\032).texaspok" +
-      "er.SetLastUserLoginTokenResponse\022c\n\022chec" +
-      "kUserLimtToken\022%.texaspoker.CheckUserLim" +
-      "tTokenRequest\032&.texaspoker.CheckUserLimt" +
-      "TokenResponse\022r\n\027setUserVoiceRecognition" +
-      "\022*.texaspoker.SetUserVoiceRecognitionReq" +
-      "uest\032+.texaspoker.SetUserVoiceRecognitio" +
-      "nResponse\022U\n\022checkReWardRequest\022\036.texasp" +
-      "oker.CheckReWardRequest\032\037.texaspoker.Che",
-      "ckReWardResponse\022l\n\025updateSuperVisaVesio" +
-      "n\022(.texaspoker.UpdateSuperVisaVesionRequ" +
-      "est\032).texaspoker.UpdateSuperVisaVesionRe" +
-      "sponse\022o\n\026getSuperVisaVesionInfo\022).texas" +
-      "poker.GetSuperVisaVesionInfoRequest\032*.te" +
-      "xaspoker.GetSuperVisaVesionInfoResponse\022" +
-      "c\n\022debugClearUserInfo\022%.texaspoker.Debug" +
-      "ClearUserInfoRequest\032&.texaspoker.DebugC" +
-      "learUserInfoResponseB1\n\025com.texaspoker.m" +
-      "omentB\025TexasPokerUserService\210\001\001"
+      " \003(\003\">\n\031UpdateUserTimeZoneRequest\022\014\n\004uui" +
+      "d\030\001 \002(\003\022\023\n\013sTimeZoneId\030\002 \002(\t\"0\n\032UpdateUs" +
+      "erTimeZoneResponse\022\022\n\niErrorCode\030\001 \002(\005\"&" +
+      "\n\026GetUserTimeZoneRequest\022\014\n\004uuid\030\001 \002(\003\"B" +
+      "\n\027GetUserTimeZoneResponse\022\022\n\niErrorCode\030" +
+      "\001 \002(\005\022\023\n\013sTimeZoneId\030\002 \001(\t\")\n\031DebugClear" +
+      "UserInfoRequest\022\014\n\004uuid\030\001 \002(\003\"0\n\032DebugCl",
+      "earUserInfoResponse\022\022\n\niErrorCode\030\001 \002(\0052" +
+      "\331:\n\013UserService\022L\n\017getUserBaseInfo\022\034.tex" +
+      "aspoker.UserBaseInfoUuid\032\033.texaspoker.Us" +
+      "erBaseInfoNet\022r\n\027getUserBaseInfoByShowID" +
+      "\022*.texaspoker.GetUserBaseInfoByShowIDReq" +
+      "uest\032+.texaspoker.GetUserBaseInfoByShowI" +
+      "DResponse\022c\n\022addNewUserBaseInfo\022%.texasp" +
+      "oker.AddNewUserBaseInfoRequest\032&.texaspo" +
+      "ker.AddNewUserBaseInfoResponse\022`\n\021addUse" +
+      "rPopularity\022$.texaspoker.UserAddPopulari",
+      "tyRequest\032%.texaspoker.UserAddPopularity" +
+      "Response\022N\n\013addUserCoin\022\036.texaspoker.Use" +
+      "rAddCoinRequest\032\037.texaspoker.UserAddCoin" +
+      "Response\022l\n\025addUserPopularityType\022(.texa" +
+      "spoker.AddUserPopularityTypeRequest\032).te" +
+      "xaspoker.AddUserPopularityTypeResponse\022Z" +
+      "\n\017addUserCoinType\022\".texaspoker.AddUserCo" +
+      "inTypeRequest\032#.texaspoker.AddUserCoinTy" +
+      "peResponse\022N\n\013setUserType\022\036.texaspoker.S" +
+      "etUserTypeRequest\032\037.texaspoker.SetUserTy",
+      "peResponse\022l\n\025setUserBaseInfoAlbume\022(.te" +
+      "xaspoker.SetUserBaseInfoAlbumeRequest\032)." +
+      "texaspoker.SetUserBaseInfoAlbumeResponse" +
+      "\022i\n\024setUserBaseInfoCover\022\'.texaspoker.Se" +
+      "tUserBaseInfoCoverRequest\032(.texaspoker.S" +
+      "etUserBaseInfoCoverResponse\022c\n\022setUserBa" +
+      "seInfoVIP\022%.texaspoker.SetUserBaseInfoVI" +
+      "PRequest\032&.texaspoker.SetUserBaseInfoVIP" +
+      "Response\022u\n\030setUserBaseInfoLoginTime\022+.t" +
+      "exaspoker.SetUserBaseInfoLoginTimeReques",
+      "t\032,.texaspoker.SetUserBaseInfoLoginTimeR" +
+      "esponse\022Y\n\026setUserBaseInfoSetting\022\036.texa" +
+      "spoker.SetUserInfoRequest\032\037.texaspoker.S" +
+      "etUserInfoResponse\022l\n\033setUserBaseInfoLoc" +
+      "alSetting\022%.texaspoker.SetUserInfoSettin" +
+      "gRequest\032&.texaspoker.SetUserInfoSetting" +
+      "Response\022o\n\026setUserBaseInfoAppType\022).tex" +
+      "aspoker.SetUserBaseInfoAppTypeRequest\032*." +
+      "texaspoker.SetUserBaseInfoAppTypeRespons" +
+      "e\022\204\001\n\035setUserBaseInfoCurrentVersion\0220.te",
+      "xaspoker.SetUserBaseInfoCurrentVersionRe" +
+      "quest\0321.texaspoker.SetUserBaseInfoCurren" +
+      "tVersionResponse\022Z\n\017UploadUserCover\022\".te" +
+      "xaspoker.UploadUserCoverRequest\032#.texasp" +
+      "oker.UploadUserCoverResponse\022Z\n\017DeleteUs" +
+      "erCover\022\".texaspoker.DeleteUserCoverRequ" +
+      "est\032#.texaspoker.DeleteUserCoverResponse" +
+      "\022Z\n\022setUserRegisterPWD\022!.texaspoker.SetU" +
+      "serRegisterPWDReq\032!.texaspoker.SetUserRe" +
+      "gisterPWDRsp\022Z\n\022getUserRegisterPWD\022!.tex",
+      "aspoker.GetUserRegisterPWDReq\032!.texaspok" +
+      "er.GetUserRegisterPWDRsp\022]\n\023setUserRegis" +
+      "terData\022\".texaspoker.SetUserRegisterData" +
+      "Req\032\".texaspoker.SetUserRegisterDataRsp\022" +
+      "]\n\023getUserRegisterData\022\".texaspoker.GetU" +
+      "serRegisterDataReq\032\".texaspoker.GetUserR" +
+      "egisterDataRsp\022o\n\031setUserRegisterVerifyC" +
+      "ode\022(.texaspoker.SetUserRegisterVerifyCo" +
+      "deReq\032(.texaspoker.SetUserRegisterVerify" +
+      "CodeRsp\022o\n\031getUserRegisterVerifyCode\022(.t",
+      "exaspoker.GetUserRegisterVerifyCodeReq\032(" +
+      ".texaspoker.GetUserRegisterVerifyCodeRsp" +
+      "\022H\n\ngetNewUuid\022\034.texaspoker.UserBaseInfo" +
+      "Uuid\032\034.texaspoker.UserBaseInfoUuid\022p\n\026ad" +
+      "dUserCreateGameRooms\022).texaspoker.AddUse" +
+      "rCreateGameRoomsRequest\032+.texaspoker.Add" +
+      "UserCreateGameRoomsReqsponse\022x\n\031removeUs" +
+      "erCreateGameRooms\022,.texaspoker.RemoveUse" +
+      "rCreateGameRoomsRequest\032-.texaspoker.Rem" +
+      "oveUserCreateGameRoomsResponse\022o\n\026getUse",
+      "rCreateGameRooms\022).texaspoker.GetUserCre" +
+      "ateGameRoomsRequest\032*.texaspoker.GetUser" +
+      "CreateGameRoomsResponse\022I\n\014addUserClubs\022" +
+      "\033.texaspoker.UserClubRequest\032\034.texaspoke" +
+      "r.UserBaseInfoUuid\022F\n\014getUserClubs\022\034.tex" +
+      "aspoker.UserBaseInfoUuid\032\030.texaspoker.Us" +
+      "erClubsNet\022L\n\017removeUserClubs\022\033.texaspok" +
+      "er.UserClubRequest\032\034.texaspoker.UserBase" +
+      "InfoUuid\022]\n\020addUserChatRooms\022#.texaspoke" +
+      "r.AddUserChatRoomsRequest\032$.texaspoker.A",
+      "ddUserChatRoomsResponse\022f\n\023removeUserCha" +
+      "tRooms\022&.texaspoker.RemoveUserChatRoomsR" +
+      "equest\032\'.texaspoker.RemoveUserChatRoomsR" +
+      "esponse\022]\n\020getUserChatRooms\022#.texaspoker" +
+      ".GetUserChatRoomsRequest\032$.texaspoker.Ge" +
+      "tUserChatRoomsResponse\022W\n\016setUserInTable" +
+      "\022!.texaspoker.SetUserInTableRequest\032\".te" +
+      "xaspoker.SetUserInTableResponse\022`\n\021remov" +
+      "eUserInTable\022$.texaspoker.RemoveUserInTa" +
+      "bleRequest\032%.texaspoker.RemoveUserInTabl",
+      "eResponse\022W\n\016getUserInTable\022!.texaspoker" +
+      ".GetUserInTableRequest\032\".texaspoker.GetU" +
+      "serInTableResponse\022]\n\020getUserTokenInfo\022#" +
+      ".texaspoker.GetUserTokenInfoRequest\032$.te" +
+      "xaspoker.GetUserTokenInfoResponse\022f\n\023set" +
+      "UserSSOTokenInfo\022&.texaspoker.SetUserSSO" +
+      "TokenInfoRequest\032\'.texaspoker.SetUserSSO" +
+      "TokenInfoResponse\022f\n\023setUserAPNTokenInfo" +
+      "\022&.texaspoker.SetUserAPNTokenInfoRequest" +
+      "\032\'.texaspoker.SetUserAPNTokenInfoRespons",
+      "e\022`\n\021clearAPNTokenInfo\022$.texaspoker.Clea" +
+      "rAPNTokenInfoRequest\032%.texaspoker.ClearA" +
+      "PNTokenInfoResponse\022`\n\021setUserQuickRooms" +
+      "\022$.texaspoker.SetUserQuickRoomsRequest\032%" +
+      ".texaspoker.SetUserQuickRoomsResponse\022`\n" +
+      "\021getUserQuickRooms\022$.texaspoker.GetUserQ" +
+      "uickRoomsRequest\032%.texaspoker.GetUserQui" +
+      "ckRoomsResponse\022i\n\024removeUserQuickRooms\022" +
+      "\'.texaspoker.RemoveUserQuickRoomsRequest" +
+      "\032(.texaspoker.RemoveUserQuickRoomsRespon",
+      "se\022f\n\023setUserStandByRooms\022&.texaspoker.S" +
+      "etUserStandByRoomsRequest\032\'.texaspoker.S" +
+      "etUserStandByRoomsResponse\022o\n\026removeUser" +
+      "StandByRooms\022).texaspoker.RemoveUserStan" +
+      "dByRoomsRequest\032*.texaspoker.RemoveUserS" +
+      "tandByRoomsResponse\022f\n\023GetUserStandByRoo" +
+      "ms\022&.texaspoker.GetUserStandByRoomsReque" +
+      "st\032\'.texaspoker.GetUserStandByRoomsRespo" +
+      "nse\022`\n\021getUserBaseInfoID\022$.texaspoker.Ge" +
+      "tUserBaseInfoIDRequest\032%.texaspoker.GetU",
+      "serBaseInfoIDResponse\022c\n\022getUserAccessTo" +
+      "ken\022%.texaspoker.GetUserAccessTokenReque" +
+      "st\032&.texaspoker.GetUserAccessTokenRespon" +
+      "se\022c\n\022setUserAccessToken\022%.texaspoker.Se" +
+      "tUserAccessTokenRequest\032&.texaspoker.Set" +
+      "UserAccessTokenResponse\022l\n\025removeUserAcc" +
+      "essToken\022(.texaspoker.RemoveUserAccessTo" +
+      "kenRequest\032).texaspoker.RemoveUserAccess" +
+      "TokenResponse\022Z\n\017getUserCryptKey\022\".texas" +
+      "poker.GetUserCryptKeyRequest\032#.texaspoke",
+      "r.GetUserCryptKeyResponse\022Z\n\017setUserCryp" +
+      "tKey\022\".texaspoker.SetUserCryptKeyRequest" +
+      "\032#.texaspoker.SetUserCryptKeyResponse\022c\n" +
+      "\022removeUserCryptKey\022%.texaspoker.RemoveU" +
+      "serCryptKeyRequest\032&.texaspoker.RemoveUs" +
+      "erCryptKeyResponse\022T\n\rcheckUserCoin\022 .te" +
+      "xaspoker.CheckUserCoinRequest\032!.texaspok" +
+      "er.CheckUserCoinResponse\022f\n\023checkUserPop" +
+      "ularity\022&.texaspoker.CheckUserPopularity" +
+      "Request\032\'.texaspoker.CheckUserPopularity",
+      "Response\022W\n\016addUserMTTGame\022!.texaspoker." +
+      "AddUserMTTGameRequest\032\".texaspoker.AddUs" +
+      "erMTTGameResponse\022`\n\021removeUserMTTGame\022$" +
+      ".texaspoker.RemoveUserMTTGameRequest\032%.t" +
+      "exaspoker.RemoveUserMTTGameResponse\022Z\n\017g" +
+      "etUserMTTGames\022\".texaspoker.GetUserMTTGa" +
+      "mesRequest\032#.texaspoker.GetUserMTTGamesR" +
+      "esponse\022W\n\016getUuidByStrid\022!.texaspoker.G" +
+      "etUuidByStridRequest\032\".texaspoker.GetUui" +
+      "dByStridResponse\022r\n\027getUserBaseInfosByBa",
+      "tch\022*.texaspoker.GetUserBaseInfosByBatch" +
+      "Request\032+.texaspoker.GetUserBaseInfosByB" +
+      "atchResponse\022l\n\025setUserSecurityStatus\022(." +
+      "texaspoker.SetUserSecurityStatusRequest\032" +
+      ").texaspoker.SetUserSecurityStatusRespon" +
+      "se\022i\n\024setUserProtectStatus\022\'.texaspoker." +
+      "SetUserProtectStatusRequest\032(.texaspoker" +
+      ".SetUserProtectStatusResponse\022f\n\023setUser" +
+      "SecurityCode\022&.texaspoker.SetUserSecurit" +
+      "yCodeRequest\032\'.texaspoker.SetUserSecurit",
+      "yCodeResponse\022f\n\023getUserSecurityCode\022&.t" +
+      "exaspoker.GetUserSecurityCodeRequest\032\'.t" +
+      "exaspoker.GetUserSecurityCodeResponse\022i\n" +
+      "\024updateUserLimitToken\022\'.texaspoker.Updat" +
+      "eUserLimitTokenRequest\032(.texaspoker.Upda" +
+      "teUserLimitTokenResponse\022l\n\025setLastUserL" +
+      "oginToken\022(.texaspoker.SetLastUserLoginT" +
+      "okenRequest\032).texaspoker.SetLastUserLogi" +
+      "nTokenResponse\022c\n\022checkUserLimtToken\022%.t" +
+      "exaspoker.CheckUserLimtTokenRequest\032&.te",
+      "xaspoker.CheckUserLimtTokenResponse\022r\n\027s" +
+      "etUserVoiceRecognition\022*.texaspoker.SetU" +
+      "serVoiceRecognitionRequest\032+.texaspoker." +
+      "SetUserVoiceRecognitionResponse\022U\n\022check" +
+      "ReWardRequest\022\036.texaspoker.CheckReWardRe" +
+      "quest\032\037.texaspoker.CheckReWardResponse\022l" +
+      "\n\025updateSuperVisaVesion\022(.texaspoker.Upd" +
+      "ateSuperVisaVesionRequest\032).texaspoker.U" +
+      "pdateSuperVisaVesionResponse\022o\n\026getSuper" +
+      "VisaVesionInfo\022).texaspoker.GetSuperVisa",
+      "VesionInfoRequest\032*.texaspoker.GetSuperV" +
+      "isaVesionInfoResponse\022c\n\022updateUserTimeZ" +
+      "one\022%.texaspoker.UpdateUserTimeZoneReque" +
+      "st\032&.texaspoker.UpdateUserTimeZoneRespon" +
+      "se\022Z\n\017getUserTimeZone\022\".texaspoker.GetUs" +
+      "erTimeZoneRequest\032#.texaspoker.GetUserTi" +
+      "meZoneResponse\022c\n\022debugClearUserInfo\022%.t" +
+      "exaspoker.DebugClearUserInfoRequest\032&.te" +
+      "xaspoker.DebugClearUserInfoResponseB1\n\025c" +
+      "om.texaspoker.momentB\025TexasPokerUserServ",
+      "ice\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -87291,14 +89574,38 @@ public final class TexasPokerUserService {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GetSuperVisaVesionInfoResponse_descriptor,
         new java.lang.String[] { "IErrorCode", "VVersions", });
-    internal_static_texaspoker_DebugClearUserInfoRequest_descriptor =
+    internal_static_texaspoker_UpdateUserTimeZoneRequest_descriptor =
       getDescriptor().getMessageTypes().get(140);
+    internal_static_texaspoker_UpdateUserTimeZoneRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_UpdateUserTimeZoneRequest_descriptor,
+        new java.lang.String[] { "Uuid", "STimeZoneId", });
+    internal_static_texaspoker_UpdateUserTimeZoneResponse_descriptor =
+      getDescriptor().getMessageTypes().get(141);
+    internal_static_texaspoker_UpdateUserTimeZoneResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_UpdateUserTimeZoneResponse_descriptor,
+        new java.lang.String[] { "IErrorCode", });
+    internal_static_texaspoker_GetUserTimeZoneRequest_descriptor =
+      getDescriptor().getMessageTypes().get(142);
+    internal_static_texaspoker_GetUserTimeZoneRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_GetUserTimeZoneRequest_descriptor,
+        new java.lang.String[] { "Uuid", });
+    internal_static_texaspoker_GetUserTimeZoneResponse_descriptor =
+      getDescriptor().getMessageTypes().get(143);
+    internal_static_texaspoker_GetUserTimeZoneResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_texaspoker_GetUserTimeZoneResponse_descriptor,
+        new java.lang.String[] { "IErrorCode", "STimeZoneId", });
+    internal_static_texaspoker_DebugClearUserInfoRequest_descriptor =
+      getDescriptor().getMessageTypes().get(144);
     internal_static_texaspoker_DebugClearUserInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_DebugClearUserInfoRequest_descriptor,
         new java.lang.String[] { "Uuid", });
     internal_static_texaspoker_DebugClearUserInfoResponse_descriptor =
-      getDescriptor().getMessageTypes().get(141);
+      getDescriptor().getMessageTypes().get(145);
     internal_static_texaspoker_DebugClearUserInfoResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_DebugClearUserInfoResponse_descriptor,
