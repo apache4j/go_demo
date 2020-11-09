@@ -35,6 +35,8 @@
 @class BuyinControlMsgBuilder;
 @class CSAddChatRoomUser;
 @class CSAddChatRoomUserBuilder;
+@class CSAutoPlaceCards;
+@class CSAutoPlaceCardsBuilder;
 @class CSBuyBuyInV2;
 @class CSBuyBuyInV2Builder;
 @class CSBuyInsurance;
@@ -763,6 +765,8 @@
 @class RecommendUserInfoBuilder;
 @class SCAddChatRoomUserRsp;
 @class SCAddChatRoomUserRspBuilder;
+@class SCAutoPlaceCardsRsp;
+@class SCAutoPlaceCardsRspBuilder;
 @class SCBuyBuyInV2Rsp;
 @class SCBuyBuyInV2RspBuilder;
 @class SCBuyInsuranceDelayRsp;

@@ -23432,5 +23432,670 @@ static SCDismissAddonBuyinRsp* defaultSCDismissAddonBuyinRspInstance = nil;
 }
 @end
 
+@interface CSAutoPlaceCards ()
+@property SInt64 uuid;
+@property (strong) NSMutableArray * vOfcRowCardInfoArray;
+@property SInt64 lRoomId;
+@property SInt64 lBettingId;
+@end
+
+@implementation CSAutoPlaceCards
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+@synthesize vOfcRowCardInfoArray;
+@dynamic vOfcRowCardInfo;
+- (BOOL) hasLRoomId {
+  return !!hasLRoomId_;
+}
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
+}
+@synthesize lRoomId;
+- (BOOL) hasLBettingId {
+  return !!hasLBettingId_;
+}
+- (void) setHasLBettingId:(BOOL) value_ {
+  hasLBettingId_ = !!value_;
+}
+@synthesize lBettingId;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.lRoomId = 0L;
+    self.lBettingId = 0L;
+  }
+  return self;
+}
+static CSAutoPlaceCards* defaultCSAutoPlaceCardsInstance = nil;
++ (void) initialize {
+  if (self == [CSAutoPlaceCards class]) {
+    defaultCSAutoPlaceCardsInstance = [[CSAutoPlaceCards alloc] init];
+  }
+}
++ (CSAutoPlaceCards*) defaultInstance {
+  return defaultCSAutoPlaceCardsInstance;
+}
+- (CSAutoPlaceCards*) defaultInstance {
+  return defaultCSAutoPlaceCardsInstance;
+}
+- (NSArray *)vOfcRowCardInfo {
+  return vOfcRowCardInfoArray;
+}
+- (OfcRowCardInfo*)vOfcRowCardInfoAtIndex:(NSUInteger)index {
+  return [vOfcRowCardInfoArray objectAtIndex:index];
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasLRoomId) {
+    return NO;
+  }
+  __block BOOL isInitvOfcRowCardInfo = YES;
+   [self.vOfcRowCardInfo enumerateObjectsUsingBlock:^(OfcRowCardInfo *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvOfcRowCardInfo = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvOfcRowCardInfo) return isInitvOfcRowCardInfo;
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  [self.vOfcRowCardInfoArray enumerateObjectsUsingBlock:^(OfcRowCardInfo *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:2 value:element];
+  }];
+  if (self.hasLRoomId) {
+    [output writeInt64:3 value:self.lRoomId];
+  }
+  if (self.hasLBettingId) {
+    [output writeInt64:4 value:self.lBettingId];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  [self.vOfcRowCardInfoArray enumerateObjectsUsingBlock:^(OfcRowCardInfo *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(2, element);
+  }];
+  if (self.hasLRoomId) {
+    size_ += computeInt64Size(3, self.lRoomId);
+  }
+  if (self.hasLBettingId) {
+    size_ += computeInt64Size(4, self.lBettingId);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSAutoPlaceCards*) parseFromData:(NSData*) data {
+  return (CSAutoPlaceCards*)[[[CSAutoPlaceCards builder] mergeFromData:data] build];
+}
++ (CSAutoPlaceCards*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSAutoPlaceCards*)[[[CSAutoPlaceCards builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSAutoPlaceCards*) parseFromInputStream:(NSInputStream*) input {
+  return (CSAutoPlaceCards*)[[[CSAutoPlaceCards builder] mergeFromInputStream:input] build];
+}
++ (CSAutoPlaceCards*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSAutoPlaceCards*)[[[CSAutoPlaceCards builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSAutoPlaceCards*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSAutoPlaceCards*)[[[CSAutoPlaceCards builder] mergeFromCodedInputStream:input] build];
+}
++ (CSAutoPlaceCards*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSAutoPlaceCards*)[[[CSAutoPlaceCards builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSAutoPlaceCardsBuilder*) builder {
+  return [[CSAutoPlaceCardsBuilder alloc] init];
+}
++ (CSAutoPlaceCardsBuilder*) builderWithPrototype:(CSAutoPlaceCards*) prototype {
+  return [[CSAutoPlaceCards builder] mergeFrom:prototype];
+}
+- (CSAutoPlaceCardsBuilder*) builder {
+  return [CSAutoPlaceCards builder];
+}
+- (CSAutoPlaceCardsBuilder*) toBuilder {
+  return [CSAutoPlaceCards builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  [self.vOfcRowCardInfoArray enumerateObjectsUsingBlock:^(OfcRowCardInfo *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vOfcRowCardInfo"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
+  if (self.hasLRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
+  }
+  if (self.hasLBettingId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBettingId", [NSNumber numberWithLongLong:self.lBettingId]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSAutoPlaceCards class]]) {
+    return NO;
+  }
+  CSAutoPlaceCards *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      [self.vOfcRowCardInfoArray isEqualToArray:otherMessage.vOfcRowCardInfoArray] &&
+      self.hasLRoomId == otherMessage.hasLRoomId &&
+      (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
+      self.hasLBettingId == otherMessage.hasLBettingId &&
+      (!self.hasLBettingId || self.lBettingId == otherMessage.lBettingId) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  [self.vOfcRowCardInfoArray enumerateObjectsUsingBlock:^(OfcRowCardInfo *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  if (self.hasLRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
+  }
+  if (self.hasLBettingId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBettingId] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSAutoPlaceCardsBuilder()
+@property (strong) CSAutoPlaceCards* result;
+@end
+
+@implementation CSAutoPlaceCardsBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSAutoPlaceCards alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSAutoPlaceCardsBuilder*) clear {
+  self.result = [[CSAutoPlaceCards alloc] init];
+  return self;
+}
+- (CSAutoPlaceCardsBuilder*) clone {
+  return [CSAutoPlaceCards builderWithPrototype:result];
+}
+- (CSAutoPlaceCards*) defaultInstance {
+  return [CSAutoPlaceCards defaultInstance];
+}
+- (CSAutoPlaceCards*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSAutoPlaceCards*) buildPartial {
+  CSAutoPlaceCards* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSAutoPlaceCardsBuilder*) mergeFrom:(CSAutoPlaceCards*) other {
+  if (other == [CSAutoPlaceCards defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.vOfcRowCardInfoArray.count > 0) {
+    if (result.vOfcRowCardInfoArray == nil) {
+      result.vOfcRowCardInfoArray = [[NSMutableArray alloc] initWithArray:other.vOfcRowCardInfoArray];
+    } else {
+      [result.vOfcRowCardInfoArray addObjectsFromArray:other.vOfcRowCardInfoArray];
+    }
+  }
+  if (other.hasLRoomId) {
+    [self setLRoomId:other.lRoomId];
+  }
+  if (other.hasLBettingId) {
+    [self setLBettingId:other.lBettingId];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSAutoPlaceCardsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSAutoPlaceCardsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 18: {
+        OfcRowCardInfoBuilder* subBuilder = [OfcRowCardInfo builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVOfcRowCardInfo:[subBuilder buildPartial]];
+        break;
+      }
+      case 24: {
+        [self setLRoomId:[input readInt64]];
+        break;
+      }
+      case 32: {
+        [self setLBettingId:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSAutoPlaceCardsBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSAutoPlaceCardsBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (NSMutableArray *)vOfcRowCardInfo {
+  return result.vOfcRowCardInfoArray;
+}
+- (OfcRowCardInfo*)vOfcRowCardInfoAtIndex:(NSUInteger)index {
+  return [result vOfcRowCardInfoAtIndex:index];
+}
+- (CSAutoPlaceCardsBuilder *)addVOfcRowCardInfo:(OfcRowCardInfo*)value {
+  if (result.vOfcRowCardInfoArray == nil) {
+    result.vOfcRowCardInfoArray = [[NSMutableArray alloc]init];
+  }
+  [result.vOfcRowCardInfoArray addObject:value];
+  return self;
+}
+- (CSAutoPlaceCardsBuilder *)setVOfcRowCardInfoArray:(NSArray *)array {
+  result.vOfcRowCardInfoArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (CSAutoPlaceCardsBuilder *)clearVOfcRowCardInfo {
+  result.vOfcRowCardInfoArray = nil;
+  return self;
+}
+- (BOOL) hasLRoomId {
+  return result.hasLRoomId;
+}
+- (SInt64) lRoomId {
+  return result.lRoomId;
+}
+- (CSAutoPlaceCardsBuilder*) setLRoomId:(SInt64) value {
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
+  return self;
+}
+- (CSAutoPlaceCardsBuilder*) clearLRoomId {
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
+  return self;
+}
+- (BOOL) hasLBettingId {
+  return result.hasLBettingId;
+}
+- (SInt64) lBettingId {
+  return result.lBettingId;
+}
+- (CSAutoPlaceCardsBuilder*) setLBettingId:(SInt64) value {
+  result.hasLBettingId = YES;
+  result.lBettingId = value;
+  return self;
+}
+- (CSAutoPlaceCardsBuilder*) clearLBettingId {
+  result.hasLBettingId = NO;
+  result.lBettingId = 0L;
+  return self;
+}
+@end
+
+@interface SCAutoPlaceCardsRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@property SInt64 lRoomId;
+@property SInt64 lBettingId;
+@end
+
+@implementation SCAutoPlaceCardsRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (BOOL) hasLRoomId {
+  return !!hasLRoomId_;
+}
+- (void) setHasLRoomId:(BOOL) value_ {
+  hasLRoomId_ = !!value_;
+}
+@synthesize lRoomId;
+- (BOOL) hasLBettingId {
+  return !!hasLBettingId_;
+}
+- (void) setHasLBettingId:(BOOL) value_ {
+  hasLBettingId_ = !!value_;
+}
+@synthesize lBettingId;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+    self.lRoomId = 0L;
+    self.lBettingId = 0L;
+  }
+  return self;
+}
+static SCAutoPlaceCardsRsp* defaultSCAutoPlaceCardsRspInstance = nil;
++ (void) initialize {
+  if (self == [SCAutoPlaceCardsRsp class]) {
+    defaultSCAutoPlaceCardsRspInstance = [[SCAutoPlaceCardsRsp alloc] init];
+  }
+}
++ (SCAutoPlaceCardsRsp*) defaultInstance {
+  return defaultSCAutoPlaceCardsRspInstance;
+}
+- (SCAutoPlaceCardsRsp*) defaultInstance {
+  return defaultSCAutoPlaceCardsRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  if (self.hasLRoomId) {
+    [output writeInt64:2 value:self.lRoomId];
+  }
+  if (self.hasLBettingId) {
+    [output writeInt64:3 value:self.lBettingId];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  if (self.hasLRoomId) {
+    size_ += computeInt64Size(2, self.lRoomId);
+  }
+  if (self.hasLBettingId) {
+    size_ += computeInt64Size(3, self.lBettingId);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCAutoPlaceCardsRsp*) parseFromData:(NSData*) data {
+  return (SCAutoPlaceCardsRsp*)[[[SCAutoPlaceCardsRsp builder] mergeFromData:data] build];
+}
++ (SCAutoPlaceCardsRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCAutoPlaceCardsRsp*)[[[SCAutoPlaceCardsRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCAutoPlaceCardsRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCAutoPlaceCardsRsp*)[[[SCAutoPlaceCardsRsp builder] mergeFromInputStream:input] build];
+}
++ (SCAutoPlaceCardsRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCAutoPlaceCardsRsp*)[[[SCAutoPlaceCardsRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCAutoPlaceCardsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCAutoPlaceCardsRsp*)[[[SCAutoPlaceCardsRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCAutoPlaceCardsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCAutoPlaceCardsRsp*)[[[SCAutoPlaceCardsRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCAutoPlaceCardsRspBuilder*) builder {
+  return [[SCAutoPlaceCardsRspBuilder alloc] init];
+}
++ (SCAutoPlaceCardsRspBuilder*) builderWithPrototype:(SCAutoPlaceCardsRsp*) prototype {
+  return [[SCAutoPlaceCardsRsp builder] mergeFrom:prototype];
+}
+- (SCAutoPlaceCardsRspBuilder*) builder {
+  return [SCAutoPlaceCardsRsp builder];
+}
+- (SCAutoPlaceCardsRspBuilder*) toBuilder {
+  return [SCAutoPlaceCardsRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  if (self.hasLRoomId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
+  }
+  if (self.hasLBettingId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lBettingId", [NSNumber numberWithLongLong:self.lBettingId]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCAutoPlaceCardsRsp class]]) {
+    return NO;
+  }
+  SCAutoPlaceCardsRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      self.hasLRoomId == otherMessage.hasLRoomId &&
+      (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
+      self.hasLBettingId == otherMessage.hasLBettingId &&
+      (!self.hasLBettingId || self.lBettingId == otherMessage.lBettingId) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  if (self.hasLRoomId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
+  }
+  if (self.hasLBettingId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBettingId] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCAutoPlaceCardsRspBuilder()
+@property (strong) SCAutoPlaceCardsRsp* result;
+@end
+
+@implementation SCAutoPlaceCardsRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCAutoPlaceCardsRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCAutoPlaceCardsRspBuilder*) clear {
+  self.result = [[SCAutoPlaceCardsRsp alloc] init];
+  return self;
+}
+- (SCAutoPlaceCardsRspBuilder*) clone {
+  return [SCAutoPlaceCardsRsp builderWithPrototype:result];
+}
+- (SCAutoPlaceCardsRsp*) defaultInstance {
+  return [SCAutoPlaceCardsRsp defaultInstance];
+}
+- (SCAutoPlaceCardsRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCAutoPlaceCardsRsp*) buildPartial {
+  SCAutoPlaceCardsRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCAutoPlaceCardsRspBuilder*) mergeFrom:(SCAutoPlaceCardsRsp*) other {
+  if (other == [SCAutoPlaceCardsRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  if (other.hasLRoomId) {
+    [self setLRoomId:other.lRoomId];
+  }
+  if (other.hasLBettingId) {
+    [self setLBettingId:other.lBettingId];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCAutoPlaceCardsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCAutoPlaceCardsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+      case 16: {
+        [self setLRoomId:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setLBettingId:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCAutoPlaceCardsRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCAutoPlaceCardsRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+- (BOOL) hasLRoomId {
+  return result.hasLRoomId;
+}
+- (SInt64) lRoomId {
+  return result.lRoomId;
+}
+- (SCAutoPlaceCardsRspBuilder*) setLRoomId:(SInt64) value {
+  result.hasLRoomId = YES;
+  result.lRoomId = value;
+  return self;
+}
+- (SCAutoPlaceCardsRspBuilder*) clearLRoomId {
+  result.hasLRoomId = NO;
+  result.lRoomId = 0L;
+  return self;
+}
+- (BOOL) hasLBettingId {
+  return result.hasLBettingId;
+}
+- (SInt64) lBettingId {
+  return result.lBettingId;
+}
+- (SCAutoPlaceCardsRspBuilder*) setLBettingId:(SInt64) value {
+  result.hasLBettingId = YES;
+  result.lBettingId = value;
+  return self;
+}
+- (SCAutoPlaceCardsRspBuilder*) clearLBettingId {
+  result.hasLBettingId = NO;
+  result.lBettingId = 0L;
+  return self;
+}
+@end
+
 
 // @@protoc_insertion_point(global_scope)

@@ -540,3 +540,17 @@ message SCDismissAddonBuyinRsp {
     required ERROR_CODE_TYPE eErrCode = 1;
     optional int64 lGameRoomId = 2;
 };
+
+// 大菠萝游戏自动提交动作
+message CSAutoPlaceCards {
+    required int64 uuid = 1;
+    repeated OfcRowCardInfo vOfcRowCardInfo = 2;                    // 玩家个人牌面信息
+    required int64 lRoomId = 3;
+    optional int64 lBettingId = 4;
+};
+
+message SCAutoPlaceCardsRsp {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lRoomId = 2;
+    optional int64 lBettingId = 3;
+};

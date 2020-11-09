@@ -346,6 +346,7 @@ typedef enum {
   ERROR_CODE_TYPEErrorCodeTypeMustLatestVersion = 198,
   ERROR_CODE_TYPEErrorCodeTypeAccountBlocked = 199,
   ERROR_CODE_TYPEErrorCodeTypeCanNotDealLeagueFrozeUser = 200,
+  ERROR_CODE_TYPEErrorCodeTypeNotFriendMessageFailed = 201,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser = 9001,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney = 9002,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd = 9003,

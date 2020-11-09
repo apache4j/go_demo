@@ -503,6 +503,7 @@ enum ERROR_CODE_TYPE{
     ERROR_CODE_TYPE_MUST_LATEST_VERSION = 198;              //提示下载最新版版
     ERROR_CODE_TYPE_ACCOUNT_BLOCKED = 199;                  //封禁账号登陆提示语修改
     ERROR_CODE_TYPE_CAN_NOT_DEAL_LEAGUE_FROZE_USER =200;    //该玩家已被联盟冻结，不能修改
+    ERROR_CODE_TYPE_NOT_FRIEND_MESSAGE_FAILED=201;          //你和对方不是好友，消息发送失败
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
     ERROR_CODE_TYPE_MINI_GAME_NO_MONEY = 9002;              //余额不足
