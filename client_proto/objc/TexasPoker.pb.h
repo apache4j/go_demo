@@ -13486,11 +13486,15 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasLRoomId_:1;
   BOOL hasLStacks_:1;
   BOOL hasLBettingId_:1;
+  BOOL hasSButtonNumber_:1;
+  BOOL hasSTouchCoordinate_:1;
   BOOL hasEGameActType_:1;
   SInt64 uuid;
   SInt64 lRoomId;
   SInt64 lStacks;
   SInt64 lBettingId;
+  NSString* sButtonNumber;
+  NSString* sTouchCoordinate;
   GAME_ACT_TYPE eGameActType;
 }
 - (BOOL) hasUuid;
@@ -13498,11 +13502,15 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasEGameActType;
 - (BOOL) hasLStacks;
 - (BOOL) hasLBettingId;
+- (BOOL) hasSButtonNumber;
+- (BOOL) hasSTouchCoordinate;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lRoomId;
 @property (readonly) GAME_ACT_TYPE eGameActType;
 @property (readonly) SInt64 lStacks;
 @property (readonly) SInt64 lBettingId;
+@property (readonly, strong) NSString* sButtonNumber;
+@property (readonly, strong) NSString* sTouchCoordinate;
 
 + (CSGameAction*) defaultInstance;
 - (CSGameAction*) defaultInstance;
@@ -13563,6 +13571,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) lBettingId;
 - (CSGameActionBuilder*) setLBettingId:(SInt64) value;
 - (CSGameActionBuilder*) clearLBettingId;
+
+- (BOOL) hasSButtonNumber;
+- (NSString*) sButtonNumber;
+- (CSGameActionBuilder*) setSButtonNumber:(NSString*) value;
+- (CSGameActionBuilder*) clearSButtonNumber;
+
+- (BOOL) hasSTouchCoordinate;
+- (NSString*) sTouchCoordinate;
+- (CSGameActionBuilder*) setSTouchCoordinate:(NSString*) value;
+- (CSGameActionBuilder*) clearSTouchCoordinate;
 @end
 
 @interface SCGameActionRsp : PBGeneratedMessage {
@@ -22975,20 +22993,28 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasUuid_:1;
   BOOL hasLGameRoomId_:1;
   BOOL hasLBettingId_:1;
+  BOOL hasSButtonNumber_:1;
+  BOOL hasSTouchCoordinate_:1;
   BOOL hasEPreUserGameState_:1;
   SInt64 uuid;
   SInt64 lGameRoomId;
   SInt64 lBettingId;
+  NSString* sButtonNumber;
+  NSString* sTouchCoordinate;
   USER_GAME_STATE ePreUserGameState;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasLGameRoomId;
 - (BOOL) hasLBettingId;
 - (BOOL) hasEPreUserGameState;
+- (BOOL) hasSButtonNumber;
+- (BOOL) hasSTouchCoordinate;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt64 lGameRoomId;
 @property (readonly) SInt64 lBettingId;
 @property (readonly) USER_GAME_STATE ePreUserGameState;
+@property (readonly, strong) NSString* sButtonNumber;
+@property (readonly, strong) NSString* sTouchCoordinate;
 
 + (CSSetPreAction*) defaultInstance;
 - (CSSetPreAction*) defaultInstance;
@@ -23044,6 +23070,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (USER_GAME_STATE) ePreUserGameState;
 - (CSSetPreActionBuilder*) setEPreUserGameState:(USER_GAME_STATE) value;
 - (CSSetPreActionBuilder*) clearEPreUserGameState;
+
+- (BOOL) hasSButtonNumber;
+- (NSString*) sButtonNumber;
+- (CSSetPreActionBuilder*) setSButtonNumber:(NSString*) value;
+- (CSSetPreActionBuilder*) clearSButtonNumber;
+
+- (BOOL) hasSTouchCoordinate;
+- (NSString*) sTouchCoordinate;
+- (CSSetPreActionBuilder*) setSTouchCoordinate:(NSString*) value;
+- (CSSetPreActionBuilder*) clearSTouchCoordinate;
 @end
 
 @interface SCSetPreActionRsp : PBGeneratedMessage {

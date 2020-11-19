@@ -4168,18 +4168,22 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   BOOL hasUuid_:1;
   BOOL hasLRoomId_:1;
   BOOL hasLBettingId_:1;
+  BOOL hasBPaidFee_:1;
   SInt64 uuid;
   SInt64 lRoomId;
   SInt64 lBettingId;
+  SInt32 bPaidFee;
   NSMutableArray * vOfcRowCardInfoArray;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasLRoomId;
 - (BOOL) hasLBettingId;
+- (BOOL) hasBPaidFee;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSArray * vOfcRowCardInfo;
 @property (readonly) SInt64 lRoomId;
 @property (readonly) SInt64 lBettingId;
+@property (readonly) SInt32 bPaidFee;
 - (OfcRowCardInfo*)vOfcRowCardInfoAtIndex:(NSUInteger)index;
 
 + (CSPlaceCards*) defaultInstance;
@@ -4237,6 +4241,11 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (SInt64) lBettingId;
 - (CSPlaceCardsBuilder*) setLBettingId:(SInt64) value;
 - (CSPlaceCardsBuilder*) clearLBettingId;
+
+- (BOOL) hasBPaidFee;
+- (SInt32) bPaidFee;
+- (CSPlaceCardsBuilder*) setBPaidFee:(SInt32) value;
+- (CSPlaceCardsBuilder*) clearBPaidFee;
 @end
 
 @interface SCPlaceCardsRsp : PBGeneratedMessage {

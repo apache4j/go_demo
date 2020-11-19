@@ -76,6 +76,8 @@ message GameActionRequest{
     required GAME_ACT_TYPE eGameActType=3;
     required int64 lStacks = 4;                                     //发的筹码数
     optional int64 lBettingID = 5;
+    optional string sButtonNumber=6;                    //按钮编号
+    optional string sTouchCoordinate=7;                 //触摸坐标
 };
 
 message GameActionResponse{
@@ -545,6 +547,8 @@ message SetPreActionRequest{
     required int64 lGameRoomID=2;                                                               //游戏房间id
     optional int64 lBettingID = 3;
     optional USER_GAME_STATE ePreUserGameState = 4;                                             //要设置的预动作
+    optional string sButtonNumber=5;                    //按钮编号
+    optional string sTouchCoordinate=6;                 //触摸坐标
 };
 
 message SetPreActionResponse{

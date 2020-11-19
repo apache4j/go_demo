@@ -59274,6 +59274,8 @@ static SCGameRoomStateChange* defaultSCGameRoomStateChangeInstance = nil;
 @property GAME_ACT_TYPE eGameActType;
 @property SInt64 lStacks;
 @property SInt64 lBettingId;
+@property (strong) NSString* sButtonNumber;
+@property (strong) NSString* sTouchCoordinate;
 @end
 
 @implementation CSGameAction
@@ -59313,6 +59315,20 @@ static SCGameRoomStateChange* defaultSCGameRoomStateChangeInstance = nil;
   hasLBettingId_ = !!value_;
 }
 @synthesize lBettingId;
+- (BOOL) hasSButtonNumber {
+  return !!hasSButtonNumber_;
+}
+- (void) setHasSButtonNumber:(BOOL) value_ {
+  hasSButtonNumber_ = !!value_;
+}
+@synthesize sButtonNumber;
+- (BOOL) hasSTouchCoordinate {
+  return !!hasSTouchCoordinate_;
+}
+- (void) setHasSTouchCoordinate:(BOOL) value_ {
+  hasSTouchCoordinate_ = !!value_;
+}
+@synthesize sTouchCoordinate;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -59320,6 +59336,8 @@ static SCGameRoomStateChange* defaultSCGameRoomStateChangeInstance = nil;
     self.eGameActType = GAME_ACT_TYPEGameActTypeFold;
     self.lStacks = 0L;
     self.lBettingId = 0L;
+    self.sButtonNumber = @"";
+    self.sTouchCoordinate = @"";
   }
   return self;
 }
@@ -59366,6 +59384,12 @@ static CSGameAction* defaultCSGameActionInstance = nil;
   if (self.hasLBettingId) {
     [output writeInt64:5 value:self.lBettingId];
   }
+  if (self.hasSButtonNumber) {
+    [output writeString:6 value:self.sButtonNumber];
+  }
+  if (self.hasSTouchCoordinate) {
+    [output writeString:7 value:self.sTouchCoordinate];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -59389,6 +59413,12 @@ static CSGameAction* defaultCSGameActionInstance = nil;
   }
   if (self.hasLBettingId) {
     size_ += computeInt64Size(5, self.lBettingId);
+  }
+  if (self.hasSButtonNumber) {
+    size_ += computeStringSize(6, self.sButtonNumber);
+  }
+  if (self.hasSTouchCoordinate) {
+    size_ += computeStringSize(7, self.sTouchCoordinate);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -59440,6 +59470,12 @@ static CSGameAction* defaultCSGameActionInstance = nil;
   if (self.hasLBettingId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBettingId", [NSNumber numberWithLongLong:self.lBettingId]];
   }
+  if (self.hasSButtonNumber) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sButtonNumber", self.sButtonNumber];
+  }
+  if (self.hasSTouchCoordinate) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sTouchCoordinate", self.sTouchCoordinate];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -59461,6 +59497,10 @@ static CSGameAction* defaultCSGameActionInstance = nil;
       (!self.hasLStacks || self.lStacks == otherMessage.lStacks) &&
       self.hasLBettingId == otherMessage.hasLBettingId &&
       (!self.hasLBettingId || self.lBettingId == otherMessage.lBettingId) &&
+      self.hasSButtonNumber == otherMessage.hasSButtonNumber &&
+      (!self.hasSButtonNumber || [self.sButtonNumber isEqual:otherMessage.sButtonNumber]) &&
+      self.hasSTouchCoordinate == otherMessage.hasSTouchCoordinate &&
+      (!self.hasSTouchCoordinate || [self.sTouchCoordinate isEqual:otherMessage.sTouchCoordinate]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -59479,6 +59519,12 @@ static CSGameAction* defaultCSGameActionInstance = nil;
   }
   if (self.hasLBettingId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBettingId] hash];
+  }
+  if (self.hasSButtonNumber) {
+    hashCode = hashCode * 31 + [self.sButtonNumber hash];
+  }
+  if (self.hasSTouchCoordinate) {
+    hashCode = hashCode * 31 + [self.sTouchCoordinate hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -59538,6 +59584,12 @@ static CSGameAction* defaultCSGameActionInstance = nil;
   if (other.hasLBettingId) {
     [self setLBettingId:other.lBettingId];
   }
+  if (other.hasSButtonNumber) {
+    [self setSButtonNumber:other.sButtonNumber];
+  }
+  if (other.hasSTouchCoordinate) {
+    [self setSTouchCoordinate:other.sTouchCoordinate];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -59582,6 +59634,14 @@ static CSGameAction* defaultCSGameActionInstance = nil;
       }
       case 40: {
         [self setLBettingId:[input readInt64]];
+        break;
+      }
+      case 50: {
+        [self setSButtonNumber:[input readString]];
+        break;
+      }
+      case 58: {
+        [self setSTouchCoordinate:[input readString]];
         break;
       }
     }
@@ -59665,6 +59725,38 @@ static CSGameAction* defaultCSGameActionInstance = nil;
 - (CSGameActionBuilder*) clearLBettingId {
   result.hasLBettingId = NO;
   result.lBettingId = 0L;
+  return self;
+}
+- (BOOL) hasSButtonNumber {
+  return result.hasSButtonNumber;
+}
+- (NSString*) sButtonNumber {
+  return result.sButtonNumber;
+}
+- (CSGameActionBuilder*) setSButtonNumber:(NSString*) value {
+  result.hasSButtonNumber = YES;
+  result.sButtonNumber = value;
+  return self;
+}
+- (CSGameActionBuilder*) clearSButtonNumber {
+  result.hasSButtonNumber = NO;
+  result.sButtonNumber = @"";
+  return self;
+}
+- (BOOL) hasSTouchCoordinate {
+  return result.hasSTouchCoordinate;
+}
+- (NSString*) sTouchCoordinate {
+  return result.sTouchCoordinate;
+}
+- (CSGameActionBuilder*) setSTouchCoordinate:(NSString*) value {
+  result.hasSTouchCoordinate = YES;
+  result.sTouchCoordinate = value;
+  return self;
+}
+- (CSGameActionBuilder*) clearSTouchCoordinate {
+  result.hasSTouchCoordinate = NO;
+  result.sTouchCoordinate = @"";
   return self;
 }
 @end
@@ -105004,6 +105096,8 @@ static SCSetStraddleRsp* defaultSCSetStraddleRspInstance = nil;
 @property SInt64 lGameRoomId;
 @property SInt64 lBettingId;
 @property USER_GAME_STATE ePreUserGameState;
+@property (strong) NSString* sButtonNumber;
+@property (strong) NSString* sTouchCoordinate;
 @end
 
 @implementation CSSetPreAction
@@ -105036,12 +105130,28 @@ static SCSetStraddleRsp* defaultSCSetStraddleRspInstance = nil;
   hasEPreUserGameState_ = !!value_;
 }
 @synthesize ePreUserGameState;
+- (BOOL) hasSButtonNumber {
+  return !!hasSButtonNumber_;
+}
+- (void) setHasSButtonNumber:(BOOL) value_ {
+  hasSButtonNumber_ = !!value_;
+}
+@synthesize sButtonNumber;
+- (BOOL) hasSTouchCoordinate {
+  return !!hasSTouchCoordinate_;
+}
+- (void) setHasSTouchCoordinate:(BOOL) value_ {
+  hasSTouchCoordinate_ = !!value_;
+}
+@synthesize sTouchCoordinate;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lGameRoomId = 0L;
     self.lBettingId = 0L;
     self.ePreUserGameState = USER_GAME_STATEUserGameStateStandby;
+    self.sButtonNumber = @"";
+    self.sTouchCoordinate = @"";
   }
   return self;
 }
@@ -105079,6 +105189,12 @@ static CSSetPreAction* defaultCSSetPreActionInstance = nil;
   if (self.hasEPreUserGameState) {
     [output writeEnum:4 value:self.ePreUserGameState];
   }
+  if (self.hasSButtonNumber) {
+    [output writeString:5 value:self.sButtonNumber];
+  }
+  if (self.hasSTouchCoordinate) {
+    [output writeString:6 value:self.sTouchCoordinate];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -105099,6 +105215,12 @@ static CSSetPreAction* defaultCSSetPreActionInstance = nil;
   }
   if (self.hasEPreUserGameState) {
     size_ += computeEnumSize(4, self.ePreUserGameState);
+  }
+  if (self.hasSButtonNumber) {
+    size_ += computeStringSize(5, self.sButtonNumber);
+  }
+  if (self.hasSTouchCoordinate) {
+    size_ += computeStringSize(6, self.sTouchCoordinate);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -105147,6 +105269,12 @@ static CSSetPreAction* defaultCSSetPreActionInstance = nil;
   if (self.hasEPreUserGameState) {
     [output appendFormat:@"%@%@: %d\n", indent, @"ePreUserGameState", self.ePreUserGameState];
   }
+  if (self.hasSButtonNumber) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sButtonNumber", self.sButtonNumber];
+  }
+  if (self.hasSTouchCoordinate) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sTouchCoordinate", self.sTouchCoordinate];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -105166,6 +105294,10 @@ static CSSetPreAction* defaultCSSetPreActionInstance = nil;
       (!self.hasLBettingId || self.lBettingId == otherMessage.lBettingId) &&
       self.hasEPreUserGameState == otherMessage.hasEPreUserGameState &&
       (!self.hasEPreUserGameState || self.ePreUserGameState == otherMessage.ePreUserGameState) &&
+      self.hasSButtonNumber == otherMessage.hasSButtonNumber &&
+      (!self.hasSButtonNumber || [self.sButtonNumber isEqual:otherMessage.sButtonNumber]) &&
+      self.hasSTouchCoordinate == otherMessage.hasSTouchCoordinate &&
+      (!self.hasSTouchCoordinate || [self.sTouchCoordinate isEqual:otherMessage.sTouchCoordinate]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -105181,6 +105313,12 @@ static CSSetPreAction* defaultCSSetPreActionInstance = nil;
   }
   if (self.hasEPreUserGameState) {
     hashCode = hashCode * 31 + self.ePreUserGameState;
+  }
+  if (self.hasSButtonNumber) {
+    hashCode = hashCode * 31 + [self.sButtonNumber hash];
+  }
+  if (self.hasSTouchCoordinate) {
+    hashCode = hashCode * 31 + [self.sTouchCoordinate hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -105237,6 +105375,12 @@ static CSSetPreAction* defaultCSSetPreActionInstance = nil;
   if (other.hasEPreUserGameState) {
     [self setEPreUserGameState:other.ePreUserGameState];
   }
+  if (other.hasSButtonNumber) {
+    [self setSButtonNumber:other.sButtonNumber];
+  }
+  if (other.hasSTouchCoordinate) {
+    [self setSTouchCoordinate:other.sTouchCoordinate];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -105277,6 +105421,14 @@ static CSSetPreAction* defaultCSSetPreActionInstance = nil;
         } else {
           [unknownFields mergeVarintField:4 value:value];
         }
+        break;
+      }
+      case 42: {
+        [self setSButtonNumber:[input readString]];
+        break;
+      }
+      case 50: {
+        [self setSTouchCoordinate:[input readString]];
         break;
       }
     }
@@ -105344,6 +105496,38 @@ static CSSetPreAction* defaultCSSetPreActionInstance = nil;
 - (CSSetPreActionBuilder*) clearEPreUserGameState {
   result.hasEPreUserGameState = NO;
   result.ePreUserGameState = USER_GAME_STATEUserGameStateStandby;
+  return self;
+}
+- (BOOL) hasSButtonNumber {
+  return result.hasSButtonNumber;
+}
+- (NSString*) sButtonNumber {
+  return result.sButtonNumber;
+}
+- (CSSetPreActionBuilder*) setSButtonNumber:(NSString*) value {
+  result.hasSButtonNumber = YES;
+  result.sButtonNumber = value;
+  return self;
+}
+- (CSSetPreActionBuilder*) clearSButtonNumber {
+  result.hasSButtonNumber = NO;
+  result.sButtonNumber = @"";
+  return self;
+}
+- (BOOL) hasSTouchCoordinate {
+  return result.hasSTouchCoordinate;
+}
+- (NSString*) sTouchCoordinate {
+  return result.sTouchCoordinate;
+}
+- (CSSetPreActionBuilder*) setSTouchCoordinate:(NSString*) value {
+  result.hasSTouchCoordinate = YES;
+  result.sTouchCoordinate = value;
+  return self;
+}
+- (CSSetPreActionBuilder*) clearSTouchCoordinate {
+  result.hasSTouchCoordinate = NO;
+  result.sTouchCoordinate = @"";
   return self;
 }
 @end

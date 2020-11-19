@@ -17941,6 +17941,7 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
 @property SInt32 iSeatFeeRate;
 @property SInt32 bIosLimit;
 @property SInt32 bRecommend;
+@property SInt32 bAutoPlaceFee;
 @end
 
 @implementation OfcGameRoomBaseInfo
@@ -18232,6 +18233,13 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
   hasBRecommend_ = !!value_;
 }
 @synthesize bRecommend;
+- (BOOL) hasBAutoPlaceFee {
+  return !!hasBAutoPlaceFee_;
+}
+- (void) setHasBAutoPlaceFee:(BOOL) value_ {
+  hasBAutoPlaceFee_ = !!value_;
+}
+@synthesize bAutoPlaceFee;
 - (id) init {
   if ((self = [super init])) {
     self.lOfcGameRoomId = 0L;
@@ -18275,6 +18283,7 @@ static MTTGameRoomBaseInfo* defaultMTTGameRoomBaseInfoInstance = nil;
     self.iSeatFeeRate = 0;
     self.bIosLimit = 0;
     self.bRecommend = 0;
+    self.bAutoPlaceFee = 0;
   }
   return self;
 }
@@ -18434,6 +18443,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   if (self.hasBRecommend) {
     [output writeInt32:41 value:self.bRecommend];
   }
+  if (self.hasBAutoPlaceFee) {
+    [output writeInt32:42 value:self.bAutoPlaceFee];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -18565,6 +18577,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBRecommend) {
     size_ += computeInt32Size(41, self.bRecommend);
+  }
+  if (self.hasBAutoPlaceFee) {
+    size_ += computeInt32Size(42, self.bAutoPlaceFee);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -18727,6 +18742,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   if (self.hasBRecommend) {
     [output appendFormat:@"%@%@: %@\n", indent, @"bRecommend", [NSNumber numberWithInteger:self.bRecommend]];
   }
+  if (self.hasBAutoPlaceFee) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bAutoPlaceFee", [NSNumber numberWithInteger:self.bAutoPlaceFee]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -18820,6 +18838,8 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
       (!self.hasBIosLimit || self.bIosLimit == otherMessage.bIosLimit) &&
       self.hasBRecommend == otherMessage.hasBRecommend &&
       (!self.hasBRecommend || self.bRecommend == otherMessage.bRecommend) &&
+      self.hasBAutoPlaceFee == otherMessage.hasBAutoPlaceFee &&
+      (!self.hasBAutoPlaceFee || self.bAutoPlaceFee == otherMessage.bAutoPlaceFee) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -18946,6 +18966,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   }
   if (self.hasBRecommend) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bRecommend] hash];
+  }
+  if (self.hasBAutoPlaceFee) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bAutoPlaceFee] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -19112,6 +19135,9 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
   }
   if (other.hasBRecommend) {
     [self setBRecommend:other.bRecommend];
+  }
+  if (other.hasBAutoPlaceFee) {
+    [self setBAutoPlaceFee:other.bAutoPlaceFee];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -19316,6 +19342,10 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
       }
       case 328: {
         [self setBRecommend:[input readInt32]];
+        break;
+      }
+      case 336: {
+        [self setBAutoPlaceFee:[input readInt32]];
         break;
       }
     }
@@ -19989,6 +20019,22 @@ static OfcGameRoomBaseInfo* defaultOfcGameRoomBaseInfoInstance = nil;
 - (OfcGameRoomBaseInfoBuilder*) clearBRecommend {
   result.hasBRecommend = NO;
   result.bRecommend = 0;
+  return self;
+}
+- (BOOL) hasBAutoPlaceFee {
+  return result.hasBAutoPlaceFee;
+}
+- (SInt32) bAutoPlaceFee {
+  return result.bAutoPlaceFee;
+}
+- (OfcGameRoomBaseInfoBuilder*) setBAutoPlaceFee:(SInt32) value {
+  result.hasBAutoPlaceFee = YES;
+  result.bAutoPlaceFee = value;
+  return self;
+}
+- (OfcGameRoomBaseInfoBuilder*) clearBAutoPlaceFee {
+  result.hasBAutoPlaceFee = NO;
+  result.bAutoPlaceFee = 0;
   return self;
 }
 @end

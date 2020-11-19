@@ -6762,6 +6762,58 @@ public final class TexasPokerGameService {
      * <code>optional int64 lBettingID = 5;</code>
      */
     long getLBettingID();
+
+    /**
+     * <code>optional string sButtonNumber = 6;</code>
+     *
+     * <pre>
+     *按钮编号
+     * </pre>
+     */
+    boolean hasSButtonNumber();
+    /**
+     * <code>optional string sButtonNumber = 6;</code>
+     *
+     * <pre>
+     *按钮编号
+     * </pre>
+     */
+    java.lang.String getSButtonNumber();
+    /**
+     * <code>optional string sButtonNumber = 6;</code>
+     *
+     * <pre>
+     *按钮编号
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSButtonNumberBytes();
+
+    /**
+     * <code>optional string sTouchCoordinate = 7;</code>
+     *
+     * <pre>
+     *触摸坐标
+     * </pre>
+     */
+    boolean hasSTouchCoordinate();
+    /**
+     * <code>optional string sTouchCoordinate = 7;</code>
+     *
+     * <pre>
+     *触摸坐标
+     * </pre>
+     */
+    java.lang.String getSTouchCoordinate();
+    /**
+     * <code>optional string sTouchCoordinate = 7;</code>
+     *
+     * <pre>
+     *触摸坐标
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSTouchCoordinateBytes();
   }
   /**
    * Protobuf type {@code texaspoker.GameActionRequest}
@@ -6848,6 +6900,18 @@ public final class TexasPokerGameService {
             case 40: {
               bitField0_ |= 0x00000010;
               lBettingID_ = input.readInt64();
+              break;
+            }
+            case 50: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000020;
+              sButtonNumber_ = bs;
+              break;
+            }
+            case 58: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000040;
+              sTouchCoordinate_ = bs;
               break;
             }
           }
@@ -6973,12 +7037,122 @@ public final class TexasPokerGameService {
       return lBettingID_;
     }
 
+    public static final int SBUTTONNUMBER_FIELD_NUMBER = 6;
+    private java.lang.Object sButtonNumber_;
+    /**
+     * <code>optional string sButtonNumber = 6;</code>
+     *
+     * <pre>
+     *按钮编号
+     * </pre>
+     */
+    public boolean hasSButtonNumber() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional string sButtonNumber = 6;</code>
+     *
+     * <pre>
+     *按钮编号
+     * </pre>
+     */
+    public java.lang.String getSButtonNumber() {
+      java.lang.Object ref = sButtonNumber_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sButtonNumber_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sButtonNumber = 6;</code>
+     *
+     * <pre>
+     *按钮编号
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSButtonNumberBytes() {
+      java.lang.Object ref = sButtonNumber_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sButtonNumber_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int STOUCHCOORDINATE_FIELD_NUMBER = 7;
+    private java.lang.Object sTouchCoordinate_;
+    /**
+     * <code>optional string sTouchCoordinate = 7;</code>
+     *
+     * <pre>
+     *触摸坐标
+     * </pre>
+     */
+    public boolean hasSTouchCoordinate() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional string sTouchCoordinate = 7;</code>
+     *
+     * <pre>
+     *触摸坐标
+     * </pre>
+     */
+    public java.lang.String getSTouchCoordinate() {
+      java.lang.Object ref = sTouchCoordinate_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sTouchCoordinate_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sTouchCoordinate = 7;</code>
+     *
+     * <pre>
+     *触摸坐标
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSTouchCoordinateBytes() {
+      java.lang.Object ref = sTouchCoordinate_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sTouchCoordinate_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       uuid_ = 0L;
       lRoomID_ = 0L;
       eGameActType_ = com.texaspoker.moment.TexasPoker.GAME_ACT_TYPE.GAME_ACT_TYPE_FOLD;
       lStacks_ = 0L;
       lBettingID_ = 0L;
+      sButtonNumber_ = "";
+      sTouchCoordinate_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -7024,6 +7198,12 @@ public final class TexasPokerGameService {
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         output.writeInt64(5, lBettingID_);
       }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeBytes(6, getSButtonNumberBytes());
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeBytes(7, getSTouchCoordinateBytes());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -7052,6 +7232,14 @@ public final class TexasPokerGameService {
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(5, lBettingID_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(6, getSButtonNumberBytes());
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(7, getSTouchCoordinateBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -7184,6 +7372,10 @@ public final class TexasPokerGameService {
         bitField0_ = (bitField0_ & ~0x00000008);
         lBettingID_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000010);
+        sButtonNumber_ = "";
+        bitField0_ = (bitField0_ & ~0x00000020);
+        sTouchCoordinate_ = "";
+        bitField0_ = (bitField0_ & ~0x00000040);
         return this;
       }
 
@@ -7232,6 +7424,14 @@ public final class TexasPokerGameService {
           to_bitField0_ |= 0x00000010;
         }
         result.lBettingID_ = lBettingID_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.sButtonNumber_ = sButtonNumber_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.sTouchCoordinate_ = sTouchCoordinate_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -7262,6 +7462,16 @@ public final class TexasPokerGameService {
         }
         if (other.hasLBettingID()) {
           setLBettingID(other.getLBettingID());
+        }
+        if (other.hasSButtonNumber()) {
+          bitField0_ |= 0x00000020;
+          sButtonNumber_ = other.sButtonNumber_;
+          onChanged();
+        }
+        if (other.hasSTouchCoordinate()) {
+          bitField0_ |= 0x00000040;
+          sTouchCoordinate_ = other.sTouchCoordinate_;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -7481,6 +7691,206 @@ public final class TexasPokerGameService {
       public Builder clearLBettingID() {
         bitField0_ = (bitField0_ & ~0x00000010);
         lBettingID_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sButtonNumber_ = "";
+      /**
+       * <code>optional string sButtonNumber = 6;</code>
+       *
+       * <pre>
+       *按钮编号
+       * </pre>
+       */
+      public boolean hasSButtonNumber() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional string sButtonNumber = 6;</code>
+       *
+       * <pre>
+       *按钮编号
+       * </pre>
+       */
+      public java.lang.String getSButtonNumber() {
+        java.lang.Object ref = sButtonNumber_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sButtonNumber_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sButtonNumber = 6;</code>
+       *
+       * <pre>
+       *按钮编号
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSButtonNumberBytes() {
+        java.lang.Object ref = sButtonNumber_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sButtonNumber_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sButtonNumber = 6;</code>
+       *
+       * <pre>
+       *按钮编号
+       * </pre>
+       */
+      public Builder setSButtonNumber(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000020;
+        sButtonNumber_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sButtonNumber = 6;</code>
+       *
+       * <pre>
+       *按钮编号
+       * </pre>
+       */
+      public Builder clearSButtonNumber() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        sButtonNumber_ = getDefaultInstance().getSButtonNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sButtonNumber = 6;</code>
+       *
+       * <pre>
+       *按钮编号
+       * </pre>
+       */
+      public Builder setSButtonNumberBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000020;
+        sButtonNumber_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sTouchCoordinate_ = "";
+      /**
+       * <code>optional string sTouchCoordinate = 7;</code>
+       *
+       * <pre>
+       *触摸坐标
+       * </pre>
+       */
+      public boolean hasSTouchCoordinate() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional string sTouchCoordinate = 7;</code>
+       *
+       * <pre>
+       *触摸坐标
+       * </pre>
+       */
+      public java.lang.String getSTouchCoordinate() {
+        java.lang.Object ref = sTouchCoordinate_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sTouchCoordinate_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sTouchCoordinate = 7;</code>
+       *
+       * <pre>
+       *触摸坐标
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSTouchCoordinateBytes() {
+        java.lang.Object ref = sTouchCoordinate_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sTouchCoordinate_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sTouchCoordinate = 7;</code>
+       *
+       * <pre>
+       *触摸坐标
+       * </pre>
+       */
+      public Builder setSTouchCoordinate(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000040;
+        sTouchCoordinate_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sTouchCoordinate = 7;</code>
+       *
+       * <pre>
+       *触摸坐标
+       * </pre>
+       */
+      public Builder clearSTouchCoordinate() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        sTouchCoordinate_ = getDefaultInstance().getSTouchCoordinate();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sTouchCoordinate = 7;</code>
+       *
+       * <pre>
+       *触摸坐标
+       * </pre>
+       */
+      public Builder setSTouchCoordinateBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000040;
+        sTouchCoordinate_ = value;
         onChanged();
         return this;
       }
@@ -55615,6 +56025,58 @@ public final class TexasPokerGameService {
      * </pre>
      */
     com.texaspoker.moment.TexasPoker.USER_GAME_STATE getEPreUserGameState();
+
+    /**
+     * <code>optional string sButtonNumber = 5;</code>
+     *
+     * <pre>
+     *按钮编号
+     * </pre>
+     */
+    boolean hasSButtonNumber();
+    /**
+     * <code>optional string sButtonNumber = 5;</code>
+     *
+     * <pre>
+     *按钮编号
+     * </pre>
+     */
+    java.lang.String getSButtonNumber();
+    /**
+     * <code>optional string sButtonNumber = 5;</code>
+     *
+     * <pre>
+     *按钮编号
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSButtonNumberBytes();
+
+    /**
+     * <code>optional string sTouchCoordinate = 6;</code>
+     *
+     * <pre>
+     *触摸坐标
+     * </pre>
+     */
+    boolean hasSTouchCoordinate();
+    /**
+     * <code>optional string sTouchCoordinate = 6;</code>
+     *
+     * <pre>
+     *触摸坐标
+     * </pre>
+     */
+    java.lang.String getSTouchCoordinate();
+    /**
+     * <code>optional string sTouchCoordinate = 6;</code>
+     *
+     * <pre>
+     *触摸坐标
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSTouchCoordinateBytes();
   }
   /**
    * Protobuf type {@code texaspoker.SetPreActionRequest}
@@ -55696,6 +56158,18 @@ public final class TexasPokerGameService {
                 bitField0_ |= 0x00000008;
                 ePreUserGameState_ = value;
               }
+              break;
+            }
+            case 42: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000010;
+              sButtonNumber_ = bs;
+              break;
+            }
+            case 50: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000020;
+              sTouchCoordinate_ = bs;
               break;
             }
           }
@@ -55822,11 +56296,121 @@ public final class TexasPokerGameService {
       return ePreUserGameState_;
     }
 
+    public static final int SBUTTONNUMBER_FIELD_NUMBER = 5;
+    private java.lang.Object sButtonNumber_;
+    /**
+     * <code>optional string sButtonNumber = 5;</code>
+     *
+     * <pre>
+     *按钮编号
+     * </pre>
+     */
+    public boolean hasSButtonNumber() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional string sButtonNumber = 5;</code>
+     *
+     * <pre>
+     *按钮编号
+     * </pre>
+     */
+    public java.lang.String getSButtonNumber() {
+      java.lang.Object ref = sButtonNumber_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sButtonNumber_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sButtonNumber = 5;</code>
+     *
+     * <pre>
+     *按钮编号
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSButtonNumberBytes() {
+      java.lang.Object ref = sButtonNumber_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sButtonNumber_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int STOUCHCOORDINATE_FIELD_NUMBER = 6;
+    private java.lang.Object sTouchCoordinate_;
+    /**
+     * <code>optional string sTouchCoordinate = 6;</code>
+     *
+     * <pre>
+     *触摸坐标
+     * </pre>
+     */
+    public boolean hasSTouchCoordinate() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional string sTouchCoordinate = 6;</code>
+     *
+     * <pre>
+     *触摸坐标
+     * </pre>
+     */
+    public java.lang.String getSTouchCoordinate() {
+      java.lang.Object ref = sTouchCoordinate_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sTouchCoordinate_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sTouchCoordinate = 6;</code>
+     *
+     * <pre>
+     *触摸坐标
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSTouchCoordinateBytes() {
+      java.lang.Object ref = sTouchCoordinate_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sTouchCoordinate_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       uuid_ = 0L;
       lGameRoomID_ = 0L;
       lBettingID_ = 0L;
       ePreUserGameState_ = com.texaspoker.moment.TexasPoker.USER_GAME_STATE.USER_GAME_STATE_STANDBY;
+      sButtonNumber_ = "";
+      sTouchCoordinate_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -55861,6 +56445,12 @@ public final class TexasPokerGameService {
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         output.writeEnum(4, ePreUserGameState_.getNumber());
       }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeBytes(5, getSButtonNumberBytes());
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeBytes(6, getSTouchCoordinateBytes());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -55885,6 +56475,14 @@ public final class TexasPokerGameService {
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(4, ePreUserGameState_.getNumber());
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(5, getSButtonNumberBytes());
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(6, getSTouchCoordinateBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -56015,6 +56613,10 @@ public final class TexasPokerGameService {
         bitField0_ = (bitField0_ & ~0x00000004);
         ePreUserGameState_ = com.texaspoker.moment.TexasPoker.USER_GAME_STATE.USER_GAME_STATE_STANDBY;
         bitField0_ = (bitField0_ & ~0x00000008);
+        sButtonNumber_ = "";
+        bitField0_ = (bitField0_ & ~0x00000010);
+        sTouchCoordinate_ = "";
+        bitField0_ = (bitField0_ & ~0x00000020);
         return this;
       }
 
@@ -56059,6 +56661,14 @@ public final class TexasPokerGameService {
           to_bitField0_ |= 0x00000008;
         }
         result.ePreUserGameState_ = ePreUserGameState_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.sButtonNumber_ = sButtonNumber_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.sTouchCoordinate_ = sTouchCoordinate_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -56086,6 +56696,16 @@ public final class TexasPokerGameService {
         }
         if (other.hasEPreUserGameState()) {
           setEPreUserGameState(other.getEPreUserGameState());
+        }
+        if (other.hasSButtonNumber()) {
+          bitField0_ |= 0x00000010;
+          sButtonNumber_ = other.sButtonNumber_;
+          onChanged();
+        }
+        if (other.hasSTouchCoordinate()) {
+          bitField0_ |= 0x00000020;
+          sTouchCoordinate_ = other.sTouchCoordinate_;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -56297,6 +56917,206 @@ public final class TexasPokerGameService {
       public Builder clearEPreUserGameState() {
         bitField0_ = (bitField0_ & ~0x00000008);
         ePreUserGameState_ = com.texaspoker.moment.TexasPoker.USER_GAME_STATE.USER_GAME_STATE_STANDBY;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sButtonNumber_ = "";
+      /**
+       * <code>optional string sButtonNumber = 5;</code>
+       *
+       * <pre>
+       *按钮编号
+       * </pre>
+       */
+      public boolean hasSButtonNumber() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional string sButtonNumber = 5;</code>
+       *
+       * <pre>
+       *按钮编号
+       * </pre>
+       */
+      public java.lang.String getSButtonNumber() {
+        java.lang.Object ref = sButtonNumber_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sButtonNumber_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sButtonNumber = 5;</code>
+       *
+       * <pre>
+       *按钮编号
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSButtonNumberBytes() {
+        java.lang.Object ref = sButtonNumber_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sButtonNumber_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sButtonNumber = 5;</code>
+       *
+       * <pre>
+       *按钮编号
+       * </pre>
+       */
+      public Builder setSButtonNumber(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000010;
+        sButtonNumber_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sButtonNumber = 5;</code>
+       *
+       * <pre>
+       *按钮编号
+       * </pre>
+       */
+      public Builder clearSButtonNumber() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        sButtonNumber_ = getDefaultInstance().getSButtonNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sButtonNumber = 5;</code>
+       *
+       * <pre>
+       *按钮编号
+       * </pre>
+       */
+      public Builder setSButtonNumberBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000010;
+        sButtonNumber_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sTouchCoordinate_ = "";
+      /**
+       * <code>optional string sTouchCoordinate = 6;</code>
+       *
+       * <pre>
+       *触摸坐标
+       * </pre>
+       */
+      public boolean hasSTouchCoordinate() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional string sTouchCoordinate = 6;</code>
+       *
+       * <pre>
+       *触摸坐标
+       * </pre>
+       */
+      public java.lang.String getSTouchCoordinate() {
+        java.lang.Object ref = sTouchCoordinate_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sTouchCoordinate_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sTouchCoordinate = 6;</code>
+       *
+       * <pre>
+       *触摸坐标
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSTouchCoordinateBytes() {
+        java.lang.Object ref = sTouchCoordinate_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sTouchCoordinate_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sTouchCoordinate = 6;</code>
+       *
+       * <pre>
+       *触摸坐标
+       * </pre>
+       */
+      public Builder setSTouchCoordinate(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000020;
+        sTouchCoordinate_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sTouchCoordinate = 6;</code>
+       *
+       * <pre>
+       *触摸坐标
+       * </pre>
+       */
+      public Builder clearSTouchCoordinate() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        sTouchCoordinate_ = getDefaultInstance().getSTouchCoordinate();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sTouchCoordinate = 6;</code>
+       *
+       * <pre>
+       *触摸坐标
+       * </pre>
+       */
+      public Builder setSTouchCoordinateBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000020;
+        sTouchCoordinate_ = value;
         onChanged();
         return this;
       }
@@ -72534,379 +73354,381 @@ public final class TexasPokerGameService {
       " \001(\003\"\226\001\n\020BuyBuyInResponse\022-\n\010eErrCode\030\001 " +
       "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\0220\n\016stGa" +
       "meRoomInfo\030\002 \001(\0132\030.texaspoker.GameRoomIn" +
-      "fo\022!\n\031bWaitingBuyinConfirmation\030\003 \001(\005\"\210\001" +
+      "fo\022!\n\031bWaitingBuyinConfirmation\030\003 \001(\005\"\271\001" +
       "\n\021GameActionRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRo",
       "omID\030\002 \002(\003\022/\n\014eGameActType\030\003 \002(\0162\031.texas" +
       "poker.GAME_ACT_TYPE\022\017\n\007lStacks\030\004 \002(\003\022\022\n\n" +
-      "lBettingID\030\005 \001(\003\"\375\001\n\022GameActionResponse\022" +
-      "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
-      "E_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\022/\n\014eGameActT" +
-      "ype\030\003 \001(\0162\031.texaspoker.GAME_ACT_TYPE\022\017\n\007" +
-      "lStacks\030\004 \001(\003\022\025\n\rlRemainStacks\030\005 \001(\003\022\022\n\n" +
-      "lBettingID\030\006 \001(\003\0226\n\021stUserGameInfoNet\030\007 " +
-      "\001(\0132\033.texaspoker.UserGameInfoNet\"5\n\024Leav" +
-      "eGameRoomRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomI",
-      "D\030\002 \002(\003\"[\n\025LeaveGameRoomResponse\022-\n\010eErr" +
-      "Code\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022" +
-      "\023\n\013lGameRoomID\030\002 \001(\003\"\267\001\n\017ShowCardRequest" +
-      "\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\024\n\014b" +
-      "ShowCardOne\030\003 \001(\005\022\024\n\014bShowCardTwo\030\004 \001(\005\022" +
-      "\017\n\007lHandID\030\005 \001(\003\022\026\n\016bShowCardThree\030\006 \001(\005" +
-      "\022\025\n\rbShowCardFour\030\007 \001(\005\022\025\n\rbShowCardFive" +
-      "\030\010 \001(\005\"s\n\020ShowCardResponse\022-\n\010eErrCode\030\001" +
-      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0220\n\016stG" +
-      "ameRoomInfo\030\002 \001(\0132\030.texaspoker.GameRoomI",
-      "nfo\"1\n\020StartGameRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n" +
-      "\007lRoomID\030\002 \002(\003\"k\n\021StartGameResponse\022-\n\010e" +
-      "ErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY" +
-      "PE\022\023\n\013lGameRoomID\030\002 \001(\003\022\022\n\nlStartTime\030\003 " +
-      "\001(\003\"\246\001\n\022BuyinActionRequest\022\014\n\004uuid\030\001 \002(\003" +
-      "\022\026\n\016lBuyinActionID\030\002 \002(\003\022\023\n\013lGameRoomID\030" +
-      "\003 \002(\003\022\023\n\013lActionUuid\030\004 \002(\003\022@\n\030eBuyinCont" +
-      "rolMessageType\030\005 \002(\0162\036.texaspoker.BUYIN_" +
-      "CONTROL_TYPE\"D\n\023BuyinActionResponse\022-\n\010e" +
+      "lBettingID\030\005 \001(\003\022\025\n\rsButtonNumber\030\006 \001(\t\022" +
+      "\030\n\020sTouchCoordinate\030\007 \001(\t\"\375\001\n\022GameAction" +
+      "Response\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker." +
+      "ERROR_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\022/\n\014" +
+      "eGameActType\030\003 \001(\0162\031.texaspoker.GAME_ACT" +
+      "_TYPE\022\017\n\007lStacks\030\004 \001(\003\022\025\n\rlRemainStacks\030" +
+      "\005 \001(\003\022\022\n\nlBettingID\030\006 \001(\003\0226\n\021stUserGameI" +
+      "nfoNet\030\007 \001(\0132\033.texaspoker.UserGameInfoNe",
+      "t\"5\n\024LeaveGameRoomRequest\022\014\n\004uuid\030\001 \002(\003\022" +
+      "\017\n\007lRoomID\030\002 \002(\003\"[\n\025LeaveGameRoomRespons" +
+      "e\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
+      "ODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\"\267\001\n\017ShowCa" +
+      "rdRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002" +
+      " \002(\003\022\024\n\014bShowCardOne\030\003 \001(\005\022\024\n\014bShowCardT" +
+      "wo\030\004 \001(\005\022\017\n\007lHandID\030\005 \001(\003\022\026\n\016bShowCardTh" +
+      "ree\030\006 \001(\005\022\025\n\rbShowCardFour\030\007 \001(\005\022\025\n\rbSho" +
+      "wCardFive\030\010 \001(\005\"s\n\020ShowCardResponse\022-\n\010e" +
       "ErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY",
-      "PE\"W\n\033SetBuyinControlStateRequest\022\014\n\004uui" +
-      "d\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\025\n\rbBuyinCo" +
-      "ntrol\030\003 \001(\005\"\207\001\n\034SetBuyinControlStateResp" +
+      "PE\0220\n\016stGameRoomInfo\030\002 \001(\0132\030.texaspoker." +
+      "GameRoomInfo\"1\n\020StartGameRequest\022\014\n\004uuid" +
+      "\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\"k\n\021StartGameResp" +
       "onse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
-      "R_CODE_TYPE\0228\n\022stGameRoomBaseInfo\030\002 \001(\0132" +
-      "\034.texaspoker.GameRoomBaseInfo\"I\n\020PauseGa" +
-      "meRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002" +
-      " \002(\003\022\022\n\nbPauseGame\030\003 \002(\005\"|\n\021PauseGameRes" +
-      "ponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
-      "OR_CODE_TYPE\0228\n\022stGameRoomBaseInfo\030\002 \001(\013",
-      "2\034.texaspoker.GameRoomBaseInfo\"p\n\016UseIte" +
-      "mRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007iItemID\030\002 \002(\005\022" +
-      "\016\n\006touuid\030\003 \002(\003\022\017\n\007lRoomID\030\004 \002(\003\022\016\n\006lMsg" +
-      "ID\030\005 \001(\003\022\016\n\006sExtra\030\006 \001(\t\"@\n\017UseItemRespo" +
-      "nse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\"L\n\023UseDelayItemRequest\022\014\n\004uui" +
-      "d\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\022\n\nlBetting" +
-      "ID\030\003 \001(\003\"\224\002\n\024UseDelayItemResponse\022-\n\010eEr" +
-      "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
-      "\0226\n\021stUserBaseInfoNet\030\002 \001(\0132\033.texaspoker",
-      ".UserBaseInfoNet\022\022\n\nlBettingID\030\003 \001(\003\022\023\n\013" +
-      "lGameRoomID\030\004 \001(\003\022\030\n\020iDelayTotalTimes\030\005 " +
-      "\001(\005\022\020\n\010lActTime\030\006 \001(\003\022\022\n\niDelayLong\030\007 \001(" +
-      "\003\022\022\n\niDelayCost\030\010 \001(\005\022\030\n\020iDelaySingleTim" +
-      "e\030\t \001(\005\"k\n\026ResetBuyinRatioRequest\022\014\n\004uui" +
-      "d\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\026\n\016iMaxBuyi" +
-      "nRatio\030\003 \001(\005\022\026\n\016iMinBuyinRatio\030\004 \001(\005\"\202\001\n" +
-      "\027ResetBuyinRatioResponse\022-\n\010eErrCode\030\001 \002" +
-      "(\0162\033.texaspoker.ERROR_CODE_TYPE\0228\n\022stGam" +
-      "eRoomBaseInfo\030\002 \001(\0132\034.texaspoker.GameRoo",
-      "mBaseInfo\"d\n\032CreateQuickGameRoomRequest\022" +
-      "\014\n\004uuid\030\001 \002(\003\0228\n\022stGameRoomBaseInfo\030\002 \001(" +
-      "\0132\034.texaspoker.GameRoomBaseInfo\"\210\001\n\033Crea" +
-      "teQuickGameRoomResponse\022-\n\010eErrCode\030\001 \002(" +
-      "\0162\033.texaspoker.ERROR_CODE_TYPE\022:\n\023stQuic" +
-      "kGameRoomInfo\030\002 \001(\0132\035.texaspoker.QuickGa" +
-      "meRoomInfo\"=\n\031EnterQuickGameRoomRequest\022" +
-      "\014\n\004uuid\030\001 \002(\003\022\022\n\nsCryptCode\030\002 \002(\t\"\207\001\n\032En" +
-      "terQuickGameRoomResponse\022-\n\010eErrCode\030\001 \002" +
-      "(\0162\033.texaspoker.ERROR_CODE_TYPE\022:\n\023stQui",
-      "ckGameRoomInfo\030\002 \001(\0132\035.texaspoker.QuickG" +
-      "ameRoomInfo\"C\n\031StartQuickRoomGameRequest" +
-      "\022\014\n\004uuid\030\001 \002(\003\022\030\n\020lQuickGameRoomID\030\002 \002(\003" +
-      "\"\205\001\n\032StartQuickRoomGameResponse\022-\n\010eErrC" +
-      "ode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0228" +
-      "\n\022stGameRoomBaseInfo\030\002 \001(\0132\034.texaspoker." +
-      "GameRoomBaseInfo\"B\n\030QuitQuickGameRoomReq" +
-      "uest\022\014\n\004uuid\030\001 \002(\003\022\030\n\020lQuickGameRoomID\030\002" +
-      " \002(\003\"J\n\031QuitQuickGameRoomResponse\022-\n\010eEr" +
+      "R_CODE_TYPE\022\023\n\013lGameRoomID\030\002 \001(\003\022\022\n\nlSta" +
+      "rtTime\030\003 \001(\003\"\246\001\n\022BuyinActionRequest\022\014\n\004u" +
+      "uid\030\001 \002(\003\022\026\n\016lBuyinActionID\030\002 \002(\003\022\023\n\013lGa" +
+      "meRoomID\030\003 \002(\003\022\023\n\013lActionUuid\030\004 \002(\003\022@\n\030e" +
+      "BuyinControlMessageType\030\005 \002(\0162\036.texaspok" +
+      "er.BUYIN_CONTROL_TYPE\"D\n\023BuyinActionResp",
+      "onse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
+      "R_CODE_TYPE\"W\n\033SetBuyinControlStateReque" +
+      "st\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\025\n" +
+      "\rbBuyinControl\030\003 \001(\005\"\207\001\n\034SetBuyinControl" +
+      "StateResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texasp" +
+      "oker.ERROR_CODE_TYPE\0228\n\022stGameRoomBaseIn" +
+      "fo\030\002 \001(\0132\034.texaspoker.GameRoomBaseInfo\"I" +
+      "\n\020PauseGameRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGam" +
+      "eRoomID\030\002 \002(\003\022\022\n\nbPauseGame\030\003 \002(\005\"|\n\021Pau" +
+      "seGameResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texas",
+      "poker.ERROR_CODE_TYPE\0228\n\022stGameRoomBaseI" +
+      "nfo\030\002 \001(\0132\034.texaspoker.GameRoomBaseInfo\"" +
+      "p\n\016UseItemRequest\022\014\n\004uuid\030\001 \002(\003\022\017\n\007iItem" +
+      "ID\030\002 \002(\005\022\016\n\006touuid\030\003 \002(\003\022\017\n\007lRoomID\030\004 \002(" +
+      "\003\022\016\n\006lMsgID\030\005 \001(\003\022\016\n\006sExtra\030\006 \001(\t\"@\n\017Use" +
+      "ItemResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
+      "ker.ERROR_CODE_TYPE\"L\n\023UseDelayItemReque" +
+      "st\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\022\n" +
+      "\nlBettingID\030\003 \001(\003\"\224\002\n\024UseDelayItemRespon" +
+      "se\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_",
+      "CODE_TYPE\0226\n\021stUserBaseInfoNet\030\002 \001(\0132\033.t" +
+      "exaspoker.UserBaseInfoNet\022\022\n\nlBettingID\030" +
+      "\003 \001(\003\022\023\n\013lGameRoomID\030\004 \001(\003\022\030\n\020iDelayTota" +
+      "lTimes\030\005 \001(\005\022\020\n\010lActTime\030\006 \001(\003\022\022\n\niDelay" +
+      "Long\030\007 \001(\003\022\022\n\niDelayCost\030\010 \001(\005\022\030\n\020iDelay" +
+      "SingleTime\030\t \001(\005\"k\n\026ResetBuyinRatioReque" +
+      "st\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\026\n" +
+      "\016iMaxBuyinRatio\030\003 \001(\005\022\026\n\016iMinBuyinRatio\030" +
+      "\004 \001(\005\"\202\001\n\027ResetBuyinRatioResponse\022-\n\010eEr" +
       "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE",
-      "\"m\n\036SetStandByUserGameInfosRequest\022\023\n\013lG" +
-      "ameRoomID\030\001 \002(\003\0226\n\021stUserGameInfoNet\030\002 \002" +
-      "(\0132\033.texaspoker.UserGameInfoNet\"P\n\037SetSt" +
-      "andByUserGameInfosResponse\022-\n\010eErrCode\030\001" +
-      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"F\n!Rem" +
-      "oveStandByUserGameInfosRequest\022\023\n\013lGameR" +
-      "oomID\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\"S\n\"RemoveStand" +
-      "ByUserGameInfosResponse\022-\n\010eErrCode\030\001 \002(" +
-      "\0162\033.texaspoker.ERROR_CODE_TYPE\"C\n\036GetSta" +
-      "ndByUserGameInfosRequest\022\023\n\013lGameRoomID\030",
-      "\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\"\210\001\n\037GetStandByUserGa" +
-      "meInfosResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texa" +
-      "spoker.ERROR_CODE_TYPE\0226\n\021stUserGameInfo" +
-      "Net\030\002 \001(\0132\033.texaspoker.UserGameInfoNet\";" +
-      "\n\026GetGameRoomInfoRequest\022\023\n\013lGameRoomID\030" +
-      "\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\"z\n\027GetGameRoomInfoRe" +
-      "sponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
-      "ROR_CODE_TYPE\0220\n\016stGameRoomInfo\030\002 \001(\0132\030." +
-      "texaspoker.GameRoomInfo\"_\n\026SetGameRoomIn" +
-      "foRequest\022\023\n\013lGameRoomID\030\001 \002(\003\0220\n\016stGame",
-      "RoomInfo\030\002 \001(\0132\030.texaspoker.GameRoomInfo" +
-      "\"H\n\027SetGameRoomInfoResponse\022-\n\010eErrCode\030" +
-      "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"?\n\032Ge" +
-      "tAllBuyinControlsRequest\022\014\n\004uuid\030\001 \002(\003\022\023" +
-      "\n\013lGameRoomID\030\002 \002(\003\"~\n\033GetAllBuyinContro" +
-      "lsResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
-      "r.ERROR_CODE_TYPE\0220\n\016vBuyinControls\030\002 \003(" +
-      "\0132\030.texaspoker.BuyinControl\"-\n\026GetStandB" +
-      "yUuidsRequest\022\023\n\013lGameRoomID\030\001 \002(\003\"y\n\027Ge" +
-      "tStandByUuidsResponse\022-\n\010eErrCode\030\001 \002(\0162",
-      "\033.texaspoker.ERROR_CODE_TYPE\022\030\n\020vStandin" +
-      "gByUuids\030\002 \003(\003\022\025\n\rvStandByUuids\030\003 \003(\003\"+\n" +
-      "\024GetLastHandIDRequest\022\023\n\013lGameRoomID\030\001 \002" +
-      "(\003\"W\n\025GetLastHandIDResponse\022-\n\010eErrCode\030" +
-      "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\017\n\007lH" +
-      "andID\030\002 \001(\003\"F\n\020GiveMoneyRequest\022\014\n\004uuid\030" +
-      "\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\023\n\013lPopularity\030\003 " +
-      "\002(\003\"W\n\021GiveMoneyResponse\022-\n\010eErrCode\030\001 \002" +
-      "(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lPopu" +
-      "larity\030\002 \001(\003\"7\n\033GetQuickGameRoomInfoRequ",
-      "est\022\030\n\020lQuickGameRoomID\030\001 \002(\003\"\211\001\n\034GetQui" +
-      "ckGameRoomInfoResponse\022-\n\010eErrCode\030\001 \002(\016" +
-      "2\033.texaspoker.ERROR_CODE_TYPE\022:\n\023stQuick" +
-      "GameRoomInfo\030\002 \001(\0132\035.texaspoker.QuickGam" +
-      "eRoomInfo\"s\n\033SetQuickGameRoomInfoRequest" +
-      "\022\030\n\020lQuickGameRoomID\030\001 \002(\003\022:\n\023stQuickGam" +
-      "eRoomInfo\030\002 \001(\0132\035.texaspoker.QuickGameRo" +
-      "omInfo\"M\n\034SetQuickGameRoomInfoResponse\022-" +
-      "\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE" +
-      "_TYPE\"0\n GetUserQuickGameRoomInfosReques",
-      "t\022\014\n\004uuid\030\001 \002(\003\"g\n!GetUserQuickGameRoomI" +
-      "nfosResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
-      "ker.ERROR_CODE_TYPE\022\023\n\013vQuickRooms\030\002 \003(\003" +
-      "\"5\n\020HelloGameRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lG" +
-      "ameRoomID\030\002 \002(\003\"B\n\021HelloGameResponse\022-\n\010" +
-      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
-      "YPE\"\302\001\n\023BuyInsuranceRequest\022\014\n\004uuid\030\001 \002(" +
-      "\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\023\n\013lGameHandID\030\003 " +
-      "\002(\003\0229\n\017eGameRoomStatus\030\004 \001(\0162 .texaspoke" +
-      "r.GAME_ROOM_GAME_STATE\0228\n\022stBuyInsurance",
-      "Info\030\005 \003(\0132\034.texaspoker.BuyInsuranceInfo" +
-      "\"Z\n\024BuyInsuranceResponse\022-\n\010eErrCode\030\001 \002" +
-      "(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lGame" +
-      "RoomID\030\002 \001(\003\"o\n\036CreatorInsuranceSettingR" +
-      "equest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(" +
-      "\003\022\023\n\013lSettedUuid\030\003 \001(\003\022\025\n\rbCanInsurance\030" +
-      "\004 \001(\005\"P\n\037CreatorInsuranceSettingResponse" +
-      "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
-      "DE_TYPE\"[\n\033UserInsuranceSettingRequest\022\014" +
-      "\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\031\n\021bDe",
-      "faultInsurance\030\003 \001(\005\"M\n\034UserInsuranceSet" +
-      "tingResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspo" +
-      "ker.ERROR_CODE_TYPE\"\215\001\n\030BuyInsuranceDela" +
-      "yRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 " +
-      "\002(\003\022\023\n\013lGameHandID\030\003 \002(\003\0229\n\017eGameRoomSta" +
-      "tus\030\004 \001(\0162 .texaspoker.GAME_ROOM_GAME_ST" +
-      "ATE\"\206\001\n\031BuyInsuranceDelayResponse\022-\n\010eEr" +
+      "\0228\n\022stGameRoomBaseInfo\030\002 \001(\0132\034.texaspoke" +
+      "r.GameRoomBaseInfo\"d\n\032CreateQuickGameRoo" +
+      "mRequest\022\014\n\004uuid\030\001 \002(\003\0228\n\022stGameRoomBase" +
+      "Info\030\002 \001(\0132\034.texaspoker.GameRoomBaseInfo" +
+      "\"\210\001\n\033CreateQuickGameRoomResponse\022-\n\010eErr" +
+      "Code\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022" +
+      ":\n\023stQuickGameRoomInfo\030\002 \001(\0132\035.texaspoke" +
+      "r.QuickGameRoomInfo\"=\n\031EnterQuickGameRoo" +
+      "mRequest\022\014\n\004uuid\030\001 \002(\003\022\022\n\nsCryptCode\030\002 \002" +
+      "(\t\"\207\001\n\032EnterQuickGameRoomResponse\022-\n\010eEr",
       "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
-      "\022:\n\023stInsuranceUserInfo\030\002 \001(\0132\035.texaspok" +
-      "er.InsuranceUserInfo\":\n\025GetGameSettingRe",
-      "quest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003" +
-      "\"a\n\026GetGameSettingResponse\022-\n\010eErrCode\030\001" +
-      " \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\030\n\020bNo" +
-      "tBuyInsurance\030\002 \001(\005\"K\n\023UserDelegateReque" +
-      "st\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\021\n" +
-      "\tbDelegate\030\003 \002(\005\"E\n\024UserDelegateResponse" +
+      "\022:\n\023stQuickGameRoomInfo\030\002 \001(\0132\035.texaspok" +
+      "er.QuickGameRoomInfo\"C\n\031StartQuickRoomGa" +
+      "meRequest\022\014\n\004uuid\030\001 \002(\003\022\030\n\020lQuickGameRoo" +
+      "mID\030\002 \002(\003\"\205\001\n\032StartQuickRoomGameResponse" +
       "\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CO" +
-      "DE_TYPE\"[\n\033UserTemporarilyLeaveRequest\022\014" +
-      "\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\031\n\021bTe" +
-      "mporarilyLeave\030\003 \001(\005\"\207\001\n\034UserTemporarily",
-      "LeaveResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texasp" +
-      "oker.ERROR_CODE_TYPE\022\031\n\021bTemporarilyLeav" +
-      "e\030\002 \001(\005\022\035\n\025lTemporarilyLeaveTime\030\003 \001(\003\"O" +
-      "\n\027KickUserGameRoomRequest\022\014\n\004uuid\030\001 \002(\003\022" +
-      "\023\n\013lGameRoomID\030\002 \002(\003\022\021\n\tlKickUuid\030\003 \002(\003\"" +
-      "I\n\030KickUserGameRoomResponse\022-\n\010eErrCode\030" +
-      "\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"6\n\021Ca" +
-      "ncelGameRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRo" +
-      "omID\030\002 \002(\003\"C\n\022CancelGameResponse\022-\n\010eErr" +
+      "DE_TYPE\0228\n\022stGameRoomBaseInfo\030\002 \001(\0132\034.te" +
+      "xaspoker.GameRoomBaseInfo\"B\n\030QuitQuickGa" +
+      "meRoomRequest\022\014\n\004uuid\030\001 \002(\003\022\030\n\020lQuickGam" +
+      "eRoomID\030\002 \002(\003\"J\n\031QuitQuickGameRoomRespon",
+      "se\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
+      "CODE_TYPE\"m\n\036SetStandByUserGameInfosRequ" +
+      "est\022\023\n\013lGameRoomID\030\001 \002(\003\0226\n\021stUserGameIn" +
+      "foNet\030\002 \002(\0132\033.texaspoker.UserGameInfoNet" +
+      "\"P\n\037SetStandByUserGameInfosResponse\022-\n\010e" +
+      "ErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY" +
+      "PE\"F\n!RemoveStandByUserGameInfosRequest\022" +
+      "\023\n\013lGameRoomID\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\"S\n\"Re" +
+      "moveStandByUserGameInfosResponse\022-\n\010eErr" +
       "Code\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\"",
-      "^\n\036SetGameThinkingIntervalRequest\022\014\n\004uui" +
-      "d\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\031\n\021iThinkin" +
-      "gInterval\030\003 \002(\005\"\212\001\n\037SetGameThinkingInter" +
-      "valResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspok" +
-      "er.ERROR_CODE_TYPE\0228\n\022stGameRoomBaseInfo" +
-      "\030\002 \001(\0132\034.texaspoker.GameRoomBaseInfo\"S\n\023" +
-      "ForceStandupRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGa" +
-      "meRoomID\030\002 \002(\003\022\031\n\021lForceStandUpUuid\030\003 \002(" +
-      "\003\"u\n\024ForceStandupResponse\022-\n\010eErrCode\030\001 " +
-      "\002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013lGam",
-      "eRoomID\030\002 \001(\003\022\031\n\021lForceStandUpUuid\030\003 \001(\003" +
-      "\"J\n\022SetStraddleRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013" +
-      "lGameRoomID\030\002 \002(\003\022\021\n\tbStraddle\030\003 \002(\005\"~\n\023" +
-      "SetStraddleResponse\022-\n\010eErrCode\030\001 \002(\0162\033." +
-      "texaspoker.ERROR_CODE_TYPE\0228\n\022stGameRoom" +
-      "BaseInfo\030\002 \001(\0132\034.texaspoker.GameRoomBase" +
-      "Info\"\204\001\n\023SetPreActionRequest\022\014\n\004uuid\030\001 \002" +
-      "(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\022\n\nlBettingID\030\003 " +
-      "\001(\003\0226\n\021ePreUserGameState\030\004 \001(\0162\033.texaspo" +
-      "ker.USER_GAME_STATE\"E\n\024SetPreActionRespo",
-      "nse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR" +
-      "_CODE_TYPE\"d\n\025ShowTableCardsRequest\022\014\n\004u" +
-      "uid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\023\n\013lGameH" +
-      "andID\030\003 \002(\003\022\023\n\013bOldVersion\030\004 \001(\005\"\\\n\026Show" +
-      "TableCardsResponse\022-\n\010eErrCode\030\001 \002(\0162\033.t" +
-      "exaspoker.ERROR_CODE_TYPE\022\023\n\013vTableCards" +
-      "\030\002 \003(\005\"M\n\027UserUnloadStacksRequest\022\014\n\004uui" +
-      "d\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\017\n\007lStacks\030" +
-      "\003 \001(\003\"`\n\030UserUnloadStacksResponse\022-\n\010eEr" +
+      "C\n\036GetStandByUserGameInfosRequest\022\023\n\013lGa" +
+      "meRoomID\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\"\210\001\n\037GetStan" +
+      "dByUserGameInfosResponse\022-\n\010eErrCode\030\001 \002" +
+      "(\0162\033.texaspoker.ERROR_CODE_TYPE\0226\n\021stUse" +
+      "rGameInfoNet\030\002 \001(\0132\033.texaspoker.UserGame" +
+      "InfoNet\";\n\026GetGameRoomInfoRequest\022\023\n\013lGa" +
+      "meRoomID\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\"z\n\027GetGameR" +
+      "oomInfoResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texa" +
+      "spoker.ERROR_CODE_TYPE\0220\n\016stGameRoomInfo" +
+      "\030\002 \001(\0132\030.texaspoker.GameRoomInfo\"_\n\026SetG",
+      "ameRoomInfoRequest\022\023\n\013lGameRoomID\030\001 \002(\003\022" +
+      "0\n\016stGameRoomInfo\030\002 \001(\0132\030.texaspoker.Gam" +
+      "eRoomInfo\"H\n\027SetGameRoomInfoResponse\022-\n\010" +
+      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
+      "YPE\"?\n\032GetAllBuyinControlsRequest\022\014\n\004uui" +
+      "d\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\"~\n\033GetAllBu" +
+      "yinControlsResponse\022-\n\010eErrCode\030\001 \002(\0162\033." +
+      "texaspoker.ERROR_CODE_TYPE\0220\n\016vBuyinCont" +
+      "rols\030\002 \003(\0132\030.texaspoker.BuyinControl\"-\n\026" +
+      "GetStandByUuidsRequest\022\023\n\013lGameRoomID\030\001 ",
+      "\002(\003\"y\n\027GetStandByUuidsResponse\022-\n\010eErrCo" +
+      "de\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022\030\n" +
+      "\020vStandingByUuids\030\002 \003(\003\022\025\n\rvStandByUuids" +
+      "\030\003 \003(\003\"+\n\024GetLastHandIDRequest\022\023\n\013lGameR" +
+      "oomID\030\001 \002(\003\"W\n\025GetLastHandIDResponse\022-\n\010" +
+      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
+      "YPE\022\017\n\007lHandID\030\002 \001(\003\"F\n\020GiveMoneyRequest" +
+      "\022\014\n\004uuid\030\001 \002(\003\022\017\n\007lRoomID\030\002 \002(\003\022\023\n\013lPopu" +
+      "larity\030\003 \002(\003\"W\n\021GiveMoneyResponse\022-\n\010eEr" +
       "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE",
-      "\022\025\n\rlRemainStacks\030\002 \001(\003\"#\n\023ClearAllGameR" +
-      "equest\022\014\n\004uuid\030\001 \002(\003\"E\n\024ClearAllGameResp" +
-      "onse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERRO" +
-      "R_CODE_TYPE\"?\n\032GetGameRoomBaseInfoReques" +
-      "t\022\023\n\013lGameRoomId\030\001 \002(\003\022\014\n\004uuid\030\002 \001(\003\"\206\001\n" +
-      "\033GetGameRoomBaseInfoResponse\022-\n\010eErrCode" +
+      "\022\023\n\013lPopularity\030\002 \001(\003\"7\n\033GetQuickGameRoo" +
+      "mInfoRequest\022\030\n\020lQuickGameRoomID\030\001 \002(\003\"\211" +
+      "\001\n\034GetQuickGameRoomInfoResponse\022-\n\010eErrC" +
+      "ode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\022:" +
+      "\n\023stQuickGameRoomInfo\030\002 \001(\0132\035.texaspoker" +
+      ".QuickGameRoomInfo\"s\n\033SetQuickGameRoomIn" +
+      "foRequest\022\030\n\020lQuickGameRoomID\030\001 \002(\003\022:\n\023s" +
+      "tQuickGameRoomInfo\030\002 \001(\0132\035.texaspoker.Qu" +
+      "ickGameRoomInfo\"M\n\034SetQuickGameRoomInfoR" +
+      "esponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.E",
+      "RROR_CODE_TYPE\"0\n GetUserQuickGameRoomIn" +
+      "fosRequest\022\014\n\004uuid\030\001 \002(\003\"g\n!GetUserQuick" +
+      "GameRoomInfosResponse\022-\n\010eErrCode\030\001 \002(\0162" +
+      "\033.texaspoker.ERROR_CODE_TYPE\022\023\n\013vQuickRo" +
+      "oms\030\002 \003(\003\"5\n\020HelloGameRequest\022\014\n\004uuid\030\001 " +
+      "\002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\"B\n\021HelloGameRes" +
+      "ponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERR" +
+      "OR_CODE_TYPE\"\302\001\n\023BuyInsuranceRequest\022\014\n\004" +
+      "uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\023\n\013lGame" +
+      "HandID\030\003 \002(\003\0229\n\017eGameRoomStatus\030\004 \001(\0162 .",
+      "texaspoker.GAME_ROOM_GAME_STATE\0228\n\022stBuy" +
+      "InsuranceInfo\030\005 \003(\0132\034.texaspoker.BuyInsu" +
+      "ranceInfo\"Z\n\024BuyInsuranceResponse\022-\n\010eEr" +
+      "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
+      "\022\023\n\013lGameRoomID\030\002 \001(\003\"o\n\036CreatorInsuranc" +
+      "eSettingRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRo" +
+      "omID\030\002 \002(\003\022\023\n\013lSettedUuid\030\003 \001(\003\022\025\n\rbCanI" +
+      "nsurance\030\004 \001(\005\"P\n\037CreatorInsuranceSettin" +
+      "gResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
+      ".ERROR_CODE_TYPE\"[\n\033UserInsuranceSetting",
+      "Request\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002" +
+      "(\003\022\031\n\021bDefaultInsurance\030\003 \001(\005\"M\n\034UserIns" +
+      "uranceSettingResponse\022-\n\010eErrCode\030\001 \002(\0162" +
+      "\033.texaspoker.ERROR_CODE_TYPE\"\215\001\n\030BuyInsu" +
+      "ranceDelayRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGame" +
+      "RoomID\030\002 \002(\003\022\023\n\013lGameHandID\030\003 \002(\003\0229\n\017eGa" +
+      "meRoomStatus\030\004 \001(\0162 .texaspoker.GAME_ROO" +
+      "M_GAME_STATE\"\206\001\n\031BuyInsuranceDelayRespon" +
+      "se\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
+      "CODE_TYPE\022:\n\023stInsuranceUserInfo\030\002 \001(\0132\035",
+      ".texaspoker.InsuranceUserInfo\":\n\025GetGame" +
+      "SettingRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoo" +
+      "mID\030\002 \002(\003\"a\n\026GetGameSettingResponse\022-\n\010e" +
+      "ErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY" +
+      "PE\022\030\n\020bNotBuyInsurance\030\002 \001(\005\"K\n\023UserDele" +
+      "gateRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID" +
+      "\030\002 \002(\003\022\021\n\tbDelegate\030\003 \002(\005\"E\n\024UserDelegat" +
+      "eResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker" +
+      ".ERROR_CODE_TYPE\"[\n\033UserTemporarilyLeave" +
+      "Request\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002",
+      "(\003\022\031\n\021bTemporarilyLeave\030\003 \001(\005\"\207\001\n\034UserTe" +
+      "mporarilyLeaveResponse\022-\n\010eErrCode\030\001 \002(\016" +
+      "2\033.texaspoker.ERROR_CODE_TYPE\022\031\n\021bTempor" +
+      "arilyLeave\030\002 \001(\005\022\035\n\025lTemporarilyLeaveTim" +
+      "e\030\003 \001(\003\"O\n\027KickUserGameRoomRequest\022\014\n\004uu" +
+      "id\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\021\n\tlKickUu" +
+      "id\030\003 \002(\003\"I\n\030KickUserGameRoomResponse\022-\n\010" +
+      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
+      "YPE\"6\n\021CancelGameRequest\022\014\n\004uuid\030\001 \002(\003\022\023" +
+      "\n\013lGameRoomID\030\002 \002(\003\"C\n\022CancelGameRespons",
+      "e\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_C" +
+      "ODE_TYPE\"^\n\036SetGameThinkingIntervalReque" +
+      "st\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\031\n" +
+      "\021iThinkingInterval\030\003 \002(\005\"\212\001\n\037SetGameThin" +
+      "kingIntervalResponse\022-\n\010eErrCode\030\001 \002(\0162\033" +
+      ".texaspoker.ERROR_CODE_TYPE\0228\n\022stGameRoo" +
+      "mBaseInfo\030\002 \001(\0132\034.texaspoker.GameRoomBas" +
+      "eInfo\"S\n\023ForceStandupRequest\022\014\n\004uuid\030\001 \002" +
+      "(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\031\n\021lForceStandUp" +
+      "Uuid\030\003 \002(\003\"u\n\024ForceStandupResponse\022-\n\010eE",
+      "rrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYP" +
+      "E\022\023\n\013lGameRoomID\030\002 \001(\003\022\031\n\021lForceStandUpU" +
+      "uid\030\003 \001(\003\"J\n\022SetStraddleRequest\022\014\n\004uuid\030" +
+      "\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\021\n\tbStraddle\030" +
+      "\003 \002(\005\"~\n\023SetStraddleResponse\022-\n\010eErrCode" +
       "\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE\0228\n\022s" +
       "tGameRoomBaseInfo\030\002 \001(\0132\034.texaspoker.Gam" +
-      "eRoomBaseInfo\"D\n\036GetGameRoomBaseInfoList" +
-      "Request\022\014\n\004uuid\030\001 \002(\003\022\024\n\014vGameRoomIds\030\002 ",
-      "\003(\003\"\212\001\n\037GetGameRoomBaseInfoListResponse\022" +
-      "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
-      "E_TYPE\0228\n\022vGameRoomBaseInfos\030\002 \003(\0132\034.tex" +
-      "aspoker.GameRoomBaseInfo\"=\n\027SetGameRecom" +
-      "mendRequest\022\016\n\006roomid\030\001 \002(\003\022\022\n\niRecommen" +
-      "d\030\002 \001(\005\"I\n\030SetGameRecommendResponse\022-\n\010e" +
-      "ErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TY" +
-      "PE\"+\n\032SetBuyinTimeOutTimeRequest\022\r\n\005lTim" +
-      "e\030\001 \001(\003\"L\n\033SetBuyinTimeOutTimeResponse\022-" +
-      "\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE",
-      "_TYPE\"Q\n\035VerificationVoicePrintRequest\022\016" +
-      "\n\006roomid\030\001 \002(\003\022\020\n\010fromUuid\030\002 \002(\003\022\016\n\006toUu" +
-      "id\030\003 \002(\003\"O\n\036VerificationVoicePrintRespon" +
-      "se\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_" +
-      "CODE_TYPE\"H\n\031SetUserVoiceStatusRequest\022\016" +
-      "\n\006roomid\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\022\r\n\005bPass\030\003 " +
-      "\001(\005\"K\n\032SetUserVoiceStatusResponse\022-\n\010eEr" +
-      "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
-      "\"4\n\024ForceOverGameRequest\022\016\n\006roomid\030\001 \002(\003" +
-      "\022\014\n\004uuid\030\002 \002(\003\"F\n\025ForceOverGameResponse\022",
-      "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
-      "E_TYPE2\201(\n\013GameService\022W\n\016createGameRoom" +
-      "\022!.texaspoker.CreateGameRoomRequest\032\".te" +
-      "xaspoker.CreateGameRoomResponse\022T\n\renter" +
-      "GameRoom\022 .texaspoker.EnterGameRoomReque" +
-      "st\032!.texaspoker.EnterGameRoomResponse\022B\n" +
-      "\007sitDown\022\032.texaspoker.SitDownRequest\032\033.t" +
-      "exaspoker.SitDownResponse\022B\n\007standup\022\032.t" +
-      "exaspoker.StandUpRequest\032\033.texaspoker.St" +
-      "andUpResponse\022K\n\ngameAction\022\035.texaspoker",
-      ".GameActionRequest\032\036.texaspoker.GameActi" +
-      "onResponse\022E\n\010buyBuyIn\022\033.texaspoker.BuyB" +
-      "uyInRequest\032\034.texaspoker.BuyBuyInRespons" +
-      "e\022T\n\rleaveGameRoom\022 .texaspoker.LeaveGam" +
-      "eRoomRequest\032!.texaspoker.LeaveGameRoomR" +
-      "esponse\022E\n\010showCard\022\033.texaspoker.ShowCar" +
-      "dRequest\032\034.texaspoker.ShowCardResponse\022H" +
-      "\n\tstartGame\022\034.texaspoker.StartGameReques" +
-      "t\032\035.texaspoker.StartGameResponse\022N\n\013buyi" +
-      "nAction\022\036.texaspoker.BuyinActionRequest\032",
-      "\037.texaspoker.BuyinActionResponse\022i\n\024setB" +
-      "uyinControlState\022\'.texaspoker.SetBuyinCo" +
-      "ntrolStateRequest\032(.texaspoker.SetBuyinC" +
-      "ontrolStateResponse\022H\n\tpauseGame\022\034.texas" +
-      "poker.PauseGameRequest\032\035.texaspoker.Paus" +
-      "eGameResponse\022B\n\007useItem\022\032.texaspoker.Us" +
-      "eItemRequest\032\033.texaspoker.UseItemRespons" +
-      "e\022Q\n\014useDelayItem\022\037.texaspoker.UseDelayI" +
-      "temRequest\032 .texaspoker.UseDelayItemResp" +
-      "onse\022Z\n\017resetBuyinRatio\022\".texaspoker.Res",
-      "etBuyinRatioRequest\032#.texaspoker.ResetBu" +
-      "yinRatioResponse\022f\n\023createQuickGameRoom\022" +
-      "&.texaspoker.CreateQuickGameRoomRequest\032" +
-      "\'.texaspoker.CreateQuickGameRoomResponse" +
-      "\022c\n\022enterQuickGameRoom\022%.texaspoker.Ente" +
-      "rQuickGameRoomRequest\032&.texaspoker.Enter" +
-      "QuickGameRoomResponse\022c\n\022startQuickRoomG" +
-      "ame\022%.texaspoker.StartQuickRoomGameReque" +
-      "st\032&.texaspoker.StartQuickRoomGameRespon" +
-      "se\022`\n\021quitQuickGameRoom\022$.texaspoker.Qui",
-      "tQuickGameRoomRequest\032%.texaspoker.QuitQ" +
-      "uickGameRoomResponse\022H\n\tgiveMoney\022\034.texa" +
-      "spoker.GiveMoneyRequest\032\035.texaspoker.Giv" +
-      "eMoneyResponse\022r\n\027setStandByUserGameInfo" +
-      "s\022*.texaspoker.SetStandByUserGameInfosRe" +
-      "quest\032+.texaspoker.SetStandByUserGameInf" +
-      "osResponse\022{\n\032removeStandByUserGameInfos" +
-      "\022-.texaspoker.RemoveStandByUserGameInfos" +
-      "Request\032..texaspoker.RemoveStandByUserGa" +
-      "meInfosResponse\022r\n\027getStandByUserGameInf",
-      "os\022*.texaspoker.GetStandByUserGameInfosR" +
-      "equest\032+.texaspoker.GetStandByUserGameIn" +
-      "fosResponse\022Z\n\017getGameRoomInfo\022\".texaspo" +
-      "ker.GetGameRoomInfoRequest\032#.texaspoker." +
-      "GetGameRoomInfoResponse\022Z\n\017setGameRoomIn" +
-      "fo\022\".texaspoker.SetGameRoomInfoRequest\032#" +
-      ".texaspoker.SetGameRoomInfoResponse\022f\n\023g" +
-      "etAllBuyinControls\022&.texaspoker.GetAllBu" +
-      "yinControlsRequest\032\'.texaspoker.GetAllBu" +
-      "yinControlsResponse\022Z\n\017getStandByUuids\022\"",
-      ".texaspoker.GetStandByUuidsRequest\032#.tex" +
-      "aspoker.GetStandByUuidsResponse\022T\n\rgetLa" +
-      "stHandID\022 .texaspoker.GetLastHandIDReque" +
-      "st\032!.texaspoker.GetLastHandIDResponse\022i\n" +
-      "\024getQuickGameRoomInfo\022\'.texaspoker.GetQu" +
-      "ickGameRoomInfoRequest\032(.texaspoker.GetQ" +
-      "uickGameRoomInfoResponse\022i\n\024setQuickGame" +
-      "RoomInfo\022\'.texaspoker.SetQuickGameRoomIn" +
-      "foRequest\032(.texaspoker.SetQuickGameRoomI" +
-      "nfoResponse\022x\n\031getUserQuickGameRoomInfos",
-      "\022,.texaspoker.GetUserQuickGameRoomInfosR" +
-      "equest\032-.texaspoker.GetUserQuickGameRoom" +
-      "InfosResponse\022H\n\thelloGame\022\034.texaspoker." +
-      "HelloGameRequest\032\035.texaspoker.HelloGameR" +
-      "esponse\022Q\n\014buyInsurance\022\037.texaspoker.Buy" +
-      "InsuranceRequest\032 .texaspoker.BuyInsuran" +
-      "ceResponse\022r\n\027creatorInsuranceSetting\022*." +
-      "texaspoker.CreatorInsuranceSettingReques" +
-      "t\032+.texaspoker.CreatorInsuranceSettingRe" +
-      "sponse\022i\n\024userInsuranceSetting\022\'.texaspo",
-      "ker.UserInsuranceSettingRequest\032(.texasp" +
-      "oker.UserInsuranceSettingResponse\022`\n\021buy" +
-      "InsuranceDelay\022$.texaspoker.BuyInsurance" +
-      "DelayRequest\032%.texaspoker.BuyInsuranceDe" +
-      "layResponse\022W\n\016getGameSetting\022!.texaspok" +
-      "er.GetGameSettingRequest\032\".texaspoker.Ge" +
-      "tGameSettingResponse\022Q\n\014userDelegate\022\037.t" +
-      "exaspoker.UserDelegateRequest\032 .texaspok" +
-      "er.UserDelegateResponse\022i\n\024userTemporari" +
-      "lyLeave\022\'.texaspoker.UserTemporarilyLeav",
-      "eRequest\032(.texaspoker.UserTemporarilyLea" +
-      "veResponse\022]\n\020kickUserGameRoom\022#.texaspo" +
-      "ker.KickUserGameRoomRequest\032$.texaspoker" +
-      ".KickUserGameRoomResponse\022K\n\ncancelGame\022" +
-      "\035.texaspoker.CancelGameRequest\032\036.texaspo" +
-      "ker.CancelGameResponse\022r\n\027setGameThinkin" +
-      "gInterval\022*.texaspoker.SetGameThinkingIn" +
-      "tervalRequest\032+.texaspoker.SetGameThinki" +
-      "ngIntervalResponse\022Q\n\014forceStandup\022\037.tex" +
-      "aspoker.ForceStandupRequest\032 .texaspoker",
-      ".ForceStandupResponse\022N\n\013setStraddle\022\036.t" +
-      "exaspoker.SetStraddleRequest\032\037.texaspoke" +
-      "r.SetStraddleResponse\022W\n\016showTableCards\022" +
-      "!.texaspoker.ShowTableCardsRequest\032\".tex" +
-      "aspoker.ShowTableCardsResponse\022Q\n\014SetPre" +
-      "Action\022\037.texaspoker.SetPreActionRequest\032" +
-      " .texaspoker.SetPreActionResponse\022]\n\020use" +
-      "rUnloadStacks\022#.texaspoker.UserUnloadSta" +
-      "cksRequest\032$.texaspoker.UserUnloadStacks" +
-      "Response\022Q\n\014clearAllGame\022\037.texaspoker.Cl",
-      "earAllGameRequest\032 .texaspoker.ClearAllG" +
-      "ameResponse\022]\n\020setGameRecommend\022#.texasp" +
-      "oker.SetGameRecommendRequest\032$.texaspoke" +
-      "r.SetGameRecommendResponse\022f\n\023setBuyinTi" +
-      "meOutTime\022&.texaspoker.SetBuyinTimeOutTi" +
-      "meRequest\032\'.texaspoker.SetBuyinTimeOutTi" +
-      "meResponse\022f\n\023getGameRoomBaseInfo\022&.texa" +
-      "spoker.GetGameRoomBaseInfoRequest\032\'.texa" +
-      "spoker.GetGameRoomBaseInfoResponse\022r\n\027ge" +
-      "tGameRoomBaseInfoList\022*.texaspoker.GetGa",
-      "meRoomBaseInfoListRequest\032+.texaspoker.G" +
-      "etGameRoomBaseInfoListResponse\022o\n\026verifi" +
-      "cationVoicePrint\022).texaspoker.Verificati" +
-      "onVoicePrintRequest\032*.texaspoker.Verific" +
-      "ationVoicePrintResponse\022c\n\022setUserVoiceS" +
-      "tatus\022%.texaspoker.SetUserVoiceStatusReq" +
-      "uest\032&.texaspoker.SetUserVoiceStatusResp" +
-      "onse\022T\n\rforceOverGame\022 .texaspoker.Force" +
-      "OverGameRequest\032!.texaspoker.ForceOverGa" +
-      "meResponseB1\n\025com.texaspoker.momentB\025Tex",
-      "asPokerGameService\210\001\001"
+      "eRoomBaseInfo\"\265\001\n\023SetPreActionRequest\022\014\n" +
+      "\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID\030\002 \002(\003\022\022\n\nlBet" +
+      "tingID\030\003 \001(\003\0226\n\021ePreUserGameState\030\004 \001(\0162",
+      "\033.texaspoker.USER_GAME_STATE\022\025\n\rsButtonN" +
+      "umber\030\005 \001(\t\022\030\n\020sTouchCoordinate\030\006 \001(\t\"E\n" +
+      "\024SetPreActionResponse\022-\n\010eErrCode\030\001 \002(\0162" +
+      "\033.texaspoker.ERROR_CODE_TYPE\"d\n\025ShowTabl" +
+      "eCardsRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoom" +
+      "ID\030\002 \002(\003\022\023\n\013lGameHandID\030\003 \002(\003\022\023\n\013bOldVer" +
+      "sion\030\004 \001(\005\"\\\n\026ShowTableCardsResponse\022-\n\010" +
+      "eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_T" +
+      "YPE\022\023\n\013vTableCards\030\002 \003(\005\"M\n\027UserUnloadSt" +
+      "acksRequest\022\014\n\004uuid\030\001 \002(\003\022\023\n\013lGameRoomID",
+      "\030\002 \002(\003\022\017\n\007lStacks\030\003 \001(\003\"`\n\030UserUnloadSta" +
+      "cksResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspok" +
+      "er.ERROR_CODE_TYPE\022\025\n\rlRemainStacks\030\002 \001(" +
+      "\003\"#\n\023ClearAllGameRequest\022\014\n\004uuid\030\001 \002(\003\"E" +
+      "\n\024ClearAllGameResponse\022-\n\010eErrCode\030\001 \002(\016" +
+      "2\033.texaspoker.ERROR_CODE_TYPE\"?\n\032GetGame" +
+      "RoomBaseInfoRequest\022\023\n\013lGameRoomId\030\001 \002(\003" +
+      "\022\014\n\004uuid\030\002 \001(\003\"\206\001\n\033GetGameRoomBaseInfoRe" +
+      "sponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ER" +
+      "ROR_CODE_TYPE\0228\n\022stGameRoomBaseInfo\030\002 \001(",
+      "\0132\034.texaspoker.GameRoomBaseInfo\"D\n\036GetGa" +
+      "meRoomBaseInfoListRequest\022\014\n\004uuid\030\001 \002(\003\022" +
+      "\024\n\014vGameRoomIds\030\002 \003(\003\"\212\001\n\037GetGameRoomBas" +
+      "eInfoListResponse\022-\n\010eErrCode\030\001 \002(\0162\033.te" +
+      "xaspoker.ERROR_CODE_TYPE\0228\n\022vGameRoomBas" +
+      "eInfos\030\002 \003(\0132\034.texaspoker.GameRoomBaseIn" +
+      "fo\"=\n\027SetGameRecommendRequest\022\016\n\006roomid\030" +
+      "\001 \002(\003\022\022\n\niRecommend\030\002 \001(\005\"I\n\030SetGameReco" +
+      "mmendResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texasp" +
+      "oker.ERROR_CODE_TYPE\"+\n\032SetBuyinTimeOutT",
+      "imeRequest\022\r\n\005lTime\030\001 \001(\003\"L\n\033SetBuyinTim" +
+      "eOutTimeResponse\022-\n\010eErrCode\030\001 \002(\0162\033.tex" +
+      "aspoker.ERROR_CODE_TYPE\"Q\n\035VerificationV" +
+      "oicePrintRequest\022\016\n\006roomid\030\001 \002(\003\022\020\n\010from" +
+      "Uuid\030\002 \002(\003\022\016\n\006toUuid\030\003 \002(\003\"O\n\036Verificati" +
+      "onVoicePrintResponse\022-\n\010eErrCode\030\001 \002(\0162\033" +
+      ".texaspoker.ERROR_CODE_TYPE\"H\n\031SetUserVo" +
+      "iceStatusRequest\022\016\n\006roomid\030\001 \002(\003\022\014\n\004uuid" +
+      "\030\002 \002(\003\022\r\n\005bPass\030\003 \001(\005\"K\n\032SetUserVoiceSta" +
+      "tusResponse\022-\n\010eErrCode\030\001 \002(\0162\033.texaspok",
+      "er.ERROR_CODE_TYPE\"4\n\024ForceOverGameReque" +
+      "st\022\016\n\006roomid\030\001 \002(\003\022\014\n\004uuid\030\002 \002(\003\"F\n\025Forc" +
+      "eOverGameResponse\022-\n\010eErrCode\030\001 \002(\0162\033.te" +
+      "xaspoker.ERROR_CODE_TYPE2\201(\n\013GameService" +
+      "\022W\n\016createGameRoom\022!.texaspoker.CreateGa" +
+      "meRoomRequest\032\".texaspoker.CreateGameRoo" +
+      "mResponse\022T\n\renterGameRoom\022 .texaspoker." +
+      "EnterGameRoomRequest\032!.texaspoker.EnterG" +
+      "ameRoomResponse\022B\n\007sitDown\022\032.texaspoker." +
+      "SitDownRequest\032\033.texaspoker.SitDownRespo",
+      "nse\022B\n\007standup\022\032.texaspoker.StandUpReque" +
+      "st\032\033.texaspoker.StandUpResponse\022K\n\ngameA" +
+      "ction\022\035.texaspoker.GameActionRequest\032\036.t" +
+      "exaspoker.GameActionResponse\022E\n\010buyBuyIn" +
+      "\022\033.texaspoker.BuyBuyInRequest\032\034.texaspok" +
+      "er.BuyBuyInResponse\022T\n\rleaveGameRoom\022 .t" +
+      "exaspoker.LeaveGameRoomRequest\032!.texaspo" +
+      "ker.LeaveGameRoomResponse\022E\n\010showCard\022\033." +
+      "texaspoker.ShowCardRequest\032\034.texaspoker." +
+      "ShowCardResponse\022H\n\tstartGame\022\034.texaspok",
+      "er.StartGameRequest\032\035.texaspoker.StartGa" +
+      "meResponse\022N\n\013buyinAction\022\036.texaspoker.B" +
+      "uyinActionRequest\032\037.texaspoker.BuyinActi" +
+      "onResponse\022i\n\024setBuyinControlState\022\'.tex" +
+      "aspoker.SetBuyinControlStateRequest\032(.te" +
+      "xaspoker.SetBuyinControlStateResponse\022H\n" +
+      "\tpauseGame\022\034.texaspoker.PauseGameRequest" +
+      "\032\035.texaspoker.PauseGameResponse\022B\n\007useIt" +
+      "em\022\032.texaspoker.UseItemRequest\032\033.texaspo" +
+      "ker.UseItemResponse\022Q\n\014useDelayItem\022\037.te",
+      "xaspoker.UseDelayItemRequest\032 .texaspoke" +
+      "r.UseDelayItemResponse\022Z\n\017resetBuyinRati" +
+      "o\022\".texaspoker.ResetBuyinRatioRequest\032#." +
+      "texaspoker.ResetBuyinRatioResponse\022f\n\023cr" +
+      "eateQuickGameRoom\022&.texaspoker.CreateQui" +
+      "ckGameRoomRequest\032\'.texaspoker.CreateQui" +
+      "ckGameRoomResponse\022c\n\022enterQuickGameRoom" +
+      "\022%.texaspoker.EnterQuickGameRoomRequest\032" +
+      "&.texaspoker.EnterQuickGameRoomResponse\022" +
+      "c\n\022startQuickRoomGame\022%.texaspoker.Start",
+      "QuickRoomGameRequest\032&.texaspoker.StartQ" +
+      "uickRoomGameResponse\022`\n\021quitQuickGameRoo" +
+      "m\022$.texaspoker.QuitQuickGameRoomRequest\032" +
+      "%.texaspoker.QuitQuickGameRoomResponse\022H" +
+      "\n\tgiveMoney\022\034.texaspoker.GiveMoneyReques" +
+      "t\032\035.texaspoker.GiveMoneyResponse\022r\n\027setS" +
+      "tandByUserGameInfos\022*.texaspoker.SetStan" +
+      "dByUserGameInfosRequest\032+.texaspoker.Set" +
+      "StandByUserGameInfosResponse\022{\n\032removeSt" +
+      "andByUserGameInfos\022-.texaspoker.RemoveSt",
+      "andByUserGameInfosRequest\032..texaspoker.R" +
+      "emoveStandByUserGameInfosResponse\022r\n\027get" +
+      "StandByUserGameInfos\022*.texaspoker.GetSta" +
+      "ndByUserGameInfosRequest\032+.texaspoker.Ge" +
+      "tStandByUserGameInfosResponse\022Z\n\017getGame" +
+      "RoomInfo\022\".texaspoker.GetGameRoomInfoReq" +
+      "uest\032#.texaspoker.GetGameRoomInfoRespons" +
+      "e\022Z\n\017setGameRoomInfo\022\".texaspoker.SetGam" +
+      "eRoomInfoRequest\032#.texaspoker.SetGameRoo" +
+      "mInfoResponse\022f\n\023getAllBuyinControls\022&.t",
+      "exaspoker.GetAllBuyinControlsRequest\032\'.t" +
+      "exaspoker.GetAllBuyinControlsResponse\022Z\n" +
+      "\017getStandByUuids\022\".texaspoker.GetStandBy" +
+      "UuidsRequest\032#.texaspoker.GetStandByUuid" +
+      "sResponse\022T\n\rgetLastHandID\022 .texaspoker." +
+      "GetLastHandIDRequest\032!.texaspoker.GetLas" +
+      "tHandIDResponse\022i\n\024getQuickGameRoomInfo\022" +
+      "\'.texaspoker.GetQuickGameRoomInfoRequest" +
+      "\032(.texaspoker.GetQuickGameRoomInfoRespon" +
+      "se\022i\n\024setQuickGameRoomInfo\022\'.texaspoker.",
+      "SetQuickGameRoomInfoRequest\032(.texaspoker" +
+      ".SetQuickGameRoomInfoResponse\022x\n\031getUser" +
+      "QuickGameRoomInfos\022,.texaspoker.GetUserQ" +
+      "uickGameRoomInfosRequest\032-.texaspoker.Ge" +
+      "tUserQuickGameRoomInfosResponse\022H\n\thello" +
+      "Game\022\034.texaspoker.HelloGameRequest\032\035.tex" +
+      "aspoker.HelloGameResponse\022Q\n\014buyInsuranc" +
+      "e\022\037.texaspoker.BuyInsuranceRequest\032 .tex" +
+      "aspoker.BuyInsuranceResponse\022r\n\027creatorI" +
+      "nsuranceSetting\022*.texaspoker.CreatorInsu",
+      "ranceSettingRequest\032+.texaspoker.Creator" +
+      "InsuranceSettingResponse\022i\n\024userInsuranc" +
+      "eSetting\022\'.texaspoker.UserInsuranceSetti" +
+      "ngRequest\032(.texaspoker.UserInsuranceSett" +
+      "ingResponse\022`\n\021buyInsuranceDelay\022$.texas" +
+      "poker.BuyInsuranceDelayRequest\032%.texaspo" +
+      "ker.BuyInsuranceDelayResponse\022W\n\016getGame" +
+      "Setting\022!.texaspoker.GetGameSettingReque" +
+      "st\032\".texaspoker.GetGameSettingResponse\022Q" +
+      "\n\014userDelegate\022\037.texaspoker.UserDelegate",
+      "Request\032 .texaspoker.UserDelegateRespons" +
+      "e\022i\n\024userTemporarilyLeave\022\'.texaspoker.U" +
+      "serTemporarilyLeaveRequest\032(.texaspoker." +
+      "UserTemporarilyLeaveResponse\022]\n\020kickUser" +
+      "GameRoom\022#.texaspoker.KickUserGameRoomRe" +
+      "quest\032$.texaspoker.KickUserGameRoomRespo" +
+      "nse\022K\n\ncancelGame\022\035.texaspoker.CancelGam" +
+      "eRequest\032\036.texaspoker.CancelGameResponse" +
+      "\022r\n\027setGameThinkingInterval\022*.texaspoker" +
+      ".SetGameThinkingIntervalRequest\032+.texasp",
+      "oker.SetGameThinkingIntervalResponse\022Q\n\014" +
+      "forceStandup\022\037.texaspoker.ForceStandupRe" +
+      "quest\032 .texaspoker.ForceStandupResponse\022" +
+      "N\n\013setStraddle\022\036.texaspoker.SetStraddleR" +
+      "equest\032\037.texaspoker.SetStraddleResponse\022" +
+      "W\n\016showTableCards\022!.texaspoker.ShowTable" +
+      "CardsRequest\032\".texaspoker.ShowTableCards" +
+      "Response\022Q\n\014SetPreAction\022\037.texaspoker.Se" +
+      "tPreActionRequest\032 .texaspoker.SetPreAct" +
+      "ionResponse\022]\n\020userUnloadStacks\022#.texasp",
+      "oker.UserUnloadStacksRequest\032$.texaspoke" +
+      "r.UserUnloadStacksResponse\022Q\n\014clearAllGa" +
+      "me\022\037.texaspoker.ClearAllGameRequest\032 .te" +
+      "xaspoker.ClearAllGameResponse\022]\n\020setGame" +
+      "Recommend\022#.texaspoker.SetGameRecommendR" +
+      "equest\032$.texaspoker.SetGameRecommendResp" +
+      "onse\022f\n\023setBuyinTimeOutTime\022&.texaspoker" +
+      ".SetBuyinTimeOutTimeRequest\032\'.texaspoker" +
+      ".SetBuyinTimeOutTimeResponse\022f\n\023getGameR" +
+      "oomBaseInfo\022&.texaspoker.GetGameRoomBase",
+      "InfoRequest\032\'.texaspoker.GetGameRoomBase" +
+      "InfoResponse\022r\n\027getGameRoomBaseInfoList\022" +
+      "*.texaspoker.GetGameRoomBaseInfoListRequ" +
+      "est\032+.texaspoker.GetGameRoomBaseInfoList" +
+      "Response\022o\n\026verificationVoicePrint\022).tex" +
+      "aspoker.VerificationVoicePrintRequest\032*." +
+      "texaspoker.VerificationVoicePrintRespons" +
+      "e\022c\n\022setUserVoiceStatus\022%.texaspoker.Set" +
+      "UserVoiceStatusRequest\032&.texaspoker.SetU" +
+      "serVoiceStatusResponse\022T\n\rforceOverGame\022",
+      " .texaspoker.ForceOverGameRequest\032!.texa" +
+      "spoker.ForceOverGameResponseB1\n\025com.texa" +
+      "spoker.momentB\025TexasPokerGameService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -72987,7 +73809,7 @@ public final class TexasPokerGameService {
     internal_static_texaspoker_GameActionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_GameActionRequest_descriptor,
-        new java.lang.String[] { "Uuid", "LRoomID", "EGameActType", "LStacks", "LBettingID", });
+        new java.lang.String[] { "Uuid", "LRoomID", "EGameActType", "LStacks", "LBettingID", "SButtonNumber", "STouchCoordinate", });
     internal_static_texaspoker_GameActionResponse_descriptor =
       getDescriptor().getMessageTypes().get(11);
     internal_static_texaspoker_GameActionResponse_fieldAccessorTable = new
@@ -73455,7 +74277,7 @@ public final class TexasPokerGameService {
     internal_static_texaspoker_SetPreActionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_SetPreActionRequest_descriptor,
-        new java.lang.String[] { "Uuid", "LGameRoomID", "LBettingID", "EPreUserGameState", });
+        new java.lang.String[] { "Uuid", "LGameRoomID", "LBettingID", "EPreUserGameState", "SButtonNumber", "STouchCoordinate", });
     internal_static_texaspoker_SetPreActionResponse_descriptor =
       getDescriptor().getMessageTypes().get(89);
     internal_static_texaspoker_SetPreActionResponse_fieldAccessorTable = new

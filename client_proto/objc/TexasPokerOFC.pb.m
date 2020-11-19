@@ -14710,6 +14710,7 @@ static SCEndUpOfcGameRsp* defaultSCEndUpOfcGameRspInstance = nil;
 @property (strong) NSMutableArray * vOfcRowCardInfoArray;
 @property SInt64 lRoomId;
 @property SInt64 lBettingId;
+@property SInt32 bPaidFee;
 @end
 
 @implementation CSPlaceCards
@@ -14737,11 +14738,19 @@ static SCEndUpOfcGameRsp* defaultSCEndUpOfcGameRspInstance = nil;
   hasLBettingId_ = !!value_;
 }
 @synthesize lBettingId;
+- (BOOL) hasBPaidFee {
+  return !!hasBPaidFee_;
+}
+- (void) setHasBPaidFee:(BOOL) value_ {
+  hasBPaidFee_ = !!value_;
+}
+@synthesize bPaidFee;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.lRoomId = 0L;
     self.lBettingId = 0L;
+    self.bPaidFee = 0;
   }
   return self;
 }
@@ -14793,6 +14802,9 @@ static CSPlaceCards* defaultCSPlaceCardsInstance = nil;
   if (self.hasLBettingId) {
     [output writeInt64:4 value:self.lBettingId];
   }
+  if (self.hasBPaidFee) {
+    [output writeInt32:5 value:self.bPaidFee];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -14813,6 +14825,9 @@ static CSPlaceCards* defaultCSPlaceCardsInstance = nil;
   }
   if (self.hasLBettingId) {
     size_ += computeInt64Size(4, self.lBettingId);
+  }
+  if (self.hasBPaidFee) {
+    size_ += computeInt32Size(5, self.bPaidFee);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -14864,6 +14879,9 @@ static CSPlaceCards* defaultCSPlaceCardsInstance = nil;
   if (self.hasLBettingId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lBettingId", [NSNumber numberWithLongLong:self.lBettingId]];
   }
+  if (self.hasBPaidFee) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bPaidFee", [NSNumber numberWithInteger:self.bPaidFee]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -14882,6 +14900,8 @@ static CSPlaceCards* defaultCSPlaceCardsInstance = nil;
       (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
       self.hasLBettingId == otherMessage.hasLBettingId &&
       (!self.hasLBettingId || self.lBettingId == otherMessage.lBettingId) &&
+      self.hasBPaidFee == otherMessage.hasBPaidFee &&
+      (!self.hasBPaidFee || self.bPaidFee == otherMessage.bPaidFee) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -14897,6 +14917,9 @@ static CSPlaceCards* defaultCSPlaceCardsInstance = nil;
   }
   if (self.hasLBettingId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lBettingId] hash];
+  }
+  if (self.hasBPaidFee) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPaidFee] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -14957,6 +14980,9 @@ static CSPlaceCards* defaultCSPlaceCardsInstance = nil;
   if (other.hasLBettingId) {
     [self setLBettingId:other.lBettingId];
   }
+  if (other.hasBPaidFee) {
+    [self setBPaidFee:other.bPaidFee];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -14994,6 +15020,10 @@ static CSPlaceCards* defaultCSPlaceCardsInstance = nil;
       }
       case 32: {
         [self setLBettingId:[input readInt64]];
+        break;
+      }
+      case 40: {
+        [self setBPaidFee:[input readInt32]];
         break;
       }
     }
@@ -15066,6 +15096,22 @@ static CSPlaceCards* defaultCSPlaceCardsInstance = nil;
 - (CSPlaceCardsBuilder*) clearLBettingId {
   result.hasLBettingId = NO;
   result.lBettingId = 0L;
+  return self;
+}
+- (BOOL) hasBPaidFee {
+  return result.hasBPaidFee;
+}
+- (SInt32) bPaidFee {
+  return result.bPaidFee;
+}
+- (CSPlaceCardsBuilder*) setBPaidFee:(SInt32) value {
+  result.hasBPaidFee = YES;
+  result.bPaidFee = value;
+  return self;
+}
+- (CSPlaceCardsBuilder*) clearBPaidFee {
+  result.hasBPaidFee = NO;
+  result.bPaidFee = 0;
   return self;
 }
 @end

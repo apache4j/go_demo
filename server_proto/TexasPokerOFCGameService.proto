@@ -223,6 +223,7 @@ message OfcPlaceCardsRequest {
     repeated OfcRowCardInfo vOfcRowCardInfo = 2;                    // 玩家个人牌面信息
     required int64 lOfcGameRoomId = 3;
     optional int64 lBettingId = 4;
+    optional int32 bPaidFee = 5;                                    // 是否付费默认0不付费,1付费
 };
 
 message OfcPlaceCardsResponse {
