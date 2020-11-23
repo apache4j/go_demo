@@ -50,8 +50,12 @@
 @class CSCancelGameBuilder;
 @class CSCancelOfcGame;
 @class CSCancelOfcGameBuilder;
+@class CSCheckClientAutoPlaceFee;
+@class CSCheckClientAutoPlaceFeeBuilder;
 @class CSCheckNicknameStatus;
 @class CSCheckNicknameStatusBuilder;
+@class CSClientAutoPlaceCards;
+@class CSClientAutoPlaceCardsBuilder;
 @class CSCreateChatRoom;
 @class CSCreateChatRoomBuilder;
 @class CSCreateGameRoom;
@@ -622,8 +626,12 @@
 @class SCCancelGameRspBuilder;
 @class SCCancelOfcGameRsp;
 @class SCCancelOfcGameRspBuilder;
+@class SCCheckClientAutoPlaceFeeRsp;
+@class SCCheckClientAutoPlaceFeeRspBuilder;
 @class SCCheckNicknameStatusRsp;
 @class SCCheckNicknameStatusRspBuilder;
+@class SCClientAutoPlaceCardsRsp;
+@class SCClientAutoPlaceCardsRspBuilder;
 @class SCCreateChatRoomRsp;
 @class SCCreateChatRoomRspBuilder;
 @class SCCreateGameRoomH5Rsp;
@@ -4168,22 +4176,18 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   BOOL hasUuid_:1;
   BOOL hasLRoomId_:1;
   BOOL hasLBettingId_:1;
-  BOOL hasBPaidFee_:1;
   SInt64 uuid;
   SInt64 lRoomId;
   SInt64 lBettingId;
-  SInt32 bPaidFee;
   NSMutableArray * vOfcRowCardInfoArray;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasLRoomId;
 - (BOOL) hasLBettingId;
-- (BOOL) hasBPaidFee;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSArray * vOfcRowCardInfo;
 @property (readonly) SInt64 lRoomId;
 @property (readonly) SInt64 lBettingId;
-@property (readonly) SInt32 bPaidFee;
 - (OfcRowCardInfo*)vOfcRowCardInfoAtIndex:(NSUInteger)index;
 
 + (CSPlaceCards*) defaultInstance;
@@ -4241,11 +4245,6 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (SInt64) lBettingId;
 - (CSPlaceCardsBuilder*) setLBettingId:(SInt64) value;
 - (CSPlaceCardsBuilder*) clearLBettingId;
-
-- (BOOL) hasBPaidFee;
-- (SInt32) bPaidFee;
-- (CSPlaceCardsBuilder*) setBPaidFee:(SInt32) value;
-- (CSPlaceCardsBuilder*) clearBPaidFee;
 @end
 
 @interface SCPlaceCardsRsp : PBGeneratedMessage {
@@ -6190,6 +6189,274 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (SInt64) lBettingId;
 - (SCAutoPlaceCardsRspBuilder*) setLBettingId:(SInt64) value;
 - (SCAutoPlaceCardsRspBuilder*) clearLBettingId;
+@end
+
+@interface CSCheckClientAutoPlaceFee : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLRoomId_:1;
+  BOOL hasBAutoPlaceFee_:1;
+  SInt64 uuid;
+  SInt64 lRoomId;
+  SInt32 bAutoPlaceFee;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLRoomId;
+- (BOOL) hasBAutoPlaceFee;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt64 lRoomId;
+@property (readonly) SInt32 bAutoPlaceFee;
+
++ (CSCheckClientAutoPlaceFee*) defaultInstance;
+- (CSCheckClientAutoPlaceFee*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSCheckClientAutoPlaceFeeBuilder*) builder;
++ (CSCheckClientAutoPlaceFeeBuilder*) builder;
++ (CSCheckClientAutoPlaceFeeBuilder*) builderWithPrototype:(CSCheckClientAutoPlaceFee*) prototype;
+- (CSCheckClientAutoPlaceFeeBuilder*) toBuilder;
+
++ (CSCheckClientAutoPlaceFee*) parseFromData:(NSData*) data;
++ (CSCheckClientAutoPlaceFee*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCheckClientAutoPlaceFee*) parseFromInputStream:(NSInputStream*) input;
++ (CSCheckClientAutoPlaceFee*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSCheckClientAutoPlaceFee*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSCheckClientAutoPlaceFee*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSCheckClientAutoPlaceFeeBuilder : PBGeneratedMessageBuilder {
+@private
+  CSCheckClientAutoPlaceFee* result;
+}
+
+- (CSCheckClientAutoPlaceFee*) defaultInstance;
+
+- (CSCheckClientAutoPlaceFeeBuilder*) clear;
+- (CSCheckClientAutoPlaceFeeBuilder*) clone;
+
+- (CSCheckClientAutoPlaceFee*) build;
+- (CSCheckClientAutoPlaceFee*) buildPartial;
+
+- (CSCheckClientAutoPlaceFeeBuilder*) mergeFrom:(CSCheckClientAutoPlaceFee*) other;
+- (CSCheckClientAutoPlaceFeeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSCheckClientAutoPlaceFeeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSCheckClientAutoPlaceFeeBuilder*) setUuid:(SInt64) value;
+- (CSCheckClientAutoPlaceFeeBuilder*) clearUuid;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (CSCheckClientAutoPlaceFeeBuilder*) setLRoomId:(SInt64) value;
+- (CSCheckClientAutoPlaceFeeBuilder*) clearLRoomId;
+
+- (BOOL) hasBAutoPlaceFee;
+- (SInt32) bAutoPlaceFee;
+- (CSCheckClientAutoPlaceFeeBuilder*) setBAutoPlaceFee:(SInt32) value;
+- (CSCheckClientAutoPlaceFeeBuilder*) clearBAutoPlaceFee;
+@end
+
+@interface SCCheckClientAutoPlaceFeeRsp : PBGeneratedMessage {
+@private
+  BOOL hasLRoomId_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lRoomId;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasLRoomId;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lRoomId;
+
++ (SCCheckClientAutoPlaceFeeRsp*) defaultInstance;
+- (SCCheckClientAutoPlaceFeeRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCCheckClientAutoPlaceFeeRspBuilder*) builder;
++ (SCCheckClientAutoPlaceFeeRspBuilder*) builder;
++ (SCCheckClientAutoPlaceFeeRspBuilder*) builderWithPrototype:(SCCheckClientAutoPlaceFeeRsp*) prototype;
+- (SCCheckClientAutoPlaceFeeRspBuilder*) toBuilder;
+
++ (SCCheckClientAutoPlaceFeeRsp*) parseFromData:(NSData*) data;
++ (SCCheckClientAutoPlaceFeeRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCheckClientAutoPlaceFeeRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCCheckClientAutoPlaceFeeRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCCheckClientAutoPlaceFeeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCCheckClientAutoPlaceFeeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCCheckClientAutoPlaceFeeRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCCheckClientAutoPlaceFeeRsp* result;
+}
+
+- (SCCheckClientAutoPlaceFeeRsp*) defaultInstance;
+
+- (SCCheckClientAutoPlaceFeeRspBuilder*) clear;
+- (SCCheckClientAutoPlaceFeeRspBuilder*) clone;
+
+- (SCCheckClientAutoPlaceFeeRsp*) build;
+- (SCCheckClientAutoPlaceFeeRsp*) buildPartial;
+
+- (SCCheckClientAutoPlaceFeeRspBuilder*) mergeFrom:(SCCheckClientAutoPlaceFeeRsp*) other;
+- (SCCheckClientAutoPlaceFeeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCCheckClientAutoPlaceFeeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCCheckClientAutoPlaceFeeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCCheckClientAutoPlaceFeeRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (SCCheckClientAutoPlaceFeeRspBuilder*) setLRoomId:(SInt64) value;
+- (SCCheckClientAutoPlaceFeeRspBuilder*) clearLRoomId;
+@end
+
+@interface CSClientAutoPlaceCards : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLRoomId_:1;
+  BOOL hasLBettingId_:1;
+  SInt64 uuid;
+  SInt64 lRoomId;
+  SInt64 lBettingId;
+  NSMutableArray * vOfcRowCardInfoArray;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasLRoomId;
+- (BOOL) hasLBettingId;
+@property (readonly) SInt64 uuid;
+@property (readonly, strong) NSArray * vOfcRowCardInfo;
+@property (readonly) SInt64 lRoomId;
+@property (readonly) SInt64 lBettingId;
+- (OfcRowCardInfo*)vOfcRowCardInfoAtIndex:(NSUInteger)index;
+
++ (CSClientAutoPlaceCards*) defaultInstance;
+- (CSClientAutoPlaceCards*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSClientAutoPlaceCardsBuilder*) builder;
++ (CSClientAutoPlaceCardsBuilder*) builder;
++ (CSClientAutoPlaceCardsBuilder*) builderWithPrototype:(CSClientAutoPlaceCards*) prototype;
+- (CSClientAutoPlaceCardsBuilder*) toBuilder;
+
++ (CSClientAutoPlaceCards*) parseFromData:(NSData*) data;
++ (CSClientAutoPlaceCards*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSClientAutoPlaceCards*) parseFromInputStream:(NSInputStream*) input;
++ (CSClientAutoPlaceCards*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSClientAutoPlaceCards*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSClientAutoPlaceCards*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSClientAutoPlaceCardsBuilder : PBGeneratedMessageBuilder {
+@private
+  CSClientAutoPlaceCards* result;
+}
+
+- (CSClientAutoPlaceCards*) defaultInstance;
+
+- (CSClientAutoPlaceCardsBuilder*) clear;
+- (CSClientAutoPlaceCardsBuilder*) clone;
+
+- (CSClientAutoPlaceCards*) build;
+- (CSClientAutoPlaceCards*) buildPartial;
+
+- (CSClientAutoPlaceCardsBuilder*) mergeFrom:(CSClientAutoPlaceCards*) other;
+- (CSClientAutoPlaceCardsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSClientAutoPlaceCardsBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSClientAutoPlaceCardsBuilder*) setUuid:(SInt64) value;
+- (CSClientAutoPlaceCardsBuilder*) clearUuid;
+
+- (NSMutableArray *)vOfcRowCardInfo;
+- (OfcRowCardInfo*)vOfcRowCardInfoAtIndex:(NSUInteger)index;
+- (CSClientAutoPlaceCardsBuilder *)addVOfcRowCardInfo:(OfcRowCardInfo*)value;
+- (CSClientAutoPlaceCardsBuilder *)setVOfcRowCardInfoArray:(NSArray *)array;
+- (CSClientAutoPlaceCardsBuilder *)clearVOfcRowCardInfo;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (CSClientAutoPlaceCardsBuilder*) setLRoomId:(SInt64) value;
+- (CSClientAutoPlaceCardsBuilder*) clearLRoomId;
+
+- (BOOL) hasLBettingId;
+- (SInt64) lBettingId;
+- (CSClientAutoPlaceCardsBuilder*) setLBettingId:(SInt64) value;
+- (CSClientAutoPlaceCardsBuilder*) clearLBettingId;
+@end
+
+@interface SCClientAutoPlaceCardsRsp : PBGeneratedMessage {
+@private
+  BOOL hasLRoomId_:1;
+  BOOL hasLBettingId_:1;
+  BOOL hasEErrCode_:1;
+  SInt64 lRoomId;
+  SInt64 lBettingId;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasLRoomId;
+- (BOOL) hasLBettingId;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt64 lRoomId;
+@property (readonly) SInt64 lBettingId;
+
++ (SCClientAutoPlaceCardsRsp*) defaultInstance;
+- (SCClientAutoPlaceCardsRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCClientAutoPlaceCardsRspBuilder*) builder;
++ (SCClientAutoPlaceCardsRspBuilder*) builder;
++ (SCClientAutoPlaceCardsRspBuilder*) builderWithPrototype:(SCClientAutoPlaceCardsRsp*) prototype;
+- (SCClientAutoPlaceCardsRspBuilder*) toBuilder;
+
++ (SCClientAutoPlaceCardsRsp*) parseFromData:(NSData*) data;
++ (SCClientAutoPlaceCardsRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCClientAutoPlaceCardsRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCClientAutoPlaceCardsRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCClientAutoPlaceCardsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCClientAutoPlaceCardsRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCClientAutoPlaceCardsRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCClientAutoPlaceCardsRsp* result;
+}
+
+- (SCClientAutoPlaceCardsRsp*) defaultInstance;
+
+- (SCClientAutoPlaceCardsRspBuilder*) clear;
+- (SCClientAutoPlaceCardsRspBuilder*) clone;
+
+- (SCClientAutoPlaceCardsRsp*) build;
+- (SCClientAutoPlaceCardsRsp*) buildPartial;
+
+- (SCClientAutoPlaceCardsRspBuilder*) mergeFrom:(SCClientAutoPlaceCardsRsp*) other;
+- (SCClientAutoPlaceCardsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCClientAutoPlaceCardsRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCClientAutoPlaceCardsRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCClientAutoPlaceCardsRspBuilder*) clearEErrCode;
+
+- (BOOL) hasLRoomId;
+- (SInt64) lRoomId;
+- (SCClientAutoPlaceCardsRspBuilder*) setLRoomId:(SInt64) value;
+- (SCClientAutoPlaceCardsRspBuilder*) clearLRoomId;
+
+- (BOOL) hasLBettingId;
+- (SInt64) lBettingId;
+- (SCClientAutoPlaceCardsRspBuilder*) setLBettingId:(SInt64) value;
+- (SCClientAutoPlaceCardsRspBuilder*) clearLBettingId;
 @end
 
 

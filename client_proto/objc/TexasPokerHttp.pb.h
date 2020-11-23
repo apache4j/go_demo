@@ -57,8 +57,12 @@
 @class CSCancelGameBuilder;
 @class CSCancelOfcGame;
 @class CSCancelOfcGameBuilder;
+@class CSCheckClientAutoPlaceFee;
+@class CSCheckClientAutoPlaceFeeBuilder;
 @class CSCheckNicknameStatus;
 @class CSCheckNicknameStatusBuilder;
+@class CSClientAutoPlaceCards;
+@class CSClientAutoPlaceCardsBuilder;
 @class CSCrbBuyBuyIn;
 @class CSCrbBuyBuyInBuilder;
 @class CSCrbBuyinAction;
@@ -787,8 +791,12 @@
 @class SCCancelGameRspBuilder;
 @class SCCancelOfcGameRsp;
 @class SCCancelOfcGameRspBuilder;
+@class SCCheckClientAutoPlaceFeeRsp;
+@class SCCheckClientAutoPlaceFeeRspBuilder;
 @class SCCheckNicknameStatusRsp;
 @class SCCheckNicknameStatusRspBuilder;
+@class SCClientAutoPlaceCardsRsp;
+@class SCClientAutoPlaceCardsRspBuilder;
 @class SCCrbBuyBuyInRsp;
 @class SCCrbBuyBuyInRspBuilder;
 @class SCCrbBuyinActionRsp;

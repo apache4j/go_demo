@@ -484,6 +484,8 @@ enum TEXAS_CMD{
     Cmd_CSPrepareSignUpMatchGameRoom=489;               //MTT报名点击获取门票信息
     Cmd_CSGetPortalDomain = 490;                        //拉取备用域名列表
     Cmd_CSAutoPlaceCards = 491;                         //大菠萝自动提交摆牌
+    Cmd_CSCheckClientAutoPlaceFee = 492;                //大菠萝自动摆牌扣费
+    Cmd_CSClientAutoPlaceCards = 493;                   //大菠萝自动摆牌提交记录
 
 
     Cmd_SCRegisterRsp = 1001;			                //用户注册返回包
@@ -958,6 +960,9 @@ enum TEXAS_CMD{
     Cmd_SCPrepareSignUpMatchGameRoomRsp=10489;          //MTT报名点击获取门票信息
     Cmd_SCGetPortalDomainRsp = 10490;                   //拉取备用域名列表
     Cmd_SCAutoPlaceCardsRsp = 10491;                    //大菠萝自动提交摆牌
+    Cmd_SCCheckClientAutoPlaceFeeRsp = 10492;           //大菠萝自动摆牌扣费
+    Cmd_SCClientAutoPlaceCardsRsp = 10493;              //大菠萝自动摆牌提交记录
+
 
 
     //小游戏

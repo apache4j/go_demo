@@ -223,7 +223,6 @@ message OfcPlaceCardsRequest {
     repeated OfcRowCardInfo vOfcRowCardInfo = 2;                    // 玩家个人牌面信息
     required int64 lOfcGameRoomId = 3;
     optional int64 lBettingId = 4;
-    optional int32 bPaidFee = 5;                                    // 是否付费默认0不付费,1付费
 };
 
 message OfcPlaceCardsResponse {
@@ -411,12 +410,36 @@ message OfcAutoPlaceCardsRequest {
     required int64 lOfcGameRoomId = 3;
     optional int64 lBettingId = 4;
 };
-
 message OfcAutoPlaceCardsResponse {
     required ERROR_CODE_TYPE eErrCode = 1;
     optional int64 lOfcGameRoomId = 2;
     optional int64 lBettingId = 3;
 };
+
+
+// 客户端检查自动摆牌玩家钻石是否充足,并扣钻
+message CheckClientAutoPlaceFeeRequest {
+    required int64 uuid = 1;
+    required int64 lRoomId = 2;
+    optional int32 bAutoPlaceFee = 3;                              //客户端上传费用值，服务器不依此扣费
+};
+message CheckClientAutoPlaceFeeResponse {
+    required ERROR_CODE_TYPE eErrCode = 1;
+};
+
+// 客户端提交自动摆牌的，服务器负责记录
+message ClientAutoPlaceCardsRequest {
+    required int64 uuid = 1;
+    repeated OfcRowCardInfo vOfcRowCardInfo = 2;                    // 客户端自动摆牌牌面信息
+    required int64 lRoomId = 3;
+    optional int64 lBettingId = 4;
+};
+message ClientAutoPlaceCardsResponse {
+    required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lRoomId = 2;
+    optional int64 lBettingId = 3;
+};
+
 
 service OfcGameService {
     rpc createQuickOfcGameRoom(CreateQuickOfcGameRoomRequest) returns (CreateQuickOfcGameRoomResponse);
@@ -460,6 +483,8 @@ service OfcGameService {
 
     rpc setOfcGameRecommend(SetOfcGameRecommendRequest) returns(SetOfcGameRecommendResponse);
     rpc ofcAutoPlaceCards(OfcAutoPlaceCardsRequest) returns (OfcAutoPlaceCardsResponse);
+    rpc checkClientAutoPlaceFee(CheckClientAutoPlaceFeeRequest) returns (CheckClientAutoPlaceFeeResponse);
+    rpc clientAutoPlaceCardsRequest(ClientAutoPlaceCardsRequest) returns (ClientAutoPlaceCardsResponse);
 };
 
 option java_generic_services = true;

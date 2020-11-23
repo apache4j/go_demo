@@ -479,6 +479,8 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsprepareSignUpMatchGameRoom:
     case TEXAS_CMDCmdCsgetPortalDomain:
     case TEXAS_CMDCmdCsautoPlaceCards:
+    case TEXAS_CMDCmdCscheckClientAutoPlaceFee:
+    case TEXAS_CMDCmdCsclientAutoPlaceCards:
     case TEXAS_CMDCmdScregisterRsp:
     case TEXAS_CMDCmdScuploadPhoneNumberRsp:
     case TEXAS_CMDCmdScuploadVerifyCodeRsp:
@@ -935,6 +937,8 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScprepareSignUpMatchGameRoomRsp:
     case TEXAS_CMDCmdScgetPortalDomainRsp:
     case TEXAS_CMDCmdScautoPlaceCardsRsp:
+    case TEXAS_CMDCmdSccheckClientAutoPlaceFeeRsp:
+    case TEXAS_CMDCmdScclientAutoPlaceCardsRsp:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:
