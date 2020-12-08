@@ -65025,6 +65025,10 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
 @property SInt32 bVoice;
 @property SInt32 bSimultAction;
 @property SInt32 iShowTableCardsType;
+@property SInt32 iPotDrawFee;
+@property SInt32 iLimitBb;
+@property SInt32 bChangeByNum;
+@property SInt32 bPotDrawCredit;
 @end
 
 @implementation CSCreateQuickGameRoom
@@ -65281,6 +65285,34 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
   hasIShowTableCardsType_ = !!value_;
 }
 @synthesize iShowTableCardsType;
+- (BOOL) hasIPotDrawFee {
+  return !!hasIPotDrawFee_;
+}
+- (void) setHasIPotDrawFee:(BOOL) value_ {
+  hasIPotDrawFee_ = !!value_;
+}
+@synthesize iPotDrawFee;
+- (BOOL) hasILimitBb {
+  return !!hasILimitBb_;
+}
+- (void) setHasILimitBb:(BOOL) value_ {
+  hasILimitBb_ = !!value_;
+}
+@synthesize iLimitBb;
+- (BOOL) hasBChangeByNum {
+  return !!hasBChangeByNum_;
+}
+- (void) setHasBChangeByNum:(BOOL) value_ {
+  hasBChangeByNum_ = !!value_;
+}
+@synthesize bChangeByNum;
+- (BOOL) hasBPotDrawCredit {
+  return !!hasBPotDrawCredit_;
+}
+- (void) setHasBPotDrawCredit:(BOOL) value_ {
+  hasBPotDrawCredit_ = !!value_;
+}
+@synthesize bPotDrawCredit;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -65319,6 +65351,10 @@ static QuickGameRoomInfo* defaultQuickGameRoomInfoInstance = nil;
     self.bVoice = 0;
     self.bSimultAction = 0;
     self.iShowTableCardsType = 0;
+    self.iPotDrawFee = 0;
+    self.iLimitBb = 0;
+    self.bChangeByNum = 0;
+    self.bPotDrawCredit = 0;
   }
   return self;
 }
@@ -65467,6 +65503,18 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   if (self.hasIShowTableCardsType) {
     [output writeInt32:36 value:self.iShowTableCardsType];
   }
+  if (self.hasIPotDrawFee) {
+    [output writeInt32:37 value:self.iPotDrawFee];
+  }
+  if (self.hasILimitBb) {
+    [output writeInt32:38 value:self.iLimitBb];
+  }
+  if (self.hasBChangeByNum) {
+    [output writeInt32:39 value:self.bChangeByNum];
+  }
+  if (self.hasBPotDrawCredit) {
+    [output writeInt32:40 value:self.bPotDrawCredit];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -65583,6 +65631,18 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (self.hasIShowTableCardsType) {
     size_ += computeInt32Size(36, self.iShowTableCardsType);
+  }
+  if (self.hasIPotDrawFee) {
+    size_ += computeInt32Size(37, self.iPotDrawFee);
+  }
+  if (self.hasILimitBb) {
+    size_ += computeInt32Size(38, self.iLimitBb);
+  }
+  if (self.hasBChangeByNum) {
+    size_ += computeInt32Size(39, self.bChangeByNum);
+  }
+  if (self.hasBPotDrawCredit) {
+    size_ += computeInt32Size(40, self.bPotDrawCredit);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -65727,6 +65787,18 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   if (self.hasIShowTableCardsType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iShowTableCardsType", [NSNumber numberWithInteger:self.iShowTableCardsType]];
   }
+  if (self.hasIPotDrawFee) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iPotDrawFee", [NSNumber numberWithInteger:self.iPotDrawFee]];
+  }
+  if (self.hasILimitBb) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iLimitBb", [NSNumber numberWithInteger:self.iLimitBb]];
+  }
+  if (self.hasBChangeByNum) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bChangeByNum", [NSNumber numberWithInteger:self.bChangeByNum]];
+  }
+  if (self.hasBPotDrawCredit) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"bPotDrawCredit", [NSNumber numberWithInteger:self.bPotDrawCredit]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -65810,6 +65882,14 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
       (!self.hasBSimultAction || self.bSimultAction == otherMessage.bSimultAction) &&
       self.hasIShowTableCardsType == otherMessage.hasIShowTableCardsType &&
       (!self.hasIShowTableCardsType || self.iShowTableCardsType == otherMessage.iShowTableCardsType) &&
+      self.hasIPotDrawFee == otherMessage.hasIPotDrawFee &&
+      (!self.hasIPotDrawFee || self.iPotDrawFee == otherMessage.iPotDrawFee) &&
+      self.hasILimitBb == otherMessage.hasILimitBb &&
+      (!self.hasILimitBb || self.iLimitBb == otherMessage.iLimitBb) &&
+      self.hasBChangeByNum == otherMessage.hasBChangeByNum &&
+      (!self.hasBChangeByNum || self.bChangeByNum == otherMessage.bChangeByNum) &&
+      self.hasBPotDrawCredit == otherMessage.hasBPotDrawCredit &&
+      (!self.hasBPotDrawCredit || self.bPotDrawCredit == otherMessage.bPotDrawCredit) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -65921,6 +66001,18 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (self.hasIShowTableCardsType) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iShowTableCardsType] hash];
+  }
+  if (self.hasIPotDrawFee) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iPotDrawFee] hash];
+  }
+  if (self.hasILimitBb) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iLimitBb] hash];
+  }
+  if (self.hasBChangeByNum) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bChangeByNum] hash];
+  }
+  if (self.hasBPotDrawCredit) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.bPotDrawCredit] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -66072,6 +66164,18 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
   }
   if (other.hasIShowTableCardsType) {
     [self setIShowTableCardsType:other.iShowTableCardsType];
+  }
+  if (other.hasIPotDrawFee) {
+    [self setIPotDrawFee:other.iPotDrawFee];
+  }
+  if (other.hasILimitBb) {
+    [self setILimitBb:other.iLimitBb];
+  }
+  if (other.hasBChangeByNum) {
+    [self setBChangeByNum:other.bChangeByNum];
+  }
+  if (other.hasBPotDrawCredit) {
+    [self setBPotDrawCredit:other.bPotDrawCredit];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -66246,6 +66350,22 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
       }
       case 288: {
         [self setIShowTableCardsType:[input readInt32]];
+        break;
+      }
+      case 296: {
+        [self setIPotDrawFee:[input readInt32]];
+        break;
+      }
+      case 304: {
+        [self setILimitBb:[input readInt32]];
+        break;
+      }
+      case 312: {
+        [self setBChangeByNum:[input readInt32]];
+        break;
+      }
+      case 320: {
+        [self setBPotDrawCredit:[input readInt32]];
         break;
       }
     }
@@ -66825,6 +66945,70 @@ static CSCreateQuickGameRoom* defaultCSCreateQuickGameRoomInstance = nil;
 - (CSCreateQuickGameRoomBuilder*) clearIShowTableCardsType {
   result.hasIShowTableCardsType = NO;
   result.iShowTableCardsType = 0;
+  return self;
+}
+- (BOOL) hasIPotDrawFee {
+  return result.hasIPotDrawFee;
+}
+- (SInt32) iPotDrawFee {
+  return result.iPotDrawFee;
+}
+- (CSCreateQuickGameRoomBuilder*) setIPotDrawFee:(SInt32) value {
+  result.hasIPotDrawFee = YES;
+  result.iPotDrawFee = value;
+  return self;
+}
+- (CSCreateQuickGameRoomBuilder*) clearIPotDrawFee {
+  result.hasIPotDrawFee = NO;
+  result.iPotDrawFee = 0;
+  return self;
+}
+- (BOOL) hasILimitBb {
+  return result.hasILimitBb;
+}
+- (SInt32) iLimitBb {
+  return result.iLimitBb;
+}
+- (CSCreateQuickGameRoomBuilder*) setILimitBb:(SInt32) value {
+  result.hasILimitBb = YES;
+  result.iLimitBb = value;
+  return self;
+}
+- (CSCreateQuickGameRoomBuilder*) clearILimitBb {
+  result.hasILimitBb = NO;
+  result.iLimitBb = 0;
+  return self;
+}
+- (BOOL) hasBChangeByNum {
+  return result.hasBChangeByNum;
+}
+- (SInt32) bChangeByNum {
+  return result.bChangeByNum;
+}
+- (CSCreateQuickGameRoomBuilder*) setBChangeByNum:(SInt32) value {
+  result.hasBChangeByNum = YES;
+  result.bChangeByNum = value;
+  return self;
+}
+- (CSCreateQuickGameRoomBuilder*) clearBChangeByNum {
+  result.hasBChangeByNum = NO;
+  result.bChangeByNum = 0;
+  return self;
+}
+- (BOOL) hasBPotDrawCredit {
+  return result.hasBPotDrawCredit;
+}
+- (SInt32) bPotDrawCredit {
+  return result.bPotDrawCredit;
+}
+- (CSCreateQuickGameRoomBuilder*) setBPotDrawCredit:(SInt32) value {
+  result.hasBPotDrawCredit = YES;
+  result.bPotDrawCredit = value;
+  return self;
+}
+- (CSCreateQuickGameRoomBuilder*) clearBPotDrawCredit {
+  result.hasBPotDrawCredit = NO;
+  result.bPotDrawCredit = 0;
   return self;
 }
 @end
