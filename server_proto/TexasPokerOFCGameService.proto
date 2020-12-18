@@ -423,8 +423,11 @@ message CheckClientAutoPlaceFeeRequest {
     required int64 lRoomId = 2;
     optional int32 bAutoPlaceFee = 3;                              //客户端上传费用值，服务器不依此扣费
 };
+
 message CheckClientAutoPlaceFeeResponse {
     required ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lRoomId = 2;
+    repeated OfcRowCardInfo vOfcRowCardInfo = 3;                    //服务器自动摆牌牌面信息
 };
 
 // 客户端提交自动摆牌的，服务器负责记录

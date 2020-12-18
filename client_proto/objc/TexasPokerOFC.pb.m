@@ -24398,6 +24398,7 @@ static CSCheckClientAutoPlaceFee* defaultCSCheckClientAutoPlaceFeeInstance = nil
 @interface SCCheckClientAutoPlaceFeeRsp ()
 @property ERROR_CODE_TYPE eErrCode;
 @property SInt64 lRoomId;
+@property (strong) NSMutableArray * vOfcRowCardInfoArray;
 @end
 
 @implementation SCCheckClientAutoPlaceFeeRsp
@@ -24416,6 +24417,8 @@ static CSCheckClientAutoPlaceFee* defaultCSCheckClientAutoPlaceFeeInstance = nil
   hasLRoomId_ = !!value_;
 }
 @synthesize lRoomId;
+@synthesize vOfcRowCardInfoArray;
+@dynamic vOfcRowCardInfo;
 - (id) init {
   if ((self = [super init])) {
     self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
@@ -24435,10 +24438,24 @@ static SCCheckClientAutoPlaceFeeRsp* defaultSCCheckClientAutoPlaceFeeRspInstance
 - (SCCheckClientAutoPlaceFeeRsp*) defaultInstance {
   return defaultSCCheckClientAutoPlaceFeeRspInstance;
 }
+- (NSArray *)vOfcRowCardInfo {
+  return vOfcRowCardInfoArray;
+}
+- (OfcRowCardInfo*)vOfcRowCardInfoAtIndex:(NSUInteger)index {
+  return [vOfcRowCardInfoArray objectAtIndex:index];
+}
 - (BOOL) isInitialized {
   if (!self.hasEErrCode) {
     return NO;
   }
+  __block BOOL isInitvOfcRowCardInfo = YES;
+   [self.vOfcRowCardInfo enumerateObjectsUsingBlock:^(OfcRowCardInfo *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvOfcRowCardInfo = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvOfcRowCardInfo) return isInitvOfcRowCardInfo;
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -24448,6 +24465,9 @@ static SCCheckClientAutoPlaceFeeRsp* defaultSCCheckClientAutoPlaceFeeRspInstance
   if (self.hasLRoomId) {
     [output writeInt64:2 value:self.lRoomId];
   }
+  [self.vOfcRowCardInfoArray enumerateObjectsUsingBlock:^(OfcRowCardInfo *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:3 value:element];
+  }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -24463,6 +24483,9 @@ static SCCheckClientAutoPlaceFeeRsp* defaultSCCheckClientAutoPlaceFeeRspInstance
   if (self.hasLRoomId) {
     size_ += computeInt64Size(2, self.lRoomId);
   }
+  [self.vOfcRowCardInfoArray enumerateObjectsUsingBlock:^(OfcRowCardInfo *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(3, element);
+  }];
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
   return size_;
@@ -24504,6 +24527,12 @@ static SCCheckClientAutoPlaceFeeRsp* defaultSCCheckClientAutoPlaceFeeRspInstance
   if (self.hasLRoomId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lRoomId", [NSNumber numberWithLongLong:self.lRoomId]];
   }
+  [self.vOfcRowCardInfoArray enumerateObjectsUsingBlock:^(OfcRowCardInfo *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vOfcRowCardInfo"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -24519,6 +24548,7 @@ static SCCheckClientAutoPlaceFeeRsp* defaultSCCheckClientAutoPlaceFeeRspInstance
       (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
       self.hasLRoomId == otherMessage.hasLRoomId &&
       (!self.hasLRoomId || self.lRoomId == otherMessage.lRoomId) &&
+      [self.vOfcRowCardInfoArray isEqualToArray:otherMessage.vOfcRowCardInfoArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -24529,6 +24559,9 @@ static SCCheckClientAutoPlaceFeeRsp* defaultSCCheckClientAutoPlaceFeeRspInstance
   if (self.hasLRoomId) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomId] hash];
   }
+  [self.vOfcRowCardInfoArray enumerateObjectsUsingBlock:^(OfcRowCardInfo *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -24578,6 +24611,13 @@ static SCCheckClientAutoPlaceFeeRsp* defaultSCCheckClientAutoPlaceFeeRspInstance
   if (other.hasLRoomId) {
     [self setLRoomId:other.lRoomId];
   }
+  if (other.vOfcRowCardInfoArray.count > 0) {
+    if (result.vOfcRowCardInfoArray == nil) {
+      result.vOfcRowCardInfoArray = [[NSMutableArray alloc] initWithArray:other.vOfcRowCardInfoArray];
+    } else {
+      [result.vOfcRowCardInfoArray addObjectsFromArray:other.vOfcRowCardInfoArray];
+    }
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -24610,6 +24650,12 @@ static SCCheckClientAutoPlaceFeeRsp* defaultSCCheckClientAutoPlaceFeeRspInstance
       }
       case 16: {
         [self setLRoomId:[input readInt64]];
+        break;
+      }
+      case 26: {
+        OfcRowCardInfoBuilder* subBuilder = [OfcRowCardInfo builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVOfcRowCardInfo:[subBuilder buildPartial]];
         break;
       }
     }
@@ -24645,6 +24691,27 @@ static SCCheckClientAutoPlaceFeeRsp* defaultSCCheckClientAutoPlaceFeeRspInstance
 - (SCCheckClientAutoPlaceFeeRspBuilder*) clearLRoomId {
   result.hasLRoomId = NO;
   result.lRoomId = 0L;
+  return self;
+}
+- (NSMutableArray *)vOfcRowCardInfo {
+  return result.vOfcRowCardInfoArray;
+}
+- (OfcRowCardInfo*)vOfcRowCardInfoAtIndex:(NSUInteger)index {
+  return [result vOfcRowCardInfoAtIndex:index];
+}
+- (SCCheckClientAutoPlaceFeeRspBuilder *)addVOfcRowCardInfo:(OfcRowCardInfo*)value {
+  if (result.vOfcRowCardInfoArray == nil) {
+    result.vOfcRowCardInfoArray = [[NSMutableArray alloc]init];
+  }
+  [result.vOfcRowCardInfoArray addObject:value];
+  return self;
+}
+- (SCCheckClientAutoPlaceFeeRspBuilder *)setVOfcRowCardInfoArray:(NSArray *)array {
+  result.vOfcRowCardInfoArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (SCCheckClientAutoPlaceFeeRspBuilder *)clearVOfcRowCardInfo {
+  result.vOfcRowCardInfoArray = nil;
   return self;
 }
 @end
