@@ -182,6 +182,16 @@ message DispatchBankPlayerResponse{
     optional int64 bankCurrentChips = 2;              //庄家再分配后筹码
 }
 
+message ConfirmBankPlayerStacksRequest{
+    required int64 uuid = 1;
+    required int64 lBillID = 2;
+}
+
+message ConfirmBankPlayerStacksResponse{
+    required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
+    required int64 lRemainStacks = 2;                 // 玩家当前剩余筹码
+    required int64 clubid = 3;                        // 玩家所属俱乐部ID
+
 service CowBoyBillService {
 	rpc getCowBoyRoomInfo(GetCowBoyRoomInfoRequest) returns (GetCowBoyRoomInfoResponse);                	 // 拉取进行中的牌局信息 不包含来源俱乐部相关信息
     rpc getCowBoyBillInfo(GetCowBoyBillInfoRequest) returns (GetCowBoyBillInfoResponse);                                          // 拉取已结束的牌局信息 不包含来源俱乐部相关信息
@@ -212,6 +222,8 @@ service CowBoyBillService {
 
     rpc dropBankPlayer(DropBankPlayerRequest) returns (DropBankPlayerResponse);             //玩家下庄
     rpc dispatchBankPlayer(DispatchBankPlayerRequest) returns (DispatchBankPlayerResponse);  //庄家再分配，12小时自动
+
+    rpc confirmBankPlayerStacks(ConfirmBankPlayerStacksRequest) returns (ConfirmBankPlayerStacksResponse);    //解决牛仔账单不平的验证接口
 };
 
 option java_generic_services = true;
