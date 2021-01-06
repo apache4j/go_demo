@@ -782,7 +782,7 @@ message SCDeleteMarkRsp {
 //获取分享页的分享地址
 message CSGetShareUrl{
     required int64 uuid=1;                             //用户的uuid
-    required int32 iType = 2;                          //type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接
+    required int32 iType = 2;                          //type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链
     required string sUrl = 3;                          //原url
 };
 

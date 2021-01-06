@@ -555,7 +555,7 @@ message SCAutoPlaceCardsRsp {
     optional int64 lBettingId = 3;
 };
 
-// 客户端检查自动摆牌玩家钻石是否充足
+// 客户端检查自动摆牌玩家钻石是否充足,并返回自动摆牌结果
 message CSCheckClientAutoPlaceFee {
     required int64 uuid = 1;
     required int64 lRoomId = 2;
@@ -564,6 +564,7 @@ message CSCheckClientAutoPlaceFee {
 message SCCheckClientAutoPlaceFeeRsp {
     required ERROR_CODE_TYPE eErrCode = 1;
     optional int64 lRoomId = 2;
+    repeated OfcRowCardInfo vOfcRowCardInfo = 3;                    //服务器自动摆牌牌面信息
 };
 
 // 客户端提交自动摆牌的，服务器负责记录

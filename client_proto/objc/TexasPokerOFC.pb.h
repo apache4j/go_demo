@@ -6264,11 +6264,14 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   BOOL hasEErrCode_:1;
   SInt64 lRoomId;
   ERROR_CODE_TYPE eErrCode;
+  NSMutableArray * vOfcRowCardInfoArray;
 }
 - (BOOL) hasEErrCode;
 - (BOOL) hasLRoomId;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly) SInt64 lRoomId;
+@property (readonly, strong) NSArray * vOfcRowCardInfo;
+- (OfcRowCardInfo*)vOfcRowCardInfoAtIndex:(NSUInteger)index;
 
 + (SCCheckClientAutoPlaceFeeRsp*) defaultInstance;
 - (SCCheckClientAutoPlaceFeeRsp*) defaultInstance;
@@ -6314,6 +6317,12 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (SInt64) lRoomId;
 - (SCCheckClientAutoPlaceFeeRspBuilder*) setLRoomId:(SInt64) value;
 - (SCCheckClientAutoPlaceFeeRspBuilder*) clearLRoomId;
+
+- (NSMutableArray *)vOfcRowCardInfo;
+- (OfcRowCardInfo*)vOfcRowCardInfoAtIndex:(NSUInteger)index;
+- (SCCheckClientAutoPlaceFeeRspBuilder *)addVOfcRowCardInfo:(OfcRowCardInfo*)value;
+- (SCCheckClientAutoPlaceFeeRspBuilder *)setVOfcRowCardInfoArray:(NSArray *)array;
+- (SCCheckClientAutoPlaceFeeRspBuilder *)clearVOfcRowCardInfo;
 @end
 
 @interface CSClientAutoPlaceCards : PBGeneratedMessage {
