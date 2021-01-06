@@ -191,6 +191,7 @@ message ConfirmBankPlayerStacksResponse{
     required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
     required int64 lRemainStacks = 2;                 // 玩家当前剩余筹码
     required int64 clubid = 3;                        // 玩家所属俱乐部ID
+}
 
 service CowBoyBillService {
 	rpc getCowBoyRoomInfo(GetCowBoyRoomInfoRequest) returns (GetCowBoyRoomInfoResponse);                	 // 拉取进行中的牌局信息 不包含来源俱乐部相关信息
