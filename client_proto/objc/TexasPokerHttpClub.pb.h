@@ -346,6 +346,8 @@
 @class CSSearchFriendBuilder;
 @class CSSearchLeague;
 @class CSSearchLeagueBuilder;
+@class CSSendCryptKey;
+@class CSSendCryptKeyBuilder;
 @class CSSendMsg;
 @class CSSendMsgBuilder;
 @class CSSendMsgToAll;
@@ -988,6 +990,8 @@
 @class SCSearchFriendRspBuilder;
 @class SCSearchLeagueRsp;
 @class SCSearchLeagueRspBuilder;
+@class SCSendCryptKeyRsp;
+@class SCSendCryptKeyRspBuilder;
 @class SCSendMsgRsp;
 @class SCSendMsgRspBuilder;
 @class SCSendMsgToAllRsp;

@@ -304,6 +304,8 @@
 @class CSReturnGameBuilder;
 @class CSSearchFriend;
 @class CSSearchFriendBuilder;
+@class CSSendCryptKey;
+@class CSSendCryptKeyBuilder;
 @class CSSendMsg;
 @class CSSendMsgBuilder;
 @class CSSendMsgToAll;
@@ -884,6 +886,8 @@
 @class SCReturnGameRspBuilder;
 @class SCSearchFriendRsp;
 @class SCSearchFriendRspBuilder;
+@class SCSendCryptKeyRsp;
+@class SCSendCryptKeyRspBuilder;
 @class SCSendMsgRsp;
 @class SCSendMsgRspBuilder;
 @class SCSendMsgToAllRsp;

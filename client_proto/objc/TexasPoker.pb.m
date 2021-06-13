@@ -118351,5 +118351,465 @@ static SCGetPortal2ndDomainRsp* defaultSCGetPortal2ndDomainRspInstance = nil;
 }
 @end
 
+@interface CSSendCryptKey ()
+@property SInt64 uuid;
+@property (strong) NSString* cryptKey;
+@end
+
+@implementation CSSendCryptKey
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasCryptKey {
+  return !!hasCryptKey_;
+}
+- (void) setHasCryptKey:(BOOL) value_ {
+  hasCryptKey_ = !!value_;
+}
+@synthesize cryptKey;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.cryptKey = @"";
+  }
+  return self;
+}
+static CSSendCryptKey* defaultCSSendCryptKeyInstance = nil;
++ (void) initialize {
+  if (self == [CSSendCryptKey class]) {
+    defaultCSSendCryptKeyInstance = [[CSSendCryptKey alloc] init];
+  }
+}
++ (CSSendCryptKey*) defaultInstance {
+  return defaultCSSendCryptKeyInstance;
+}
+- (CSSendCryptKey*) defaultInstance {
+  return defaultCSSendCryptKeyInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  if (!self.hasCryptKey) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasCryptKey) {
+    [output writeString:2 value:self.cryptKey];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasCryptKey) {
+    size_ += computeStringSize(2, self.cryptKey);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSSendCryptKey*) parseFromData:(NSData*) data {
+  return (CSSendCryptKey*)[[[CSSendCryptKey builder] mergeFromData:data] build];
+}
++ (CSSendCryptKey*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSSendCryptKey*)[[[CSSendCryptKey builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSSendCryptKey*) parseFromInputStream:(NSInputStream*) input {
+  return (CSSendCryptKey*)[[[CSSendCryptKey builder] mergeFromInputStream:input] build];
+}
++ (CSSendCryptKey*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSSendCryptKey*)[[[CSSendCryptKey builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSSendCryptKey*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSSendCryptKey*)[[[CSSendCryptKey builder] mergeFromCodedInputStream:input] build];
+}
++ (CSSendCryptKey*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSSendCryptKey*)[[[CSSendCryptKey builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSSendCryptKeyBuilder*) builder {
+  return [[CSSendCryptKeyBuilder alloc] init];
+}
++ (CSSendCryptKeyBuilder*) builderWithPrototype:(CSSendCryptKey*) prototype {
+  return [[CSSendCryptKey builder] mergeFrom:prototype];
+}
+- (CSSendCryptKeyBuilder*) builder {
+  return [CSSendCryptKey builder];
+}
+- (CSSendCryptKeyBuilder*) toBuilder {
+  return [CSSendCryptKey builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasCryptKey) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"cryptKey", self.cryptKey];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSSendCryptKey class]]) {
+    return NO;
+  }
+  CSSendCryptKey *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasCryptKey == otherMessage.hasCryptKey &&
+      (!self.hasCryptKey || [self.cryptKey isEqual:otherMessage.cryptKey]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasCryptKey) {
+    hashCode = hashCode * 31 + [self.cryptKey hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSSendCryptKeyBuilder()
+@property (strong) CSSendCryptKey* result;
+@end
+
+@implementation CSSendCryptKeyBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSSendCryptKey alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSSendCryptKeyBuilder*) clear {
+  self.result = [[CSSendCryptKey alloc] init];
+  return self;
+}
+- (CSSendCryptKeyBuilder*) clone {
+  return [CSSendCryptKey builderWithPrototype:result];
+}
+- (CSSendCryptKey*) defaultInstance {
+  return [CSSendCryptKey defaultInstance];
+}
+- (CSSendCryptKey*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSSendCryptKey*) buildPartial {
+  CSSendCryptKey* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSSendCryptKeyBuilder*) mergeFrom:(CSSendCryptKey*) other {
+  if (other == [CSSendCryptKey defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasCryptKey) {
+    [self setCryptKey:other.cryptKey];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSSendCryptKeyBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSSendCryptKeyBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 18: {
+        [self setCryptKey:[input readString]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (CSSendCryptKeyBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSSendCryptKeyBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasCryptKey {
+  return result.hasCryptKey;
+}
+- (NSString*) cryptKey {
+  return result.cryptKey;
+}
+- (CSSendCryptKeyBuilder*) setCryptKey:(NSString*) value {
+  result.hasCryptKey = YES;
+  result.cryptKey = value;
+  return self;
+}
+- (CSSendCryptKeyBuilder*) clearCryptKey {
+  result.hasCryptKey = NO;
+  result.cryptKey = @"";
+  return self;
+}
+@end
+
+@interface SCSendCryptKeyRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@end
+
+@implementation SCSendCryptKeyRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  }
+  return self;
+}
+static SCSendCryptKeyRsp* defaultSCSendCryptKeyRspInstance = nil;
++ (void) initialize {
+  if (self == [SCSendCryptKeyRsp class]) {
+    defaultSCSendCryptKeyRspInstance = [[SCSendCryptKeyRsp alloc] init];
+  }
+}
++ (SCSendCryptKeyRsp*) defaultInstance {
+  return defaultSCSendCryptKeyRspInstance;
+}
+- (SCSendCryptKeyRsp*) defaultInstance {
+  return defaultSCSendCryptKeyRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCSendCryptKeyRsp*) parseFromData:(NSData*) data {
+  return (SCSendCryptKeyRsp*)[[[SCSendCryptKeyRsp builder] mergeFromData:data] build];
+}
++ (SCSendCryptKeyRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSendCryptKeyRsp*)[[[SCSendCryptKeyRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCSendCryptKeyRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCSendCryptKeyRsp*)[[[SCSendCryptKeyRsp builder] mergeFromInputStream:input] build];
+}
++ (SCSendCryptKeyRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSendCryptKeyRsp*)[[[SCSendCryptKeyRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCSendCryptKeyRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCSendCryptKeyRsp*)[[[SCSendCryptKeyRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCSendCryptKeyRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCSendCryptKeyRsp*)[[[SCSendCryptKeyRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCSendCryptKeyRspBuilder*) builder {
+  return [[SCSendCryptKeyRspBuilder alloc] init];
+}
++ (SCSendCryptKeyRspBuilder*) builderWithPrototype:(SCSendCryptKeyRsp*) prototype {
+  return [[SCSendCryptKeyRsp builder] mergeFrom:prototype];
+}
+- (SCSendCryptKeyRspBuilder*) builder {
+  return [SCSendCryptKeyRsp builder];
+}
+- (SCSendCryptKeyRspBuilder*) toBuilder {
+  return [SCSendCryptKeyRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCSendCryptKeyRsp class]]) {
+    return NO;
+  }
+  SCSendCryptKeyRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCSendCryptKeyRspBuilder()
+@property (strong) SCSendCryptKeyRsp* result;
+@end
+
+@implementation SCSendCryptKeyRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCSendCryptKeyRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCSendCryptKeyRspBuilder*) clear {
+  self.result = [[SCSendCryptKeyRsp alloc] init];
+  return self;
+}
+- (SCSendCryptKeyRspBuilder*) clone {
+  return [SCSendCryptKeyRsp builderWithPrototype:result];
+}
+- (SCSendCryptKeyRsp*) defaultInstance {
+  return [SCSendCryptKeyRsp defaultInstance];
+}
+- (SCSendCryptKeyRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCSendCryptKeyRsp*) buildPartial {
+  SCSendCryptKeyRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCSendCryptKeyRspBuilder*) mergeFrom:(SCSendCryptKeyRsp*) other {
+  if (other == [SCSendCryptKeyRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCSendCryptKeyRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCSendCryptKeyRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCSendCryptKeyRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCSendCryptKeyRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+@end
+
 
 // @@protoc_insertion_point(global_scope)

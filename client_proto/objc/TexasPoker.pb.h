@@ -260,6 +260,8 @@
 @class CSReturnGameBuilder;
 @class CSSearchFriend;
 @class CSSearchFriendBuilder;
+@class CSSendCryptKey;
+@class CSSendCryptKeyBuilder;
 @class CSSendMsg;
 @class CSSendMsgBuilder;
 @class CSSendMsgToAll;
@@ -764,6 +766,8 @@
 @class SCReturnGameRspBuilder;
 @class SCSearchFriendRsp;
 @class SCSearchFriendRspBuilder;
+@class SCSendCryptKeyRsp;
+@class SCSendCryptKeyRspBuilder;
 @class SCSendMsgRsp;
 @class SCSendMsgRspBuilder;
 @class SCSendMsgToAllRsp;
@@ -25926,6 +25930,113 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SCGetPortal2ndDomainRspBuilder *)setVPortsArray:(NSArray *)array;
 - (SCGetPortal2ndDomainRspBuilder *)setVPortsValues:(const SInt32 *)values count:(NSUInteger)count;
 - (SCGetPortal2ndDomainRspBuilder *)clearVPorts;
+@end
+
+@interface CSSendCryptKey : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasCryptKey_:1;
+  SInt64 uuid;
+  NSString* cryptKey;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasCryptKey;
+@property (readonly) SInt64 uuid;
+@property (readonly, strong) NSString* cryptKey;
+
++ (CSSendCryptKey*) defaultInstance;
+- (CSSendCryptKey*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSSendCryptKeyBuilder*) builder;
++ (CSSendCryptKeyBuilder*) builder;
++ (CSSendCryptKeyBuilder*) builderWithPrototype:(CSSendCryptKey*) prototype;
+- (CSSendCryptKeyBuilder*) toBuilder;
+
++ (CSSendCryptKey*) parseFromData:(NSData*) data;
++ (CSSendCryptKey*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSSendCryptKey*) parseFromInputStream:(NSInputStream*) input;
++ (CSSendCryptKey*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSSendCryptKey*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSSendCryptKey*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSSendCryptKeyBuilder : PBGeneratedMessageBuilder {
+@private
+  CSSendCryptKey* result;
+}
+
+- (CSSendCryptKey*) defaultInstance;
+
+- (CSSendCryptKeyBuilder*) clear;
+- (CSSendCryptKeyBuilder*) clone;
+
+- (CSSendCryptKey*) build;
+- (CSSendCryptKey*) buildPartial;
+
+- (CSSendCryptKeyBuilder*) mergeFrom:(CSSendCryptKey*) other;
+- (CSSendCryptKeyBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSSendCryptKeyBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSSendCryptKeyBuilder*) setUuid:(SInt64) value;
+- (CSSendCryptKeyBuilder*) clearUuid;
+
+- (BOOL) hasCryptKey;
+- (NSString*) cryptKey;
+- (CSSendCryptKeyBuilder*) setCryptKey:(NSString*) value;
+- (CSSendCryptKeyBuilder*) clearCryptKey;
+@end
+
+@interface SCSendCryptKeyRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCSendCryptKeyRsp*) defaultInstance;
+- (SCSendCryptKeyRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCSendCryptKeyRspBuilder*) builder;
++ (SCSendCryptKeyRspBuilder*) builder;
++ (SCSendCryptKeyRspBuilder*) builderWithPrototype:(SCSendCryptKeyRsp*) prototype;
+- (SCSendCryptKeyRspBuilder*) toBuilder;
+
++ (SCSendCryptKeyRsp*) parseFromData:(NSData*) data;
++ (SCSendCryptKeyRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCSendCryptKeyRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCSendCryptKeyRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCSendCryptKeyRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCSendCryptKeyRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCSendCryptKeyRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCSendCryptKeyRsp* result;
+}
+
+- (SCSendCryptKeyRsp*) defaultInstance;
+
+- (SCSendCryptKeyRspBuilder*) clear;
+- (SCSendCryptKeyRspBuilder*) clone;
+
+- (SCSendCryptKeyRsp*) build;
+- (SCSendCryptKeyRsp*) buildPartial;
+
+- (SCSendCryptKeyRspBuilder*) mergeFrom:(SCSendCryptKeyRsp*) other;
+- (SCSendCryptKeyRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCSendCryptKeyRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCSendCryptKeyRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCSendCryptKeyRspBuilder*) clearEErrCode;
 @end
 
 
