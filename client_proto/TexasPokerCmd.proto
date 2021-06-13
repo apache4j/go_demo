@@ -996,20 +996,25 @@ enum TEXAS_CMD{
 	Cmd_CSRedAndBlackChangeTable = 9011;      //玩家更换牌桌命令
 	Cmd_CSRedAndBlackBet = 9012;              //玩家下注命令
 	Cmd_CSRedAndBlackExit = 9013;             //玩家退出命令
-        Cmd_CSRedAndBlackRefreshRoom = 9014;        //玩家刷新房间命令
+    Cmd_CSRedAndBlackRefreshRoom = 9014;        //玩家刷新房间命令
+
+    //安全加密
+    Cmd_CSSendCryptKey = 9100;                 //客户端获取公钥
+
 	Cmd_SCRedAndBlackEnterRoomRsp = 19010;    //玩家进入房间命令回包
 	Cmd_SCRedAndBlackChangeTableRsp = 19011;  //玩家更换牌桌命令回包
 	Cmd_SCRedAndBlackBetRsp = 19012;          //玩家下注命令回包
 	Cmd_SCRedAndBlackExitRsp = 19013;         //玩家退出命令回包
-        Cmd_SCRedAndBlackRefreshRoomRsp = 19020;    //玩家刷新房间命令回包
+    Cmd_SCRedAndBlackRefreshRoomRsp = 19020;    //玩家刷新房间命令回包
 	
+    Cmd_SCSendCryptKeyRsp = 19100;                 //客户端获取公钥
+
+
 	Cmd_SCRedAndBlackGameStart = 19014;       //牌局开始消息，下注倒计时开始
 	Cmd_SCRedAndBlackShowDown = 19015;        //比牌结果，包括6张牌，输赢等信息
 	Cmd_SCRedAndBlackTablePlayerBet = 19016;  //在桌可见玩家下注消息
 	Cmd_SCRedAndBlackPlayerLeave = 19017;     //在桌可见玩家离开此桌
 	Cmd_SCRedAndBlackPushBetZone = 19018;     //牌桌各个下注区筹码息
-        Cmd_SCRedAndBlackLinkBroken = 19019;      //超时断开通知
-    
-    
+    Cmd_SCRedAndBlackLinkBroken = 19019;      //超时断开通知
 
 };

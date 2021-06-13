@@ -663,6 +663,13 @@ message ForceOverGameResponse{
     required ERROR_CODE_TYPE eErrCode = 1;
 }
 
+message NotifyUserCryptKeyRequest{
+    required int64 uuid = 1;
+}
+
+message NotifyUserCryptKeyResponse{
+    required ERROR_CODE_TYPE eErrCode = 1;
+}
 
 
 service GameService {
@@ -741,6 +748,9 @@ service GameService {
     //设置玩家声纹验证的状态
     rpc setUserVoiceStatus(SetUserVoiceStatusRequest) returns (SetUserVoiceStatusResponse);
     rpc forceOverGame(ForceOverGameRequest) returns (ForceOverGameResponse);
+
+    //安全加密
+    rpc notifyUserCryptKey(NotifyUserCryptKeyRequest) returns (NotifyUserCryptKeyResponse);
 };
 
 option java_generic_services = true;
