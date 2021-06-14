@@ -1,7 +1,7 @@
 package texaspoker;
 
 option java_package = "com.texaspoker.moment";
-option java_outer_classname = "SecureProtocolService";
+option java_outer_classname = "TexasPokerSecureProtocolService";
 
 
 //明文数据

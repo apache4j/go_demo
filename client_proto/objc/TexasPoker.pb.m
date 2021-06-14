@@ -430,6 +430,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value) {
 @property SInt64 lVerificationStartTime;
 @property SInt32 lVerificationContinueTime;
 @property (strong) NSString* phrase;
+@property (strong) NSMutableArray * vCurrentHandsByteArray;
 @end
 
 @implementation UserGameInfoNet
@@ -704,6 +705,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value) {
   hasPhrase_ = !!value_;
 }
 @synthesize phrase;
+@synthesize vCurrentHandsByteArray;
+@dynamic vCurrentHandsByte;
 - (id) init {
   if ((self = [super init])) {
     self.stUserInfo = [UserBaseInfoNet defaultInstance];
@@ -770,6 +773,12 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
 }
 - (SInt32)vPayTableCardsAtIndex:(NSUInteger)index {
   return [vPayTableCardsArray int32AtIndex:index];
+}
+- (NSArray *)vCurrentHandsByte {
+  return vCurrentHandsByteArray;
+}
+- (NSData*)vCurrentHandsByteAtIndex:(NSUInteger)index {
+  return [vCurrentHandsByteArray objectAtIndex:index];
 }
 - (BOOL) isInitialized {
   if (!self.hasStUserInfo) {
@@ -918,6 +927,9 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
   if (self.hasPhrase) {
     [output writeString:40 value:self.phrase];
   }
+  [self.vCurrentHandsByteArray enumerateObjectsUsingBlock:^(NSData *element, NSUInteger idx, BOOL *stop) {
+    [output writeData:41 value:element];
+  }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1060,6 +1072,15 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
   }
   if (self.hasPhrase) {
     size_ += computeStringSize(40, self.phrase);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.vCurrentHandsByteArray.count;
+    [self.vCurrentHandsByteArray enumerateObjectsUsingBlock:^(NSData *element, NSUInteger idx, BOOL *stop) {
+      dataSize += computeDataSizeNoTag(element);
+    }];
+    size_ += dataSize;
+    size_ += (SInt32)(2 * count);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1219,6 +1240,9 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
   if (self.hasPhrase) {
     [output appendFormat:@"%@%@: %@\n", indent, @"phrase", self.phrase];
   }
+  [self.vCurrentHandsByteArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vCurrentHandsByte", obj];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1308,6 +1332,7 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
       (!self.hasLVerificationContinueTime || self.lVerificationContinueTime == otherMessage.lVerificationContinueTime) &&
       self.hasPhrase == otherMessage.hasPhrase &&
       (!self.hasPhrase || [self.phrase isEqual:otherMessage.phrase]) &&
+      [self.vCurrentHandsByteArray isEqualToArray:otherMessage.vCurrentHandsByteArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1432,6 +1457,9 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
   if (self.hasPhrase) {
     hashCode = hashCode * 31 + [self.phrase hash];
   }
+  [self.vCurrentHandsByteArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -1602,6 +1630,13 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
   }
   if (other.hasPhrase) {
     [self setPhrase:other.phrase];
+  }
+  if (other.vCurrentHandsByteArray.count > 0) {
+    if (result.vCurrentHandsByteArray == nil) {
+      result.vCurrentHandsByteArray = [[NSMutableArray alloc] initWithArray:other.vCurrentHandsByteArray];
+    } else {
+      [result.vCurrentHandsByteArray addObjectsFromArray:other.vCurrentHandsByteArray];
+    }
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -1802,6 +1837,10 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
       }
       case 322: {
         [self setPhrase:[input readString]];
+        break;
+      }
+      case 330: {
+        [self addVCurrentHandsByte:[input readData]];
         break;
       }
     }
@@ -2477,6 +2516,27 @@ static UserGameInfoNet* defaultUserGameInfoNetInstance = nil;
 - (UserGameInfoNetBuilder*) clearPhrase {
   result.hasPhrase = NO;
   result.phrase = @"";
+  return self;
+}
+- (NSMutableArray *)vCurrentHandsByte {
+  return result.vCurrentHandsByteArray;
+}
+- (NSData*)vCurrentHandsByteAtIndex:(NSUInteger)index {
+  return [result vCurrentHandsByteAtIndex:index];
+}
+- (UserGameInfoNetBuilder *)addVCurrentHandsByte:(NSData*)value {
+  if (result.vCurrentHandsByteArray == nil) {
+    result.vCurrentHandsByteArray = [[NSMutableArray alloc]init];
+  }
+  [result.vCurrentHandsByteArray addObject:value];
+  return self;
+}
+- (UserGameInfoNetBuilder *)setVCurrentHandsByteArray:(NSArray *)array {
+  result.vCurrentHandsByteArray = [[NSMutableArray alloc] initWithArray:array];
+  return self;
+}
+- (UserGameInfoNetBuilder *)clearVCurrentHandsByte {
+  result.vCurrentHandsByteArray = nil;
   return self;
 }
 @end
