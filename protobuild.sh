@@ -84,6 +84,7 @@ protoc  --java_out=./server_proto ./server_proto/TexasPokerUploadService.proto
 protoc  --java_out=./server_proto ./server_proto/TexasPokerMsgDataService.proto
 protoc  --java_out=./server_proto ./server_proto/TexasPokerPushService.proto
 protoc  --java_out=./server_proto ./server_proto/TexasPokerTelegramBotService.proto
+protoc  --java_out=./server_proto ./server_proto/TexasPokerSecureProtocolService.proto
 #dubbo相关协议
 protoc  --java_out=./dubbo_server_proto ./dubbo_server_proto/TexasPokerUserServiceDubbo.proto
 protoc  --java_out=./dubbo_server_proto ./dubbo_server_proto/TexasPokerSNGCMSDubbo.proto

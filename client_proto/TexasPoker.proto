@@ -271,6 +271,7 @@ message UserGameInfoNet
     optional int64 lVerificationStartTime=38;       //验证开始时间戳
     optional int32 lVerificationContinueTime=39;    //验证持续时间 单位 秒  默认60s
     optional string phrase=40;                      //验证短语
+    repeated bytes vCurrentHandsByte = 41;               //目前玩家手上的排，用于断线重连(加密数据)
 };
 
 // [房间使用状态]
