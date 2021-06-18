@@ -665,6 +665,7 @@ message ForceOverGameResponse{
 
 message NotifyUserCryptKeyRequest{
     required int64 uuid = 1;
+    optional int64 roomid = 2;
 }
 
 message NotifyUserCryptKeyResponse{
