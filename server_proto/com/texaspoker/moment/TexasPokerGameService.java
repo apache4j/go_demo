@@ -68683,13 +68683,17 @@ public final class TexasPokerGameService {
     long getUuid();
 
     /**
-     * <code>optional int64 roomid = 2;</code>
+     * <code>repeated int64 roomid = 2;</code>
      */
-    boolean hasRoomid();
+    java.util.List<java.lang.Long> getRoomidList();
     /**
-     * <code>optional int64 roomid = 2;</code>
+     * <code>repeated int64 roomid = 2;</code>
      */
-    long getRoomid();
+    int getRoomidCount();
+    /**
+     * <code>repeated int64 roomid = 2;</code>
+     */
+    long getRoomid(int index);
   }
   /**
    * Protobuf type {@code texaspoker.NotifyUserCryptKeyRequest}
@@ -68749,8 +68753,24 @@ public final class TexasPokerGameService {
               break;
             }
             case 16: {
-              bitField0_ |= 0x00000002;
-              roomid_ = input.readInt64();
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+                roomid_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              roomid_.add(input.readInt64());
+              break;
+            }
+            case 18: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002) && input.getBytesUntilLimit() > 0) {
+                roomid_ = new java.util.ArrayList<java.lang.Long>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                roomid_.add(input.readInt64());
+              }
+              input.popLimit(limit);
               break;
             }
           }
@@ -68761,6 +68781,9 @@ public final class TexasPokerGameService {
         throw new com.google.protobuf.InvalidProtocolBufferException(
             e.getMessage()).setUnfinishedMessage(this);
       } finally {
+        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+          roomid_ = java.util.Collections.unmodifiableList(roomid_);
+        }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
       }
@@ -68809,23 +68832,30 @@ public final class TexasPokerGameService {
     }
 
     public static final int ROOMID_FIELD_NUMBER = 2;
-    private long roomid_;
+    private java.util.List<java.lang.Long> roomid_;
     /**
-     * <code>optional int64 roomid = 2;</code>
+     * <code>repeated int64 roomid = 2;</code>
      */
-    public boolean hasRoomid() {
-      return ((bitField0_ & 0x00000002) == 0x00000002);
+    public java.util.List<java.lang.Long>
+        getRoomidList() {
+      return roomid_;
     }
     /**
-     * <code>optional int64 roomid = 2;</code>
+     * <code>repeated int64 roomid = 2;</code>
      */
-    public long getRoomid() {
-      return roomid_;
+    public int getRoomidCount() {
+      return roomid_.size();
+    }
+    /**
+     * <code>repeated int64 roomid = 2;</code>
+     */
+    public long getRoomid(int index) {
+      return roomid_.get(index);
     }
 
     private void initFields() {
       uuid_ = 0L;
-      roomid_ = 0L;
+      roomid_ = java.util.Collections.emptyList();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -68847,8 +68877,8 @@ public final class TexasPokerGameService {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeInt64(1, uuid_);
       }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        output.writeInt64(2, roomid_);
+      for (int i = 0; i < roomid_.size(); i++) {
+        output.writeInt64(2, roomid_.get(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -68863,9 +68893,14 @@ public final class TexasPokerGameService {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(1, uuid_);
       }
-      if (((bitField0_ & 0x00000002) == 0x00000002)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(2, roomid_);
+      {
+        int dataSize = 0;
+        for (int i = 0; i < roomid_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt64SizeNoTag(roomid_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getRoomidList().size();
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -68986,7 +69021,7 @@ public final class TexasPokerGameService {
         super.clear();
         uuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000001);
-        roomid_ = 0L;
+        roomid_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
@@ -69020,8 +69055,9 @@ public final class TexasPokerGameService {
           to_bitField0_ |= 0x00000001;
         }
         result.uuid_ = uuid_;
-        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
-          to_bitField0_ |= 0x00000002;
+        if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          roomid_ = java.util.Collections.unmodifiableList(roomid_);
+          bitField0_ = (bitField0_ & ~0x00000002);
         }
         result.roomid_ = roomid_;
         result.bitField0_ = to_bitField0_;
@@ -69043,8 +69079,15 @@ public final class TexasPokerGameService {
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
-        if (other.hasRoomid()) {
-          setRoomid(other.getRoomid());
+        if (!other.roomid_.isEmpty()) {
+          if (roomid_.isEmpty()) {
+            roomid_ = other.roomid_;
+            bitField0_ = (bitField0_ & ~0x00000002);
+          } else {
+            ensureRoomidIsMutable();
+            roomid_.addAll(other.roomid_);
+          }
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -69109,34 +69152,68 @@ public final class TexasPokerGameService {
         return this;
       }
 
-      private long roomid_ ;
-      /**
-       * <code>optional int64 roomid = 2;</code>
-       */
-      public boolean hasRoomid() {
-        return ((bitField0_ & 0x00000002) == 0x00000002);
+      private java.util.List<java.lang.Long> roomid_ = java.util.Collections.emptyList();
+      private void ensureRoomidIsMutable() {
+        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
+          roomid_ = new java.util.ArrayList<java.lang.Long>(roomid_);
+          bitField0_ |= 0x00000002;
+         }
       }
       /**
-       * <code>optional int64 roomid = 2;</code>
+       * <code>repeated int64 roomid = 2;</code>
        */
-      public long getRoomid() {
-        return roomid_;
+      public java.util.List<java.lang.Long>
+          getRoomidList() {
+        return java.util.Collections.unmodifiableList(roomid_);
       }
       /**
-       * <code>optional int64 roomid = 2;</code>
+       * <code>repeated int64 roomid = 2;</code>
        */
-      public Builder setRoomid(long value) {
-        bitField0_ |= 0x00000002;
-        roomid_ = value;
+      public int getRoomidCount() {
+        return roomid_.size();
+      }
+      /**
+       * <code>repeated int64 roomid = 2;</code>
+       */
+      public long getRoomid(int index) {
+        return roomid_.get(index);
+      }
+      /**
+       * <code>repeated int64 roomid = 2;</code>
+       */
+      public Builder setRoomid(
+          int index, long value) {
+        ensureRoomidIsMutable();
+        roomid_.set(index, value);
         onChanged();
         return this;
       }
       /**
-       * <code>optional int64 roomid = 2;</code>
+       * <code>repeated int64 roomid = 2;</code>
+       */
+      public Builder addRoomid(long value) {
+        ensureRoomidIsMutable();
+        roomid_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 roomid = 2;</code>
+       */
+      public Builder addAllRoomid(
+          java.lang.Iterable<? extends java.lang.Long> values) {
+        ensureRoomidIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, roomid_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int64 roomid = 2;</code>
        */
       public Builder clearRoomid() {
+        roomid_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000002);
-        roomid_ = 0L;
         onChanged();
         return this;
       }
@@ -74587,7 +74664,7 @@ public final class TexasPokerGameService {
       "eOverGameResponse\022-\n\010eErrCode\030\001 \002(\0162\033.te" +
       "xaspoker.ERROR_CODE_TYPE\"9\n\031NotifyUserCr" +
       "yptKeyRequest\022\014\n\004uuid\030\001 \002(\003\022\016\n\006roomid\030\002 " +
-      "\001(\003\"K\n\032NotifyUserCryptKeyResponse\022-\n\010eEr" +
+      "\003(\003\"K\n\032NotifyUserCryptKeyResponse\022-\n\010eEr" +
       "rCode\030\001 \002(\0162\033.texaspoker.ERROR_CODE_TYPE" +
       "2\346(\n\013GameService\022W\n\016createGameRoom\022!.tex" +
       "aspoker.CreateGameRoomRequest\032\".texaspok" +
