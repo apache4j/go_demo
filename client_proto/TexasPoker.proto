@@ -2830,6 +2830,7 @@ message SCGetPortal2ndDomainRsp {
 message CSSendCryptKey {
     required int64 uuid = 1;
     required string CryptKey = 2;
+    optional int32 loginType = 3;       //登录类型 0：普通登录 1：快速登录 2：其他
 }
 
 message SCSendCryptKeyRsp {
