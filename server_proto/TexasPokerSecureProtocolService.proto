@@ -38,7 +38,7 @@ message EncryptDataRequest{
  }
 
 message EncryptDataResponse{
-    required int32 iErrCode = 1;                                     //错误码
+    required int32 iErrCode = 1;                                     //错误码      0成功 1失败 2密文不正确 3公钥缺失
     required CipherDataMessage cipherData=2;                         //密文对象
 }
 
