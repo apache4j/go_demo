@@ -565,7 +565,8 @@ message CSLogin
     optional int32 iAppType = 13;
     optional string strPhoneLanguage = 14;                  //系统语言
     optional string sEmail =15;                             //字段赋值为使用邮箱登录      
-    optional string sVerifyCode =16;                        //验证字符串                   
+    optional string sVerifyCode =16;                        //验证字符串
+    optional string sCryptKey = 17;                          //加密用户手牌的秘钥
 };
 
 message SCLoginRsp
@@ -620,7 +621,8 @@ message CSQuickLogin
     optional string sExtra = 9;
     optional int32 iLanguageType = 10;                      //用户使用的语言包
     optional int32 iAppType = 11;
-    optional string strPhoneLanguage = 12;                  //系统语言                               
+    optional string strPhoneLanguage = 12;                  //系统语言
+    optional string sCryptKey = 13;                          //加密用户手牌的秘钥
 };
 
 message SCQuickLoginRsp
