@@ -4258,6 +4258,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasStrPhoneLanguage_:1;
   BOOL hasSEmail_:1;
   BOOL hasSVerifyCode_:1;
+  BOOL hasSCryptKey_:1;
   BOOL hasEDeviceType_:1;
   BOOL hasELanguageType_:1;
   SInt32 iLanguageType;
@@ -4274,6 +4275,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   NSString* strPhoneLanguage;
   NSString* sEmail;
   NSString* sVerifyCode;
+  NSString* sCryptKey;
   DEVICE_TYPE eDeviceType;
   LANGUAGE_TYPE eLanguageType;
 }
@@ -4293,6 +4295,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasStrPhoneLanguage;
 - (BOOL) hasSEmail;
 - (BOOL) hasSVerifyCode;
+- (BOOL) hasSCryptKey;
 @property (readonly, strong) NSString* strId;
 @property (readonly, strong) NSString* strPwd;
 @property (readonly, strong) NSString* strIosToken;
@@ -4309,6 +4312,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) NSString* strPhoneLanguage;
 @property (readonly, strong) NSString* sEmail;
 @property (readonly, strong) NSString* sVerifyCode;
+@property (readonly, strong) NSString* sCryptKey;
 
 + (CSLogin*) defaultInstance;
 - (CSLogin*) defaultInstance;
@@ -4424,6 +4428,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) sVerifyCode;
 - (CSLoginBuilder*) setSVerifyCode:(NSString*) value;
 - (CSLoginBuilder*) clearSVerifyCode;
+
+- (BOOL) hasSCryptKey;
+- (NSString*) sCryptKey;
+- (CSLoginBuilder*) setSCryptKey:(NSString*) value;
+- (CSLoginBuilder*) clearSCryptKey;
 @end
 
 @interface SCLoginRsp : PBGeneratedMessage {
@@ -4818,6 +4827,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasStrScreenSize_:1;
   BOOL hasSExtra_:1;
   BOOL hasStrPhoneLanguage_:1;
+  BOOL hasSCryptKey_:1;
   BOOL hasEDeviceType_:1;
   BOOL hasELanguageType_:1;
   SInt64 uuid;
@@ -4830,6 +4840,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   NSString* strScreenSize;
   NSString* sExtra;
   NSString* strPhoneLanguage;
+  NSString* sCryptKey;
   DEVICE_TYPE eDeviceType;
   LANGUAGE_TYPE eLanguageType;
 }
@@ -4845,6 +4856,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasILanguageType;
 - (BOOL) hasIAppType;
 - (BOOL) hasStrPhoneLanguage;
+- (BOOL) hasSCryptKey;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* strIosToken;
 @property (readonly, strong) NSString* strSsotoken;
@@ -4857,6 +4869,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 iLanguageType;
 @property (readonly) SInt32 iAppType;
 @property (readonly, strong) NSString* strPhoneLanguage;
+@property (readonly, strong) NSString* sCryptKey;
 
 + (CSQuickLogin*) defaultInstance;
 - (CSQuickLogin*) defaultInstance;
@@ -4952,6 +4965,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) strPhoneLanguage;
 - (CSQuickLoginBuilder*) setStrPhoneLanguage:(NSString*) value;
 - (CSQuickLoginBuilder*) clearStrPhoneLanguage;
+
+- (BOOL) hasSCryptKey;
+- (NSString*) sCryptKey;
+- (CSQuickLoginBuilder*) setSCryptKey:(NSString*) value;
+- (CSQuickLoginBuilder*) clearSCryptKey;
 @end
 
 @interface SCQuickLoginRsp : PBGeneratedMessage {
@@ -25944,14 +25962,18 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @interface CSSendCryptKey : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
+  BOOL hasLoginType_:1;
   BOOL hasCryptKey_:1;
   SInt64 uuid;
+  SInt32 loginType;
   NSString* cryptKey;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasCryptKey;
+- (BOOL) hasLoginType;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* cryptKey;
+@property (readonly) SInt32 loginType;
 
 + (CSSendCryptKey*) defaultInstance;
 - (CSSendCryptKey*) defaultInstance;
@@ -25997,6 +26019,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) cryptKey;
 - (CSSendCryptKeyBuilder*) setCryptKey:(NSString*) value;
 - (CSSendCryptKeyBuilder*) clearCryptKey;
+
+- (BOOL) hasLoginType;
+- (SInt32) loginType;
+- (CSSendCryptKeyBuilder*) setLoginType:(SInt32) value;
+- (CSSendCryptKeyBuilder*) clearLoginType;
 @end
 
 @interface SCSendCryptKeyRsp : PBGeneratedMessage {

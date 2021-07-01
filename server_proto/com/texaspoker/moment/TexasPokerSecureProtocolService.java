@@ -3178,7 +3178,7 @@ public final class TexasPokerSecureProtocolService {
      * <code>required int32 iErrCode = 1;</code>
      *
      * <pre>
-     *错误码
+     *错误码      0成功 1失败 2密文不正确 3公钥缺失
      * </pre>
      */
     boolean hasIErrCode();
@@ -3186,7 +3186,7 @@ public final class TexasPokerSecureProtocolService {
      * <code>required int32 iErrCode = 1;</code>
      *
      * <pre>
-     *错误码
+     *错误码      0成功 1失败 2密文不正确 3公钥缺失
      * </pre>
      */
     int getIErrCode();
@@ -3332,7 +3332,7 @@ public final class TexasPokerSecureProtocolService {
      * <code>required int32 iErrCode = 1;</code>
      *
      * <pre>
-     *错误码
+     *错误码      0成功 1失败 2密文不正确 3公钥缺失
      * </pre>
      */
     public boolean hasIErrCode() {
@@ -3342,7 +3342,7 @@ public final class TexasPokerSecureProtocolService {
      * <code>required int32 iErrCode = 1;</code>
      *
      * <pre>
-     *错误码
+     *错误码      0成功 1失败 2密文不正确 3公钥缺失
      * </pre>
      */
     public int getIErrCode() {
@@ -3666,7 +3666,7 @@ public final class TexasPokerSecureProtocolService {
        * <code>required int32 iErrCode = 1;</code>
        *
        * <pre>
-       *错误码
+       *错误码      0成功 1失败 2密文不正确 3公钥缺失
        * </pre>
        */
       public boolean hasIErrCode() {
@@ -3676,7 +3676,7 @@ public final class TexasPokerSecureProtocolService {
        * <code>required int32 iErrCode = 1;</code>
        *
        * <pre>
-       *错误码
+       *错误码      0成功 1失败 2密文不正确 3公钥缺失
        * </pre>
        */
       public int getIErrCode() {
@@ -3686,7 +3686,7 @@ public final class TexasPokerSecureProtocolService {
        * <code>required int32 iErrCode = 1;</code>
        *
        * <pre>
-       *错误码
+       *错误码      0成功 1失败 2密文不正确 3公钥缺失
        * </pre>
        */
       public Builder setIErrCode(int value) {
@@ -3699,7 +3699,7 @@ public final class TexasPokerSecureProtocolService {
        * <code>required int32 iErrCode = 1;</code>
        *
        * <pre>
-       *错误码
+       *错误码      0成功 1失败 2密文不正确 3公钥缺失
        * </pre>
        */
       public Builder clearIErrCode() {
