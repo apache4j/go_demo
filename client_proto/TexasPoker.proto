@@ -567,6 +567,8 @@ message CSLogin
     optional string sEmail =15;                             //字段赋值为使用邮箱登录      
     optional string sVerifyCode =16;                        //验证字符串
     optional string sCryptKey = 17;                          //加密用户手牌的秘钥
+    optional string sExtraNew = 18;                         //签名字符串，目前只上传时间戳
+    optional string sign = 19;                              //签名
 };
 
 message SCLoginRsp
@@ -623,6 +625,8 @@ message CSQuickLogin
     optional int32 iAppType = 11;
     optional string strPhoneLanguage = 12;                  //系统语言
     optional string sCryptKey = 13;                          //加密用户手牌的秘钥
+    optional string sExtraNew = 14;                         //签名字符串，目前只上传时间戳
+    optional string sign = 15;                              //签名
 };
 
 message SCQuickLoginRsp
@@ -646,7 +650,9 @@ message CSReconnect{
     optional string sExtra = 10;
     optional int32 iLanguageType = 11;                      //用户使用的语言包
     optional int32 iAppType = 12;
-    optional string strPhoneLanguage = 13;                  //系统语言                                       
+    optional string strPhoneLanguage = 13;                  //系统语言
+    optional string sExtraNew = 14;                         //签名字符串，目前只上传时间戳
+    optional string sign = 15;                              //签名
 };
 
 message SCReconnectRsp{
