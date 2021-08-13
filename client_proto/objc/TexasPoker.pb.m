@@ -14932,6 +14932,8 @@ static SCRegetVerifyCodeByEmailRsp* defaultSCRegetVerifyCodeByEmailRspInstance =
 @property (strong) NSString* sEmail;
 @property (strong) NSString* sVerifyCode;
 @property (strong) NSString* sCryptKey;
+@property (strong) NSString* sExtraNew;
+@property (strong) NSString* sSign;
 @end
 
 @implementation CSLogin
@@ -15055,6 +15057,20 @@ static SCRegetVerifyCodeByEmailRsp* defaultSCRegetVerifyCodeByEmailRspInstance =
   hasSCryptKey_ = !!value_;
 }
 @synthesize sCryptKey;
+- (BOOL) hasSExtraNew {
+  return !!hasSExtraNew_;
+}
+- (void) setHasSExtraNew:(BOOL) value_ {
+  hasSExtraNew_ = !!value_;
+}
+@synthesize sExtraNew;
+- (BOOL) hasSSign {
+  return !!hasSSign_;
+}
+- (void) setHasSSign:(BOOL) value_ {
+  hasSSign_ = !!value_;
+}
+@synthesize sSign;
 - (id) init {
   if ((self = [super init])) {
     self.strId = @"";
@@ -15074,6 +15090,8 @@ static SCRegetVerifyCodeByEmailRsp* defaultSCRegetVerifyCodeByEmailRspInstance =
     self.sEmail = @"";
     self.sVerifyCode = @"";
     self.sCryptKey = @"";
+    self.sExtraNew = @"";
+    self.sSign = @"";
   }
   return self;
 }
@@ -15153,6 +15171,12 @@ static CSLogin* defaultCSLoginInstance = nil;
   if (self.hasSCryptKey) {
     [output writeString:17 value:self.sCryptKey];
   }
+  if (self.hasSExtraNew) {
+    [output writeString:18 value:self.sExtraNew];
+  }
+  if (self.hasSSign) {
+    [output writeString:19 value:self.sSign];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -15212,6 +15236,12 @@ static CSLogin* defaultCSLoginInstance = nil;
   }
   if (self.hasSCryptKey) {
     size_ += computeStringSize(17, self.sCryptKey);
+  }
+  if (self.hasSExtraNew) {
+    size_ += computeStringSize(18, self.sExtraNew);
+  }
+  if (self.hasSSign) {
+    size_ += computeStringSize(19, self.sSign);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -15299,6 +15329,12 @@ static CSLogin* defaultCSLoginInstance = nil;
   if (self.hasSCryptKey) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sCryptKey", self.sCryptKey];
   }
+  if (self.hasSExtraNew) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sExtraNew", self.sExtraNew];
+  }
+  if (self.hasSSign) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sSign", self.sSign];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -15344,6 +15380,10 @@ static CSLogin* defaultCSLoginInstance = nil;
       (!self.hasSVerifyCode || [self.sVerifyCode isEqual:otherMessage.sVerifyCode]) &&
       self.hasSCryptKey == otherMessage.hasSCryptKey &&
       (!self.hasSCryptKey || [self.sCryptKey isEqual:otherMessage.sCryptKey]) &&
+      self.hasSExtraNew == otherMessage.hasSExtraNew &&
+      (!self.hasSExtraNew || [self.sExtraNew isEqual:otherMessage.sExtraNew]) &&
+      self.hasSSign == otherMessage.hasSSign &&
+      (!self.hasSSign || [self.sSign isEqual:otherMessage.sSign]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -15398,6 +15438,12 @@ static CSLogin* defaultCSLoginInstance = nil;
   }
   if (self.hasSCryptKey) {
     hashCode = hashCode * 31 + [self.sCryptKey hash];
+  }
+  if (self.hasSExtraNew) {
+    hashCode = hashCode * 31 + [self.sExtraNew hash];
+  }
+  if (self.hasSSign) {
+    hashCode = hashCode * 31 + [self.sSign hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -15492,6 +15538,12 @@ static CSLogin* defaultCSLoginInstance = nil;
   }
   if (other.hasSCryptKey) {
     [self setSCryptKey:other.sCryptKey];
+  }
+  if (other.hasSExtraNew) {
+    [self setSExtraNew:other.sExtraNew];
+  }
+  if (other.hasSSign) {
+    [self setSSign:other.sSign];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -15590,6 +15642,14 @@ static CSLogin* defaultCSLoginInstance = nil;
       }
       case 138: {
         [self setSCryptKey:[input readString]];
+        break;
+      }
+      case 146: {
+        [self setSExtraNew:[input readString]];
+        break;
+      }
+      case 154: {
+        [self setSSign:[input readString]];
         break;
       }
     }
@@ -15865,6 +15925,38 @@ static CSLogin* defaultCSLoginInstance = nil;
 - (CSLoginBuilder*) clearSCryptKey {
   result.hasSCryptKey = NO;
   result.sCryptKey = @"";
+  return self;
+}
+- (BOOL) hasSExtraNew {
+  return result.hasSExtraNew;
+}
+- (NSString*) sExtraNew {
+  return result.sExtraNew;
+}
+- (CSLoginBuilder*) setSExtraNew:(NSString*) value {
+  result.hasSExtraNew = YES;
+  result.sExtraNew = value;
+  return self;
+}
+- (CSLoginBuilder*) clearSExtraNew {
+  result.hasSExtraNew = NO;
+  result.sExtraNew = @"";
+  return self;
+}
+- (BOOL) hasSSign {
+  return result.hasSSign;
+}
+- (NSString*) sSign {
+  return result.sSign;
+}
+- (CSLoginBuilder*) setSSign:(NSString*) value {
+  result.hasSSign = YES;
+  result.sSign = value;
+  return self;
+}
+- (CSLoginBuilder*) clearSSign {
+  result.hasSSign = NO;
+  result.sSign = @"";
   return self;
 }
 @end
@@ -17781,6 +17873,8 @@ static SCLoginThirdPartyRsp* defaultSCLoginThirdPartyRspInstance = nil;
 @property SInt32 iAppType;
 @property (strong) NSString* strPhoneLanguage;
 @property (strong) NSString* sCryptKey;
+@property (strong) NSString* sExtraNew;
+@property (strong) NSString* sSign;
 @end
 
 @implementation CSQuickLogin
@@ -17876,6 +17970,20 @@ static SCLoginThirdPartyRsp* defaultSCLoginThirdPartyRspInstance = nil;
   hasSCryptKey_ = !!value_;
 }
 @synthesize sCryptKey;
+- (BOOL) hasSExtraNew {
+  return !!hasSExtraNew_;
+}
+- (void) setHasSExtraNew:(BOOL) value_ {
+  hasSExtraNew_ = !!value_;
+}
+@synthesize sExtraNew;
+- (BOOL) hasSSign {
+  return !!hasSSign_;
+}
+- (void) setHasSSign:(BOOL) value_ {
+  hasSSign_ = !!value_;
+}
+@synthesize sSign;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -17891,6 +17999,8 @@ static SCLoginThirdPartyRsp* defaultSCLoginThirdPartyRspInstance = nil;
     self.iAppType = 0;
     self.strPhoneLanguage = @"";
     self.sCryptKey = @"";
+    self.sExtraNew = @"";
+    self.sSign = @"";
   }
   return self;
 }
@@ -17955,6 +18065,12 @@ static CSQuickLogin* defaultCSQuickLoginInstance = nil;
   if (self.hasSCryptKey) {
     [output writeString:13 value:self.sCryptKey];
   }
+  if (self.hasSExtraNew) {
+    [output writeString:14 value:self.sExtraNew];
+  }
+  if (self.hasSSign) {
+    [output writeString:15 value:self.sSign];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -18002,6 +18118,12 @@ static CSQuickLogin* defaultCSQuickLoginInstance = nil;
   }
   if (self.hasSCryptKey) {
     size_ += computeStringSize(13, self.sCryptKey);
+  }
+  if (self.hasSExtraNew) {
+    size_ += computeStringSize(14, self.sExtraNew);
+  }
+  if (self.hasSSign) {
+    size_ += computeStringSize(15, self.sSign);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -18077,6 +18199,12 @@ static CSQuickLogin* defaultCSQuickLoginInstance = nil;
   if (self.hasSCryptKey) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sCryptKey", self.sCryptKey];
   }
+  if (self.hasSExtraNew) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sExtraNew", self.sExtraNew];
+  }
+  if (self.hasSSign) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sSign", self.sSign];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -18114,6 +18242,10 @@ static CSQuickLogin* defaultCSQuickLoginInstance = nil;
       (!self.hasStrPhoneLanguage || [self.strPhoneLanguage isEqual:otherMessage.strPhoneLanguage]) &&
       self.hasSCryptKey == otherMessage.hasSCryptKey &&
       (!self.hasSCryptKey || [self.sCryptKey isEqual:otherMessage.sCryptKey]) &&
+      self.hasSExtraNew == otherMessage.hasSExtraNew &&
+      (!self.hasSExtraNew || [self.sExtraNew isEqual:otherMessage.sExtraNew]) &&
+      self.hasSSign == otherMessage.hasSSign &&
+      (!self.hasSSign || [self.sSign isEqual:otherMessage.sSign]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -18156,6 +18288,12 @@ static CSQuickLogin* defaultCSQuickLoginInstance = nil;
   }
   if (self.hasSCryptKey) {
     hashCode = hashCode * 31 + [self.sCryptKey hash];
+  }
+  if (self.hasSExtraNew) {
+    hashCode = hashCode * 31 + [self.sExtraNew hash];
+  }
+  if (self.hasSSign) {
+    hashCode = hashCode * 31 + [self.sSign hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -18239,6 +18377,12 @@ static CSQuickLogin* defaultCSQuickLoginInstance = nil;
   if (other.hasSCryptKey) {
     [self setSCryptKey:other.sCryptKey];
   }
+  if (other.hasSExtraNew) {
+    [self setSExtraNew:other.sExtraNew];
+  }
+  if (other.hasSSign) {
+    [self setSSign:other.sSign];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -18320,6 +18464,14 @@ static CSQuickLogin* defaultCSQuickLoginInstance = nil;
       }
       case 106: {
         [self setSCryptKey:[input readString]];
+        break;
+      }
+      case 114: {
+        [self setSExtraNew:[input readString]];
+        break;
+      }
+      case 122: {
+        [self setSSign:[input readString]];
         break;
       }
     }
@@ -18531,6 +18683,38 @@ static CSQuickLogin* defaultCSQuickLoginInstance = nil;
 - (CSQuickLoginBuilder*) clearSCryptKey {
   result.hasSCryptKey = NO;
   result.sCryptKey = @"";
+  return self;
+}
+- (BOOL) hasSExtraNew {
+  return result.hasSExtraNew;
+}
+- (NSString*) sExtraNew {
+  return result.sExtraNew;
+}
+- (CSQuickLoginBuilder*) setSExtraNew:(NSString*) value {
+  result.hasSExtraNew = YES;
+  result.sExtraNew = value;
+  return self;
+}
+- (CSQuickLoginBuilder*) clearSExtraNew {
+  result.hasSExtraNew = NO;
+  result.sExtraNew = @"";
+  return self;
+}
+- (BOOL) hasSSign {
+  return result.hasSSign;
+}
+- (NSString*) sSign {
+  return result.sSign;
+}
+- (CSQuickLoginBuilder*) setSSign:(NSString*) value {
+  result.hasSSign = YES;
+  result.sSign = value;
+  return self;
+}
+- (CSQuickLoginBuilder*) clearSSign {
+  result.hasSSign = NO;
+  result.sSign = @"";
   return self;
 }
 @end
@@ -18903,6 +19087,8 @@ static SCQuickLoginRsp* defaultSCQuickLoginRspInstance = nil;
 @property SInt32 iLanguageType;
 @property SInt32 iAppType;
 @property (strong) NSString* strPhoneLanguage;
+@property (strong) NSString* sExtraNew;
+@property (strong) NSString* sSign;
 @end
 
 @implementation CSReconnect
@@ -18998,6 +19184,20 @@ static SCQuickLoginRsp* defaultSCQuickLoginRspInstance = nil;
   hasStrPhoneLanguage_ = !!value_;
 }
 @synthesize strPhoneLanguage;
+- (BOOL) hasSExtraNew {
+  return !!hasSExtraNew_;
+}
+- (void) setHasSExtraNew:(BOOL) value_ {
+  hasSExtraNew_ = !!value_;
+}
+@synthesize sExtraNew;
+- (BOOL) hasSSign {
+  return !!hasSSign_;
+}
+- (void) setHasSSign:(BOOL) value_ {
+  hasSSign_ = !!value_;
+}
+@synthesize sSign;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -19013,6 +19213,8 @@ static SCQuickLoginRsp* defaultSCQuickLoginRspInstance = nil;
     self.iLanguageType = 0;
     self.iAppType = 0;
     self.strPhoneLanguage = @"";
+    self.sExtraNew = @"";
+    self.sSign = @"";
   }
   return self;
 }
@@ -19074,6 +19276,12 @@ static CSReconnect* defaultCSReconnectInstance = nil;
   if (self.hasStrPhoneLanguage) {
     [output writeString:13 value:self.strPhoneLanguage];
   }
+  if (self.hasSExtraNew) {
+    [output writeString:14 value:self.sExtraNew];
+  }
+  if (self.hasSSign) {
+    [output writeString:15 value:self.sSign];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -19121,6 +19329,12 @@ static CSReconnect* defaultCSReconnectInstance = nil;
   }
   if (self.hasStrPhoneLanguage) {
     size_ += computeStringSize(13, self.strPhoneLanguage);
+  }
+  if (self.hasSExtraNew) {
+    size_ += computeStringSize(14, self.sExtraNew);
+  }
+  if (self.hasSSign) {
+    size_ += computeStringSize(15, self.sSign);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -19196,6 +19410,12 @@ static CSReconnect* defaultCSReconnectInstance = nil;
   if (self.hasStrPhoneLanguage) {
     [output appendFormat:@"%@%@: %@\n", indent, @"strPhoneLanguage", self.strPhoneLanguage];
   }
+  if (self.hasSExtraNew) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sExtraNew", self.sExtraNew];
+  }
+  if (self.hasSSign) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sSign", self.sSign];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -19233,6 +19453,10 @@ static CSReconnect* defaultCSReconnectInstance = nil;
       (!self.hasIAppType || self.iAppType == otherMessage.iAppType) &&
       self.hasStrPhoneLanguage == otherMessage.hasStrPhoneLanguage &&
       (!self.hasStrPhoneLanguage || [self.strPhoneLanguage isEqual:otherMessage.strPhoneLanguage]) &&
+      self.hasSExtraNew == otherMessage.hasSExtraNew &&
+      (!self.hasSExtraNew || [self.sExtraNew isEqual:otherMessage.sExtraNew]) &&
+      self.hasSSign == otherMessage.hasSSign &&
+      (!self.hasSSign || [self.sSign isEqual:otherMessage.sSign]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -19275,6 +19499,12 @@ static CSReconnect* defaultCSReconnectInstance = nil;
   }
   if (self.hasStrPhoneLanguage) {
     hashCode = hashCode * 31 + [self.strPhoneLanguage hash];
+  }
+  if (self.hasSExtraNew) {
+    hashCode = hashCode * 31 + [self.sExtraNew hash];
+  }
+  if (self.hasSSign) {
+    hashCode = hashCode * 31 + [self.sSign hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -19358,6 +19588,12 @@ static CSReconnect* defaultCSReconnectInstance = nil;
   if (other.hasStrPhoneLanguage) {
     [self setStrPhoneLanguage:other.strPhoneLanguage];
   }
+  if (other.hasSExtraNew) {
+    [self setSExtraNew:other.sExtraNew];
+  }
+  if (other.hasSSign) {
+    [self setSSign:other.sSign];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -19439,6 +19675,14 @@ static CSReconnect* defaultCSReconnectInstance = nil;
       }
       case 106: {
         [self setStrPhoneLanguage:[input readString]];
+        break;
+      }
+      case 114: {
+        [self setSExtraNew:[input readString]];
+        break;
+      }
+      case 122: {
+        [self setSSign:[input readString]];
         break;
       }
     }
@@ -19650,6 +19894,38 @@ static CSReconnect* defaultCSReconnectInstance = nil;
 - (CSReconnectBuilder*) clearStrPhoneLanguage {
   result.hasStrPhoneLanguage = NO;
   result.strPhoneLanguage = @"";
+  return self;
+}
+- (BOOL) hasSExtraNew {
+  return result.hasSExtraNew;
+}
+- (NSString*) sExtraNew {
+  return result.sExtraNew;
+}
+- (CSReconnectBuilder*) setSExtraNew:(NSString*) value {
+  result.hasSExtraNew = YES;
+  result.sExtraNew = value;
+  return self;
+}
+- (CSReconnectBuilder*) clearSExtraNew {
+  result.hasSExtraNew = NO;
+  result.sExtraNew = @"";
+  return self;
+}
+- (BOOL) hasSSign {
+  return result.hasSSign;
+}
+- (NSString*) sSign {
+  return result.sSign;
+}
+- (CSReconnectBuilder*) setSSign:(NSString*) value {
+  result.hasSSign = YES;
+  result.sSign = value;
+  return self;
+}
+- (CSReconnectBuilder*) clearSSign {
+  result.hasSSign = NO;
+  result.sSign = @"";
   return self;
 }
 @end

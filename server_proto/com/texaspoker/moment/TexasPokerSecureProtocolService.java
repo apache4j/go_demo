@@ -58,7 +58,7 @@ public final class TexasPokerSecureProtocolService {
      * <code>optional int64 lRoomid = 3;</code>
      *
      * <pre>
-     *房间号 （暂时不用）
+     *房间号 
      * </pre>
      */
     boolean hasLRoomid();
@@ -66,10 +66,27 @@ public final class TexasPokerSecureProtocolService {
      * <code>optional int64 lRoomid = 3;</code>
      *
      * <pre>
-     *房间号 （暂时不用）
+     *房间号 
      * </pre>
      */
     long getLRoomid();
+
+    /**
+     * <code>optional int32 iHandid = 4;</code>
+     *
+     * <pre>
+     *手牌id
+     * </pre>
+     */
+    boolean hasIHandid();
+    /**
+     * <code>optional int32 iHandid = 4;</code>
+     *
+     * <pre>
+     *手牌id
+     * </pre>
+     */
+    int getIHandid();
   }
   /**
    * Protobuf type {@code texaspoker.PlainDataMessage}
@@ -156,6 +173,11 @@ public final class TexasPokerSecureProtocolService {
             case 24: {
               bitField0_ |= 0x00000002;
               lRoomid_ = input.readInt64();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000004;
+              iHandid_ = input.readInt32();
               break;
             }
           }
@@ -264,7 +286,7 @@ public final class TexasPokerSecureProtocolService {
      * <code>optional int64 lRoomid = 3;</code>
      *
      * <pre>
-     *房间号 （暂时不用）
+     *房间号 
      * </pre>
      */
     public boolean hasLRoomid() {
@@ -274,17 +296,41 @@ public final class TexasPokerSecureProtocolService {
      * <code>optional int64 lRoomid = 3;</code>
      *
      * <pre>
-     *房间号 （暂时不用）
+     *房间号 
      * </pre>
      */
     public long getLRoomid() {
       return lRoomid_;
     }
 
+    public static final int IHANDID_FIELD_NUMBER = 4;
+    private int iHandid_;
+    /**
+     * <code>optional int32 iHandid = 4;</code>
+     *
+     * <pre>
+     *手牌id
+     * </pre>
+     */
+    public boolean hasIHandid() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 iHandid = 4;</code>
+     *
+     * <pre>
+     *手牌id
+     * </pre>
+     */
+    public int getIHandid() {
+      return iHandid_;
+    }
+
     private void initFields() {
       luuid_ = 0L;
       vData_ = java.util.Collections.emptyList();
       lRoomid_ = 0L;
+      iHandid_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -312,6 +358,9 @@ public final class TexasPokerSecureProtocolService {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeInt64(3, lRoomid_);
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(4, iHandid_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -337,6 +386,10 @@ public final class TexasPokerSecureProtocolService {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(3, lRoomid_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, iHandid_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -465,6 +518,8 @@ public final class TexasPokerSecureProtocolService {
         bitField0_ = (bitField0_ & ~0x00000002);
         lRoomid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000004);
+        iHandid_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -506,6 +561,10 @@ public final class TexasPokerSecureProtocolService {
           to_bitField0_ |= 0x00000002;
         }
         result.lRoomid_ = lRoomid_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.iHandid_ = iHandid_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -537,6 +596,9 @@ public final class TexasPokerSecureProtocolService {
         }
         if (other.hasLRoomid()) {
           setLRoomid(other.getLRoomid());
+        }
+        if (other.hasIHandid()) {
+          setIHandid(other.getIHandid());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -716,7 +778,7 @@ public final class TexasPokerSecureProtocolService {
        * <code>optional int64 lRoomid = 3;</code>
        *
        * <pre>
-       *房间号 （暂时不用）
+       *房间号 
        * </pre>
        */
       public boolean hasLRoomid() {
@@ -726,7 +788,7 @@ public final class TexasPokerSecureProtocolService {
        * <code>optional int64 lRoomid = 3;</code>
        *
        * <pre>
-       *房间号 （暂时不用）
+       *房间号 
        * </pre>
        */
       public long getLRoomid() {
@@ -736,7 +798,7 @@ public final class TexasPokerSecureProtocolService {
        * <code>optional int64 lRoomid = 3;</code>
        *
        * <pre>
-       *房间号 （暂时不用）
+       *房间号 
        * </pre>
        */
       public Builder setLRoomid(long value) {
@@ -749,12 +811,60 @@ public final class TexasPokerSecureProtocolService {
        * <code>optional int64 lRoomid = 3;</code>
        *
        * <pre>
-       *房间号 （暂时不用）
+       *房间号 
        * </pre>
        */
       public Builder clearLRoomid() {
         bitField0_ = (bitField0_ & ~0x00000004);
         lRoomid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int iHandid_ ;
+      /**
+       * <code>optional int32 iHandid = 4;</code>
+       *
+       * <pre>
+       *手牌id
+       * </pre>
+       */
+      public boolean hasIHandid() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int32 iHandid = 4;</code>
+       *
+       * <pre>
+       *手牌id
+       * </pre>
+       */
+      public int getIHandid() {
+        return iHandid_;
+      }
+      /**
+       * <code>optional int32 iHandid = 4;</code>
+       *
+       * <pre>
+       *手牌id
+       * </pre>
+       */
+      public Builder setIHandid(int value) {
+        bitField0_ |= 0x00000008;
+        iHandid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iHandid = 4;</code>
+       *
+       * <pre>
+       *手牌id
+       * </pre>
+       */
+      public Builder clearIHandid() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        iHandid_ = 0;
         onChanged();
         return this;
       }
@@ -812,7 +922,7 @@ public final class TexasPokerSecureProtocolService {
      * <code>optional int64 lRoomid = 3;</code>
      *
      * <pre>
-     *房间号 （暂时不用）
+     *房间号
      * </pre>
      */
     boolean hasLRoomid();
@@ -820,10 +930,27 @@ public final class TexasPokerSecureProtocolService {
      * <code>optional int64 lRoomid = 3;</code>
      *
      * <pre>
-     *房间号 （暂时不用）
+     *房间号
      * </pre>
      */
     long getLRoomid();
+
+    /**
+     * <code>optional int32 iHandid = 4;</code>
+     *
+     * <pre>
+     *手牌id
+     * </pre>
+     */
+    boolean hasIHandid();
+    /**
+     * <code>optional int32 iHandid = 4;</code>
+     *
+     * <pre>
+     *手牌id
+     * </pre>
+     */
+    int getIHandid();
   }
   /**
    * Protobuf type {@code texaspoker.CipherDataMessage}
@@ -894,6 +1021,11 @@ public final class TexasPokerSecureProtocolService {
             case 24: {
               bitField0_ |= 0x00000004;
               lRoomid_ = input.readInt64();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              iHandid_ = input.readInt32();
               break;
             }
           }
@@ -988,7 +1120,7 @@ public final class TexasPokerSecureProtocolService {
      * <code>optional int64 lRoomid = 3;</code>
      *
      * <pre>
-     *房间号 （暂时不用）
+     *房间号
      * </pre>
      */
     public boolean hasLRoomid() {
@@ -998,17 +1130,41 @@ public final class TexasPokerSecureProtocolService {
      * <code>optional int64 lRoomid = 3;</code>
      *
      * <pre>
-     *房间号 （暂时不用）
+     *房间号
      * </pre>
      */
     public long getLRoomid() {
       return lRoomid_;
     }
 
+    public static final int IHANDID_FIELD_NUMBER = 4;
+    private int iHandid_;
+    /**
+     * <code>optional int32 iHandid = 4;</code>
+     *
+     * <pre>
+     *手牌id
+     * </pre>
+     */
+    public boolean hasIHandid() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int32 iHandid = 4;</code>
+     *
+     * <pre>
+     *手牌id
+     * </pre>
+     */
+    public int getIHandid() {
+      return iHandid_;
+    }
+
     private void initFields() {
       luuid_ = 0L;
       vData_ = com.google.protobuf.ByteString.EMPTY;
       lRoomid_ = 0L;
+      iHandid_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -1040,6 +1196,9 @@ public final class TexasPokerSecureProtocolService {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         output.writeInt64(3, lRoomid_);
       }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt32(4, iHandid_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -1060,6 +1219,10 @@ public final class TexasPokerSecureProtocolService {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(3, lRoomid_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, iHandid_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -1188,6 +1351,8 @@ public final class TexasPokerSecureProtocolService {
         bitField0_ = (bitField0_ & ~0x00000002);
         lRoomid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000004);
+        iHandid_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -1228,6 +1393,10 @@ public final class TexasPokerSecureProtocolService {
           to_bitField0_ |= 0x00000004;
         }
         result.lRoomid_ = lRoomid_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.iHandid_ = iHandid_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -1252,6 +1421,9 @@ public final class TexasPokerSecureProtocolService {
         }
         if (other.hasLRoomid()) {
           setLRoomid(other.getLRoomid());
+        }
+        if (other.hasIHandid()) {
+          setIHandid(other.getIHandid());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -1392,7 +1564,7 @@ public final class TexasPokerSecureProtocolService {
        * <code>optional int64 lRoomid = 3;</code>
        *
        * <pre>
-       *房间号 （暂时不用）
+       *房间号
        * </pre>
        */
       public boolean hasLRoomid() {
@@ -1402,7 +1574,7 @@ public final class TexasPokerSecureProtocolService {
        * <code>optional int64 lRoomid = 3;</code>
        *
        * <pre>
-       *房间号 （暂时不用）
+       *房间号
        * </pre>
        */
       public long getLRoomid() {
@@ -1412,7 +1584,7 @@ public final class TexasPokerSecureProtocolService {
        * <code>optional int64 lRoomid = 3;</code>
        *
        * <pre>
-       *房间号 （暂时不用）
+       *房间号
        * </pre>
        */
       public Builder setLRoomid(long value) {
@@ -1425,12 +1597,60 @@ public final class TexasPokerSecureProtocolService {
        * <code>optional int64 lRoomid = 3;</code>
        *
        * <pre>
-       *房间号 （暂时不用）
+       *房间号
        * </pre>
        */
       public Builder clearLRoomid() {
         bitField0_ = (bitField0_ & ~0x00000004);
         lRoomid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int iHandid_ ;
+      /**
+       * <code>optional int32 iHandid = 4;</code>
+       *
+       * <pre>
+       *手牌id
+       * </pre>
+       */
+      public boolean hasIHandid() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int32 iHandid = 4;</code>
+       *
+       * <pre>
+       *手牌id
+       * </pre>
+       */
+      public int getIHandid() {
+        return iHandid_;
+      }
+      /**
+       * <code>optional int32 iHandid = 4;</code>
+       *
+       * <pre>
+       *手牌id
+       * </pre>
+       */
+      public Builder setIHandid(int value) {
+        bitField0_ |= 0x00000008;
+        iHandid_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 iHandid = 4;</code>
+       *
+       * <pre>
+       *手牌id
+       * </pre>
+       */
+      public Builder clearIHandid() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        iHandid_ = 0;
         onChanged();
         return this;
       }
@@ -15541,68 +15761,69 @@ public final class TexasPokerSecureProtocolService {
   static {
     java.lang.String[] descriptorData = {
       "\n2server_proto/TexasPokerSecureProtocolS" +
-      "ervice.proto\022\ntexaspoker\"A\n\020PlainDataMes" +
+      "ervice.proto\022\ntexaspoker\"R\n\020PlainDataMes" +
       "sage\022\r\n\005luuid\030\001 \002(\003\022\r\n\005vData\030\002 \003(\005\022\017\n\007lR" +
-      "oomid\030\003 \001(\003\"B\n\021CipherDataMessage\022\r\n\005luui" +
-      "d\030\001 \002(\003\022\r\n\005vData\030\002 \002(\014\022\017\n\007lRoomid\030\003 \001(\003\"" +
-      "1\n\021PlainBytesMessage\022\r\n\005luuid\030\001 \002(\003\022\r\n\005v" +
-      "Data\030\002 \002(\014\"2\n\022CipherBytesMessage\022\r\n\005luui" +
-      "d\030\001 \002(\003\022\r\n\005vData\030\002 \002(\014\"D\n\022EncryptDataReq" +
-      "uest\022.\n\010planData\030\001 \002(\0132\034.texaspoker.Plai" +
-      "nDataMessage\"Z\n\023EncryptDataResponse\022\020\n\010i",
-      "ErrCode\030\001 \002(\005\0221\n\ncipherData\030\002 \002(\0132\035.texa" +
-      "spoker.CipherDataMessage\"K\n\026EncryptDataL" +
-      "istRequest\0221\n\013vPlainDatas\030\001 \003(\0132\034.texasp" +
-      "oker.PlainDataMessage\"_\n\027EncryptDataList" +
-      "Response\022\020\n\010iErrCode\030\001 \002(\005\0222\n\013vPlainData" +
-      "s\030\002 \003(\0132\035.texaspoker.CipherDataMessage\"G" +
-      "\n\022DecryptDataRequest\0221\n\ncipherData\030\001 \002(\013" +
-      "2\035.texaspoker.CipherDataMessage\"Y\n\023Decry" +
-      "ptDataResponse\022\020\n\010iErrCode\030\001 \002(\005\0220\n\nplai" +
-      "nDatas\030\002 \002(\0132\034.texaspoker.PlainDataMessa",
-      "ge\"L\n\026DecryptDataListRequest\0222\n\013vCipherD" +
-      "ata\030\001 \003(\0132\035.texaspoker.CipherDataMessage" +
-      "\"^\n\027DecryptDataListResponse\022\020\n\010iErrCode\030" +
-      "\001 \002(\005\0221\n\013vPlainDatas\030\002 \003(\0132\034.texaspoker." +
-      "PlainDataMessage\"K\n\027EncryptDataBytesRequ" +
-      "est\0220\n\tplanBytes\030\001 \002(\0132\035.texaspoker.Plai" +
-      "nBytesMessage\"d\n\030EncryptDataBytesRespons" +
-      "e\022\020\n\010iErrCode\030\001 \002(\005\0226\n\016encryptedBytes\030\002 " +
-      "\002(\0132\036.texaspoker.CipherBytesMessage\"Q\n\027D" +
-      "ecryptDataBytesRequest\0226\n\016encryptedBytes",
-      "\030\001 \002(\0132\036.texaspoker.CipherBytesMessage\"^" +
-      "\n\030DecryptDataBytesResponse\022\020\n\010iErrCode\030\001" +
-      " \002(\005\0220\n\tplanBytes\030\002 \002(\0132\035.texaspoker.Pla" +
-      "inBytesMessage\"L\n\027EncryptBytesListReques" +
-      "t\0221\n\nvPlanBytes\030\001 \003(\0132\035.texaspoker.Plain" +
-      "BytesMessage\"e\n\030EncryptBytesListResponse" +
-      "\022\020\n\010iErrCode\030\001 \002(\005\0227\n\017vEncryptedBytes\030\002 " +
-      "\003(\0132\036.texaspoker.CipherBytesMessage\"R\n\027D" +
-      "ecryptBytesListRequest\0227\n\017vEncryptedByte" +
-      "s\030\001 \003(\0132\036.texaspoker.CipherBytesMessage\"",
-      "_\n\030DecryptBytesListResponse\022\020\n\010iErrCode\030" +
-      "\001 \002(\005\0221\n\nvPlanBytes\030\002 \003(\0132\035.texaspoker.P" +
-      "lainBytesMessage2\353\005\n\025SecureProtocolServi" +
-      "ce\022N\n\013encryptData\022\036.texaspoker.EncryptDa" +
-      "taRequest\032\037.texaspoker.EncryptDataRespon" +
-      "se\022Z\n\017encryptDataList\022\".texaspoker.Encry" +
-      "ptDataListRequest\032#.texaspoker.EncryptDa" +
-      "taListResponse\022N\n\013decryptData\022\036.texaspok" +
-      "er.DecryptDataRequest\032\037.texaspoker.Decry" +
-      "ptDataResponse\022Z\n\017decryptDataList\022\".texa",
-      "spoker.DecryptDataListRequest\032#.texaspok" +
-      "er.DecryptDataListResponse\022]\n\020encryptDat" +
-      "aBytes\022#.texaspoker.EncryptDataBytesRequ" +
-      "est\032$.texaspoker.EncryptDataBytesRespons" +
-      "e\022]\n\020decryptDataBytes\022#.texaspoker.Decry" +
-      "ptDataBytesRequest\032$.texaspoker.DecryptD" +
-      "ataBytesResponse\022]\n\020encryptBytesList\022#.t" +
-      "exaspoker.EncryptBytesListRequest\032$.texa" +
-      "spoker.EncryptBytesListResponse\022]\n\020decry" +
-      "ptBytesList\022#.texaspoker.DecryptBytesLis",
-      "tRequest\032$.texaspoker.DecryptBytesListRe" +
-      "sponseB;\n\025com.texaspoker.momentB\037TexasPo" +
-      "kerSecureProtocolService\210\001\001"
+      "oomid\030\003 \001(\003\022\017\n\007iHandid\030\004 \001(\005\"S\n\021CipherDa" +
+      "taMessage\022\r\n\005luuid\030\001 \002(\003\022\r\n\005vData\030\002 \002(\014\022" +
+      "\017\n\007lRoomid\030\003 \001(\003\022\017\n\007iHandid\030\004 \001(\005\"1\n\021Pla" +
+      "inBytesMessage\022\r\n\005luuid\030\001 \002(\003\022\r\n\005vData\030\002" +
+      " \002(\014\"2\n\022CipherBytesMessage\022\r\n\005luuid\030\001 \002(" +
+      "\003\022\r\n\005vData\030\002 \002(\014\"D\n\022EncryptDataRequest\022." +
+      "\n\010planData\030\001 \002(\0132\034.texaspoker.PlainDataM",
+      "essage\"Z\n\023EncryptDataResponse\022\020\n\010iErrCod" +
+      "e\030\001 \002(\005\0221\n\ncipherData\030\002 \002(\0132\035.texaspoker" +
+      ".CipherDataMessage\"K\n\026EncryptDataListReq" +
+      "uest\0221\n\013vPlainDatas\030\001 \003(\0132\034.texaspoker.P" +
+      "lainDataMessage\"_\n\027EncryptDataListRespon" +
+      "se\022\020\n\010iErrCode\030\001 \002(\005\0222\n\013vPlainDatas\030\002 \003(" +
+      "\0132\035.texaspoker.CipherDataMessage\"G\n\022Decr" +
+      "yptDataRequest\0221\n\ncipherData\030\001 \002(\0132\035.tex" +
+      "aspoker.CipherDataMessage\"Y\n\023DecryptData" +
+      "Response\022\020\n\010iErrCode\030\001 \002(\005\0220\n\nplainDatas",
+      "\030\002 \002(\0132\034.texaspoker.PlainDataMessage\"L\n\026" +
+      "DecryptDataListRequest\0222\n\013vCipherData\030\001 " +
+      "\003(\0132\035.texaspoker.CipherDataMessage\"^\n\027De" +
+      "cryptDataListResponse\022\020\n\010iErrCode\030\001 \002(\005\022" +
+      "1\n\013vPlainDatas\030\002 \003(\0132\034.texaspoker.PlainD" +
+      "ataMessage\"K\n\027EncryptDataBytesRequest\0220\n" +
+      "\tplanBytes\030\001 \002(\0132\035.texaspoker.PlainBytes" +
+      "Message\"d\n\030EncryptDataBytesResponse\022\020\n\010i" +
+      "ErrCode\030\001 \002(\005\0226\n\016encryptedBytes\030\002 \002(\0132\036." +
+      "texaspoker.CipherBytesMessage\"Q\n\027Decrypt",
+      "DataBytesRequest\0226\n\016encryptedBytes\030\001 \002(\013" +
+      "2\036.texaspoker.CipherBytesMessage\"^\n\030Decr" +
+      "yptDataBytesResponse\022\020\n\010iErrCode\030\001 \002(\005\0220" +
+      "\n\tplanBytes\030\002 \002(\0132\035.texaspoker.PlainByte" +
+      "sMessage\"L\n\027EncryptBytesListRequest\0221\n\nv" +
+      "PlanBytes\030\001 \003(\0132\035.texaspoker.PlainBytesM" +
+      "essage\"e\n\030EncryptBytesListResponse\022\020\n\010iE" +
+      "rrCode\030\001 \002(\005\0227\n\017vEncryptedBytes\030\002 \003(\0132\036." +
+      "texaspoker.CipherBytesMessage\"R\n\027Decrypt" +
+      "BytesListRequest\0227\n\017vEncryptedBytes\030\001 \003(",
+      "\0132\036.texaspoker.CipherBytesMessage\"_\n\030Dec" +
+      "ryptBytesListResponse\022\020\n\010iErrCode\030\001 \002(\005\022" +
+      "1\n\nvPlanBytes\030\002 \003(\0132\035.texaspoker.PlainBy" +
+      "tesMessage2\353\005\n\025SecureProtocolService\022N\n\013" +
+      "encryptData\022\036.texaspoker.EncryptDataRequ" +
+      "est\032\037.texaspoker.EncryptDataResponse\022Z\n\017" +
+      "encryptDataList\022\".texaspoker.EncryptData" +
+      "ListRequest\032#.texaspoker.EncryptDataList" +
+      "Response\022N\n\013decryptData\022\036.texaspoker.Dec" +
+      "ryptDataRequest\032\037.texaspoker.DecryptData",
+      "Response\022Z\n\017decryptDataList\022\".texaspoker" +
+      ".DecryptDataListRequest\032#.texaspoker.Dec" +
+      "ryptDataListResponse\022]\n\020encryptDataBytes" +
+      "\022#.texaspoker.EncryptDataBytesRequest\032$." +
+      "texaspoker.EncryptDataBytesResponse\022]\n\020d" +
+      "ecryptDataBytes\022#.texaspoker.DecryptData" +
+      "BytesRequest\032$.texaspoker.DecryptDataByt" +
+      "esResponse\022]\n\020encryptBytesList\022#.texaspo" +
+      "ker.EncryptBytesListRequest\032$.texaspoker" +
+      ".EncryptBytesListResponse\022]\n\020decryptByte",
+      "sList\022#.texaspoker.DecryptBytesListReque" +
+      "st\032$.texaspoker.DecryptBytesListResponse" +
+      "B;\n\025com.texaspoker.momentB\037TexasPokerSec" +
+      "ureProtocolService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -15621,13 +15842,13 @@ public final class TexasPokerSecureProtocolService {
     internal_static_texaspoker_PlainDataMessage_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_PlainDataMessage_descriptor,
-        new java.lang.String[] { "Luuid", "VData", "LRoomid", });
+        new java.lang.String[] { "Luuid", "VData", "LRoomid", "IHandid", });
     internal_static_texaspoker_CipherDataMessage_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_texaspoker_CipherDataMessage_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CipherDataMessage_descriptor,
-        new java.lang.String[] { "Luuid", "VData", "LRoomid", });
+        new java.lang.String[] { "Luuid", "VData", "LRoomid", "IHandid", });
     internal_static_texaspoker_PlainBytesMessage_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_texaspoker_PlainBytesMessage_fieldAccessorTable = new

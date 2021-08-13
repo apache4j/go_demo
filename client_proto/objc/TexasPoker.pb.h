@@ -4259,6 +4259,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasSEmail_:1;
   BOOL hasSVerifyCode_:1;
   BOOL hasSCryptKey_:1;
+  BOOL hasSExtraNew_:1;
+  BOOL hasSSign_:1;
   BOOL hasEDeviceType_:1;
   BOOL hasELanguageType_:1;
   SInt32 iLanguageType;
@@ -4276,6 +4278,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   NSString* sEmail;
   NSString* sVerifyCode;
   NSString* sCryptKey;
+  NSString* sExtraNew;
+  NSString* sSign;
   DEVICE_TYPE eDeviceType;
   LANGUAGE_TYPE eLanguageType;
 }
@@ -4296,6 +4300,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasSEmail;
 - (BOOL) hasSVerifyCode;
 - (BOOL) hasSCryptKey;
+- (BOOL) hasSExtraNew;
+- (BOOL) hasSSign;
 @property (readonly, strong) NSString* strId;
 @property (readonly, strong) NSString* strPwd;
 @property (readonly, strong) NSString* strIosToken;
@@ -4313,6 +4319,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) NSString* sEmail;
 @property (readonly, strong) NSString* sVerifyCode;
 @property (readonly, strong) NSString* sCryptKey;
+@property (readonly, strong) NSString* sExtraNew;
+@property (readonly, strong) NSString* sSign;
 
 + (CSLogin*) defaultInstance;
 - (CSLogin*) defaultInstance;
@@ -4433,6 +4441,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) sCryptKey;
 - (CSLoginBuilder*) setSCryptKey:(NSString*) value;
 - (CSLoginBuilder*) clearSCryptKey;
+
+- (BOOL) hasSExtraNew;
+- (NSString*) sExtraNew;
+- (CSLoginBuilder*) setSExtraNew:(NSString*) value;
+- (CSLoginBuilder*) clearSExtraNew;
+
+- (BOOL) hasSSign;
+- (NSString*) sSign;
+- (CSLoginBuilder*) setSSign:(NSString*) value;
+- (CSLoginBuilder*) clearSSign;
 @end
 
 @interface SCLoginRsp : PBGeneratedMessage {
@@ -4828,6 +4846,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasSExtra_:1;
   BOOL hasStrPhoneLanguage_:1;
   BOOL hasSCryptKey_:1;
+  BOOL hasSExtraNew_:1;
+  BOOL hasSSign_:1;
   BOOL hasEDeviceType_:1;
   BOOL hasELanguageType_:1;
   SInt64 uuid;
@@ -4841,6 +4861,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   NSString* sExtra;
   NSString* strPhoneLanguage;
   NSString* sCryptKey;
+  NSString* sExtraNew;
+  NSString* sSign;
   DEVICE_TYPE eDeviceType;
   LANGUAGE_TYPE eLanguageType;
 }
@@ -4857,6 +4879,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasIAppType;
 - (BOOL) hasStrPhoneLanguage;
 - (BOOL) hasSCryptKey;
+- (BOOL) hasSExtraNew;
+- (BOOL) hasSSign;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* strIosToken;
 @property (readonly, strong) NSString* strSsotoken;
@@ -4870,6 +4894,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 iAppType;
 @property (readonly, strong) NSString* strPhoneLanguage;
 @property (readonly, strong) NSString* sCryptKey;
+@property (readonly, strong) NSString* sExtraNew;
+@property (readonly, strong) NSString* sSign;
 
 + (CSQuickLogin*) defaultInstance;
 - (CSQuickLogin*) defaultInstance;
@@ -4970,6 +4996,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) sCryptKey;
 - (CSQuickLoginBuilder*) setSCryptKey:(NSString*) value;
 - (CSQuickLoginBuilder*) clearSCryptKey;
+
+- (BOOL) hasSExtraNew;
+- (NSString*) sExtraNew;
+- (CSQuickLoginBuilder*) setSExtraNew:(NSString*) value;
+- (CSQuickLoginBuilder*) clearSExtraNew;
+
+- (BOOL) hasSSign;
+- (NSString*) sSign;
+- (CSQuickLoginBuilder*) setSSign:(NSString*) value;
+- (CSQuickLoginBuilder*) clearSSign;
 @end
 
 @interface SCQuickLoginRsp : PBGeneratedMessage {
@@ -5056,6 +5092,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasSAccessToken_:1;
   BOOL hasSExtra_:1;
   BOOL hasStrPhoneLanguage_:1;
+  BOOL hasSExtraNew_:1;
+  BOOL hasSSign_:1;
   BOOL hasEDeviceType_:1;
   BOOL hasELanguageType_:1;
   SInt64 uuid;
@@ -5069,6 +5107,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   NSString* sAccessToken;
   NSString* sExtra;
   NSString* strPhoneLanguage;
+  NSString* sExtraNew;
+  NSString* sSign;
   DEVICE_TYPE eDeviceType;
   LANGUAGE_TYPE eLanguageType;
 }
@@ -5085,6 +5125,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasILanguageType;
 - (BOOL) hasIAppType;
 - (BOOL) hasStrPhoneLanguage;
+- (BOOL) hasSExtraNew;
+- (BOOL) hasSSign;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* strIosToken;
 @property (readonly, strong) NSString* strSsotoken;
@@ -5098,6 +5140,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 iLanguageType;
 @property (readonly) SInt32 iAppType;
 @property (readonly, strong) NSString* strPhoneLanguage;
+@property (readonly, strong) NSString* sExtraNew;
+@property (readonly, strong) NSString* sSign;
 
 + (CSReconnect*) defaultInstance;
 - (CSReconnect*) defaultInstance;
@@ -5198,6 +5242,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) strPhoneLanguage;
 - (CSReconnectBuilder*) setStrPhoneLanguage:(NSString*) value;
 - (CSReconnectBuilder*) clearStrPhoneLanguage;
+
+- (BOOL) hasSExtraNew;
+- (NSString*) sExtraNew;
+- (CSReconnectBuilder*) setSExtraNew:(NSString*) value;
+- (CSReconnectBuilder*) clearSExtraNew;
+
+- (BOOL) hasSSign;
+- (NSString*) sSign;
+- (CSReconnectBuilder*) setSSign:(NSString*) value;
+- (CSReconnectBuilder*) clearSSign;
 @end
 
 @interface SCReconnectRsp : PBGeneratedMessage {
