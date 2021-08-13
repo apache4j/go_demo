@@ -8,14 +8,16 @@ option java_outer_classname = "TexasPokerSecureProtocolService";
 message PlainDataMessage {
     required int64 luuid = 1;                                       //用户uuid
     repeated int32 vData = 2;                                       //明文数据
-    optional int64 lRoomid = 3;                                     //房间号 （暂时不用）
+    optional int64 lRoomid = 3;                                     //房间号 
+    optional int32 iHandid = 4;                                     //手牌id
 }
 
 //密文数据
 message CipherDataMessage {
     required int64 luuid = 1;                                       //用户uuid
     required bytes vData = 2;                                       //密文数据
-    optional int64 lRoomid = 3;                                     //房间号 （暂时不用）
+    optional int64 lRoomid = 3;                                     //房间号
+    optional int32 iHandid = 4;                                     //手牌id
 }
 
 //明文数据
