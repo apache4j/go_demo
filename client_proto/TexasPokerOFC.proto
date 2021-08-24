@@ -167,6 +167,7 @@ message OfcUserGameInfoNet {
     optional int32 iDelayTotalTimes = 29;                   // 玩家已使用延时道具总次数
     optional int32 bInForcedBuyIn = 30;                     // 玩家是否处于不足最低入局分而补分的状态
     optional int64 lForcedBuyInEnterTime = 31;              // 玩家进入不足最低入局分而补分的时间
+    repeated bytes vCurrentPlacingCardsByte = 32;           // 待摆牌(加密数据)
 };
 
 // 大菠萝(OFC)玩家游戏状态
