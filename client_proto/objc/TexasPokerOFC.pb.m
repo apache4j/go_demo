@@ -4515,6 +4515,7 @@ static PokerOfcHandSaveInfo* defaultPokerOfcHandSaveInfoInstance = nil;
 @property SInt32 iDelayTotalTimes;
 @property SInt32 bInForcedBuyIn;
 @property SInt64 lForcedBuyInEnterTime;
+@property (strong) NSMutableArray * vCurrentPlacingCardsByteArray;
 @end
 
 @implementation OfcUserGameInfoNet
@@ -4714,6 +4715,8 @@ static PokerOfcHandSaveInfo* defaultPokerOfcHandSaveInfoInstance = nil;
   hasLForcedBuyInEnterTime_ = !!value_;
 }
 @synthesize lForcedBuyInEnterTime;
+@synthesize vCurrentPlacingCardsByteArray;
+@dynamic vCurrentPlacingCardsByte;
 - (id) init {
   if ((self = [super init])) {
     self.stUserInfo = [UserBaseInfoNet defaultInstance];
@@ -4775,6 +4778,12 @@ static OfcUserGameInfoNet* defaultOfcUserGameInfoNetInstance = nil;
 }
 - (SInt32)vInPlacingCardsAtIndex:(NSUInteger)index {
   return [vInPlacingCardsArray int32AtIndex:index];
+}
+- (NSArray *)vCurrentPlacingCardsByte {
+  return vCurrentPlacingCardsByteArray;
+}
+- (NSData*)vCurrentPlacingCardsByteAtIndex:(NSUInteger)index {
+  return [vCurrentPlacingCardsByteArray objectAtIndex:index];
 }
 - (BOOL) isInitialized {
   if (!self.hasStUserInfo) {
@@ -4905,6 +4914,9 @@ static OfcUserGameInfoNet* defaultOfcUserGameInfoNetInstance = nil;
   if (self.hasLForcedBuyInEnterTime) {
     [output writeInt64:31 value:self.lForcedBuyInEnterTime];
   }
+  [self.vCurrentPlacingCardsByteArray enumerateObjectsUsingBlock:^(NSData *element, NSUInteger idx, BOOL *stop) {
+    [output writeData:32 value:element];
+  }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -5010,6 +5022,15 @@ static OfcUserGameInfoNet* defaultOfcUserGameInfoNetInstance = nil;
   }
   if (self.hasLForcedBuyInEnterTime) {
     size_ += computeInt64Size(31, self.lForcedBuyInEnterTime);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.vCurrentPlacingCardsByteArray.count;
+    [self.vCurrentPlacingCardsByteArray enumerateObjectsUsingBlock:^(NSData *element, NSUInteger idx, BOOL *stop) {
+      dataSize += computeDataSizeNoTag(element);
+    }];
+    size_ += dataSize;
+    size_ += (SInt32)(2 * count);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -5145,6 +5166,9 @@ static OfcUserGameInfoNet* defaultOfcUserGameInfoNetInstance = nil;
   if (self.hasLForcedBuyInEnterTime) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lForcedBuyInEnterTime", [NSNumber numberWithLongLong:self.lForcedBuyInEnterTime]];
   }
+  [self.vCurrentPlacingCardsByteArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vCurrentPlacingCardsByte", obj];
+  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -5213,6 +5237,7 @@ static OfcUserGameInfoNet* defaultOfcUserGameInfoNetInstance = nil;
       (!self.hasBInForcedBuyIn || self.bInForcedBuyIn == otherMessage.bInForcedBuyIn) &&
       self.hasLForcedBuyInEnterTime == otherMessage.hasLForcedBuyInEnterTime &&
       (!self.hasLForcedBuyInEnterTime || self.lForcedBuyInEnterTime == otherMessage.lForcedBuyInEnterTime) &&
+      [self.vCurrentPlacingCardsByteArray isEqualToArray:otherMessage.vCurrentPlacingCardsByteArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -5307,6 +5332,9 @@ static OfcUserGameInfoNet* defaultOfcUserGameInfoNetInstance = nil;
   if (self.hasLForcedBuyInEnterTime) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lForcedBuyInEnterTime] hash];
   }
+  [self.vCurrentPlacingCardsByteArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
 }
@@ -5451,6 +5479,13 @@ static OfcUserGameInfoNet* defaultOfcUserGameInfoNetInstance = nil;
   }
   if (other.hasLForcedBuyInEnterTime) {
     [self setLForcedBuyInEnterTime:other.lForcedBuyInEnterTime];
+  }
+  if (other.vCurrentPlacingCardsByteArray.count > 0) {
+    if (result.vCurrentPlacingCardsByteArray == nil) {
+      result.vCurrentPlacingCardsByteArray = [[NSMutableArray alloc] initWithArray:other.vCurrentPlacingCardsByteArray];
+    } else {
+      [result.vCurrentPlacingCardsByteArray addObjectsFromArray:other.vCurrentPlacingCardsByteArray];
+    }
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -5605,6 +5640,10 @@ static OfcUserGameInfoNet* defaultOfcUserGameInfoNetInstance = nil;
       }
       case 248: {
         [self setLForcedBuyInEnterTime:[input readInt64]];
+        break;
+      }
+      case 258: {
+        [self addVCurrentPlacingCardsByte:[input readData]];
         break;
       }
     }
@@ -6121,6 +6160,27 @@ static OfcUserGameInfoNet* defaultOfcUserGameInfoNetInstance = nil;
 - (OfcUserGameInfoNetBuilder*) clearLForcedBuyInEnterTime {
   result.hasLForcedBuyInEnterTime = NO;
   result.lForcedBuyInEnterTime = 0L;
+  return self;
+}
+- (NSMutableArray *)vCurrentPlacingCardsByte {
+  return result.vCurrentPlacingCardsByteArray;
+}
+- (NSData*)vCurrentPlacingCardsByteAtIndex:(NSUInteger)index {
+  return [result vCurrentPlacingCardsByteAtIndex:index];
+}
+- (OfcUserGameInfoNetBuilder *)addVCurrentPlacingCardsByte:(NSData*)value {
+  if (result.vCurrentPlacingCardsByteArray == nil) {
+    result.vCurrentPlacingCardsByteArray = [[NSMutableArray alloc]init];
+  }
+  [result.vCurrentPlacingCardsByteArray addObject:value];
+  return self;
+}
+- (OfcUserGameInfoNetBuilder *)setVCurrentPlacingCardsByteArray:(NSArray *)array {
+  result.vCurrentPlacingCardsByteArray = [[NSMutableArray alloc] initWithArray:array];
+  return self;
+}
+- (OfcUserGameInfoNetBuilder *)clearVCurrentPlacingCardsByte {
+  result.vCurrentPlacingCardsByteArray = nil;
   return self;
 }
 @end

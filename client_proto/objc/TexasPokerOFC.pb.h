@@ -2044,6 +2044,7 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 
 @interface OfcUserGameInfoNet : PBGeneratedMessage {
 @private
+  BOOL hasLForcedBuyInEnterTime_:1;
   BOOL hasIScoreInVictory_:1;
   BOOL hasLRoomId_:1;
   BOOL hasLRemainStacks_:1;
@@ -2054,12 +2055,13 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   BOOL hasLBuyinTime_:1;
   BOOL hasLLeaveTableEnterTime_:1;
   BOOL hasIDelayDuration_:1;
-  BOOL hasLForcedBuyInEnterTime_:1;
+  BOOL hasBInForcedBuyIn_:1;
   BOOL hasBFoul_:1;
   BOOL hasBGameRoleDealer_:1;
   BOOL hasBBuyin_:1;
   BOOL hasLBuyinStacks_:1;
   BOOL hasIUserHandId_:1;
+  BOOL hasIDelayTotalTimes_:1;
   BOOL hasBCurrentInFantasy_:1;
   BOOL hasBNextEnterFantasy_:1;
   BOOL hasBWaitingBuyinConfirmation_:1;
@@ -2067,10 +2069,9 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   BOOL hasBInDelegate_:1;
   BOOL hasIDelayCost_:1;
   BOOL hasIDelayTimeUnit_:1;
-  BOOL hasIDelayTotalTimes_:1;
-  BOOL hasBInForcedBuyIn_:1;
   BOOL hasStUserInfo_:1;
   BOOL hasEOfcUserGameState_:1;
+  SInt64 lForcedBuyInEnterTime;
   SInt64 iScoreInVictory;
   SInt64 lRoomId;
   SInt64 lRemainStacks;
@@ -2081,12 +2082,13 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   SInt64 lBuyinTime;
   SInt64 lLeaveTableEnterTime;
   SInt64 iDelayDuration;
-  SInt64 lForcedBuyInEnterTime;
+  SInt32 bInForcedBuyIn;
   SInt32 bFoul;
   SInt32 bGameRoleDealer;
   SInt32 bBuyin;
   SInt32 lBuyinStacks;
   SInt32 iUserHandId;
+  SInt32 iDelayTotalTimes;
   SInt32 bCurrentInFantasy;
   SInt32 bNextEnterFantasy;
   SInt32 bWaitingBuyinConfirmation;
@@ -2094,13 +2096,12 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   SInt32 bInDelegate;
   SInt32 iDelayCost;
   SInt32 iDelayTimeUnit;
-  SInt32 iDelayTotalTimes;
-  SInt32 bInForcedBuyIn;
   UserBaseInfoNet* stUserInfo;
   OFC_USER_GAME_STATE eOfcUserGameState;
   PBAppendableArray * vInPlacingCardsArray;
-  NSMutableArray * vOfcRowCardInfoArray;
   NSMutableArray * stOfcRowScoreInfoArray;
+  NSMutableArray * vOfcRowCardInfoArray;
+  NSMutableArray * vCurrentPlacingCardsByteArray;
 }
 - (BOOL) hasStUserInfo;
 - (BOOL) hasIScoreInVictory;
@@ -2159,9 +2160,11 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 @property (readonly) SInt32 iDelayTotalTimes;
 @property (readonly) SInt32 bInForcedBuyIn;
 @property (readonly) SInt64 lForcedBuyInEnterTime;
+@property (readonly, strong) PBArray * vCurrentPlacingCardsByte;
 - (OfcRowCardInfo*)vOfcRowCardInfoAtIndex:(NSUInteger)index;
 - (OfcRowScoreInfo*)stOfcRowScoreInfoAtIndex:(NSUInteger)index;
 - (SInt32)vInPlacingCardsAtIndex:(NSUInteger)index;
+- (NSData*)vCurrentPlacingCardsByteAtIndex:(NSUInteger)index;
 
 + (OfcUserGameInfoNet*) defaultInstance;
 - (OfcUserGameInfoNet*) defaultInstance;
@@ -2353,6 +2356,12 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (SInt64) lForcedBuyInEnterTime;
 - (OfcUserGameInfoNetBuilder*) setLForcedBuyInEnterTime:(SInt64) value;
 - (OfcUserGameInfoNetBuilder*) clearLForcedBuyInEnterTime;
+
+- (NSMutableArray *)vCurrentPlacingCardsByte;
+- (NSData*)vCurrentPlacingCardsByteAtIndex:(NSUInteger)index;
+- (OfcUserGameInfoNetBuilder *)addVCurrentPlacingCardsByte:(NSData*)value;
+- (OfcUserGameInfoNetBuilder *)setVCurrentPlacingCardsByteArray:(NSArray *)array;
+- (OfcUserGameInfoNetBuilder *)clearVCurrentPlacingCardsByte;
 @end
 
 @interface CSCreateQuickOfcGameRoom : PBGeneratedMessage {
