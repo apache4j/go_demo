@@ -1353,14 +1353,11 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
   BOOL hasEOfcRowType_:1;
   OFC_ROW_TYPE eOfcRowType;
   PBAppendableArray * vRowCardsArray;
-  NSMutableArray * vEncryptedCardsArray;
 }
 - (BOOL) hasEOfcRowType;
 @property (readonly) OFC_ROW_TYPE eOfcRowType;
 @property (readonly, strong) PBArray * vRowCards;
-@property (readonly, strong) PBArray * vEncryptedCards;
 - (SInt32)vRowCardsAtIndex:(NSUInteger)index;
-- (NSData*)vEncryptedCardsAtIndex:(NSUInteger)index;
 
 + (OfcRowCardInfo*) defaultInstance;
 - (OfcRowCardInfo*) defaultInstance;
@@ -1408,12 +1405,6 @@ BOOL OFC_USER_GAME_STATEIsValidValue(OFC_USER_GAME_STATE value);
 - (OfcRowCardInfoBuilder *)setVRowCardsArray:(NSArray *)array;
 - (OfcRowCardInfoBuilder *)setVRowCardsValues:(const SInt32 *)values count:(NSUInteger)count;
 - (OfcRowCardInfoBuilder *)clearVRowCards;
-
-- (NSMutableArray *)vEncryptedCards;
-- (NSData*)vEncryptedCardsAtIndex:(NSUInteger)index;
-- (OfcRowCardInfoBuilder *)addVEncryptedCards:(NSData*)value;
-- (OfcRowCardInfoBuilder *)setVEncryptedCardsArray:(NSArray *)array;
-- (OfcRowCardInfoBuilder *)clearVEncryptedCards;
 @end
 
 @interface OfcRowScoreInfo : PBGeneratedMessage {

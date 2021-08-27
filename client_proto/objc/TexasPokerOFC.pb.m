@@ -1088,7 +1088,6 @@ static CSOfcGameRoomStateChangeRsp* defaultCSOfcGameRoomStateChangeRspInstance =
 @interface OfcRowCardInfo ()
 @property OFC_ROW_TYPE eOfcRowType;
 @property (strong) PBAppendableArray * vRowCardsArray;
-@property (strong) NSMutableArray * vEncryptedCardsArray;
 @end
 
 @implementation OfcRowCardInfo
@@ -1102,8 +1101,6 @@ static CSOfcGameRoomStateChangeRsp* defaultCSOfcGameRoomStateChangeRspInstance =
 @synthesize eOfcRowType;
 @synthesize vRowCardsArray;
 @dynamic vRowCards;
-@synthesize vEncryptedCardsArray;
-@dynamic vEncryptedCards;
 - (id) init {
   if ((self = [super init])) {
     self.eOfcRowType = OFC_ROW_TYPEOfcRowTypeTop;
@@ -1128,12 +1125,6 @@ static OfcRowCardInfo* defaultOfcRowCardInfoInstance = nil;
 - (SInt32)vRowCardsAtIndex:(NSUInteger)index {
   return [vRowCardsArray int32AtIndex:index];
 }
-- (NSArray *)vEncryptedCards {
-  return vEncryptedCardsArray;
-}
-- (NSData*)vEncryptedCardsAtIndex:(NSUInteger)index {
-  return [vEncryptedCardsArray objectAtIndex:index];
-}
 - (BOOL) isInitialized {
   if (!self.hasEOfcRowType) {
     return NO;
@@ -1151,9 +1142,6 @@ static OfcRowCardInfo* defaultOfcRowCardInfoInstance = nil;
       [output writeInt32:2 value:values[i]];
     }
   }
-  [self.vEncryptedCardsArray enumerateObjectsUsingBlock:^(NSData *element, NSUInteger idx, BOOL *stop) {
-    [output writeData:3 value:element];
-  }];
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1173,15 +1161,6 @@ static OfcRowCardInfo* defaultOfcRowCardInfoInstance = nil;
     for (NSUInteger i = 0; i < count; ++i) {
       dataSize += computeInt32SizeNoTag(values[i]);
     }
-    size_ += dataSize;
-    size_ += (SInt32)(1 * count);
-  }
-  {
-    __block SInt32 dataSize = 0;
-    const NSUInteger count = self.vEncryptedCardsArray.count;
-    [self.vEncryptedCardsArray enumerateObjectsUsingBlock:^(NSData *element, NSUInteger idx, BOOL *stop) {
-      dataSize += computeDataSizeNoTag(element);
-    }];
     size_ += dataSize;
     size_ += (SInt32)(1 * count);
   }
@@ -1226,9 +1205,6 @@ static OfcRowCardInfo* defaultOfcRowCardInfoInstance = nil;
   [self.vRowCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"vRowCards", obj];
   }];
-  [self.vEncryptedCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"vEncryptedCards", obj];
-  }];
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1243,7 +1219,6 @@ static OfcRowCardInfo* defaultOfcRowCardInfoInstance = nil;
       self.hasEOfcRowType == otherMessage.hasEOfcRowType &&
       (!self.hasEOfcRowType || self.eOfcRowType == otherMessage.eOfcRowType) &&
       [self.vRowCardsArray isEqualToArray:otherMessage.vRowCardsArray] &&
-      [self.vEncryptedCardsArray isEqualToArray:otherMessage.vEncryptedCardsArray] &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1253,9 +1228,6 @@ static OfcRowCardInfo* defaultOfcRowCardInfoInstance = nil;
   }
   [self.vRowCardsArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
-  }];
-  [self.vEncryptedCardsArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
-    hashCode = hashCode * 31 + [element hash];
   }];
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -1310,13 +1282,6 @@ static OfcRowCardInfo* defaultOfcRowCardInfoInstance = nil;
       [result.vRowCardsArray appendArray:other.vRowCardsArray];
     }
   }
-  if (other.vEncryptedCardsArray.count > 0) {
-    if (result.vEncryptedCardsArray == nil) {
-      result.vEncryptedCardsArray = [[NSMutableArray alloc] initWithArray:other.vEncryptedCardsArray];
-    } else {
-      [result.vEncryptedCardsArray addObjectsFromArray:other.vEncryptedCardsArray];
-    }
-  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -1349,10 +1314,6 @@ static OfcRowCardInfo* defaultOfcRowCardInfoInstance = nil;
       }
       case 16: {
         [self addVRowCards:[input readInt32]];
-        break;
-      }
-      case 26: {
-        [self addVEncryptedCards:[input readData]];
         break;
       }
     }
@@ -1397,27 +1358,6 @@ static OfcRowCardInfo* defaultOfcRowCardInfoInstance = nil;
 }
 - (OfcRowCardInfoBuilder *)clearVRowCards {
   result.vRowCardsArray = nil;
-  return self;
-}
-- (NSMutableArray *)vEncryptedCards {
-  return result.vEncryptedCardsArray;
-}
-- (NSData*)vEncryptedCardsAtIndex:(NSUInteger)index {
-  return [result vEncryptedCardsAtIndex:index];
-}
-- (OfcRowCardInfoBuilder *)addVEncryptedCards:(NSData*)value {
-  if (result.vEncryptedCardsArray == nil) {
-    result.vEncryptedCardsArray = [[NSMutableArray alloc]init];
-  }
-  [result.vEncryptedCardsArray addObject:value];
-  return self;
-}
-- (OfcRowCardInfoBuilder *)setVEncryptedCardsArray:(NSArray *)array {
-  result.vEncryptedCardsArray = [[NSMutableArray alloc] initWithArray:array];
-  return self;
-}
-- (OfcRowCardInfoBuilder *)clearVEncryptedCards {
-  result.vEncryptedCardsArray = nil;
   return self;
 }
 @end
