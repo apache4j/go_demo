@@ -45,7 +45,6 @@ message CSOfcGameRoomStateChangeRsp {
 message OfcRowCardInfo {
     required OFC_ROW_TYPE eOfcRowType = 1;          // 道类型
     repeated int32 vRowCards = 2;                   // 牌面数组
-    repeated bytes vEncryptedCards = 3;             // 加密牌面
 };
 
 // 大菠萝(OFC)玩家个人牌面分值信息
