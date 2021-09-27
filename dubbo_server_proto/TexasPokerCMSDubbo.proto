@@ -789,6 +789,7 @@ message SetUserInfoRequest{
     optional string sWcname=4;                                                             //微信名字
     optional string sFbname=5;                                                             //facebook信息
     optional string sLinename=6;                                                           //Line信息
+    optional string sOther=7;															   //其他
 };
 
 message SetUserInfoResponse{
