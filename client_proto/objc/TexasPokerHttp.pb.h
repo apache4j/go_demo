@@ -393,6 +393,8 @@
 @class CSRenameFavoriteBuilder;
 @class CSRenameOfcFavorite;
 @class CSRenameOfcFavoriteBuilder;
+@class CSReportGameCardLog;
+@class CSReportGameCardLogBuilder;
 @class CSResetBuyinRatio;
 @class CSResetBuyinRatioBuilder;
 @class CSResetPwdUploadEmail;
@@ -625,6 +627,8 @@
 @class FlashPageInfoBuilder;
 @class FriendPushMsg;
 @class FriendPushMsgBuilder;
+@class GameCardInfo;
+@class GameCardInfoBuilder;
 @class GameItemInfo;
 @class GameItemInfoBuilder;
 @class GamePotResultInfo;
@@ -1133,6 +1137,8 @@
 @class SCRenameFavoriteRspBuilder;
 @class SCRenameOfcFavoriteRsp;
 @class SCRenameOfcFavoriteRspBuilder;
+@class SCReportGameCardLogRsp;
+@class SCReportGameCardLogRspBuilder;
 @class SCResetBuyinRatioRsp;
 @class SCResetBuyinRatioRspBuilder;
 @class SCResetPwdUploadEmailRsp;

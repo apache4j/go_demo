@@ -240,6 +240,8 @@
 @class CSRemoveMTTBillBuilder;
 @class CSRemoveOfcBill;
 @class CSRemoveOfcBillBuilder;
+@class CSReportGameCardLog;
+@class CSReportGameCardLogBuilder;
 @class CSResetBuyinRatio;
 @class CSResetBuyinRatioBuilder;
 @class CSResetPwdUploadEmail;
@@ -422,6 +424,8 @@
 @class FavoritePokerHistoryInfoBuilder;
 @class FriendPushMsg;
 @class FriendPushMsgBuilder;
+@class GameCardInfo;
+@class GameCardInfoBuilder;
 @class GameItemInfo;
 @class GameItemInfoBuilder;
 @class GamePotResultInfo;
@@ -750,6 +754,8 @@
 @class SCRemoveMTTBillRspBuilder;
 @class SCRemoveOfcBillRsp;
 @class SCRemoveOfcBillRspBuilder;
+@class SCReportGameCardLogRsp;
+@class SCReportGameCardLogRspBuilder;
 @class SCResetBuyinRatioRsp;
 @class SCResetBuyinRatioRspBuilder;
 @class SCResetPwdUploadEmailRsp;

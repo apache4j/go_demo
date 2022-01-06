@@ -8,6 +8,7 @@
 #import "TexasPokerHttpBillMTT.pb.h"
 #import "TexasPokerHttpBillOFC.pb.h"
 #import "TexasPokerHttpBillCRB.pb.h"
+#import "TexasPokerCmd.pb.h"
 // @@protoc_insertion_point(imports)
 
 @class AchievementInfoNet;
@@ -240,6 +241,8 @@
 @class CSRemoveMTTBillBuilder;
 @class CSRemoveOfcBill;
 @class CSRemoveOfcBillBuilder;
+@class CSReportGameCardLog;
+@class CSReportGameCardLogBuilder;
 @class CSResetBuyinRatio;
 @class CSResetBuyinRatioBuilder;
 @class CSResetPwdUploadEmail;
@@ -422,6 +425,8 @@
 @class FavoritePokerHistoryInfoBuilder;
 @class FriendPushMsg;
 @class FriendPushMsgBuilder;
+@class GameCardInfo;
+@class GameCardInfoBuilder;
 @class GameItemInfo;
 @class GameItemInfoBuilder;
 @class GamePotResultInfo;
@@ -746,6 +751,8 @@
 @class SCRemoveMTTBillRspBuilder;
 @class SCRemoveOfcBillRsp;
 @class SCRemoveOfcBillRspBuilder;
+@class SCReportGameCardLogRsp;
+@class SCReportGameCardLogRspBuilder;
 @class SCResetBuyinRatioRsp;
 @class SCResetBuyinRatioRspBuilder;
 @class SCResetPwdUploadEmailRsp;
@@ -26127,6 +26134,290 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (ERROR_CODE_TYPE) eErrCode;
 - (SCSendCryptKeyRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
 - (SCSendCryptKeyRspBuilder*) clearEErrCode;
+@end
+
+@interface CSReportGameCardLog : PBGeneratedMessage {
+@private
+  BOOL hasLUuid_:1;
+  SInt64 lUuid;
+  NSMutableArray * vGameCardInfosArray;
+}
+- (BOOL) hasLUuid;
+@property (readonly) SInt64 lUuid;
+@property (readonly, strong) NSArray * vGameCardInfos;
+- (GameCardInfo*)vGameCardInfosAtIndex:(NSUInteger)index;
+
++ (CSReportGameCardLog*) defaultInstance;
+- (CSReportGameCardLog*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSReportGameCardLogBuilder*) builder;
++ (CSReportGameCardLogBuilder*) builder;
++ (CSReportGameCardLogBuilder*) builderWithPrototype:(CSReportGameCardLog*) prototype;
+- (CSReportGameCardLogBuilder*) toBuilder;
+
++ (CSReportGameCardLog*) parseFromData:(NSData*) data;
++ (CSReportGameCardLog*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSReportGameCardLog*) parseFromInputStream:(NSInputStream*) input;
++ (CSReportGameCardLog*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSReportGameCardLog*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSReportGameCardLog*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSReportGameCardLogBuilder : PBGeneratedMessageBuilder {
+@private
+  CSReportGameCardLog* result;
+}
+
+- (CSReportGameCardLog*) defaultInstance;
+
+- (CSReportGameCardLogBuilder*) clear;
+- (CSReportGameCardLogBuilder*) clone;
+
+- (CSReportGameCardLog*) build;
+- (CSReportGameCardLog*) buildPartial;
+
+- (CSReportGameCardLogBuilder*) mergeFrom:(CSReportGameCardLog*) other;
+- (CSReportGameCardLogBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSReportGameCardLogBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLUuid;
+- (SInt64) lUuid;
+- (CSReportGameCardLogBuilder*) setLUuid:(SInt64) value;
+- (CSReportGameCardLogBuilder*) clearLUuid;
+
+- (NSMutableArray *)vGameCardInfos;
+- (GameCardInfo*)vGameCardInfosAtIndex:(NSUInteger)index;
+- (CSReportGameCardLogBuilder *)addVGameCardInfos:(GameCardInfo*)value;
+- (CSReportGameCardLogBuilder *)setVGameCardInfosArray:(NSArray *)array;
+- (CSReportGameCardLogBuilder *)clearVGameCardInfos;
+@end
+
+@interface SCReportGameCardLogRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCReportGameCardLogRsp*) defaultInstance;
+- (SCReportGameCardLogRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCReportGameCardLogRspBuilder*) builder;
++ (SCReportGameCardLogRspBuilder*) builder;
++ (SCReportGameCardLogRspBuilder*) builderWithPrototype:(SCReportGameCardLogRsp*) prototype;
+- (SCReportGameCardLogRspBuilder*) toBuilder;
+
++ (SCReportGameCardLogRsp*) parseFromData:(NSData*) data;
++ (SCReportGameCardLogRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCReportGameCardLogRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCReportGameCardLogRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCReportGameCardLogRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCReportGameCardLogRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCReportGameCardLogRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCReportGameCardLogRsp* result;
+}
+
+- (SCReportGameCardLogRsp*) defaultInstance;
+
+- (SCReportGameCardLogRspBuilder*) clear;
+- (SCReportGameCardLogRspBuilder*) clone;
+
+- (SCReportGameCardLogRsp*) build;
+- (SCReportGameCardLogRsp*) buildPartial;
+
+- (SCReportGameCardLogRspBuilder*) mergeFrom:(SCReportGameCardLogRsp*) other;
+- (SCReportGameCardLogRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCReportGameCardLogRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCReportGameCardLogRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCReportGameCardLogRspBuilder*) clearEErrCode;
+@end
+
+@interface GameCardInfo : PBGeneratedMessage {
+@private
+  BOOL hasLRoomid_:1;
+  BOOL hasLUuid_:1;
+  BOOL hasLMsgId_:1;
+  BOOL hasIHandid_:1;
+  BOOL hasIDeviceType_:1;
+  BOOL hasIDecryptResult_:1;
+  BOOL hasIShowHandid_:1;
+  BOOL hasSEncryptCardStr_:1;
+  BOOL hasSKey_:1;
+  BOOL hasVHandBytes_:1;
+  BOOL hasETriggerCmd_:1;
+  BOOL hasETriggerGameResult_:1;
+  BOOL hasEGameMessageType_:1;
+  SInt64 lRoomid;
+  SInt64 lUuid;
+  SInt64 lMsgId;
+  SInt32 iHandid;
+  SInt32 iDeviceType;
+  SInt32 iDecryptResult;
+  SInt32 iShowHandid;
+  NSString* sEncryptCardStr;
+  NSString* sKey;
+  NSData* vHandBytes;
+  TEXAS_CMD eTriggerCmd;
+  GAME_ROOM_GAME_STATE eTriggerGameResult;
+  GAME_ROOM_MESSAGE_TYPE eGameMessageType;
+  PBAppendableArray * iPlanTextArray;
+  PBAppendableArray * iDeskHandCardArray;
+}
+- (BOOL) hasLRoomid;
+- (BOOL) hasLUuid;
+- (BOOL) hasIHandid;
+- (BOOL) hasVHandBytes;
+- (BOOL) hasSEncryptCardStr;
+- (BOOL) hasETriggerCmd;
+- (BOOL) hasETriggerGameResult;
+- (BOOL) hasSKey;
+- (BOOL) hasIDeviceType;
+- (BOOL) hasIDecryptResult;
+- (BOOL) hasIShowHandid;
+- (BOOL) hasLMsgId;
+- (BOOL) hasEGameMessageType;
+@property (readonly) SInt64 lRoomid;
+@property (readonly) SInt64 lUuid;
+@property (readonly) SInt32 iHandid;
+@property (readonly, strong) NSData* vHandBytes;
+@property (readonly, strong) NSString* sEncryptCardStr;
+@property (readonly, strong) PBArray * iPlanText;
+@property (readonly) TEXAS_CMD eTriggerCmd;
+@property (readonly) GAME_ROOM_GAME_STATE eTriggerGameResult;
+@property (readonly, strong) NSString* sKey;
+@property (readonly) SInt32 iDeviceType;
+@property (readonly) SInt32 iDecryptResult;
+@property (readonly, strong) PBArray * iDeskHandCard;
+@property (readonly) SInt32 iShowHandid;
+@property (readonly) SInt64 lMsgId;
+@property (readonly) GAME_ROOM_MESSAGE_TYPE eGameMessageType;
+- (SInt32)iPlanTextAtIndex:(NSUInteger)index;
+- (SInt32)iDeskHandCardAtIndex:(NSUInteger)index;
+
++ (GameCardInfo*) defaultInstance;
+- (GameCardInfo*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (GameCardInfoBuilder*) builder;
++ (GameCardInfoBuilder*) builder;
++ (GameCardInfoBuilder*) builderWithPrototype:(GameCardInfo*) prototype;
+- (GameCardInfoBuilder*) toBuilder;
+
++ (GameCardInfo*) parseFromData:(NSData*) data;
++ (GameCardInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (GameCardInfo*) parseFromInputStream:(NSInputStream*) input;
++ (GameCardInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (GameCardInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (GameCardInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface GameCardInfoBuilder : PBGeneratedMessageBuilder {
+@private
+  GameCardInfo* result;
+}
+
+- (GameCardInfo*) defaultInstance;
+
+- (GameCardInfoBuilder*) clear;
+- (GameCardInfoBuilder*) clone;
+
+- (GameCardInfo*) build;
+- (GameCardInfo*) buildPartial;
+
+- (GameCardInfoBuilder*) mergeFrom:(GameCardInfo*) other;
+- (GameCardInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (GameCardInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasLRoomid;
+- (SInt64) lRoomid;
+- (GameCardInfoBuilder*) setLRoomid:(SInt64) value;
+- (GameCardInfoBuilder*) clearLRoomid;
+
+- (BOOL) hasLUuid;
+- (SInt64) lUuid;
+- (GameCardInfoBuilder*) setLUuid:(SInt64) value;
+- (GameCardInfoBuilder*) clearLUuid;
+
+- (BOOL) hasIHandid;
+- (SInt32) iHandid;
+- (GameCardInfoBuilder*) setIHandid:(SInt32) value;
+- (GameCardInfoBuilder*) clearIHandid;
+
+- (BOOL) hasVHandBytes;
+- (NSData*) vHandBytes;
+- (GameCardInfoBuilder*) setVHandBytes:(NSData*) value;
+- (GameCardInfoBuilder*) clearVHandBytes;
+
+- (BOOL) hasSEncryptCardStr;
+- (NSString*) sEncryptCardStr;
+- (GameCardInfoBuilder*) setSEncryptCardStr:(NSString*) value;
+- (GameCardInfoBuilder*) clearSEncryptCardStr;
+
+- (PBAppendableArray *)iPlanText;
+- (SInt32)iPlanTextAtIndex:(NSUInteger)index;
+- (GameCardInfoBuilder *)addIPlanText:(SInt32)value;
+- (GameCardInfoBuilder *)setIPlanTextArray:(NSArray *)array;
+- (GameCardInfoBuilder *)setIPlanTextValues:(const SInt32 *)values count:(NSUInteger)count;
+- (GameCardInfoBuilder *)clearIPlanText;
+
+- (BOOL) hasETriggerCmd;
+- (TEXAS_CMD) eTriggerCmd;
+- (GameCardInfoBuilder*) setETriggerCmd:(TEXAS_CMD) value;
+- (GameCardInfoBuilder*) clearETriggerCmd;
+
+- (BOOL) hasETriggerGameResult;
+- (GAME_ROOM_GAME_STATE) eTriggerGameResult;
+- (GameCardInfoBuilder*) setETriggerGameResult:(GAME_ROOM_GAME_STATE) value;
+- (GameCardInfoBuilder*) clearETriggerGameResult;
+
+- (BOOL) hasSKey;
+- (NSString*) sKey;
+- (GameCardInfoBuilder*) setSKey:(NSString*) value;
+- (GameCardInfoBuilder*) clearSKey;
+
+- (BOOL) hasIDeviceType;
+- (SInt32) iDeviceType;
+- (GameCardInfoBuilder*) setIDeviceType:(SInt32) value;
+- (GameCardInfoBuilder*) clearIDeviceType;
+
+- (BOOL) hasIDecryptResult;
+- (SInt32) iDecryptResult;
+- (GameCardInfoBuilder*) setIDecryptResult:(SInt32) value;
+- (GameCardInfoBuilder*) clearIDecryptResult;
+
+- (PBAppendableArray *)iDeskHandCard;
+- (SInt32)iDeskHandCardAtIndex:(NSUInteger)index;
+- (GameCardInfoBuilder *)addIDeskHandCard:(SInt32)value;
+- (GameCardInfoBuilder *)setIDeskHandCardArray:(NSArray *)array;
+- (GameCardInfoBuilder *)setIDeskHandCardValues:(const SInt32 *)values count:(NSUInteger)count;
+- (GameCardInfoBuilder *)clearIDeskHandCard;
+
+- (BOOL) hasIShowHandid;
+- (SInt32) iShowHandid;
+- (GameCardInfoBuilder*) setIShowHandid:(SInt32) value;
+- (GameCardInfoBuilder*) clearIShowHandid;
+
+- (BOOL) hasLMsgId;
+- (SInt64) lMsgId;
+- (GameCardInfoBuilder*) setLMsgId:(SInt64) value;
+- (GameCardInfoBuilder*) clearLMsgId;
+
+- (BOOL) hasEGameMessageType;
+- (GAME_ROOM_MESSAGE_TYPE) eGameMessageType;
+- (GameCardInfoBuilder*) setEGameMessageType:(GAME_ROOM_MESSAGE_TYPE) value;
+- (GameCardInfoBuilder*) clearEGameMessageType;
 @end
 
 
