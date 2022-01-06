@@ -1000,6 +1000,7 @@ enum TEXAS_CMD{
 
     //安全加密
     Cmd_CSSendCryptKey = 9100;                 //客户端获取公钥
+    Cmd_SCReportGameCardLog =9110;             //上传cardlog
 
 	Cmd_SCRedAndBlackEnterRoomRsp = 19010;    //玩家进入房间命令回包
 	Cmd_SCRedAndBlackChangeTableRsp = 19011;  //玩家更换牌桌命令回包
@@ -1008,6 +1009,7 @@ enum TEXAS_CMD{
     Cmd_SCRedAndBlackRefreshRoomRsp = 19020;    //玩家刷新房间命令回包
 	
     Cmd_SCSendCryptKeyRsp = 19100;                 //客户端获取公钥
+    Cmd_SCReportGameCardLogRsp =19110;             //上传cardlog回包
 
 
 	Cmd_SCRedAndBlackGameStart = 19014;       //牌局开始消息，下注倒计时开始

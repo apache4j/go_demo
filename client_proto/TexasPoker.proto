@@ -6,6 +6,8 @@ import "client_proto/TexasPokerHttpBill.proto";
 import "client_proto/TexasPokerHttpBillMTT.proto";
 import "client_proto/TexasPokerHttpBillOFC.proto";
 import "client_proto/TexasPokerHttpBillCRB.proto";
+import "client_proto/TexasPokerCmd.proto";
+
 
 package texaspoker;
 
@@ -2844,3 +2846,29 @@ message CSSendCryptKey {
 message SCSendCryptKeyRsp {
     required ERROR_CODE_TYPE eErrCode = 1;// 错误码
 }
+
+message CSReportGameCardLog{
+    required int64 lUuid =1;
+    repeated GameCardInfo vGameCardInfos=2;  //数组，每一个log需要上一次GameCardInfo和这一次GameCardInfo
+}
+
+message SCReportGameCardLogRsp {
+    required ERROR_CODE_TYPE eErrCode =1; //错误码
+}
+
+message GameCardInfo {
+    optional int64 lRoomid =1;     //房间id
+    optional int64 lUuid =2;         //uuid
+    optional int32 iHandid=3;      // 即将展示 GameInfo中的handid
+    optional bytes vHandBytes=4;     //即将展示密文数据  用于桌面展示手牌的密文数据
+    optional string sEncryptCardStr=5;  //即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
+    repeated int32 iPlanText=6;          //即将展示明文数据  Received value 0-51, -1=covered, -2= empty
+    optional TEXAS_CMD eTriggerCmd=7;  //当前发生变牌的命令
+    optional GAME_ROOM_GAME_STATE eTriggerGameResult=8;//当前所处牌局阶段
+    optional string sKey =9;        //当前公钥特征数 77位字符
+    optional int32 iDeviceType =10;   //0. android 1. ios
+    optional int32 iDecryptResult =11; //0 = Sucess, 1= fail, 2 = empty
+    repeated int32 iDeskHandCard=12;   //展示中桌面的手牌
+    optional int32 iShowHandid =13;    //展示中的handid
+}
+
