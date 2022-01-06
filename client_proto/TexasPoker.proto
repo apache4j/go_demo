@@ -2870,5 +2870,7 @@ message GameCardInfo {
     optional int32 iDecryptResult =11; //0 = Sucess, 1= fail, 2 = empty
     repeated int32 iDeskHandCard=12;   //展示中桌面的手牌
     optional int32 iShowHandid =13;    //展示中的handid
+    required int64 lMsgID=14;                                    //消息ID
+    required GAME_ROOM_MESSAGE_TYPE eGameMessageType = 15;       //push类型
 }
 
