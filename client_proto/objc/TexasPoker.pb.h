@@ -26252,10 +26252,10 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasIDeviceType_:1;
   BOOL hasIDecryptResult_:1;
   BOOL hasIShowHandid_:1;
+  BOOL hasEGameMessageType_:1;
   BOOL hasSKey_:1;
   BOOL hasETriggerCmd_:1;
   BOOL hasETriggerGameResult_:1;
-  BOOL hasEGameMessageType_:1;
   SInt64 lRoomid;
   SInt64 lUuid;
   SInt64 lMsgId;
@@ -26263,14 +26263,14 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt32 iDeviceType;
   SInt32 iDecryptResult;
   SInt32 iShowHandid;
+  SInt32 eGameMessageType;
   NSString* sKey;
   TEXAS_CMD eTriggerCmd;
   GAME_ROOM_GAME_STATE eTriggerGameResult;
-  GAME_ROOM_MESSAGE_TYPE eGameMessageType;
   PBAppendableArray * iPlanTextArray;
   PBAppendableArray * iDeskHandCardArray;
-  NSMutableArray * vHandBytesArray;
   NSMutableArray * sEncryptCardStrArray;
+  NSMutableArray * vHandBytesArray;
 }
 - (BOOL) hasLRoomid;
 - (BOOL) hasLUuid;
@@ -26297,8 +26297,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) PBArray * iDeskHandCard;
 @property (readonly) SInt32 iShowHandid;
 @property (readonly) SInt64 lMsgId;
-@property (readonly) GAME_ROOM_MESSAGE_TYPE eGameMessageType;
-- (NSString*)vHandBytesAtIndex:(NSUInteger)index;
+@property (readonly) SInt32 eGameMessageType;
+- (NSData*)vHandBytesAtIndex:(NSUInteger)index;
 - (NSString*)sEncryptCardStrAtIndex:(NSUInteger)index;
 - (SInt32)iPlanTextAtIndex:(NSUInteger)index;
 - (SInt32)iDeskHandCardAtIndex:(NSUInteger)index;
@@ -26354,8 +26354,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (GameCardInfoBuilder*) clearIHandid;
 
 - (NSMutableArray *)vHandBytes;
-- (NSString*)vHandBytesAtIndex:(NSUInteger)index;
-- (GameCardInfoBuilder *)addVHandBytes:(NSString*)value;
+- (NSData*)vHandBytesAtIndex:(NSUInteger)index;
+- (GameCardInfoBuilder *)addVHandBytes:(NSData*)value;
 - (GameCardInfoBuilder *)setVHandBytesArray:(NSArray *)array;
 - (GameCardInfoBuilder *)clearVHandBytes;
 
@@ -26415,8 +26415,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (GameCardInfoBuilder*) clearLMsgId;
 
 - (BOOL) hasEGameMessageType;
-- (GAME_ROOM_MESSAGE_TYPE) eGameMessageType;
-- (GameCardInfoBuilder*) setEGameMessageType:(GAME_ROOM_MESSAGE_TYPE) value;
+- (SInt32) eGameMessageType;
+- (GameCardInfoBuilder*) setEGameMessageType:(SInt32) value;
 - (GameCardInfoBuilder*) clearEGameMessageType;
 @end
 

@@ -965,7 +965,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsredAndBlackExit:
     case TEXAS_CMDCmdCsredAndBlackRefreshRoom:
     case TEXAS_CMDCmdCssendCryptKey:
-    case TEXAS_CMDCmdScreportGameCardLog:
+    case TEXAS_CMDCmdCsreportGameCardLog:
     case TEXAS_CMDCmdScredAndBlackEnterRoomRsp:
     case TEXAS_CMDCmdScredAndBlackChangeTableRsp:
     case TEXAS_CMDCmdScredAndBlackBetRsp:

@@ -119330,14 +119330,6 @@ static CSReportGameCardLog* defaultCSReportGameCardLogInstance = nil;
   if (!self.hasLUuid) {
     return NO;
   }
-  __block BOOL isInitvGameCardInfos = YES;
-   [self.vGameCardInfos enumerateObjectsUsingBlock:^(GameCardInfo *element, NSUInteger idx, BOOL *stop) {
-    if (!element.isInitialized) {
-      isInitvGameCardInfos = NO;
-      *stop = YES;
-    }
-  }];
-  if (!isInitvGameCardInfos) return isInitvGameCardInfos;
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -119779,7 +119771,7 @@ static SCReportGameCardLogRsp* defaultSCReportGameCardLogRspInstance = nil;
 @property (strong) PBAppendableArray * iDeskHandCardArray;
 @property SInt32 iShowHandid;
 @property SInt64 lMsgId;
-@property GAME_ROOM_MESSAGE_TYPE eGameMessageType;
+@property SInt32 eGameMessageType;
 @end
 
 @implementation GameCardInfo
@@ -119881,7 +119873,7 @@ static SCReportGameCardLogRsp* defaultSCReportGameCardLogRspInstance = nil;
     self.iDecryptResult = 0;
     self.iShowHandid = 0;
     self.lMsgId = 0L;
-    self.eGameMessageType = GAME_ROOM_MESSAGE_TYPEGameRoomMessageInvite;
+    self.eGameMessageType = 0;
   }
   return self;
 }
@@ -119900,7 +119892,7 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
 - (NSArray *)vHandBytes {
   return vHandBytesArray;
 }
-- (NSString*)vHandBytesAtIndex:(NSUInteger)index {
+- (NSData*)vHandBytesAtIndex:(NSUInteger)index {
   return [vHandBytesArray objectAtIndex:index];
 }
 - (NSArray *)sEncryptCardStr {
@@ -119922,12 +119914,6 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
   return [iDeskHandCardArray int32AtIndex:index];
 }
 - (BOOL) isInitialized {
-  if (!self.hasLMsgId) {
-    return NO;
-  }
-  if (!self.hasEGameMessageType) {
-    return NO;
-  }
   return YES;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
@@ -119940,8 +119926,8 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
   if (self.hasIHandid) {
     [output writeInt32:3 value:self.iHandid];
   }
-  [self.vHandBytesArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
-    [output writeString:4 value:element];
+  [self.vHandBytesArray enumerateObjectsUsingBlock:^(NSData *element, NSUInteger idx, BOOL *stop) {
+    [output writeData:4 value:element];
   }];
   [self.sEncryptCardStrArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
     [output writeString:5 value:element];
@@ -119982,7 +119968,7 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
     [output writeInt64:14 value:self.lMsgId];
   }
   if (self.hasEGameMessageType) {
-    [output writeEnum:15 value:self.eGameMessageType];
+    [output writeInt32:15 value:self.eGameMessageType];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -120005,8 +119991,8 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
   {
     __block SInt32 dataSize = 0;
     const NSUInteger count = self.vHandBytesArray.count;
-    [self.vHandBytesArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
-      dataSize += computeStringSizeNoTag(element);
+    [self.vHandBytesArray enumerateObjectsUsingBlock:^(NSData *element, NSUInteger idx, BOOL *stop) {
+      dataSize += computeDataSizeNoTag(element);
     }];
     size_ += dataSize;
     size_ += (SInt32)(1 * count);
@@ -120062,7 +120048,7 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
     size_ += computeInt64Size(14, self.lMsgId);
   }
   if (self.hasEGameMessageType) {
-    size_ += computeEnumSize(15, self.eGameMessageType);
+    size_ += computeInt32Size(15, self.eGameMessageType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -120142,7 +120128,7 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
     [output appendFormat:@"%@%@: %@\n", indent, @"lMsgId", [NSNumber numberWithLongLong:self.lMsgId]];
   }
   if (self.hasEGameMessageType) {
-    [output appendFormat:@"%@%@: %d\n", indent, @"eGameMessageType", self.eGameMessageType];
+    [output appendFormat:@"%@%@: %@\n", indent, @"eGameMessageType", [NSNumber numberWithInteger:self.eGameMessageType]];
   }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
@@ -120228,7 +120214,7 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMsgId] hash];
   }
   if (self.hasEGameMessageType) {
-    hashCode = hashCode * 31 + self.eGameMessageType;
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.eGameMessageType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -120368,7 +120354,7 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
         break;
       }
       case 34: {
-        [self addVHandBytes:[input readString]];
+        [self addVHandBytes:[input readData]];
         break;
       }
       case 42: {
@@ -120422,12 +120408,7 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
         break;
       }
       case 120: {
-        GAME_ROOM_MESSAGE_TYPE value = (GAME_ROOM_MESSAGE_TYPE)[input readEnum];
-        if (GAME_ROOM_MESSAGE_TYPEIsValidValue(value)) {
-          [self setEGameMessageType:value];
-        } else {
-          [unknownFields mergeVarintField:15 value:value];
-        }
+        [self setEGameMessageType:[input readInt32]];
         break;
       }
     }
@@ -120484,10 +120465,10 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
 - (NSMutableArray *)vHandBytes {
   return result.vHandBytesArray;
 }
-- (NSString*)vHandBytesAtIndex:(NSUInteger)index {
+- (NSData*)vHandBytesAtIndex:(NSUInteger)index {
   return [result vHandBytesAtIndex:index];
 }
-- (GameCardInfoBuilder *)addVHandBytes:(NSString*)value {
+- (GameCardInfoBuilder *)addVHandBytes:(NSData*)value {
   if (result.vHandBytesArray == nil) {
     result.vHandBytesArray = [[NSMutableArray alloc]init];
   }
@@ -120688,17 +120669,17 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
 - (BOOL) hasEGameMessageType {
   return result.hasEGameMessageType;
 }
-- (GAME_ROOM_MESSAGE_TYPE) eGameMessageType {
+- (SInt32) eGameMessageType {
   return result.eGameMessageType;
 }
-- (GameCardInfoBuilder*) setEGameMessageType:(GAME_ROOM_MESSAGE_TYPE) value {
+- (GameCardInfoBuilder*) setEGameMessageType:(SInt32) value {
   result.hasEGameMessageType = YES;
   result.eGameMessageType = value;
   return self;
 }
 - (GameCardInfoBuilder*) clearEGameMessageType {
   result.hasEGameMessageType = NO;
-  result.eGameMessageType = GAME_ROOM_MESSAGE_TYPEGameRoomMessageInvite;
+  result.eGameMessageType = 0;
   return self;
 }
 @end

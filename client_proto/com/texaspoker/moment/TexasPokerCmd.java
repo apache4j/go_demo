@@ -4950,13 +4950,13 @@ public final class TexasPokerCmd {
      */
     Cmd_CSSendCryptKey(942, 9100),
     /**
-     * <code>Cmd_SCReportGameCardLog = 9110;</code>
+     * <code>Cmd_CSReportGameCardLog = 9110;</code>
      *
      * <pre>
      *上传cardlog
      * </pre>
      */
-    Cmd_SCReportGameCardLog(943, 9110),
+    Cmd_CSReportGameCardLog(943, 9110),
     /**
      * <code>Cmd_SCRedAndBlackEnterRoomRsp = 19010;</code>
      *
@@ -10000,13 +10000,13 @@ public final class TexasPokerCmd {
      */
     public static final int Cmd_CSSendCryptKey_VALUE = 9100;
     /**
-     * <code>Cmd_SCReportGameCardLog = 9110;</code>
+     * <code>Cmd_CSReportGameCardLog = 9110;</code>
      *
      * <pre>
      *上传cardlog
      * </pre>
      */
-    public static final int Cmd_SCReportGameCardLog_VALUE = 9110;
+    public static final int Cmd_CSReportGameCardLog_VALUE = 9110;
     /**
      * <code>Cmd_SCRedAndBlackEnterRoomRsp = 19010;</code>
      *
@@ -11060,7 +11060,7 @@ public final class TexasPokerCmd {
         case 9013: return Cmd_CSRedAndBlackExit;
         case 9014: return Cmd_CSRedAndBlackRefreshRoom;
         case 9100: return Cmd_CSSendCryptKey;
-        case 9110: return Cmd_SCReportGameCardLog;
+        case 9110: return Cmd_CSReportGameCardLog;
         case 19010: return Cmd_SCRedAndBlackEnterRoomRsp;
         case 19011: return Cmd_SCRedAndBlackChangeTableRsp;
         case 19012: return Cmd_SCRedAndBlackBetRsp;
@@ -11871,7 +11871,7 @@ public final class TexasPokerCmd {
       "ble\020\263F\022\031\n\024Cmd_CSRedAndBlackBet\020\264F\022\032\n\025Cmd" +
       "_CSRedAndBlackExit\020\265F\022!\n\034Cmd_CSRedAndBla" +
       "ckRefreshRoom\020\266F\022\027\n\022Cmd_CSSendCryptKey\020\214" +
-      "G\022\034\n\027Cmd_SCReportGameCardLog\020\226G\022#\n\035Cmd_S" +
+      "G\022\034\n\027Cmd_CSReportGameCardLog\020\226G\022#\n\035Cmd_S" +
       "CRedAndBlackEnterRoomRsp\020\302\224\001\022%\n\037Cmd_SCRe" +
       "dAndBlackChangeTableRsp\020\303\224\001\022\035\n\027Cmd_SCRed",
       "AndBlackBetRsp\020\304\224\001\022\036\n\030Cmd_SCRedAndBlackE" +

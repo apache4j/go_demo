@@ -318634,12 +318634,6 @@ public final class TexasPoker {
         memoizedIsInitialized = 0;
         return false;
       }
-      for (int i = 0; i < getVGameCardInfosCount(); i++) {
-        if (!getVGameCardInfos(i).isInitialized()) {
-          memoizedIsInitialized = 0;
-          return false;
-        }
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -318890,12 +318884,6 @@ public final class TexasPoker {
         if (!hasLUuid()) {
           
           return false;
-        }
-        for (int i = 0; i < getVGameCardInfosCount(); i++) {
-          if (!getVGameCardInfos(i).isInitialized()) {
-            
-            return false;
-          }
         }
         return true;
       }
@@ -319776,16 +319764,15 @@ public final class TexasPoker {
     int getIHandid();
 
     /**
-     * <code>repeated string vHandBytes = 4;</code>
+     * <code>repeated bytes vHandBytes = 4;</code>
      *
      * <pre>
      *即将展示密文数据  用于桌面展示手牌的密文数据
      * </pre>
      */
-    com.google.protobuf.ProtocolStringList
-        getVHandBytesList();
+    java.util.List<com.google.protobuf.ByteString> getVHandBytesList();
     /**
-     * <code>repeated string vHandBytes = 4;</code>
+     * <code>repeated bytes vHandBytes = 4;</code>
      *
      * <pre>
      *即将展示密文数据  用于桌面展示手牌的密文数据
@@ -319793,22 +319780,13 @@ public final class TexasPoker {
      */
     int getVHandBytesCount();
     /**
-     * <code>repeated string vHandBytes = 4;</code>
+     * <code>repeated bytes vHandBytes = 4;</code>
      *
      * <pre>
      *即将展示密文数据  用于桌面展示手牌的密文数据
      * </pre>
      */
-    java.lang.String getVHandBytes(int index);
-    /**
-     * <code>repeated string vHandBytes = 4;</code>
-     *
-     * <pre>
-     *即将展示密文数据  用于桌面展示手牌的密文数据
-     * </pre>
-     */
-    com.google.protobuf.ByteString
-        getVHandBytesBytes(int index);
+    com.google.protobuf.ByteString getVHandBytes(int index);
 
     /**
      * <code>repeated string sEncryptCardStr = 5;</code>
@@ -320007,7 +319985,7 @@ public final class TexasPoker {
     int getIShowHandid();
 
     /**
-     * <code>required int64 lMsgID = 14;</code>
+     * <code>optional int64 lMsgID = 14;</code>
      *
      * <pre>
      *消息ID
@@ -320015,7 +319993,7 @@ public final class TexasPoker {
      */
     boolean hasLMsgID();
     /**
-     * <code>required int64 lMsgID = 14;</code>
+     * <code>optional int64 lMsgID = 14;</code>
      *
      * <pre>
      *消息ID
@@ -320024,7 +320002,7 @@ public final class TexasPoker {
     long getLMsgID();
 
     /**
-     * <code>required .texaspoker.GAME_ROOM_MESSAGE_TYPE eGameMessageType = 15;</code>
+     * <code>optional int32 eGameMessageType = 15;</code>
      *
      * <pre>
      *push类型
@@ -320032,13 +320010,13 @@ public final class TexasPoker {
      */
     boolean hasEGameMessageType();
     /**
-     * <code>required .texaspoker.GAME_ROOM_MESSAGE_TYPE eGameMessageType = 15;</code>
+     * <code>optional int32 eGameMessageType = 15;</code>
      *
      * <pre>
      *push类型
      * </pre>
      */
-    com.texaspoker.moment.TexasPoker.GAME_ROOM_MESSAGE_TYPE getEGameMessageType();
+    int getEGameMessageType();
   }
   /**
    * Protobuf type {@code texaspoker.GameCardInfo}
@@ -320108,12 +320086,11 @@ public final class TexasPoker {
               break;
             }
             case 34: {
-              com.google.protobuf.ByteString bs = input.readBytes();
               if (!((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
-                vHandBytes_ = new com.google.protobuf.LazyStringArrayList();
+                vHandBytes_ = new java.util.ArrayList<com.google.protobuf.ByteString>();
                 mutable_bitField0_ |= 0x00000008;
               }
-              vHandBytes_.add(bs);
+              vHandBytes_.add(input.readBytes());
               break;
             }
             case 42: {
@@ -320216,14 +320193,8 @@ public final class TexasPoker {
               break;
             }
             case 120: {
-              int rawValue = input.readEnum();
-              com.texaspoker.moment.TexasPoker.GAME_ROOM_MESSAGE_TYPE value = com.texaspoker.moment.TexasPoker.GAME_ROOM_MESSAGE_TYPE.valueOf(rawValue);
-              if (value == null) {
-                unknownFields.mergeVarintField(15, rawValue);
-              } else {
-                bitField0_ |= 0x00000400;
-                eGameMessageType_ = value;
-              }
+              bitField0_ |= 0x00000400;
+              eGameMessageType_ = input.readInt32();
               break;
             }
           }
@@ -320235,7 +320206,7 @@ public final class TexasPoker {
             e.getMessage()).setUnfinishedMessage(this);
       } finally {
         if (((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
-          vHandBytes_ = vHandBytes_.getUnmodifiableView();
+          vHandBytes_ = java.util.Collections.unmodifiableList(vHandBytes_);
         }
         if (((mutable_bitField0_ & 0x00000010) == 0x00000010)) {
           sEncryptCardStr_ = sEncryptCardStr_.getUnmodifiableView();
@@ -320348,20 +320319,20 @@ public final class TexasPoker {
     }
 
     public static final int VHANDBYTES_FIELD_NUMBER = 4;
-    private com.google.protobuf.LazyStringList vHandBytes_;
+    private java.util.List<com.google.protobuf.ByteString> vHandBytes_;
     /**
-     * <code>repeated string vHandBytes = 4;</code>
+     * <code>repeated bytes vHandBytes = 4;</code>
      *
      * <pre>
      *即将展示密文数据  用于桌面展示手牌的密文数据
      * </pre>
      */
-    public com.google.protobuf.ProtocolStringList
+    public java.util.List<com.google.protobuf.ByteString>
         getVHandBytesList() {
       return vHandBytes_;
     }
     /**
-     * <code>repeated string vHandBytes = 4;</code>
+     * <code>repeated bytes vHandBytes = 4;</code>
      *
      * <pre>
      *即将展示密文数据  用于桌面展示手牌的密文数据
@@ -320371,25 +320342,14 @@ public final class TexasPoker {
       return vHandBytes_.size();
     }
     /**
-     * <code>repeated string vHandBytes = 4;</code>
+     * <code>repeated bytes vHandBytes = 4;</code>
      *
      * <pre>
      *即将展示密文数据  用于桌面展示手牌的密文数据
      * </pre>
      */
-    public java.lang.String getVHandBytes(int index) {
+    public com.google.protobuf.ByteString getVHandBytes(int index) {
       return vHandBytes_.get(index);
-    }
-    /**
-     * <code>repeated string vHandBytes = 4;</code>
-     *
-     * <pre>
-     *即将展示密文数据  用于桌面展示手牌的密文数据
-     * </pre>
-     */
-    public com.google.protobuf.ByteString
-        getVHandBytesBytes(int index) {
-      return vHandBytes_.getByteString(index);
     }
 
     public static final int SENCRYPTCARDSTR_FIELD_NUMBER = 5;
@@ -320677,7 +320637,7 @@ public final class TexasPoker {
     public static final int LMSGID_FIELD_NUMBER = 14;
     private long lMsgID_;
     /**
-     * <code>required int64 lMsgID = 14;</code>
+     * <code>optional int64 lMsgID = 14;</code>
      *
      * <pre>
      *消息ID
@@ -320687,7 +320647,7 @@ public final class TexasPoker {
       return ((bitField0_ & 0x00000200) == 0x00000200);
     }
     /**
-     * <code>required int64 lMsgID = 14;</code>
+     * <code>optional int64 lMsgID = 14;</code>
      *
      * <pre>
      *消息ID
@@ -320698,9 +320658,9 @@ public final class TexasPoker {
     }
 
     public static final int EGAMEMESSAGETYPE_FIELD_NUMBER = 15;
-    private com.texaspoker.moment.TexasPoker.GAME_ROOM_MESSAGE_TYPE eGameMessageType_;
+    private int eGameMessageType_;
     /**
-     * <code>required .texaspoker.GAME_ROOM_MESSAGE_TYPE eGameMessageType = 15;</code>
+     * <code>optional int32 eGameMessageType = 15;</code>
      *
      * <pre>
      *push类型
@@ -320710,13 +320670,13 @@ public final class TexasPoker {
       return ((bitField0_ & 0x00000400) == 0x00000400);
     }
     /**
-     * <code>required .texaspoker.GAME_ROOM_MESSAGE_TYPE eGameMessageType = 15;</code>
+     * <code>optional int32 eGameMessageType = 15;</code>
      *
      * <pre>
      *push类型
      * </pre>
      */
-    public com.texaspoker.moment.TexasPoker.GAME_ROOM_MESSAGE_TYPE getEGameMessageType() {
+    public int getEGameMessageType() {
       return eGameMessageType_;
     }
 
@@ -320724,7 +320684,7 @@ public final class TexasPoker {
       lRoomid_ = 0L;
       lUuid_ = 0L;
       iHandid_ = 0;
-      vHandBytes_ = com.google.protobuf.LazyStringArrayList.EMPTY;
+      vHandBytes_ = java.util.Collections.emptyList();
       sEncryptCardStr_ = com.google.protobuf.LazyStringArrayList.EMPTY;
       iPlanText_ = java.util.Collections.emptyList();
       eTriggerCmd_ = com.texaspoker.moment.TexasPokerCmd.TEXAS_CMD.Cmd_CSRegister;
@@ -320735,7 +320695,7 @@ public final class TexasPoker {
       iDeskHandCard_ = java.util.Collections.emptyList();
       iShowHandid_ = 0;
       lMsgID_ = 0L;
-      eGameMessageType_ = com.texaspoker.moment.TexasPoker.GAME_ROOM_MESSAGE_TYPE.GAME_ROOM_MESSAGE_INVITE;
+      eGameMessageType_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -320743,14 +320703,6 @@ public final class TexasPoker {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasLMsgID()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasEGameMessageType()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -320768,7 +320720,7 @@ public final class TexasPoker {
         output.writeInt32(3, iHandid_);
       }
       for (int i = 0; i < vHandBytes_.size(); i++) {
-        output.writeBytes(4, vHandBytes_.getByteString(i));
+        output.writeBytes(4, vHandBytes_.get(i));
       }
       for (int i = 0; i < sEncryptCardStr_.size(); i++) {
         output.writeBytes(5, sEncryptCardStr_.getByteString(i));
@@ -320801,7 +320753,7 @@ public final class TexasPoker {
         output.writeInt64(14, lMsgID_);
       }
       if (((bitField0_ & 0x00000400) == 0x00000400)) {
-        output.writeEnum(15, eGameMessageType_.getNumber());
+        output.writeInt32(15, eGameMessageType_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -320828,7 +320780,7 @@ public final class TexasPoker {
         int dataSize = 0;
         for (int i = 0; i < vHandBytes_.size(); i++) {
           dataSize += com.google.protobuf.CodedOutputStream
-            .computeBytesSizeNoTag(vHandBytes_.getByteString(i));
+            .computeBytesSizeNoTag(vHandBytes_.get(i));
         }
         size += dataSize;
         size += 1 * getVHandBytesList().size();
@@ -320890,7 +320842,7 @@ public final class TexasPoker {
       }
       if (((bitField0_ & 0x00000400) == 0x00000400)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(15, eGameMessageType_.getNumber());
+          .computeInt32Size(15, eGameMessageType_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -321015,7 +320967,7 @@ public final class TexasPoker {
         bitField0_ = (bitField0_ & ~0x00000002);
         iHandid_ = 0;
         bitField0_ = (bitField0_ & ~0x00000004);
-        vHandBytes_ = com.google.protobuf.LazyStringArrayList.EMPTY;
+        vHandBytes_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000008);
         sEncryptCardStr_ = com.google.protobuf.LazyStringArrayList.EMPTY;
         bitField0_ = (bitField0_ & ~0x00000010);
@@ -321037,7 +320989,7 @@ public final class TexasPoker {
         bitField0_ = (bitField0_ & ~0x00001000);
         lMsgID_ = 0L;
         bitField0_ = (bitField0_ & ~0x00002000);
-        eGameMessageType_ = com.texaspoker.moment.TexasPoker.GAME_ROOM_MESSAGE_TYPE.GAME_ROOM_MESSAGE_INVITE;
+        eGameMessageType_ = 0;
         bitField0_ = (bitField0_ & ~0x00004000);
         return this;
       }
@@ -321080,7 +321032,7 @@ public final class TexasPoker {
         }
         result.iHandid_ = iHandid_;
         if (((bitField0_ & 0x00000008) == 0x00000008)) {
-          vHandBytes_ = vHandBytes_.getUnmodifiableView();
+          vHandBytes_ = java.util.Collections.unmodifiableList(vHandBytes_);
           bitField0_ = (bitField0_ & ~0x00000008);
         }
         result.vHandBytes_ = vHandBytes_;
@@ -321227,14 +321179,6 @@ public final class TexasPoker {
       }
 
       public final boolean isInitialized() {
-        if (!hasLMsgID()) {
-          
-          return false;
-        }
-        if (!hasEGameMessageType()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -321401,26 +321345,26 @@ public final class TexasPoker {
         return this;
       }
 
-      private com.google.protobuf.LazyStringList vHandBytes_ = com.google.protobuf.LazyStringArrayList.EMPTY;
+      private java.util.List<com.google.protobuf.ByteString> vHandBytes_ = java.util.Collections.emptyList();
       private void ensureVHandBytesIsMutable() {
         if (!((bitField0_ & 0x00000008) == 0x00000008)) {
-          vHandBytes_ = new com.google.protobuf.LazyStringArrayList(vHandBytes_);
+          vHandBytes_ = new java.util.ArrayList<com.google.protobuf.ByteString>(vHandBytes_);
           bitField0_ |= 0x00000008;
          }
       }
       /**
-       * <code>repeated string vHandBytes = 4;</code>
+       * <code>repeated bytes vHandBytes = 4;</code>
        *
        * <pre>
        *即将展示密文数据  用于桌面展示手牌的密文数据
        * </pre>
        */
-      public com.google.protobuf.ProtocolStringList
+      public java.util.List<com.google.protobuf.ByteString>
           getVHandBytesList() {
-        return vHandBytes_.getUnmodifiableView();
+        return java.util.Collections.unmodifiableList(vHandBytes_);
       }
       /**
-       * <code>repeated string vHandBytes = 4;</code>
+       * <code>repeated bytes vHandBytes = 4;</code>
        *
        * <pre>
        *即将展示密文数据  用于桌面展示手牌的密文数据
@@ -321430,35 +321374,24 @@ public final class TexasPoker {
         return vHandBytes_.size();
       }
       /**
-       * <code>repeated string vHandBytes = 4;</code>
+       * <code>repeated bytes vHandBytes = 4;</code>
        *
        * <pre>
        *即将展示密文数据  用于桌面展示手牌的密文数据
        * </pre>
        */
-      public java.lang.String getVHandBytes(int index) {
+      public com.google.protobuf.ByteString getVHandBytes(int index) {
         return vHandBytes_.get(index);
       }
       /**
-       * <code>repeated string vHandBytes = 4;</code>
-       *
-       * <pre>
-       *即将展示密文数据  用于桌面展示手牌的密文数据
-       * </pre>
-       */
-      public com.google.protobuf.ByteString
-          getVHandBytesBytes(int index) {
-        return vHandBytes_.getByteString(index);
-      }
-      /**
-       * <code>repeated string vHandBytes = 4;</code>
+       * <code>repeated bytes vHandBytes = 4;</code>
        *
        * <pre>
        *即将展示密文数据  用于桌面展示手牌的密文数据
        * </pre>
        */
       public Builder setVHandBytes(
-          int index, java.lang.String value) {
+          int index, com.google.protobuf.ByteString value) {
         if (value == null) {
     throw new NullPointerException();
   }
@@ -321468,14 +321401,13 @@ public final class TexasPoker {
         return this;
       }
       /**
-       * <code>repeated string vHandBytes = 4;</code>
+       * <code>repeated bytes vHandBytes = 4;</code>
        *
        * <pre>
        *即将展示密文数据  用于桌面展示手牌的密文数据
        * </pre>
        */
-      public Builder addVHandBytes(
-          java.lang.String value) {
+      public Builder addVHandBytes(com.google.protobuf.ByteString value) {
         if (value == null) {
     throw new NullPointerException();
   }
@@ -321485,14 +321417,14 @@ public final class TexasPoker {
         return this;
       }
       /**
-       * <code>repeated string vHandBytes = 4;</code>
+       * <code>repeated bytes vHandBytes = 4;</code>
        *
        * <pre>
        *即将展示密文数据  用于桌面展示手牌的密文数据
        * </pre>
        */
       public Builder addAllVHandBytes(
-          java.lang.Iterable<java.lang.String> values) {
+          java.lang.Iterable<? extends com.google.protobuf.ByteString> values) {
         ensureVHandBytesIsMutable();
         com.google.protobuf.AbstractMessageLite.Builder.addAll(
             values, vHandBytes_);
@@ -321500,32 +321432,15 @@ public final class TexasPoker {
         return this;
       }
       /**
-       * <code>repeated string vHandBytes = 4;</code>
+       * <code>repeated bytes vHandBytes = 4;</code>
        *
        * <pre>
        *即将展示密文数据  用于桌面展示手牌的密文数据
        * </pre>
        */
       public Builder clearVHandBytes() {
-        vHandBytes_ = com.google.protobuf.LazyStringArrayList.EMPTY;
+        vHandBytes_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000008);
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>repeated string vHandBytes = 4;</code>
-       *
-       * <pre>
-       *即将展示密文数据  用于桌面展示手牌的密文数据
-       * </pre>
-       */
-      public Builder addVHandBytesBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  ensureVHandBytesIsMutable();
-        vHandBytes_.add(value);
         onChanged();
         return this;
       }
@@ -322195,7 +322110,7 @@ public final class TexasPoker {
 
       private long lMsgID_ ;
       /**
-       * <code>required int64 lMsgID = 14;</code>
+       * <code>optional int64 lMsgID = 14;</code>
        *
        * <pre>
        *消息ID
@@ -322205,7 +322120,7 @@ public final class TexasPoker {
         return ((bitField0_ & 0x00002000) == 0x00002000);
       }
       /**
-       * <code>required int64 lMsgID = 14;</code>
+       * <code>optional int64 lMsgID = 14;</code>
        *
        * <pre>
        *消息ID
@@ -322215,7 +322130,7 @@ public final class TexasPoker {
         return lMsgID_;
       }
       /**
-       * <code>required int64 lMsgID = 14;</code>
+       * <code>optional int64 lMsgID = 14;</code>
        *
        * <pre>
        *消息ID
@@ -322228,7 +322143,7 @@ public final class TexasPoker {
         return this;
       }
       /**
-       * <code>required int64 lMsgID = 14;</code>
+       * <code>optional int64 lMsgID = 14;</code>
        *
        * <pre>
        *消息ID
@@ -322241,9 +322156,9 @@ public final class TexasPoker {
         return this;
       }
 
-      private com.texaspoker.moment.TexasPoker.GAME_ROOM_MESSAGE_TYPE eGameMessageType_ = com.texaspoker.moment.TexasPoker.GAME_ROOM_MESSAGE_TYPE.GAME_ROOM_MESSAGE_INVITE;
+      private int eGameMessageType_ ;
       /**
-       * <code>required .texaspoker.GAME_ROOM_MESSAGE_TYPE eGameMessageType = 15;</code>
+       * <code>optional int32 eGameMessageType = 15;</code>
        *
        * <pre>
        *push类型
@@ -322253,33 +322168,30 @@ public final class TexasPoker {
         return ((bitField0_ & 0x00004000) == 0x00004000);
       }
       /**
-       * <code>required .texaspoker.GAME_ROOM_MESSAGE_TYPE eGameMessageType = 15;</code>
+       * <code>optional int32 eGameMessageType = 15;</code>
        *
        * <pre>
        *push类型
        * </pre>
        */
-      public com.texaspoker.moment.TexasPoker.GAME_ROOM_MESSAGE_TYPE getEGameMessageType() {
+      public int getEGameMessageType() {
         return eGameMessageType_;
       }
       /**
-       * <code>required .texaspoker.GAME_ROOM_MESSAGE_TYPE eGameMessageType = 15;</code>
+       * <code>optional int32 eGameMessageType = 15;</code>
        *
        * <pre>
        *push类型
        * </pre>
        */
-      public Builder setEGameMessageType(com.texaspoker.moment.TexasPoker.GAME_ROOM_MESSAGE_TYPE value) {
-        if (value == null) {
-          throw new NullPointerException();
-        }
+      public Builder setEGameMessageType(int value) {
         bitField0_ |= 0x00004000;
         eGameMessageType_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required .texaspoker.GAME_ROOM_MESSAGE_TYPE eGameMessageType = 15;</code>
+       * <code>optional int32 eGameMessageType = 15;</code>
        *
        * <pre>
        *push类型
@@ -322287,7 +322199,7 @@ public final class TexasPoker {
        */
       public Builder clearEGameMessageType() {
         bitField0_ = (bitField0_ & ~0x00004000);
-        eGameMessageType_ = com.texaspoker.moment.TexasPoker.GAME_ROOM_MESSAGE_TYPE.GAME_ROOM_MESSAGE_INVITE;
+        eGameMessageType_ = 0;
         onChanged();
         return this;
       }
@@ -325003,174 +324915,173 @@ public final class TexasPoker {
       "\002(\003\0220\n\016vGameCardInfos\030\002 \003(\0132\030.texaspoker" +
       ".GameCardInfo\"G\n\026SCReportGameCardLogRsp\022",
       "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
-      "E_TYPE\"\236\003\n\014GameCardInfo\022\017\n\007lRoomid\030\001 \001(\003" +
+      "E_TYPE\"\372\002\n\014GameCardInfo\022\017\n\007lRoomid\030\001 \001(\003" +
       "\022\r\n\005lUuid\030\002 \001(\003\022\017\n\007iHandid\030\003 \001(\005\022\022\n\nvHan" +
-      "dBytes\030\004 \003(\t\022\027\n\017sEncryptCardStr\030\005 \003(\t\022\021\n" +
+      "dBytes\030\004 \003(\014\022\027\n\017sEncryptCardStr\030\005 \003(\t\022\021\n" +
       "\tiPlanText\030\006 \003(\005\022*\n\013eTriggerCmd\030\007 \001(\0162\025." +
       "texaspoker.TEXAS_CMD\022<\n\022eTriggerGameResu" +
       "lt\030\010 \001(\0162 .texaspoker.GAME_ROOM_GAME_STA" +
       "TE\022\014\n\004sKey\030\t \001(\t\022\023\n\013iDeviceType\030\n \001(\005\022\026\n" +
       "\016iDecryptResult\030\013 \001(\005\022\025\n\riDeskHandCard\030\014" +
-      " \003(\005\022\023\n\013iShowHandid\030\r \001(\005\022\016\n\006lMsgID\030\016 \002(",
-      "\003\022<\n\020eGameMessageType\030\017 \002(\0162\".texaspoker" +
-      ".GAME_ROOM_MESSAGE_TYPE*\324\002\n\017USER_GAME_ST" +
-      "ATE\022\033\n\027USER_GAME_STATE_STANDBY\020\001\022\030\n\024USER" +
-      "_GAME_STATE_WAIT\020\002\022\031\n\025USER_GAME_STATE_RE" +
-      "ADY\020\003\022\033\n\027USER_GAME_STATE_BETTING\020\004\022\030\n\024US" +
-      "ER_GAME_STATE_FOLD\020\005\022\031\n\025USER_GAME_STATE_" +
-      "CHECK\020\007\022\030\n\024USER_GAME_STATE_CALL\020\010\022\031\n\025USE" +
-      "R_GAME_STATE_RAISE\020\t\022\031\n\025USER_GAME_STATE_" +
-      "ALLIN\020\n\022\031\n\025USER_GAME_STATE_BLIND\020\013\022\030\n\024US" +
-      "ER_GAME_STATE_DEAD\020\014\022\030\n\024USER_GAME_STATE_",
-      "DEAL\020\r*\237\001\n\016USER_GAME_ROLE\022\027\n\023USER_GAME_R" +
-      "OLE_DEAL\020\001\022\036\n\032USER_GAME_ROLE_SMALL_BLIND" +
-      "\020\002\022\034\n\030USER_GAME_ROLE_BIG_BLIND\020\003\022\031\n\025USER" +
-      "_GAME_ROLE_NORMAL\020\004\022\033\n\027USER_GAME_ROLE_ST" +
-      "RADDLE\020\005*\330\001\n\rHAND_PATTERNS\022\022\n\016HAND_PATTE" +
-      "RN_1\020\001\022\022\n\016HAND_PATTERN_2\020\002\022\022\n\016HAND_PATTE" +
-      "RN_3\020\003\022\022\n\016HAND_PATTERN_4\020\004\022\022\n\016HAND_PATTE" +
-      "RN_5\020\005\022\022\n\016HAND_PATTERN_6\020\006\022\022\n\016HAND_PATTE" +
-      "RN_7\020\007\022\022\n\016HAND_PATTERN_8\020\010\022\022\n\016HAND_PATTE" +
-      "RN_9\020\t\022\023\n\017HAND_PATTERN_10\020\n*\213\001\n\023RECOMMEN",
-      "D_USER_TYPE\022\031\n\025RECOMMEND_BEAUTY_USER\020\001\022\031" +
-      "\n\025RECOMMEND_HUNTER_USER\020\002\022\032\n\026RECOMMEND_D" +
-      "IAMOND_USER\020\003\022\"\n\036RECOMMEND_FLOWER_GUARDI" +
-      "AN_USER\020\004*\205\001\n\021CHAT_MESSAGE_FROM\022\030\n\024CHAT_" +
-      "MESSAGE_FROM_ME\020\001\022\034\n\030CHAT_MESSAGE_FROM_F" +
-      "RIEND\020\002\022\032\n\026CHAT_MESSAGE_FROM_TIME\020\003\022\034\n\030C" +
-      "HAT_MESSAGE_FROM_SYSTEM\020\004*\303\005\n\021CHAT_MESSA" +
-      "GE_TYPE\022\032\n\026CHAT_MESSAGE_TYPE_TEXT\020\001\022\033\n\027C" +
-      "HAT_MESSAGE_TYPE_VOICE\020\002\022\032\n\026CHAT_MESSAGE" +
-      "_TYPE_BILL\020\003\022#\n\037CHAT_MESSAGE_TYPE_POKER_",
-      "PROCESS\020\004\022!\n\035CHAT_MESSAGE_TYPE_GAME_CREA" +
-      "TE\020\005\022\031\n\025CHAT_MESSAGE_TYPE_PIC\020\006\022 \n\034CHAT_" +
-      "MESSAGE_TYPE_ENTER_GAME\020\007\022\033\n\027CHAT_MESSAG" +
-      "E_TYPE_OTHER\020\010\022\035\n\031CHAT_MESSAGE_TYPE_WEBP" +
-      "AGE\020\t\022\034\n\030CHAT_MESSAGE_TYPE_SYSTEM\020\n\022!\n\035C" +
-      "HAT_MESSAGE_TYPE_GAME_SYSTEM\020\013\022#\n\037CHAT_M" +
-      "ESSAGE_TYPE_POKER_HISTORY\020\014\022\036\n\032CHAT_MESS" +
-      "AGE_TYPE_MTT_BILL\020\r\022%\n!CHAT_MESSAGE_TYPE" +
-      "_SHARE_REWARDING\020\016\022%\n!CHAT_MESSAGE_TYPE_" +
-      "OFFER_REWARDING\020\017\022\035\n\031CHAT_MESSAGE_TYPE_B",
-      "ARRAGE\020\020\022\037\n\033CHAT_MESSAGE_TYPE_CLUB_PUSH\020" +
-      "\021\022\036\n\032CHAT_MESSAGE_TYPE_OFC_BILL\020\022\022\036\n\032CHA" +
-      "T_MESSAGE_TYPE_CRB_BILL\020\023\022 \n\034CHAT_MESSAG" +
-      "E_TYPE_ADD_FRIEND\020\024\022\"\n\036CHAT_MESSAGE_TYPE" +
-      "_ADD_CUSTOMER\020\025*\256\002\n\021CLUB_MESSAGE_TYPE\022\026\n" +
-      "\022CLUB_MESSAGE_APPLY\020\001\022\027\n\023CLUB_MESSAGE_AC" +
-      "CEPT\020\002\022\025\n\021CLUB_MESSAGE_DENY\020\003\022\027\n\023CLUB_ME" +
-      "SSAGE_REMOVE\020\004\022\025\n\021CLUB_MESSAGE_QUIT\020\005\022\026\n" +
-      "\022CLUB_MESSAGE_ENTER\020\006\022\027\n\023CLUB_MESSAGE_DE" +
-      "LETE\020\007\022\035\n\031CLUB_MESSAGE_GAME_MANAGER\020\010\022\030\n",
-      "\024CLUB_MESSAGE_JIUNIOR\020\t\022\025\n\021CLUB_MESSAGE_" +
-      "FUND\020\n\022 \n\034CLUB_MESSAGE_AFFAIRS_MANAGER\020\013" +
-      "*\217\001\n\023SYSTEM_MESSAGE_TYPE\022\031\n\025SYSTEM_MESSA" +
-      "GE_NOTICE\020\001\022\034\n\030SYSTEM_MESSAGE_PROMOTION\020" +
-      "\002\022\037\n\033SYSTEM_MESSAGE_CARD_TIMEOFF\020\003\022\036\n\032SY" +
-      "STEM_MESSAGE_FRIEND_GIFT\020\004*\315\001\n\026CHAT_ROOM" +
-      "_MESSAGE_TYPE\022\034\n\030CHAT_ROOM_MESSAGE_INVIT" +
-      "E\020\001\022\033\n\027CHAT_ROOM_MESSAGE_ENTER\020\002\022\033\n\027CHAT" +
-      "_ROOM_MESSAGE_LEAVE\020\003\022\032\n\026CHAT_ROOM_MESSA" +
-      "GE_KICK\020\004\022\031\n\025CHAT_ROOM_MESSAGE_SET\020\005\022$\n ",
-      "CHAT_ROOM_MESSAGE_REMOVECHATROOM\020\006*\326\001\n\034Q" +
-      "UICK_GAME_ROOM_MESSAGE_TYPE\022!\n\035QUICK_GAM" +
-      "E_ROOM_MESSAGE_ENTER\020\001\022 \n\034QUICK_GAME_ROO" +
-      "M_MESSAGE_QUIT\020\002\022&\n\"QUICK_GAME_ROOM_MESS" +
-      "AGE_REMOVEROOM\020\003\022\"\n\036QUICK_GAME_ROOM_MESS" +
-      "AGE_FINISH\020\004\022%\n!QUICK_GAME_ROOM_MESSAGE_" +
-      "STARTGAME\020\005*\214\r\n\026GAME_ROOM_MESSAGE_TYPE\022\034" +
-      "\n\030GAME_ROOM_MESSAGE_INVITE\020\001\022\033\n\027GAME_ROO" +
-      "M_MESSAGE_ENTER\020\002\022\033\n\027GAME_ROOM_MESSAGE_L" +
-      "EAVE\020\003\022\032\n\026GAME_ROOM_MESSAGE_OVER\020\004\022\035\n\031GA",
-      "ME_ROOM_MESSAGE_SITDOWN\020\005\022\035\n\031GAME_ROOM_M" +
-      "ESSAGE_STANDUP\020\006\022\033\n\027GAME_ROOM_MESSAGE_BU" +
-      "YIN\020\007\022\033\n\027GAME_ROOM_MESSAGE_DELAY\020\010\022\'\n#GA" +
-      "ME_ROOM_MESSAGE_RESET_BUYIN_RATIO\020\t\022\033\n\027G" +
-      "AME_ROOM_MESSAGE_PAUSE\020\n\022\034\n\030GAME_ROOM_ME" +
-      "SSAGE_RESUME\020\013\022 \n\034GAME_ROOM_MESSAGE_RETU" +
-      "RNGAME\020\014\022 \n\034GAME_ROOM_MESSAGE_BLINDRAISE" +
-      "\020\r\022\036\n\032GAME_ROOM_MESSAGE_DELEGATE\020\016\022\034\n\030GA" +
-      "ME_ROOM_MESSAGE_CANCEL\020\017\022*\n&GAME_ROOM_ME" +
-      "SSAGE_INSURANCEABLE_CHANGE\020\020\022%\n!GAME_ROO",
-      "M_MESSAGE_INSURANCE_DELAY\020\021\022#\n\037GAME_ROOM" +
-      "_MESSAGE_BUY_INSURANCE\020\022\022\'\n#GAME_ROOM_ME" +
-      "SSAGE_INSURANCE_TIMEOUT\020\023\022\033\n\027GAME_ROOM_M" +
-      "ESSAGE_START\020\024\022\032\n\026GAME_ROOM_MESSAGE_KICK" +
-      "\020\025\022\"\n\036GAME_ROOM_MESSAGE_FORCE_CANCEL\020\026\022#" +
-      "\n\037GAME_ROOM_MESSAGE_FORCE_STANDUP\020\027\022\"\n\036G" +
-      "AME_ROOM_MESSAGE_SET_STRADDLE\020\030\022-\n)GAME_" +
-      "ROOM_MESSAGE_RESET_THINKING_INTERVAL\020\031\022\037" +
-      "\n\033GAME_ROOM_MESSAGE_MTT_BREAK\020\032\022\"\n\036GAME_" +
-      "ROOM_MESSAGE_MTT_SAMETIME\020\033\022#\n\037GAME_ROOM",
-      "_MESSAGE_MTT_MOVETABLE\020\034\022%\n!GAME_ROOM_ME" +
-      "SSAGE_MTT_READYTOPLAY\020\035\022\'\n#GAME_ROOM_MES" +
-      "SAGE_TEMPORARILY_LEAVE\020\036\022.\n*GAME_ROOM_ME" +
-      "SSAGE_TEMPORARILY_LEAVE_RETURN\020\037\022-\n)GAME" +
-      "_ROOM_MESSAGE_LEAVE_TEMPORARILY_LEAVE\020 \022" +
-      " \n\034GAME_ROOM_MESSAGE_FULL_TABLE\020!\022$\n GAM" +
-      "E_ROOM_MESSAGE_UNLOAD_SUCCESS\020\"\022\"\n\036GAME_" +
-      "ROOM_MESSAGE_UNLOAD_FAILD\020#\022-\n)GAME_ROOM" +
-      "_MESSAGE_UNLOAD_STACK_NOT_ENOUGH\020$\022\035\n\031GA" +
-      "ME_ROOM_MESSAGE_WIN_POT\020%\022!\n\035GAME_ROOM_M",
-      "ESSAGE_BANK_BOOMED\020&\022(\n$GAME_ROOM_MESSAG" +
-      "E_CLUB_CREDIT_FROZEN\020\'\022!\n\035GAME_ROOM_MESS" +
-      "AGE_BANK_LEAVED\020(\022\"\n\036GAME_ROOM_MESSAGE_B" +
-      "ANK_ENTRANT\020)\022(\n$GAME_ROOM_MESSAGE_PLAYE" +
-      "R_BANK_BOOMED\020*\022&\n\"GAME_ROOM_MESSAGE_BUL" +
-      "L_CALL_DEALER\020+\022\036\n\032GAME_ROOM_MESSAGE_BUL" +
-      "L_BET\020,\022%\n!GAME_ROOM_MESSAGE_BULL_PLACE_" +
-      "CARD\020-\022*\n&GAME_ROOM_MESSAGE_COWBOY_BANK_" +
-      "CANCELED\020.*\241\001\n\rGAME_ACT_TYPE\022\026\n\022GAME_ACT" +
-      "_TYPE_FOLD\020\001\022\026\n\022GAME_ACT_TYPE_CALL\020\002\022\025\n\021",
-      "GAME_ACT_TYPE_BET\020\003\022\027\n\023GAME_ACT_TYPE_CHE" +
-      "CK\020\004\022\027\n\023GAME_ACT_TYPE_RAISE\020\005\022\027\n\023GAME_AC" +
-      "T_TYPE_ALLIN\020\006*C\n\016GAME_INFO_TYPE\022\007\n\003ALL\020" +
-      "\001\022\013\n\007MY_GAME\020\002\022\020\n\014FRIENDS_GAME\020\003\022\t\n\005BILL" +
-      "S\020\004*J\n\tCHAT_TYPE\022\024\n\020CHAT_TYPE_SINGLE\020\001\022\023" +
-      "\n\017CHAT_TYPE_GROUP\020\002\022\022\n\016CHAT_TYPE_CLUB\020\003*" +
-      "W\n\025GAME_ROOM_SENIOR_TYPE\022\034\n\030GAME_ROOM_SE" +
-      "NIOR_TYPE_NO\020\000\022 \n\034GAME_ROOM_SENIOR_TYPE_" +
-      "NORMAL\020\002*m\n\026QUICK_GAME_ROOM_STATUS\022\034\n\030QU" +
-      "ICK_GAME_ROOM_NOTSTART\020\001\022\031\n\025QUICK_GAME_R",
-      "OOM_START\020\002\022\032\n\026QUICK_GAME_ROOM_FINISH\020\003*" +
-      "k\n\017TABLE_USE_STATE\022\024\n\020TABLE_STATE_Play\020\001" +
-      "\022\025\n\021TABLE_STATE_Ready\020\002\022\024\n\020TABLE_STATE_O" +
-      "Ver\020\003\022\025\n\021TABLE_STATE_Empty\020\004*\344\002\n\032BUYIN_C" +
-      "ONTROL_MESSAGE_TYPE\022%\n!BUYIN_CONTROL_MES" +
-      "SAGE_TYPE_INVITE\020\001\022%\n!BUYIN_CONTROL_MESS" +
-      "AGE_TYPE_ACCEPT\020\002\022#\n\037BUYIN_CONTROL_MESSA" +
-      "GE_TYPE_DENY\020\003\022%\n!BUYIN_CONTROL_MESSAGE_" +
-      "TYPE_ENABLE\020\004\022&\n\"BUYIN_CONTROL_MESSAGE_T" +
-      "YPE_DISABLE\020\005\022(\n$BUYIN_CONTROL_MESSAGE_T",
-      "YPE_SNG_START\020\006\022)\n%BUYIN_CONTROL_MESSAGE" +
-      "_TYPE_SNG_CANCEL\020\007\022/\n+BUYIN_CONTROL_MESS" +
-      "AGE_TYPE_LEAGUECOIN_APPLY\020\010*P\n\022BUYIN_CON" +
-      "TROL_TYPE\022\035\n\031BUYIN_CONTROL_TYPE_ACCEPT\020\001" +
-      "\022\033\n\027BUYIN_CONTROL_TYPE_DENY\020\002*\177\n\024BUYIN_C" +
-      "ONTROL_STATUS\022\037\n\033BUYIN_CONTROL_STATUS_BU" +
-      "YING\020\001\022!\n\035BUYIN_CONTROL_STATUS_BUYIN_OK\020" +
-      "\002\022#\n\037BUYIN_CONTROL_STATUS_BUYIN_DENY\020\003*\252" +
-      "\003\n\024GAME_ROOM_GAME_STATE\022\034\n\030ROOM_GAME_STA" +
-      "TE_GameWait\020\001\022\035\n\031ROOM_GAME_STATE_GameSta",
-      "rt\020\002\022\033\n\027ROOM_GAME_STATE_PreFlop\020\003\022\030\n\024ROO" +
-      "M_GAME_STATE_Flop\020\004\022\030\n\024ROOM_GAME_STATE_T" +
-      "urn\020\005\022\031\n\025ROOM_GAME_STATE_River\020\006\022\032\n\026ROOM" +
-      "_GAME_STATE_Result\020\007\022\034\n\030ROOM_GAME_STATE_" +
-      "SHOWCARD\020\010\022\030\n\024ROOM_GAME_STATE_Over\020\t\022\037\n\033" +
-      "ROOM_GAME_STATE_GamePrepare\020\n\022\030\n\024ROOM_GA" +
-      "ME_STATE_Ante\020\013\022\034\n\030ROOM_GAME_STATE_Flop_" +
-      "One\020\014\022\034\n\030ROOM_GAME_STATE_Flop_Two\020\r\022\036\n\032R" +
-      "OOM_GAME_STATE_Flop_Three\020\016*Q\n\014BARRAGE_T" +
-      "YPE\022\024\n\020BARRAGE_TYPE_LOW\020\001\022\024\n\020BARRAGE_TYP",
-      "E_MID\020\002\022\025\n\021BARRAGE_TYPE_HIGH\020\003*b\n\024INSURA" +
-      "NCE_BET_STATUS\022\031\n\025INSURANCE_BET_BETTING\020" +
-      "\001\022\026\n\022INSURANCE_BET_FOLD\020\002\022\027\n\023INSURANCE_B" +
-      "ET_BETED\020\003*>\n\rINSURANCE_ACT\022\025\n\021INSURANCE" +
-      "_ACT_BET\020\001\022\026\n\022INSURANCE_ACT_FOLD\020\002*f\n\020IN" +
-      "SURANCE_STATUS\022\027\n\023INSURANCE_STATUS_NO\020\001\022" +
-      "\034\n\030INSURANCE_STATUS_BETTING\020\002\022\033\n\027INSURAN" +
-      "CE_STATUS_RESULT\020\003B#\n\025com.texaspoker.mom" +
-      "entB\nTexasPoker"
+      " \003(\005\022\023\n\013iShowHandid\030\r \001(\005\022\016\n\006lMsgID\030\016 \001(",
+      "\003\022\030\n\020eGameMessageType\030\017 \001(\005*\324\002\n\017USER_GAM" +
+      "E_STATE\022\033\n\027USER_GAME_STATE_STANDBY\020\001\022\030\n\024" +
+      "USER_GAME_STATE_WAIT\020\002\022\031\n\025USER_GAME_STAT" +
+      "E_READY\020\003\022\033\n\027USER_GAME_STATE_BETTING\020\004\022\030" +
+      "\n\024USER_GAME_STATE_FOLD\020\005\022\031\n\025USER_GAME_ST" +
+      "ATE_CHECK\020\007\022\030\n\024USER_GAME_STATE_CALL\020\010\022\031\n" +
+      "\025USER_GAME_STATE_RAISE\020\t\022\031\n\025USER_GAME_ST" +
+      "ATE_ALLIN\020\n\022\031\n\025USER_GAME_STATE_BLIND\020\013\022\030" +
+      "\n\024USER_GAME_STATE_DEAD\020\014\022\030\n\024USER_GAME_ST" +
+      "ATE_DEAL\020\r*\237\001\n\016USER_GAME_ROLE\022\027\n\023USER_GA",
+      "ME_ROLE_DEAL\020\001\022\036\n\032USER_GAME_ROLE_SMALL_B" +
+      "LIND\020\002\022\034\n\030USER_GAME_ROLE_BIG_BLIND\020\003\022\031\n\025" +
+      "USER_GAME_ROLE_NORMAL\020\004\022\033\n\027USER_GAME_ROL" +
+      "E_STRADDLE\020\005*\330\001\n\rHAND_PATTERNS\022\022\n\016HAND_P" +
+      "ATTERN_1\020\001\022\022\n\016HAND_PATTERN_2\020\002\022\022\n\016HAND_P" +
+      "ATTERN_3\020\003\022\022\n\016HAND_PATTERN_4\020\004\022\022\n\016HAND_P" +
+      "ATTERN_5\020\005\022\022\n\016HAND_PATTERN_6\020\006\022\022\n\016HAND_P" +
+      "ATTERN_7\020\007\022\022\n\016HAND_PATTERN_8\020\010\022\022\n\016HAND_P" +
+      "ATTERN_9\020\t\022\023\n\017HAND_PATTERN_10\020\n*\213\001\n\023RECO" +
+      "MMEND_USER_TYPE\022\031\n\025RECOMMEND_BEAUTY_USER",
+      "\020\001\022\031\n\025RECOMMEND_HUNTER_USER\020\002\022\032\n\026RECOMME" +
+      "ND_DIAMOND_USER\020\003\022\"\n\036RECOMMEND_FLOWER_GU" +
+      "ARDIAN_USER\020\004*\205\001\n\021CHAT_MESSAGE_FROM\022\030\n\024C" +
+      "HAT_MESSAGE_FROM_ME\020\001\022\034\n\030CHAT_MESSAGE_FR" +
+      "OM_FRIEND\020\002\022\032\n\026CHAT_MESSAGE_FROM_TIME\020\003\022" +
+      "\034\n\030CHAT_MESSAGE_FROM_SYSTEM\020\004*\303\005\n\021CHAT_M" +
+      "ESSAGE_TYPE\022\032\n\026CHAT_MESSAGE_TYPE_TEXT\020\001\022" +
+      "\033\n\027CHAT_MESSAGE_TYPE_VOICE\020\002\022\032\n\026CHAT_MES" +
+      "SAGE_TYPE_BILL\020\003\022#\n\037CHAT_MESSAGE_TYPE_PO" +
+      "KER_PROCESS\020\004\022!\n\035CHAT_MESSAGE_TYPE_GAME_",
+      "CREATE\020\005\022\031\n\025CHAT_MESSAGE_TYPE_PIC\020\006\022 \n\034C" +
+      "HAT_MESSAGE_TYPE_ENTER_GAME\020\007\022\033\n\027CHAT_ME" +
+      "SSAGE_TYPE_OTHER\020\010\022\035\n\031CHAT_MESSAGE_TYPE_" +
+      "WEBPAGE\020\t\022\034\n\030CHAT_MESSAGE_TYPE_SYSTEM\020\n\022" +
+      "!\n\035CHAT_MESSAGE_TYPE_GAME_SYSTEM\020\013\022#\n\037CH" +
+      "AT_MESSAGE_TYPE_POKER_HISTORY\020\014\022\036\n\032CHAT_" +
+      "MESSAGE_TYPE_MTT_BILL\020\r\022%\n!CHAT_MESSAGE_" +
+      "TYPE_SHARE_REWARDING\020\016\022%\n!CHAT_MESSAGE_T" +
+      "YPE_OFFER_REWARDING\020\017\022\035\n\031CHAT_MESSAGE_TY" +
+      "PE_BARRAGE\020\020\022\037\n\033CHAT_MESSAGE_TYPE_CLUB_P",
+      "USH\020\021\022\036\n\032CHAT_MESSAGE_TYPE_OFC_BILL\020\022\022\036\n" +
+      "\032CHAT_MESSAGE_TYPE_CRB_BILL\020\023\022 \n\034CHAT_ME" +
+      "SSAGE_TYPE_ADD_FRIEND\020\024\022\"\n\036CHAT_MESSAGE_" +
+      "TYPE_ADD_CUSTOMER\020\025*\256\002\n\021CLUB_MESSAGE_TYP" +
+      "E\022\026\n\022CLUB_MESSAGE_APPLY\020\001\022\027\n\023CLUB_MESSAG" +
+      "E_ACCEPT\020\002\022\025\n\021CLUB_MESSAGE_DENY\020\003\022\027\n\023CLU" +
+      "B_MESSAGE_REMOVE\020\004\022\025\n\021CLUB_MESSAGE_QUIT\020" +
+      "\005\022\026\n\022CLUB_MESSAGE_ENTER\020\006\022\027\n\023CLUB_MESSAG" +
+      "E_DELETE\020\007\022\035\n\031CLUB_MESSAGE_GAME_MANAGER\020" +
+      "\010\022\030\n\024CLUB_MESSAGE_JIUNIOR\020\t\022\025\n\021CLUB_MESS",
+      "AGE_FUND\020\n\022 \n\034CLUB_MESSAGE_AFFAIRS_MANAG" +
+      "ER\020\013*\217\001\n\023SYSTEM_MESSAGE_TYPE\022\031\n\025SYSTEM_M" +
+      "ESSAGE_NOTICE\020\001\022\034\n\030SYSTEM_MESSAGE_PROMOT" +
+      "ION\020\002\022\037\n\033SYSTEM_MESSAGE_CARD_TIMEOFF\020\003\022\036" +
+      "\n\032SYSTEM_MESSAGE_FRIEND_GIFT\020\004*\315\001\n\026CHAT_" +
+      "ROOM_MESSAGE_TYPE\022\034\n\030CHAT_ROOM_MESSAGE_I" +
+      "NVITE\020\001\022\033\n\027CHAT_ROOM_MESSAGE_ENTER\020\002\022\033\n\027" +
+      "CHAT_ROOM_MESSAGE_LEAVE\020\003\022\032\n\026CHAT_ROOM_M" +
+      "ESSAGE_KICK\020\004\022\031\n\025CHAT_ROOM_MESSAGE_SET\020\005" +
+      "\022$\n CHAT_ROOM_MESSAGE_REMOVECHATROOM\020\006*\326",
+      "\001\n\034QUICK_GAME_ROOM_MESSAGE_TYPE\022!\n\035QUICK" +
+      "_GAME_ROOM_MESSAGE_ENTER\020\001\022 \n\034QUICK_GAME" +
+      "_ROOM_MESSAGE_QUIT\020\002\022&\n\"QUICK_GAME_ROOM_" +
+      "MESSAGE_REMOVEROOM\020\003\022\"\n\036QUICK_GAME_ROOM_" +
+      "MESSAGE_FINISH\020\004\022%\n!QUICK_GAME_ROOM_MESS" +
+      "AGE_STARTGAME\020\005*\214\r\n\026GAME_ROOM_MESSAGE_TY" +
+      "PE\022\034\n\030GAME_ROOM_MESSAGE_INVITE\020\001\022\033\n\027GAME" +
+      "_ROOM_MESSAGE_ENTER\020\002\022\033\n\027GAME_ROOM_MESSA" +
+      "GE_LEAVE\020\003\022\032\n\026GAME_ROOM_MESSAGE_OVER\020\004\022\035" +
+      "\n\031GAME_ROOM_MESSAGE_SITDOWN\020\005\022\035\n\031GAME_RO",
+      "OM_MESSAGE_STANDUP\020\006\022\033\n\027GAME_ROOM_MESSAG" +
+      "E_BUYIN\020\007\022\033\n\027GAME_ROOM_MESSAGE_DELAY\020\010\022\'" +
+      "\n#GAME_ROOM_MESSAGE_RESET_BUYIN_RATIO\020\t\022" +
+      "\033\n\027GAME_ROOM_MESSAGE_PAUSE\020\n\022\034\n\030GAME_ROO" +
+      "M_MESSAGE_RESUME\020\013\022 \n\034GAME_ROOM_MESSAGE_" +
+      "RETURNGAME\020\014\022 \n\034GAME_ROOM_MESSAGE_BLINDR" +
+      "AISE\020\r\022\036\n\032GAME_ROOM_MESSAGE_DELEGATE\020\016\022\034" +
+      "\n\030GAME_ROOM_MESSAGE_CANCEL\020\017\022*\n&GAME_ROO" +
+      "M_MESSAGE_INSURANCEABLE_CHANGE\020\020\022%\n!GAME" +
+      "_ROOM_MESSAGE_INSURANCE_DELAY\020\021\022#\n\037GAME_",
+      "ROOM_MESSAGE_BUY_INSURANCE\020\022\022\'\n#GAME_ROO" +
+      "M_MESSAGE_INSURANCE_TIMEOUT\020\023\022\033\n\027GAME_RO" +
+      "OM_MESSAGE_START\020\024\022\032\n\026GAME_ROOM_MESSAGE_" +
+      "KICK\020\025\022\"\n\036GAME_ROOM_MESSAGE_FORCE_CANCEL" +
+      "\020\026\022#\n\037GAME_ROOM_MESSAGE_FORCE_STANDUP\020\027\022" +
+      "\"\n\036GAME_ROOM_MESSAGE_SET_STRADDLE\020\030\022-\n)G" +
+      "AME_ROOM_MESSAGE_RESET_THINKING_INTERVAL" +
+      "\020\031\022\037\n\033GAME_ROOM_MESSAGE_MTT_BREAK\020\032\022\"\n\036G" +
+      "AME_ROOM_MESSAGE_MTT_SAMETIME\020\033\022#\n\037GAME_" +
+      "ROOM_MESSAGE_MTT_MOVETABLE\020\034\022%\n!GAME_ROO",
+      "M_MESSAGE_MTT_READYTOPLAY\020\035\022\'\n#GAME_ROOM" +
+      "_MESSAGE_TEMPORARILY_LEAVE\020\036\022.\n*GAME_ROO" +
+      "M_MESSAGE_TEMPORARILY_LEAVE_RETURN\020\037\022-\n)" +
+      "GAME_ROOM_MESSAGE_LEAVE_TEMPORARILY_LEAV" +
+      "E\020 \022 \n\034GAME_ROOM_MESSAGE_FULL_TABLE\020!\022$\n" +
+      " GAME_ROOM_MESSAGE_UNLOAD_SUCCESS\020\"\022\"\n\036G" +
+      "AME_ROOM_MESSAGE_UNLOAD_FAILD\020#\022-\n)GAME_" +
+      "ROOM_MESSAGE_UNLOAD_STACK_NOT_ENOUGH\020$\022\035" +
+      "\n\031GAME_ROOM_MESSAGE_WIN_POT\020%\022!\n\035GAME_RO" +
+      "OM_MESSAGE_BANK_BOOMED\020&\022(\n$GAME_ROOM_ME",
+      "SSAGE_CLUB_CREDIT_FROZEN\020\'\022!\n\035GAME_ROOM_" +
+      "MESSAGE_BANK_LEAVED\020(\022\"\n\036GAME_ROOM_MESSA" +
+      "GE_BANK_ENTRANT\020)\022(\n$GAME_ROOM_MESSAGE_P" +
+      "LAYER_BANK_BOOMED\020*\022&\n\"GAME_ROOM_MESSAGE" +
+      "_BULL_CALL_DEALER\020+\022\036\n\032GAME_ROOM_MESSAGE" +
+      "_BULL_BET\020,\022%\n!GAME_ROOM_MESSAGE_BULL_PL" +
+      "ACE_CARD\020-\022*\n&GAME_ROOM_MESSAGE_COWBOY_B" +
+      "ANK_CANCELED\020.*\241\001\n\rGAME_ACT_TYPE\022\026\n\022GAME" +
+      "_ACT_TYPE_FOLD\020\001\022\026\n\022GAME_ACT_TYPE_CALL\020\002" +
+      "\022\025\n\021GAME_ACT_TYPE_BET\020\003\022\027\n\023GAME_ACT_TYPE",
+      "_CHECK\020\004\022\027\n\023GAME_ACT_TYPE_RAISE\020\005\022\027\n\023GAM" +
+      "E_ACT_TYPE_ALLIN\020\006*C\n\016GAME_INFO_TYPE\022\007\n\003" +
+      "ALL\020\001\022\013\n\007MY_GAME\020\002\022\020\n\014FRIENDS_GAME\020\003\022\t\n\005" +
+      "BILLS\020\004*J\n\tCHAT_TYPE\022\024\n\020CHAT_TYPE_SINGLE" +
+      "\020\001\022\023\n\017CHAT_TYPE_GROUP\020\002\022\022\n\016CHAT_TYPE_CLU" +
+      "B\020\003*W\n\025GAME_ROOM_SENIOR_TYPE\022\034\n\030GAME_ROO" +
+      "M_SENIOR_TYPE_NO\020\000\022 \n\034GAME_ROOM_SENIOR_T" +
+      "YPE_NORMAL\020\002*m\n\026QUICK_GAME_ROOM_STATUS\022\034" +
+      "\n\030QUICK_GAME_ROOM_NOTSTART\020\001\022\031\n\025QUICK_GA" +
+      "ME_ROOM_START\020\002\022\032\n\026QUICK_GAME_ROOM_FINIS",
+      "H\020\003*k\n\017TABLE_USE_STATE\022\024\n\020TABLE_STATE_Pl" +
+      "ay\020\001\022\025\n\021TABLE_STATE_Ready\020\002\022\024\n\020TABLE_STA" +
+      "TE_OVer\020\003\022\025\n\021TABLE_STATE_Empty\020\004*\344\002\n\032BUY" +
+      "IN_CONTROL_MESSAGE_TYPE\022%\n!BUYIN_CONTROL" +
+      "_MESSAGE_TYPE_INVITE\020\001\022%\n!BUYIN_CONTROL_" +
+      "MESSAGE_TYPE_ACCEPT\020\002\022#\n\037BUYIN_CONTROL_M" +
+      "ESSAGE_TYPE_DENY\020\003\022%\n!BUYIN_CONTROL_MESS" +
+      "AGE_TYPE_ENABLE\020\004\022&\n\"BUYIN_CONTROL_MESSA" +
+      "GE_TYPE_DISABLE\020\005\022(\n$BUYIN_CONTROL_MESSA" +
+      "GE_TYPE_SNG_START\020\006\022)\n%BUYIN_CONTROL_MES",
+      "SAGE_TYPE_SNG_CANCEL\020\007\022/\n+BUYIN_CONTROL_" +
+      "MESSAGE_TYPE_LEAGUECOIN_APPLY\020\010*P\n\022BUYIN" +
+      "_CONTROL_TYPE\022\035\n\031BUYIN_CONTROL_TYPE_ACCE" +
+      "PT\020\001\022\033\n\027BUYIN_CONTROL_TYPE_DENY\020\002*\177\n\024BUY" +
+      "IN_CONTROL_STATUS\022\037\n\033BUYIN_CONTROL_STATU" +
+      "S_BUYING\020\001\022!\n\035BUYIN_CONTROL_STATUS_BUYIN" +
+      "_OK\020\002\022#\n\037BUYIN_CONTROL_STATUS_BUYIN_DENY" +
+      "\020\003*\252\003\n\024GAME_ROOM_GAME_STATE\022\034\n\030ROOM_GAME" +
+      "_STATE_GameWait\020\001\022\035\n\031ROOM_GAME_STATE_Gam" +
+      "eStart\020\002\022\033\n\027ROOM_GAME_STATE_PreFlop\020\003\022\030\n",
+      "\024ROOM_GAME_STATE_Flop\020\004\022\030\n\024ROOM_GAME_STA" +
+      "TE_Turn\020\005\022\031\n\025ROOM_GAME_STATE_River\020\006\022\032\n\026" +
+      "ROOM_GAME_STATE_Result\020\007\022\034\n\030ROOM_GAME_ST" +
+      "ATE_SHOWCARD\020\010\022\030\n\024ROOM_GAME_STATE_Over\020\t" +
+      "\022\037\n\033ROOM_GAME_STATE_GamePrepare\020\n\022\030\n\024ROO" +
+      "M_GAME_STATE_Ante\020\013\022\034\n\030ROOM_GAME_STATE_F" +
+      "lop_One\020\014\022\034\n\030ROOM_GAME_STATE_Flop_Two\020\r\022" +
+      "\036\n\032ROOM_GAME_STATE_Flop_Three\020\016*Q\n\014BARRA" +
+      "GE_TYPE\022\024\n\020BARRAGE_TYPE_LOW\020\001\022\024\n\020BARRAGE" +
+      "_TYPE_MID\020\002\022\025\n\021BARRAGE_TYPE_HIGH\020\003*b\n\024IN",
+      "SURANCE_BET_STATUS\022\031\n\025INSURANCE_BET_BETT" +
+      "ING\020\001\022\026\n\022INSURANCE_BET_FOLD\020\002\022\027\n\023INSURAN" +
+      "CE_BET_BETED\020\003*>\n\rINSURANCE_ACT\022\025\n\021INSUR" +
+      "ANCE_ACT_BET\020\001\022\026\n\022INSURANCE_ACT_FOLD\020\002*f" +
+      "\n\020INSURANCE_STATUS\022\027\n\023INSURANCE_STATUS_N" +
+      "O\020\001\022\034\n\030INSURANCE_STATUS_BETTING\020\002\022\033\n\027INS" +
+      "URANCE_STATUS_RESULT\020\003B#\n\025com.texaspoker" +
+      ".momentB\nTexasPoker"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {

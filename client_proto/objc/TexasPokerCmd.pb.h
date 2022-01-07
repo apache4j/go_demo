@@ -960,7 +960,7 @@ typedef enum {
   TEXAS_CMDCmdCsredAndBlackExit = 9013,
   TEXAS_CMDCmdCsredAndBlackRefreshRoom = 9014,
   TEXAS_CMDCmdCssendCryptKey = 9100,
-  TEXAS_CMDCmdScreportGameCardLog = 9110,
+  TEXAS_CMDCmdCsreportGameCardLog = 9110,
   TEXAS_CMDCmdScredAndBlackEnterRoomRsp = 19010,
   TEXAS_CMDCmdScredAndBlackChangeTableRsp = 19011,
   TEXAS_CMDCmdScredAndBlackBetRsp = 19012,
