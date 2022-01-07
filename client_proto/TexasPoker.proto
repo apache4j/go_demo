@@ -2860,8 +2860,8 @@ message GameCardInfo {
     optional int64 lRoomid =1;     //房间id
     optional int64 lUuid =2;         //uuid
     optional int32 iHandid=3;      // 即将展示 GameInfo中的handid
-    optional bytes vHandBytes=4;     //即将展示密文数据  用于桌面展示手牌的密文数据
-    optional string sEncryptCardStr=5;  //即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
+    repeated bytes vHandBytes=4;     //即将展示密文数据  用于桌面展示手牌的密文数据
+    repeated string sEncryptCardStr=5;  //即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
     repeated int32 iPlanText=6;          //即将展示明文数据  Received value 0-51, -1=covered, -2= empty
     optional TEXAS_CMD eTriggerCmd=7;  //当前发生变牌的命令
     optional GAME_ROOM_GAME_STATE eTriggerGameResult=8;//当前所处牌局阶段
