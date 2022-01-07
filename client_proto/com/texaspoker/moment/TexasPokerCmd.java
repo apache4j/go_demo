@@ -4950,13 +4950,21 @@ public final class TexasPokerCmd {
      */
     Cmd_CSSendCryptKey(942, 9100),
     /**
+     * <code>Cmd_SCReportGameCardLog = 9110;</code>
+     *
+     * <pre>
+     *上传cardlog
+     * </pre>
+     */
+    Cmd_SCReportGameCardLog(943, 9110),
+    /**
      * <code>Cmd_SCRedAndBlackEnterRoomRsp = 19010;</code>
      *
      * <pre>
      *玩家进入房间命令回包
      * </pre>
      */
-    Cmd_SCRedAndBlackEnterRoomRsp(943, 19010),
+    Cmd_SCRedAndBlackEnterRoomRsp(944, 19010),
     /**
      * <code>Cmd_SCRedAndBlackChangeTableRsp = 19011;</code>
      *
@@ -4964,7 +4972,7 @@ public final class TexasPokerCmd {
      *玩家更换牌桌命令回包
      * </pre>
      */
-    Cmd_SCRedAndBlackChangeTableRsp(944, 19011),
+    Cmd_SCRedAndBlackChangeTableRsp(945, 19011),
     /**
      * <code>Cmd_SCRedAndBlackBetRsp = 19012;</code>
      *
@@ -4972,7 +4980,7 @@ public final class TexasPokerCmd {
      *玩家下注命令回包
      * </pre>
      */
-    Cmd_SCRedAndBlackBetRsp(945, 19012),
+    Cmd_SCRedAndBlackBetRsp(946, 19012),
     /**
      * <code>Cmd_SCRedAndBlackExitRsp = 19013;</code>
      *
@@ -4980,7 +4988,7 @@ public final class TexasPokerCmd {
      *玩家退出命令回包
      * </pre>
      */
-    Cmd_SCRedAndBlackExitRsp(946, 19013),
+    Cmd_SCRedAndBlackExitRsp(947, 19013),
     /**
      * <code>Cmd_SCRedAndBlackRefreshRoomRsp = 19020;</code>
      *
@@ -4988,7 +4996,7 @@ public final class TexasPokerCmd {
      *玩家刷新房间命令回包
      * </pre>
      */
-    Cmd_SCRedAndBlackRefreshRoomRsp(947, 19020),
+    Cmd_SCRedAndBlackRefreshRoomRsp(948, 19020),
     /**
      * <code>Cmd_SCSendCryptKeyRsp = 19100;</code>
      *
@@ -4996,7 +5004,15 @@ public final class TexasPokerCmd {
      *客户端获取公钥
      * </pre>
      */
-    Cmd_SCSendCryptKeyRsp(948, 19100),
+    Cmd_SCSendCryptKeyRsp(949, 19100),
+    /**
+     * <code>Cmd_SCReportGameCardLogRsp = 19110;</code>
+     *
+     * <pre>
+     *上传cardlog回包
+     * </pre>
+     */
+    Cmd_SCReportGameCardLogRsp(950, 19110),
     /**
      * <code>Cmd_SCRedAndBlackGameStart = 19014;</code>
      *
@@ -5004,7 +5020,7 @@ public final class TexasPokerCmd {
      *牌局开始消息，下注倒计时开始
      * </pre>
      */
-    Cmd_SCRedAndBlackGameStart(949, 19014),
+    Cmd_SCRedAndBlackGameStart(951, 19014),
     /**
      * <code>Cmd_SCRedAndBlackShowDown = 19015;</code>
      *
@@ -5012,7 +5028,7 @@ public final class TexasPokerCmd {
      *比牌结果，包括6张牌，输赢等信息
      * </pre>
      */
-    Cmd_SCRedAndBlackShowDown(950, 19015),
+    Cmd_SCRedAndBlackShowDown(952, 19015),
     /**
      * <code>Cmd_SCRedAndBlackTablePlayerBet = 19016;</code>
      *
@@ -5020,7 +5036,7 @@ public final class TexasPokerCmd {
      *在桌可见玩家下注消息
      * </pre>
      */
-    Cmd_SCRedAndBlackTablePlayerBet(951, 19016),
+    Cmd_SCRedAndBlackTablePlayerBet(953, 19016),
     /**
      * <code>Cmd_SCRedAndBlackPlayerLeave = 19017;</code>
      *
@@ -5028,7 +5044,7 @@ public final class TexasPokerCmd {
      *在桌可见玩家离开此桌
      * </pre>
      */
-    Cmd_SCRedAndBlackPlayerLeave(952, 19017),
+    Cmd_SCRedAndBlackPlayerLeave(954, 19017),
     /**
      * <code>Cmd_SCRedAndBlackPushBetZone = 19018;</code>
      *
@@ -5036,7 +5052,7 @@ public final class TexasPokerCmd {
      *牌桌各个下注区筹码息
      * </pre>
      */
-    Cmd_SCRedAndBlackPushBetZone(953, 19018),
+    Cmd_SCRedAndBlackPushBetZone(955, 19018),
     /**
      * <code>Cmd_SCRedAndBlackLinkBroken = 19019;</code>
      *
@@ -5044,7 +5060,7 @@ public final class TexasPokerCmd {
      *超时断开通知
      * </pre>
      */
-    Cmd_SCRedAndBlackLinkBroken(954, 19019),
+    Cmd_SCRedAndBlackLinkBroken(956, 19019),
     ;
 
     /**
@@ -9984,6 +10000,14 @@ public final class TexasPokerCmd {
      */
     public static final int Cmd_CSSendCryptKey_VALUE = 9100;
     /**
+     * <code>Cmd_SCReportGameCardLog = 9110;</code>
+     *
+     * <pre>
+     *上传cardlog
+     * </pre>
+     */
+    public static final int Cmd_SCReportGameCardLog_VALUE = 9110;
+    /**
      * <code>Cmd_SCRedAndBlackEnterRoomRsp = 19010;</code>
      *
      * <pre>
@@ -10031,6 +10055,14 @@ public final class TexasPokerCmd {
      * </pre>
      */
     public static final int Cmd_SCSendCryptKeyRsp_VALUE = 19100;
+    /**
+     * <code>Cmd_SCReportGameCardLogRsp = 19110;</code>
+     *
+     * <pre>
+     *上传cardlog回包
+     * </pre>
+     */
+    public static final int Cmd_SCReportGameCardLogRsp_VALUE = 19110;
     /**
      * <code>Cmd_SCRedAndBlackGameStart = 19014;</code>
      *
@@ -11028,12 +11060,14 @@ public final class TexasPokerCmd {
         case 9013: return Cmd_CSRedAndBlackExit;
         case 9014: return Cmd_CSRedAndBlackRefreshRoom;
         case 9100: return Cmd_CSSendCryptKey;
+        case 9110: return Cmd_SCReportGameCardLog;
         case 19010: return Cmd_SCRedAndBlackEnterRoomRsp;
         case 19011: return Cmd_SCRedAndBlackChangeTableRsp;
         case 19012: return Cmd_SCRedAndBlackBetRsp;
         case 19013: return Cmd_SCRedAndBlackExitRsp;
         case 19020: return Cmd_SCRedAndBlackRefreshRoomRsp;
         case 19100: return Cmd_SCSendCryptKeyRsp;
+        case 19110: return Cmd_SCReportGameCardLogRsp;
         case 19014: return Cmd_SCRedAndBlackGameStart;
         case 19015: return Cmd_SCRedAndBlackShowDown;
         case 19016: return Cmd_SCRedAndBlackTablePlayerBet;
@@ -11101,7 +11135,7 @@ public final class TexasPokerCmd {
   static {
     java.lang.String[] descriptorData = {
       "\n client_proto/TexasPokerCmd.proto\022\ntexa" +
-      "spoker*\233\351\001\n\tTEXAS_CMD\022\022\n\016Cmd_CSRegister\020" +
+      "spoker*\333\351\001\n\tTEXAS_CMD\022\022\n\016Cmd_CSRegister\020" +
       "\001\022\033\n\027Cmd_CSUploadPhoneNumber\020\002\022\032\n\026Cmd_CS" +
       "UploadVerifyCode\020\003\022\024\n\020Cmd_CSLoginWeibo\020\004" +
       "\022\017\n\013Cmd_CSLogin\020\005\022\025\n\021Cmd_CSGetGameInfo\020\007" +
@@ -11837,18 +11871,20 @@ public final class TexasPokerCmd {
       "ble\020\263F\022\031\n\024Cmd_CSRedAndBlackBet\020\264F\022\032\n\025Cmd" +
       "_CSRedAndBlackExit\020\265F\022!\n\034Cmd_CSRedAndBla" +
       "ckRefreshRoom\020\266F\022\027\n\022Cmd_CSSendCryptKey\020\214" +
-      "G\022#\n\035Cmd_SCRedAndBlackEnterRoomRsp\020\302\224\001\022%" +
-      "\n\037Cmd_SCRedAndBlackChangeTableRsp\020\303\224\001\022\035\n" +
-      "\027Cmd_SCRedAndBlackBetRsp\020\304\224\001\022\036\n\030Cmd_SCRe",
-      "dAndBlackExitRsp\020\305\224\001\022%\n\037Cmd_SCRedAndBlac" +
-      "kRefreshRoomRsp\020\314\224\001\022\033\n\025Cmd_SCSendCryptKe" +
-      "yRsp\020\234\225\001\022 \n\032Cmd_SCRedAndBlackGameStart\020\306" +
-      "\224\001\022\037\n\031Cmd_SCRedAndBlackShowDown\020\307\224\001\022%\n\037C" +
-      "md_SCRedAndBlackTablePlayerBet\020\310\224\001\022\"\n\034Cm" +
-      "d_SCRedAndBlackPlayerLeave\020\311\224\001\022\"\n\034Cmd_SC" +
-      "RedAndBlackPushBetZone\020\312\224\001\022!\n\033Cmd_SCRedA" +
-      "ndBlackLinkBroken\020\313\224\001B&\n\025com.texaspoker." +
-      "momentB\rTexasPokerCmd"
+      "G\022\034\n\027Cmd_SCReportGameCardLog\020\226G\022#\n\035Cmd_S" +
+      "CRedAndBlackEnterRoomRsp\020\302\224\001\022%\n\037Cmd_SCRe" +
+      "dAndBlackChangeTableRsp\020\303\224\001\022\035\n\027Cmd_SCRed",
+      "AndBlackBetRsp\020\304\224\001\022\036\n\030Cmd_SCRedAndBlackE" +
+      "xitRsp\020\305\224\001\022%\n\037Cmd_SCRedAndBlackRefreshRo" +
+      "omRsp\020\314\224\001\022\033\n\025Cmd_SCSendCryptKeyRsp\020\234\225\001\022 " +
+      "\n\032Cmd_SCReportGameCardLogRsp\020\246\225\001\022 \n\032Cmd_" +
+      "SCRedAndBlackGameStart\020\306\224\001\022\037\n\031Cmd_SCRedA" +
+      "ndBlackShowDown\020\307\224\001\022%\n\037Cmd_SCRedAndBlack" +
+      "TablePlayerBet\020\310\224\001\022\"\n\034Cmd_SCRedAndBlackP" +
+      "layerLeave\020\311\224\001\022\"\n\034Cmd_SCRedAndBlackPushB" +
+      "etZone\020\312\224\001\022!\n\033Cmd_SCRedAndBlackLinkBroke" +
+      "n\020\313\224\001B&\n\025com.texaspoker.momentB\rTexasPok",
+      "erCmd"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {

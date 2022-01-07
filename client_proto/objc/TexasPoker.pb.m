@@ -19,6 +19,7 @@ static PBExtensionRegistry* extensionRegistry = nil;
     [TexasPokerHttpBillMttRoot registerAllExtensions:registry];
     [TexasPokerHttpBillOfcRoot registerAllExtensions:registry];
     [TexasPokerHttpBillCrbRoot registerAllExtensions:registry];
+    [TexasPokerCmdRoot registerAllExtensions:registry];
     extensionRegistry = registry;
   }
 }
@@ -119281,6 +119282,1395 @@ static SCSendCryptKeyRsp* defaultSCSendCryptKeyRspInstance = nil;
 - (SCSendCryptKeyRspBuilder*) clearEErrCode {
   result.hasEErrCode = NO;
   result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+@end
+
+@interface CSReportGameCardLog ()
+@property SInt64 lUuid;
+@property (strong) NSMutableArray * vGameCardInfosArray;
+@end
+
+@implementation CSReportGameCardLog
+
+- (BOOL) hasLUuid {
+  return !!hasLUuid_;
+}
+- (void) setHasLUuid:(BOOL) value_ {
+  hasLUuid_ = !!value_;
+}
+@synthesize lUuid;
+@synthesize vGameCardInfosArray;
+@dynamic vGameCardInfos;
+- (id) init {
+  if ((self = [super init])) {
+    self.lUuid = 0L;
+  }
+  return self;
+}
+static CSReportGameCardLog* defaultCSReportGameCardLogInstance = nil;
++ (void) initialize {
+  if (self == [CSReportGameCardLog class]) {
+    defaultCSReportGameCardLogInstance = [[CSReportGameCardLog alloc] init];
+  }
+}
++ (CSReportGameCardLog*) defaultInstance {
+  return defaultCSReportGameCardLogInstance;
+}
+- (CSReportGameCardLog*) defaultInstance {
+  return defaultCSReportGameCardLogInstance;
+}
+- (NSArray *)vGameCardInfos {
+  return vGameCardInfosArray;
+}
+- (GameCardInfo*)vGameCardInfosAtIndex:(NSUInteger)index {
+  return [vGameCardInfosArray objectAtIndex:index];
+}
+- (BOOL) isInitialized {
+  if (!self.hasLUuid) {
+    return NO;
+  }
+  __block BOOL isInitvGameCardInfos = YES;
+   [self.vGameCardInfos enumerateObjectsUsingBlock:^(GameCardInfo *element, NSUInteger idx, BOOL *stop) {
+    if (!element.isInitialized) {
+      isInitvGameCardInfos = NO;
+      *stop = YES;
+    }
+  }];
+  if (!isInitvGameCardInfos) return isInitvGameCardInfos;
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasLUuid) {
+    [output writeInt64:1 value:self.lUuid];
+  }
+  [self.vGameCardInfosArray enumerateObjectsUsingBlock:^(GameCardInfo *element, NSUInteger idx, BOOL *stop) {
+    [output writeMessage:2 value:element];
+  }];
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasLUuid) {
+    size_ += computeInt64Size(1, self.lUuid);
+  }
+  [self.vGameCardInfosArray enumerateObjectsUsingBlock:^(GameCardInfo *element, NSUInteger idx, BOOL *stop) {
+    size_ += computeMessageSize(2, element);
+  }];
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSReportGameCardLog*) parseFromData:(NSData*) data {
+  return (CSReportGameCardLog*)[[[CSReportGameCardLog builder] mergeFromData:data] build];
+}
++ (CSReportGameCardLog*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSReportGameCardLog*)[[[CSReportGameCardLog builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSReportGameCardLog*) parseFromInputStream:(NSInputStream*) input {
+  return (CSReportGameCardLog*)[[[CSReportGameCardLog builder] mergeFromInputStream:input] build];
+}
++ (CSReportGameCardLog*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSReportGameCardLog*)[[[CSReportGameCardLog builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSReportGameCardLog*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSReportGameCardLog*)[[[CSReportGameCardLog builder] mergeFromCodedInputStream:input] build];
+}
++ (CSReportGameCardLog*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSReportGameCardLog*)[[[CSReportGameCardLog builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSReportGameCardLogBuilder*) builder {
+  return [[CSReportGameCardLogBuilder alloc] init];
+}
++ (CSReportGameCardLogBuilder*) builderWithPrototype:(CSReportGameCardLog*) prototype {
+  return [[CSReportGameCardLog builder] mergeFrom:prototype];
+}
+- (CSReportGameCardLogBuilder*) builder {
+  return [CSReportGameCardLog builder];
+}
+- (CSReportGameCardLogBuilder*) toBuilder {
+  return [CSReportGameCardLog builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasLUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lUuid", [NSNumber numberWithLongLong:self.lUuid]];
+  }
+  [self.vGameCardInfosArray enumerateObjectsUsingBlock:^(GameCardInfo *element, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@ {\n", indent, @"vGameCardInfos"];
+    [element writeDescriptionTo:output
+                     withIndent:[NSString stringWithFormat:@"%@  ", indent]];
+    [output appendFormat:@"%@}\n", indent];
+  }];
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSReportGameCardLog class]]) {
+    return NO;
+  }
+  CSReportGameCardLog *otherMessage = other;
+  return
+      self.hasLUuid == otherMessage.hasLUuid &&
+      (!self.hasLUuid || self.lUuid == otherMessage.lUuid) &&
+      [self.vGameCardInfosArray isEqualToArray:otherMessage.vGameCardInfosArray] &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasLUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lUuid] hash];
+  }
+  [self.vGameCardInfosArray enumerateObjectsUsingBlock:^(GameCardInfo *element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSReportGameCardLogBuilder()
+@property (strong) CSReportGameCardLog* result;
+@end
+
+@implementation CSReportGameCardLogBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSReportGameCardLog alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSReportGameCardLogBuilder*) clear {
+  self.result = [[CSReportGameCardLog alloc] init];
+  return self;
+}
+- (CSReportGameCardLogBuilder*) clone {
+  return [CSReportGameCardLog builderWithPrototype:result];
+}
+- (CSReportGameCardLog*) defaultInstance {
+  return [CSReportGameCardLog defaultInstance];
+}
+- (CSReportGameCardLog*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSReportGameCardLog*) buildPartial {
+  CSReportGameCardLog* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSReportGameCardLogBuilder*) mergeFrom:(CSReportGameCardLog*) other {
+  if (other == [CSReportGameCardLog defaultInstance]) {
+    return self;
+  }
+  if (other.hasLUuid) {
+    [self setLUuid:other.lUuid];
+  }
+  if (other.vGameCardInfosArray.count > 0) {
+    if (result.vGameCardInfosArray == nil) {
+      result.vGameCardInfosArray = [[NSMutableArray alloc] initWithArray:other.vGameCardInfosArray];
+    } else {
+      [result.vGameCardInfosArray addObjectsFromArray:other.vGameCardInfosArray];
+    }
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSReportGameCardLogBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSReportGameCardLogBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setLUuid:[input readInt64]];
+        break;
+      }
+      case 18: {
+        GameCardInfoBuilder* subBuilder = [GameCardInfo builder];
+        [input readMessage:subBuilder extensionRegistry:extensionRegistry];
+        [self addVGameCardInfos:[subBuilder buildPartial]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasLUuid {
+  return result.hasLUuid;
+}
+- (SInt64) lUuid {
+  return result.lUuid;
+}
+- (CSReportGameCardLogBuilder*) setLUuid:(SInt64) value {
+  result.hasLUuid = YES;
+  result.lUuid = value;
+  return self;
+}
+- (CSReportGameCardLogBuilder*) clearLUuid {
+  result.hasLUuid = NO;
+  result.lUuid = 0L;
+  return self;
+}
+- (NSMutableArray *)vGameCardInfos {
+  return result.vGameCardInfosArray;
+}
+- (GameCardInfo*)vGameCardInfosAtIndex:(NSUInteger)index {
+  return [result vGameCardInfosAtIndex:index];
+}
+- (CSReportGameCardLogBuilder *)addVGameCardInfos:(GameCardInfo*)value {
+  if (result.vGameCardInfosArray == nil) {
+    result.vGameCardInfosArray = [[NSMutableArray alloc]init];
+  }
+  [result.vGameCardInfosArray addObject:value];
+  return self;
+}
+- (CSReportGameCardLogBuilder *)setVGameCardInfosArray:(NSArray *)array {
+  result.vGameCardInfosArray = [[NSMutableArray alloc]initWithArray:array];
+  return self;
+}
+- (CSReportGameCardLogBuilder *)clearVGameCardInfos {
+  result.vGameCardInfosArray = nil;
+  return self;
+}
+@end
+
+@interface SCReportGameCardLogRsp ()
+@property ERROR_CODE_TYPE eErrCode;
+@end
+
+@implementation SCReportGameCardLogRsp
+
+- (BOOL) hasEErrCode {
+  return !!hasEErrCode_;
+}
+- (void) setHasEErrCode:(BOOL) value_ {
+  hasEErrCode_ = !!value_;
+}
+@synthesize eErrCode;
+- (id) init {
+  if ((self = [super init])) {
+    self.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  }
+  return self;
+}
+static SCReportGameCardLogRsp* defaultSCReportGameCardLogRspInstance = nil;
++ (void) initialize {
+  if (self == [SCReportGameCardLogRsp class]) {
+    defaultSCReportGameCardLogRspInstance = [[SCReportGameCardLogRsp alloc] init];
+  }
+}
++ (SCReportGameCardLogRsp*) defaultInstance {
+  return defaultSCReportGameCardLogRspInstance;
+}
+- (SCReportGameCardLogRsp*) defaultInstance {
+  return defaultSCReportGameCardLogRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasEErrCode) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasEErrCode) {
+    [output writeEnum:1 value:self.eErrCode];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasEErrCode) {
+    size_ += computeEnumSize(1, self.eErrCode);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCReportGameCardLogRsp*) parseFromData:(NSData*) data {
+  return (SCReportGameCardLogRsp*)[[[SCReportGameCardLogRsp builder] mergeFromData:data] build];
+}
++ (SCReportGameCardLogRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCReportGameCardLogRsp*)[[[SCReportGameCardLogRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCReportGameCardLogRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (SCReportGameCardLogRsp*)[[[SCReportGameCardLogRsp builder] mergeFromInputStream:input] build];
+}
++ (SCReportGameCardLogRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCReportGameCardLogRsp*)[[[SCReportGameCardLogRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCReportGameCardLogRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCReportGameCardLogRsp*)[[[SCReportGameCardLogRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (SCReportGameCardLogRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCReportGameCardLogRsp*)[[[SCReportGameCardLogRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCReportGameCardLogRspBuilder*) builder {
+  return [[SCReportGameCardLogRspBuilder alloc] init];
+}
++ (SCReportGameCardLogRspBuilder*) builderWithPrototype:(SCReportGameCardLogRsp*) prototype {
+  return [[SCReportGameCardLogRsp builder] mergeFrom:prototype];
+}
+- (SCReportGameCardLogRspBuilder*) builder {
+  return [SCReportGameCardLogRsp builder];
+}
+- (SCReportGameCardLogRspBuilder*) toBuilder {
+  return [SCReportGameCardLogRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasEErrCode) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eErrCode", self.eErrCode];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCReportGameCardLogRsp class]]) {
+    return NO;
+  }
+  SCReportGameCardLogRsp *otherMessage = other;
+  return
+      self.hasEErrCode == otherMessage.hasEErrCode &&
+      (!self.hasEErrCode || self.eErrCode == otherMessage.eErrCode) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasEErrCode) {
+    hashCode = hashCode * 31 + self.eErrCode;
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCReportGameCardLogRspBuilder()
+@property (strong) SCReportGameCardLogRsp* result;
+@end
+
+@implementation SCReportGameCardLogRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCReportGameCardLogRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCReportGameCardLogRspBuilder*) clear {
+  self.result = [[SCReportGameCardLogRsp alloc] init];
+  return self;
+}
+- (SCReportGameCardLogRspBuilder*) clone {
+  return [SCReportGameCardLogRsp builderWithPrototype:result];
+}
+- (SCReportGameCardLogRsp*) defaultInstance {
+  return [SCReportGameCardLogRsp defaultInstance];
+}
+- (SCReportGameCardLogRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCReportGameCardLogRsp*) buildPartial {
+  SCReportGameCardLogRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCReportGameCardLogRspBuilder*) mergeFrom:(SCReportGameCardLogRsp*) other {
+  if (other == [SCReportGameCardLogRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasEErrCode) {
+    [self setEErrCode:other.eErrCode];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCReportGameCardLogRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCReportGameCardLogRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        ERROR_CODE_TYPE value = (ERROR_CODE_TYPE)[input readEnum];
+        if (ERROR_CODE_TYPEIsValidValue(value)) {
+          [self setEErrCode:value];
+        } else {
+          [unknownFields mergeVarintField:1 value:value];
+        }
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasEErrCode {
+  return result.hasEErrCode;
+}
+- (ERROR_CODE_TYPE) eErrCode {
+  return result.eErrCode;
+}
+- (SCReportGameCardLogRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value {
+  result.hasEErrCode = YES;
+  result.eErrCode = value;
+  return self;
+}
+- (SCReportGameCardLogRspBuilder*) clearEErrCode {
+  result.hasEErrCode = NO;
+  result.eErrCode = ERROR_CODE_TYPEErrorCodeTypeSuccess;
+  return self;
+}
+@end
+
+@interface GameCardInfo ()
+@property SInt64 lRoomid;
+@property SInt64 lUuid;
+@property SInt32 iHandid;
+@property (strong) NSData* vHandBytes;
+@property (strong) NSString* sEncryptCardStr;
+@property (strong) PBAppendableArray * iPlanTextArray;
+@property TEXAS_CMD eTriggerCmd;
+@property GAME_ROOM_GAME_STATE eTriggerGameResult;
+@property (strong) NSString* sKey;
+@property SInt32 iDeviceType;
+@property SInt32 iDecryptResult;
+@property (strong) PBAppendableArray * iDeskHandCardArray;
+@property SInt32 iShowHandid;
+@property SInt64 lMsgId;
+@property GAME_ROOM_MESSAGE_TYPE eGameMessageType;
+@end
+
+@implementation GameCardInfo
+
+- (BOOL) hasLRoomid {
+  return !!hasLRoomid_;
+}
+- (void) setHasLRoomid:(BOOL) value_ {
+  hasLRoomid_ = !!value_;
+}
+@synthesize lRoomid;
+- (BOOL) hasLUuid {
+  return !!hasLUuid_;
+}
+- (void) setHasLUuid:(BOOL) value_ {
+  hasLUuid_ = !!value_;
+}
+@synthesize lUuid;
+- (BOOL) hasIHandid {
+  return !!hasIHandid_;
+}
+- (void) setHasIHandid:(BOOL) value_ {
+  hasIHandid_ = !!value_;
+}
+@synthesize iHandid;
+- (BOOL) hasVHandBytes {
+  return !!hasVHandBytes_;
+}
+- (void) setHasVHandBytes:(BOOL) value_ {
+  hasVHandBytes_ = !!value_;
+}
+@synthesize vHandBytes;
+- (BOOL) hasSEncryptCardStr {
+  return !!hasSEncryptCardStr_;
+}
+- (void) setHasSEncryptCardStr:(BOOL) value_ {
+  hasSEncryptCardStr_ = !!value_;
+}
+@synthesize sEncryptCardStr;
+@synthesize iPlanTextArray;
+@dynamic iPlanText;
+- (BOOL) hasETriggerCmd {
+  return !!hasETriggerCmd_;
+}
+- (void) setHasETriggerCmd:(BOOL) value_ {
+  hasETriggerCmd_ = !!value_;
+}
+@synthesize eTriggerCmd;
+- (BOOL) hasETriggerGameResult {
+  return !!hasETriggerGameResult_;
+}
+- (void) setHasETriggerGameResult:(BOOL) value_ {
+  hasETriggerGameResult_ = !!value_;
+}
+@synthesize eTriggerGameResult;
+- (BOOL) hasSKey {
+  return !!hasSKey_;
+}
+- (void) setHasSKey:(BOOL) value_ {
+  hasSKey_ = !!value_;
+}
+@synthesize sKey;
+- (BOOL) hasIDeviceType {
+  return !!hasIDeviceType_;
+}
+- (void) setHasIDeviceType:(BOOL) value_ {
+  hasIDeviceType_ = !!value_;
+}
+@synthesize iDeviceType;
+- (BOOL) hasIDecryptResult {
+  return !!hasIDecryptResult_;
+}
+- (void) setHasIDecryptResult:(BOOL) value_ {
+  hasIDecryptResult_ = !!value_;
+}
+@synthesize iDecryptResult;
+@synthesize iDeskHandCardArray;
+@dynamic iDeskHandCard;
+- (BOOL) hasIShowHandid {
+  return !!hasIShowHandid_;
+}
+- (void) setHasIShowHandid:(BOOL) value_ {
+  hasIShowHandid_ = !!value_;
+}
+@synthesize iShowHandid;
+- (BOOL) hasLMsgId {
+  return !!hasLMsgId_;
+}
+- (void) setHasLMsgId:(BOOL) value_ {
+  hasLMsgId_ = !!value_;
+}
+@synthesize lMsgId;
+- (BOOL) hasEGameMessageType {
+  return !!hasEGameMessageType_;
+}
+- (void) setHasEGameMessageType:(BOOL) value_ {
+  hasEGameMessageType_ = !!value_;
+}
+@synthesize eGameMessageType;
+- (id) init {
+  if ((self = [super init])) {
+    self.lRoomid = 0L;
+    self.lUuid = 0L;
+    self.iHandid = 0;
+    self.vHandBytes = [NSData data];
+    self.sEncryptCardStr = @"";
+    self.eTriggerCmd = TEXAS_CMDCmdCsregister;
+    self.eTriggerGameResult = GAME_ROOM_GAME_STATERoomGameStateGameWait;
+    self.sKey = @"";
+    self.iDeviceType = 0;
+    self.iDecryptResult = 0;
+    self.iShowHandid = 0;
+    self.lMsgId = 0L;
+    self.eGameMessageType = GAME_ROOM_MESSAGE_TYPEGameRoomMessageInvite;
+  }
+  return self;
+}
+static GameCardInfo* defaultGameCardInfoInstance = nil;
++ (void) initialize {
+  if (self == [GameCardInfo class]) {
+    defaultGameCardInfoInstance = [[GameCardInfo alloc] init];
+  }
+}
++ (GameCardInfo*) defaultInstance {
+  return defaultGameCardInfoInstance;
+}
+- (GameCardInfo*) defaultInstance {
+  return defaultGameCardInfoInstance;
+}
+- (PBArray *)iPlanText {
+  return iPlanTextArray;
+}
+- (SInt32)iPlanTextAtIndex:(NSUInteger)index {
+  return [iPlanTextArray int32AtIndex:index];
+}
+- (PBArray *)iDeskHandCard {
+  return iDeskHandCardArray;
+}
+- (SInt32)iDeskHandCardAtIndex:(NSUInteger)index {
+  return [iDeskHandCardArray int32AtIndex:index];
+}
+- (BOOL) isInitialized {
+  if (!self.hasLMsgId) {
+    return NO;
+  }
+  if (!self.hasEGameMessageType) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasLRoomid) {
+    [output writeInt64:1 value:self.lRoomid];
+  }
+  if (self.hasLUuid) {
+    [output writeInt64:2 value:self.lUuid];
+  }
+  if (self.hasIHandid) {
+    [output writeInt32:3 value:self.iHandid];
+  }
+  if (self.hasVHandBytes) {
+    [output writeData:4 value:self.vHandBytes];
+  }
+  if (self.hasSEncryptCardStr) {
+    [output writeString:5 value:self.sEncryptCardStr];
+  }
+  const NSUInteger iPlanTextArrayCount = self.iPlanTextArray.count;
+  if (iPlanTextArrayCount > 0) {
+    const SInt32 *values = (const SInt32 *)self.iPlanTextArray.data;
+    for (NSUInteger i = 0; i < iPlanTextArrayCount; ++i) {
+      [output writeInt32:6 value:values[i]];
+    }
+  }
+  if (self.hasETriggerCmd) {
+    [output writeEnum:7 value:self.eTriggerCmd];
+  }
+  if (self.hasETriggerGameResult) {
+    [output writeEnum:8 value:self.eTriggerGameResult];
+  }
+  if (self.hasSKey) {
+    [output writeString:9 value:self.sKey];
+  }
+  if (self.hasIDeviceType) {
+    [output writeInt32:10 value:self.iDeviceType];
+  }
+  if (self.hasIDecryptResult) {
+    [output writeInt32:11 value:self.iDecryptResult];
+  }
+  const NSUInteger iDeskHandCardArrayCount = self.iDeskHandCardArray.count;
+  if (iDeskHandCardArrayCount > 0) {
+    const SInt32 *values = (const SInt32 *)self.iDeskHandCardArray.data;
+    for (NSUInteger i = 0; i < iDeskHandCardArrayCount; ++i) {
+      [output writeInt32:12 value:values[i]];
+    }
+  }
+  if (self.hasIShowHandid) {
+    [output writeInt32:13 value:self.iShowHandid];
+  }
+  if (self.hasLMsgId) {
+    [output writeInt64:14 value:self.lMsgId];
+  }
+  if (self.hasEGameMessageType) {
+    [output writeEnum:15 value:self.eGameMessageType];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasLRoomid) {
+    size_ += computeInt64Size(1, self.lRoomid);
+  }
+  if (self.hasLUuid) {
+    size_ += computeInt64Size(2, self.lUuid);
+  }
+  if (self.hasIHandid) {
+    size_ += computeInt32Size(3, self.iHandid);
+  }
+  if (self.hasVHandBytes) {
+    size_ += computeDataSize(4, self.vHandBytes);
+  }
+  if (self.hasSEncryptCardStr) {
+    size_ += computeStringSize(5, self.sEncryptCardStr);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.iPlanTextArray.count;
+    const SInt32 *values = (const SInt32 *)self.iPlanTextArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeInt32SizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
+  }
+  if (self.hasETriggerCmd) {
+    size_ += computeEnumSize(7, self.eTriggerCmd);
+  }
+  if (self.hasETriggerGameResult) {
+    size_ += computeEnumSize(8, self.eTriggerGameResult);
+  }
+  if (self.hasSKey) {
+    size_ += computeStringSize(9, self.sKey);
+  }
+  if (self.hasIDeviceType) {
+    size_ += computeInt32Size(10, self.iDeviceType);
+  }
+  if (self.hasIDecryptResult) {
+    size_ += computeInt32Size(11, self.iDecryptResult);
+  }
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.iDeskHandCardArray.count;
+    const SInt32 *values = (const SInt32 *)self.iDeskHandCardArray.data;
+    for (NSUInteger i = 0; i < count; ++i) {
+      dataSize += computeInt32SizeNoTag(values[i]);
+    }
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
+  }
+  if (self.hasIShowHandid) {
+    size_ += computeInt32Size(13, self.iShowHandid);
+  }
+  if (self.hasLMsgId) {
+    size_ += computeInt64Size(14, self.lMsgId);
+  }
+  if (self.hasEGameMessageType) {
+    size_ += computeEnumSize(15, self.eGameMessageType);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (GameCardInfo*) parseFromData:(NSData*) data {
+  return (GameCardInfo*)[[[GameCardInfo builder] mergeFromData:data] build];
+}
++ (GameCardInfo*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (GameCardInfo*)[[[GameCardInfo builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (GameCardInfo*) parseFromInputStream:(NSInputStream*) input {
+  return (GameCardInfo*)[[[GameCardInfo builder] mergeFromInputStream:input] build];
+}
++ (GameCardInfo*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (GameCardInfo*)[[[GameCardInfo builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (GameCardInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (GameCardInfo*)[[[GameCardInfo builder] mergeFromCodedInputStream:input] build];
+}
++ (GameCardInfo*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (GameCardInfo*)[[[GameCardInfo builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (GameCardInfoBuilder*) builder {
+  return [[GameCardInfoBuilder alloc] init];
+}
++ (GameCardInfoBuilder*) builderWithPrototype:(GameCardInfo*) prototype {
+  return [[GameCardInfo builder] mergeFrom:prototype];
+}
+- (GameCardInfoBuilder*) builder {
+  return [GameCardInfo builder];
+}
+- (GameCardInfoBuilder*) toBuilder {
+  return [GameCardInfo builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasLRoomid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lRoomid", [NSNumber numberWithLongLong:self.lRoomid]];
+  }
+  if (self.hasLUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lUuid", [NSNumber numberWithLongLong:self.lUuid]];
+  }
+  if (self.hasIHandid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iHandid", [NSNumber numberWithInteger:self.iHandid]];
+  }
+  if (self.hasVHandBytes) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vHandBytes", self.vHandBytes];
+  }
+  if (self.hasSEncryptCardStr) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sEncryptCardStr", self.sEncryptCardStr];
+  }
+  [self.iPlanTextArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iPlanText", obj];
+  }];
+  if (self.hasETriggerCmd) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eTriggerCmd", self.eTriggerCmd];
+  }
+  if (self.hasETriggerGameResult) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eTriggerGameResult", self.eTriggerGameResult];
+  }
+  if (self.hasSKey) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sKey", self.sKey];
+  }
+  if (self.hasIDeviceType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iDeviceType", [NSNumber numberWithInteger:self.iDeviceType]];
+  }
+  if (self.hasIDecryptResult) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iDecryptResult", [NSNumber numberWithInteger:self.iDecryptResult]];
+  }
+  [self.iDeskHandCardArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iDeskHandCard", obj];
+  }];
+  if (self.hasIShowHandid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iShowHandid", [NSNumber numberWithInteger:self.iShowHandid]];
+  }
+  if (self.hasLMsgId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lMsgId", [NSNumber numberWithLongLong:self.lMsgId]];
+  }
+  if (self.hasEGameMessageType) {
+    [output appendFormat:@"%@%@: %d\n", indent, @"eGameMessageType", self.eGameMessageType];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[GameCardInfo class]]) {
+    return NO;
+  }
+  GameCardInfo *otherMessage = other;
+  return
+      self.hasLRoomid == otherMessage.hasLRoomid &&
+      (!self.hasLRoomid || self.lRoomid == otherMessage.lRoomid) &&
+      self.hasLUuid == otherMessage.hasLUuid &&
+      (!self.hasLUuid || self.lUuid == otherMessage.lUuid) &&
+      self.hasIHandid == otherMessage.hasIHandid &&
+      (!self.hasIHandid || self.iHandid == otherMessage.iHandid) &&
+      self.hasVHandBytes == otherMessage.hasVHandBytes &&
+      (!self.hasVHandBytes || [self.vHandBytes isEqual:otherMessage.vHandBytes]) &&
+      self.hasSEncryptCardStr == otherMessage.hasSEncryptCardStr &&
+      (!self.hasSEncryptCardStr || [self.sEncryptCardStr isEqual:otherMessage.sEncryptCardStr]) &&
+      [self.iPlanTextArray isEqualToArray:otherMessage.iPlanTextArray] &&
+      self.hasETriggerCmd == otherMessage.hasETriggerCmd &&
+      (!self.hasETriggerCmd || self.eTriggerCmd == otherMessage.eTriggerCmd) &&
+      self.hasETriggerGameResult == otherMessage.hasETriggerGameResult &&
+      (!self.hasETriggerGameResult || self.eTriggerGameResult == otherMessage.eTriggerGameResult) &&
+      self.hasSKey == otherMessage.hasSKey &&
+      (!self.hasSKey || [self.sKey isEqual:otherMessage.sKey]) &&
+      self.hasIDeviceType == otherMessage.hasIDeviceType &&
+      (!self.hasIDeviceType || self.iDeviceType == otherMessage.iDeviceType) &&
+      self.hasIDecryptResult == otherMessage.hasIDecryptResult &&
+      (!self.hasIDecryptResult || self.iDecryptResult == otherMessage.iDecryptResult) &&
+      [self.iDeskHandCardArray isEqualToArray:otherMessage.iDeskHandCardArray] &&
+      self.hasIShowHandid == otherMessage.hasIShowHandid &&
+      (!self.hasIShowHandid || self.iShowHandid == otherMessage.iShowHandid) &&
+      self.hasLMsgId == otherMessage.hasLMsgId &&
+      (!self.hasLMsgId || self.lMsgId == otherMessage.lMsgId) &&
+      self.hasEGameMessageType == otherMessage.hasEGameMessageType &&
+      (!self.hasEGameMessageType || self.eGameMessageType == otherMessage.eGameMessageType) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasLRoomid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lRoomid] hash];
+  }
+  if (self.hasLUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lUuid] hash];
+  }
+  if (self.hasIHandid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iHandid] hash];
+  }
+  if (self.hasVHandBytes) {
+    hashCode = hashCode * 31 + [self.vHandBytes hash];
+  }
+  if (self.hasSEncryptCardStr) {
+    hashCode = hashCode * 31 + [self.sEncryptCardStr hash];
+  }
+  [self.iPlanTextArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [obj longValue];
+  }];
+  if (self.hasETriggerCmd) {
+    hashCode = hashCode * 31 + self.eTriggerCmd;
+  }
+  if (self.hasETriggerGameResult) {
+    hashCode = hashCode * 31 + self.eTriggerGameResult;
+  }
+  if (self.hasSKey) {
+    hashCode = hashCode * 31 + [self.sKey hash];
+  }
+  if (self.hasIDeviceType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iDeviceType] hash];
+  }
+  if (self.hasIDecryptResult) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iDecryptResult] hash];
+  }
+  [self.iDeskHandCardArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [obj longValue];
+  }];
+  if (self.hasIShowHandid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iShowHandid] hash];
+  }
+  if (self.hasLMsgId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lMsgId] hash];
+  }
+  if (self.hasEGameMessageType) {
+    hashCode = hashCode * 31 + self.eGameMessageType;
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface GameCardInfoBuilder()
+@property (strong) GameCardInfo* result;
+@end
+
+@implementation GameCardInfoBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[GameCardInfo alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (GameCardInfoBuilder*) clear {
+  self.result = [[GameCardInfo alloc] init];
+  return self;
+}
+- (GameCardInfoBuilder*) clone {
+  return [GameCardInfo builderWithPrototype:result];
+}
+- (GameCardInfo*) defaultInstance {
+  return [GameCardInfo defaultInstance];
+}
+- (GameCardInfo*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (GameCardInfo*) buildPartial {
+  GameCardInfo* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (GameCardInfoBuilder*) mergeFrom:(GameCardInfo*) other {
+  if (other == [GameCardInfo defaultInstance]) {
+    return self;
+  }
+  if (other.hasLRoomid) {
+    [self setLRoomid:other.lRoomid];
+  }
+  if (other.hasLUuid) {
+    [self setLUuid:other.lUuid];
+  }
+  if (other.hasIHandid) {
+    [self setIHandid:other.iHandid];
+  }
+  if (other.hasVHandBytes) {
+    [self setVHandBytes:other.vHandBytes];
+  }
+  if (other.hasSEncryptCardStr) {
+    [self setSEncryptCardStr:other.sEncryptCardStr];
+  }
+  if (other.iPlanTextArray.count > 0) {
+    if (result.iPlanTextArray == nil) {
+      result.iPlanTextArray = [other.iPlanTextArray copy];
+    } else {
+      [result.iPlanTextArray appendArray:other.iPlanTextArray];
+    }
+  }
+  if (other.hasETriggerCmd) {
+    [self setETriggerCmd:other.eTriggerCmd];
+  }
+  if (other.hasETriggerGameResult) {
+    [self setETriggerGameResult:other.eTriggerGameResult];
+  }
+  if (other.hasSKey) {
+    [self setSKey:other.sKey];
+  }
+  if (other.hasIDeviceType) {
+    [self setIDeviceType:other.iDeviceType];
+  }
+  if (other.hasIDecryptResult) {
+    [self setIDecryptResult:other.iDecryptResult];
+  }
+  if (other.iDeskHandCardArray.count > 0) {
+    if (result.iDeskHandCardArray == nil) {
+      result.iDeskHandCardArray = [other.iDeskHandCardArray copy];
+    } else {
+      [result.iDeskHandCardArray appendArray:other.iDeskHandCardArray];
+    }
+  }
+  if (other.hasIShowHandid) {
+    [self setIShowHandid:other.iShowHandid];
+  }
+  if (other.hasLMsgId) {
+    [self setLMsgId:other.lMsgId];
+  }
+  if (other.hasEGameMessageType) {
+    [self setEGameMessageType:other.eGameMessageType];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (GameCardInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (GameCardInfoBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setLRoomid:[input readInt64]];
+        break;
+      }
+      case 16: {
+        [self setLUuid:[input readInt64]];
+        break;
+      }
+      case 24: {
+        [self setIHandid:[input readInt32]];
+        break;
+      }
+      case 34: {
+        [self setVHandBytes:[input readData]];
+        break;
+      }
+      case 42: {
+        [self setSEncryptCardStr:[input readString]];
+        break;
+      }
+      case 48: {
+        [self addIPlanText:[input readInt32]];
+        break;
+      }
+      case 56: {
+        TEXAS_CMD value = (TEXAS_CMD)[input readEnum];
+        if (TEXAS_CMDIsValidValue(value)) {
+          [self setETriggerCmd:value];
+        } else {
+          [unknownFields mergeVarintField:7 value:value];
+        }
+        break;
+      }
+      case 64: {
+        GAME_ROOM_GAME_STATE value = (GAME_ROOM_GAME_STATE)[input readEnum];
+        if (GAME_ROOM_GAME_STATEIsValidValue(value)) {
+          [self setETriggerGameResult:value];
+        } else {
+          [unknownFields mergeVarintField:8 value:value];
+        }
+        break;
+      }
+      case 74: {
+        [self setSKey:[input readString]];
+        break;
+      }
+      case 80: {
+        [self setIDeviceType:[input readInt32]];
+        break;
+      }
+      case 88: {
+        [self setIDecryptResult:[input readInt32]];
+        break;
+      }
+      case 96: {
+        [self addIDeskHandCard:[input readInt32]];
+        break;
+      }
+      case 104: {
+        [self setIShowHandid:[input readInt32]];
+        break;
+      }
+      case 112: {
+        [self setLMsgId:[input readInt64]];
+        break;
+      }
+      case 120: {
+        GAME_ROOM_MESSAGE_TYPE value = (GAME_ROOM_MESSAGE_TYPE)[input readEnum];
+        if (GAME_ROOM_MESSAGE_TYPEIsValidValue(value)) {
+          [self setEGameMessageType:value];
+        } else {
+          [unknownFields mergeVarintField:15 value:value];
+        }
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasLRoomid {
+  return result.hasLRoomid;
+}
+- (SInt64) lRoomid {
+  return result.lRoomid;
+}
+- (GameCardInfoBuilder*) setLRoomid:(SInt64) value {
+  result.hasLRoomid = YES;
+  result.lRoomid = value;
+  return self;
+}
+- (GameCardInfoBuilder*) clearLRoomid {
+  result.hasLRoomid = NO;
+  result.lRoomid = 0L;
+  return self;
+}
+- (BOOL) hasLUuid {
+  return result.hasLUuid;
+}
+- (SInt64) lUuid {
+  return result.lUuid;
+}
+- (GameCardInfoBuilder*) setLUuid:(SInt64) value {
+  result.hasLUuid = YES;
+  result.lUuid = value;
+  return self;
+}
+- (GameCardInfoBuilder*) clearLUuid {
+  result.hasLUuid = NO;
+  result.lUuid = 0L;
+  return self;
+}
+- (BOOL) hasIHandid {
+  return result.hasIHandid;
+}
+- (SInt32) iHandid {
+  return result.iHandid;
+}
+- (GameCardInfoBuilder*) setIHandid:(SInt32) value {
+  result.hasIHandid = YES;
+  result.iHandid = value;
+  return self;
+}
+- (GameCardInfoBuilder*) clearIHandid {
+  result.hasIHandid = NO;
+  result.iHandid = 0;
+  return self;
+}
+- (BOOL) hasVHandBytes {
+  return result.hasVHandBytes;
+}
+- (NSData*) vHandBytes {
+  return result.vHandBytes;
+}
+- (GameCardInfoBuilder*) setVHandBytes:(NSData*) value {
+  result.hasVHandBytes = YES;
+  result.vHandBytes = value;
+  return self;
+}
+- (GameCardInfoBuilder*) clearVHandBytes {
+  result.hasVHandBytes = NO;
+  result.vHandBytes = [NSData data];
+  return self;
+}
+- (BOOL) hasSEncryptCardStr {
+  return result.hasSEncryptCardStr;
+}
+- (NSString*) sEncryptCardStr {
+  return result.sEncryptCardStr;
+}
+- (GameCardInfoBuilder*) setSEncryptCardStr:(NSString*) value {
+  result.hasSEncryptCardStr = YES;
+  result.sEncryptCardStr = value;
+  return self;
+}
+- (GameCardInfoBuilder*) clearSEncryptCardStr {
+  result.hasSEncryptCardStr = NO;
+  result.sEncryptCardStr = @"";
+  return self;
+}
+- (PBAppendableArray *)iPlanText {
+  return result.iPlanTextArray;
+}
+- (SInt32)iPlanTextAtIndex:(NSUInteger)index {
+  return [result iPlanTextAtIndex:index];
+}
+- (GameCardInfoBuilder *)addIPlanText:(SInt32)value {
+  if (result.iPlanTextArray == nil) {
+    result.iPlanTextArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  }
+  [result.iPlanTextArray addInt32:value];
+  return self;
+}
+- (GameCardInfoBuilder *)setIPlanTextArray:(NSArray *)array {
+  result.iPlanTextArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (GameCardInfoBuilder *)setIPlanTextValues:(const SInt32 *)values count:(NSUInteger)count {
+  result.iPlanTextArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (GameCardInfoBuilder *)clearIPlanText {
+  result.iPlanTextArray = nil;
+  return self;
+}
+- (BOOL) hasETriggerCmd {
+  return result.hasETriggerCmd;
+}
+- (TEXAS_CMD) eTriggerCmd {
+  return result.eTriggerCmd;
+}
+- (GameCardInfoBuilder*) setETriggerCmd:(TEXAS_CMD) value {
+  result.hasETriggerCmd = YES;
+  result.eTriggerCmd = value;
+  return self;
+}
+- (GameCardInfoBuilder*) clearETriggerCmd {
+  result.hasETriggerCmd = NO;
+  result.eTriggerCmd = TEXAS_CMDCmdCsregister;
+  return self;
+}
+- (BOOL) hasETriggerGameResult {
+  return result.hasETriggerGameResult;
+}
+- (GAME_ROOM_GAME_STATE) eTriggerGameResult {
+  return result.eTriggerGameResult;
+}
+- (GameCardInfoBuilder*) setETriggerGameResult:(GAME_ROOM_GAME_STATE) value {
+  result.hasETriggerGameResult = YES;
+  result.eTriggerGameResult = value;
+  return self;
+}
+- (GameCardInfoBuilder*) clearETriggerGameResult {
+  result.hasETriggerGameResult = NO;
+  result.eTriggerGameResult = GAME_ROOM_GAME_STATERoomGameStateGameWait;
+  return self;
+}
+- (BOOL) hasSKey {
+  return result.hasSKey;
+}
+- (NSString*) sKey {
+  return result.sKey;
+}
+- (GameCardInfoBuilder*) setSKey:(NSString*) value {
+  result.hasSKey = YES;
+  result.sKey = value;
+  return self;
+}
+- (GameCardInfoBuilder*) clearSKey {
+  result.hasSKey = NO;
+  result.sKey = @"";
+  return self;
+}
+- (BOOL) hasIDeviceType {
+  return result.hasIDeviceType;
+}
+- (SInt32) iDeviceType {
+  return result.iDeviceType;
+}
+- (GameCardInfoBuilder*) setIDeviceType:(SInt32) value {
+  result.hasIDeviceType = YES;
+  result.iDeviceType = value;
+  return self;
+}
+- (GameCardInfoBuilder*) clearIDeviceType {
+  result.hasIDeviceType = NO;
+  result.iDeviceType = 0;
+  return self;
+}
+- (BOOL) hasIDecryptResult {
+  return result.hasIDecryptResult;
+}
+- (SInt32) iDecryptResult {
+  return result.iDecryptResult;
+}
+- (GameCardInfoBuilder*) setIDecryptResult:(SInt32) value {
+  result.hasIDecryptResult = YES;
+  result.iDecryptResult = value;
+  return self;
+}
+- (GameCardInfoBuilder*) clearIDecryptResult {
+  result.hasIDecryptResult = NO;
+  result.iDecryptResult = 0;
+  return self;
+}
+- (PBAppendableArray *)iDeskHandCard {
+  return result.iDeskHandCardArray;
+}
+- (SInt32)iDeskHandCardAtIndex:(NSUInteger)index {
+  return [result iDeskHandCardAtIndex:index];
+}
+- (GameCardInfoBuilder *)addIDeskHandCard:(SInt32)value {
+  if (result.iDeskHandCardArray == nil) {
+    result.iDeskHandCardArray = [PBAppendableArray arrayWithValueType:PBArrayValueTypeInt32];
+  }
+  [result.iDeskHandCardArray addInt32:value];
+  return self;
+}
+- (GameCardInfoBuilder *)setIDeskHandCardArray:(NSArray *)array {
+  result.iDeskHandCardArray = [PBAppendableArray arrayWithArray:array valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (GameCardInfoBuilder *)setIDeskHandCardValues:(const SInt32 *)values count:(NSUInteger)count {
+  result.iDeskHandCardArray = [PBAppendableArray arrayWithValues:values count:count valueType:PBArrayValueTypeInt32];
+  return self;
+}
+- (GameCardInfoBuilder *)clearIDeskHandCard {
+  result.iDeskHandCardArray = nil;
+  return self;
+}
+- (BOOL) hasIShowHandid {
+  return result.hasIShowHandid;
+}
+- (SInt32) iShowHandid {
+  return result.iShowHandid;
+}
+- (GameCardInfoBuilder*) setIShowHandid:(SInt32) value {
+  result.hasIShowHandid = YES;
+  result.iShowHandid = value;
+  return self;
+}
+- (GameCardInfoBuilder*) clearIShowHandid {
+  result.hasIShowHandid = NO;
+  result.iShowHandid = 0;
+  return self;
+}
+- (BOOL) hasLMsgId {
+  return result.hasLMsgId;
+}
+- (SInt64) lMsgId {
+  return result.lMsgId;
+}
+- (GameCardInfoBuilder*) setLMsgId:(SInt64) value {
+  result.hasLMsgId = YES;
+  result.lMsgId = value;
+  return self;
+}
+- (GameCardInfoBuilder*) clearLMsgId {
+  result.hasLMsgId = NO;
+  result.lMsgId = 0L;
+  return self;
+}
+- (BOOL) hasEGameMessageType {
+  return result.hasEGameMessageType;
+}
+- (GAME_ROOM_MESSAGE_TYPE) eGameMessageType {
+  return result.eGameMessageType;
+}
+- (GameCardInfoBuilder*) setEGameMessageType:(GAME_ROOM_MESSAGE_TYPE) value {
+  result.hasEGameMessageType = YES;
+  result.eGameMessageType = value;
+  return self;
+}
+- (GameCardInfoBuilder*) clearEGameMessageType {
+  result.hasEGameMessageType = NO;
+  result.eGameMessageType = GAME_ROOM_MESSAGE_TYPEGameRoomMessageInvite;
   return self;
 }
 @end
