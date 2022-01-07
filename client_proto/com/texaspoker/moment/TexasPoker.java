@@ -319776,47 +319776,64 @@ public final class TexasPoker {
     int getIHandid();
 
     /**
-     * <code>optional bytes vHandBytes = 4;</code>
+     * <code>repeated bytes vHandBytes = 4;</code>
      *
      * <pre>
      *即将展示密文数据  用于桌面展示手牌的密文数据
      * </pre>
      */
-    boolean hasVHandBytes();
+    java.util.List<com.google.protobuf.ByteString> getVHandBytesList();
     /**
-     * <code>optional bytes vHandBytes = 4;</code>
+     * <code>repeated bytes vHandBytes = 4;</code>
      *
      * <pre>
      *即将展示密文数据  用于桌面展示手牌的密文数据
      * </pre>
      */
-    com.google.protobuf.ByteString getVHandBytes();
+    int getVHandBytesCount();
+    /**
+     * <code>repeated bytes vHandBytes = 4;</code>
+     *
+     * <pre>
+     *即将展示密文数据  用于桌面展示手牌的密文数据
+     * </pre>
+     */
+    com.google.protobuf.ByteString getVHandBytes(int index);
 
     /**
-     * <code>optional string sEncryptCardStr = 5;</code>
+     * <code>repeated string sEncryptCardStr = 5;</code>
      *
      * <pre>
      *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
      * </pre>
      */
-    boolean hasSEncryptCardStr();
+    com.google.protobuf.ProtocolStringList
+        getSEncryptCardStrList();
     /**
-     * <code>optional string sEncryptCardStr = 5;</code>
+     * <code>repeated string sEncryptCardStr = 5;</code>
      *
      * <pre>
      *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
      * </pre>
      */
-    java.lang.String getSEncryptCardStr();
+    int getSEncryptCardStrCount();
     /**
-     * <code>optional string sEncryptCardStr = 5;</code>
+     * <code>repeated string sEncryptCardStr = 5;</code>
+     *
+     * <pre>
+     *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
+     * </pre>
+     */
+    java.lang.String getSEncryptCardStr(int index);
+    /**
+     * <code>repeated string sEncryptCardStr = 5;</code>
      *
      * <pre>
      *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
      * </pre>
      */
     com.google.protobuf.ByteString
-        getSEncryptCardStrBytes();
+        getSEncryptCardStrBytes(int index);
 
     /**
      * <code>repeated int32 iPlanText = 6;</code>
@@ -320081,14 +320098,20 @@ public final class TexasPoker {
               break;
             }
             case 34: {
-              bitField0_ |= 0x00000008;
-              vHandBytes_ = input.readBytes();
+              if (!((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+                vHandBytes_ = new java.util.ArrayList<com.google.protobuf.ByteString>();
+                mutable_bitField0_ |= 0x00000008;
+              }
+              vHandBytes_.add(input.readBytes());
               break;
             }
             case 42: {
               com.google.protobuf.ByteString bs = input.readBytes();
-              bitField0_ |= 0x00000010;
-              sEncryptCardStr_ = bs;
+              if (!((mutable_bitField0_ & 0x00000010) == 0x00000010)) {
+                sEncryptCardStr_ = new com.google.protobuf.LazyStringArrayList();
+                mutable_bitField0_ |= 0x00000010;
+              }
+              sEncryptCardStr_.add(bs);
               break;
             }
             case 48: {
@@ -320118,7 +320141,7 @@ public final class TexasPoker {
               if (value == null) {
                 unknownFields.mergeVarintField(7, rawValue);
               } else {
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000008;
                 eTriggerCmd_ = value;
               }
               break;
@@ -320129,24 +320152,24 @@ public final class TexasPoker {
               if (value == null) {
                 unknownFields.mergeVarintField(8, rawValue);
               } else {
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000010;
                 eTriggerGameResult_ = value;
               }
               break;
             }
             case 74: {
               com.google.protobuf.ByteString bs = input.readBytes();
-              bitField0_ |= 0x00000080;
+              bitField0_ |= 0x00000020;
               sKey_ = bs;
               break;
             }
             case 80: {
-              bitField0_ |= 0x00000100;
+              bitField0_ |= 0x00000040;
               iDeviceType_ = input.readInt32();
               break;
             }
             case 88: {
-              bitField0_ |= 0x00000200;
+              bitField0_ |= 0x00000080;
               iDecryptResult_ = input.readInt32();
               break;
             }
@@ -320172,12 +320195,12 @@ public final class TexasPoker {
               break;
             }
             case 104: {
-              bitField0_ |= 0x00000400;
+              bitField0_ |= 0x00000100;
               iShowHandid_ = input.readInt32();
               break;
             }
             case 112: {
-              bitField0_ |= 0x00000800;
+              bitField0_ |= 0x00000200;
               lMsgID_ = input.readInt64();
               break;
             }
@@ -320187,7 +320210,7 @@ public final class TexasPoker {
               if (value == null) {
                 unknownFields.mergeVarintField(15, rawValue);
               } else {
-                bitField0_ |= 0x00001000;
+                bitField0_ |= 0x00000400;
                 eGameMessageType_ = value;
               }
               break;
@@ -320200,6 +320223,12 @@ public final class TexasPoker {
         throw new com.google.protobuf.InvalidProtocolBufferException(
             e.getMessage()).setUnfinishedMessage(this);
       } finally {
+        if (((mutable_bitField0_ & 0x00000008) == 0x00000008)) {
+          vHandBytes_ = java.util.Collections.unmodifiableList(vHandBytes_);
+        }
+        if (((mutable_bitField0_ & 0x00000010) == 0x00000010)) {
+          sEncryptCardStr_ = sEncryptCardStr_.getUnmodifiableView();
+        }
         if (((mutable_bitField0_ & 0x00000020) == 0x00000020)) {
           iPlanText_ = java.util.Collections.unmodifiableList(iPlanText_);
         }
@@ -320308,80 +320337,82 @@ public final class TexasPoker {
     }
 
     public static final int VHANDBYTES_FIELD_NUMBER = 4;
-    private com.google.protobuf.ByteString vHandBytes_;
+    private java.util.List<com.google.protobuf.ByteString> vHandBytes_;
     /**
-     * <code>optional bytes vHandBytes = 4;</code>
+     * <code>repeated bytes vHandBytes = 4;</code>
      *
      * <pre>
      *即将展示密文数据  用于桌面展示手牌的密文数据
      * </pre>
      */
-    public boolean hasVHandBytes() {
-      return ((bitField0_ & 0x00000008) == 0x00000008);
+    public java.util.List<com.google.protobuf.ByteString>
+        getVHandBytesList() {
+      return vHandBytes_;
     }
     /**
-     * <code>optional bytes vHandBytes = 4;</code>
+     * <code>repeated bytes vHandBytes = 4;</code>
      *
      * <pre>
      *即将展示密文数据  用于桌面展示手牌的密文数据
      * </pre>
      */
-    public com.google.protobuf.ByteString getVHandBytes() {
-      return vHandBytes_;
+    public int getVHandBytesCount() {
+      return vHandBytes_.size();
+    }
+    /**
+     * <code>repeated bytes vHandBytes = 4;</code>
+     *
+     * <pre>
+     *即将展示密文数据  用于桌面展示手牌的密文数据
+     * </pre>
+     */
+    public com.google.protobuf.ByteString getVHandBytes(int index) {
+      return vHandBytes_.get(index);
     }
 
     public static final int SENCRYPTCARDSTR_FIELD_NUMBER = 5;
-    private java.lang.Object sEncryptCardStr_;
+    private com.google.protobuf.LazyStringList sEncryptCardStr_;
     /**
-     * <code>optional string sEncryptCardStr = 5;</code>
+     * <code>repeated string sEncryptCardStr = 5;</code>
      *
      * <pre>
      *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
      * </pre>
      */
-    public boolean hasSEncryptCardStr() {
-      return ((bitField0_ & 0x00000010) == 0x00000010);
+    public com.google.protobuf.ProtocolStringList
+        getSEncryptCardStrList() {
+      return sEncryptCardStr_;
     }
     /**
-     * <code>optional string sEncryptCardStr = 5;</code>
+     * <code>repeated string sEncryptCardStr = 5;</code>
      *
      * <pre>
      *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
      * </pre>
      */
-    public java.lang.String getSEncryptCardStr() {
-      java.lang.Object ref = sEncryptCardStr_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        if (bs.isValidUtf8()) {
-          sEncryptCardStr_ = s;
-        }
-        return s;
-      }
+    public int getSEncryptCardStrCount() {
+      return sEncryptCardStr_.size();
     }
     /**
-     * <code>optional string sEncryptCardStr = 5;</code>
+     * <code>repeated string sEncryptCardStr = 5;</code>
+     *
+     * <pre>
+     *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
+     * </pre>
+     */
+    public java.lang.String getSEncryptCardStr(int index) {
+      return sEncryptCardStr_.get(index);
+    }
+    /**
+     * <code>repeated string sEncryptCardStr = 5;</code>
      *
      * <pre>
      *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
      * </pre>
      */
     public com.google.protobuf.ByteString
-        getSEncryptCardStrBytes() {
-      java.lang.Object ref = sEncryptCardStr_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        sEncryptCardStr_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
+        getSEncryptCardStrBytes(int index) {
+      return sEncryptCardStr_.getByteString(index);
     }
 
     public static final int IPLANTEXT_FIELD_NUMBER = 6;
@@ -320428,7 +320459,7 @@ public final class TexasPoker {
      * </pre>
      */
     public boolean hasETriggerCmd() {
-      return ((bitField0_ & 0x00000020) == 0x00000020);
+      return ((bitField0_ & 0x00000008) == 0x00000008);
     }
     /**
      * <code>optional .texaspoker.TEXAS_CMD eTriggerCmd = 7;</code>
@@ -320451,7 +320482,7 @@ public final class TexasPoker {
      * </pre>
      */
     public boolean hasETriggerGameResult() {
-      return ((bitField0_ & 0x00000040) == 0x00000040);
+      return ((bitField0_ & 0x00000010) == 0x00000010);
     }
     /**
      * <code>optional .texaspoker.GAME_ROOM_GAME_STATE eTriggerGameResult = 8;</code>
@@ -320474,7 +320505,7 @@ public final class TexasPoker {
      * </pre>
      */
     public boolean hasSKey() {
-      return ((bitField0_ & 0x00000080) == 0x00000080);
+      return ((bitField0_ & 0x00000020) == 0x00000020);
     }
     /**
      * <code>optional string sKey = 9;</code>
@@ -320528,7 +320559,7 @@ public final class TexasPoker {
      * </pre>
      */
     public boolean hasIDeviceType() {
-      return ((bitField0_ & 0x00000100) == 0x00000100);
+      return ((bitField0_ & 0x00000040) == 0x00000040);
     }
     /**
      * <code>optional int32 iDeviceType = 10;</code>
@@ -320551,7 +320582,7 @@ public final class TexasPoker {
      * </pre>
      */
     public boolean hasIDecryptResult() {
-      return ((bitField0_ & 0x00000200) == 0x00000200);
+      return ((bitField0_ & 0x00000080) == 0x00000080);
     }
     /**
      * <code>optional int32 iDecryptResult = 11;</code>
@@ -320608,7 +320639,7 @@ public final class TexasPoker {
      * </pre>
      */
     public boolean hasIShowHandid() {
-      return ((bitField0_ & 0x00000400) == 0x00000400);
+      return ((bitField0_ & 0x00000100) == 0x00000100);
     }
     /**
      * <code>optional int32 iShowHandid = 13;</code>
@@ -320631,7 +320662,7 @@ public final class TexasPoker {
      * </pre>
      */
     public boolean hasLMsgID() {
-      return ((bitField0_ & 0x00000800) == 0x00000800);
+      return ((bitField0_ & 0x00000200) == 0x00000200);
     }
     /**
      * <code>required int64 lMsgID = 14;</code>
@@ -320654,7 +320685,7 @@ public final class TexasPoker {
      * </pre>
      */
     public boolean hasEGameMessageType() {
-      return ((bitField0_ & 0x00001000) == 0x00001000);
+      return ((bitField0_ & 0x00000400) == 0x00000400);
     }
     /**
      * <code>required .texaspoker.GAME_ROOM_MESSAGE_TYPE eGameMessageType = 15;</code>
@@ -320671,8 +320702,8 @@ public final class TexasPoker {
       lRoomid_ = 0L;
       lUuid_ = 0L;
       iHandid_ = 0;
-      vHandBytes_ = com.google.protobuf.ByteString.EMPTY;
-      sEncryptCardStr_ = "";
+      vHandBytes_ = java.util.Collections.emptyList();
+      sEncryptCardStr_ = com.google.protobuf.LazyStringArrayList.EMPTY;
       iPlanText_ = java.util.Collections.emptyList();
       eTriggerCmd_ = com.texaspoker.moment.TexasPokerCmd.TEXAS_CMD.Cmd_CSRegister;
       eTriggerGameResult_ = com.texaspoker.moment.TexasPoker.GAME_ROOM_GAME_STATE.ROOM_GAME_STATE_GameWait;
@@ -320714,40 +320745,40 @@ public final class TexasPoker {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         output.writeInt32(3, iHandid_);
       }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeBytes(4, vHandBytes_);
+      for (int i = 0; i < vHandBytes_.size(); i++) {
+        output.writeBytes(4, vHandBytes_.get(i));
       }
-      if (((bitField0_ & 0x00000010) == 0x00000010)) {
-        output.writeBytes(5, getSEncryptCardStrBytes());
+      for (int i = 0; i < sEncryptCardStr_.size(); i++) {
+        output.writeBytes(5, sEncryptCardStr_.getByteString(i));
       }
       for (int i = 0; i < iPlanText_.size(); i++) {
         output.writeInt32(6, iPlanText_.get(i));
       }
-      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
         output.writeEnum(7, eTriggerCmd_.getNumber());
       }
-      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
         output.writeEnum(8, eTriggerGameResult_.getNumber());
       }
-      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
         output.writeBytes(9, getSKeyBytes());
       }
-      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
         output.writeInt32(10, iDeviceType_);
       }
-      if (((bitField0_ & 0x00000200) == 0x00000200)) {
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
         output.writeInt32(11, iDecryptResult_);
       }
       for (int i = 0; i < iDeskHandCard_.size(); i++) {
         output.writeInt32(12, iDeskHandCard_.get(i));
       }
-      if (((bitField0_ & 0x00000400) == 0x00000400)) {
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
         output.writeInt32(13, iShowHandid_);
       }
-      if (((bitField0_ & 0x00000800) == 0x00000800)) {
+      if (((bitField0_ & 0x00000200) == 0x00000200)) {
         output.writeInt64(14, lMsgID_);
       }
-      if (((bitField0_ & 0x00001000) == 0x00001000)) {
+      if (((bitField0_ & 0x00000400) == 0x00000400)) {
         output.writeEnum(15, eGameMessageType_.getNumber());
       }
       getUnknownFields().writeTo(output);
@@ -320771,13 +320802,23 @@ public final class TexasPoker {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(3, iHandid_);
       }
-      if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(4, vHandBytes_);
+      {
+        int dataSize = 0;
+        for (int i = 0; i < vHandBytes_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeBytesSizeNoTag(vHandBytes_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getVHandBytesList().size();
       }
-      if (((bitField0_ & 0x00000010) == 0x00000010)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBytesSize(5, getSEncryptCardStrBytes());
+      {
+        int dataSize = 0;
+        for (int i = 0; i < sEncryptCardStr_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeBytesSizeNoTag(sEncryptCardStr_.getByteString(i));
+        }
+        size += dataSize;
+        size += 1 * getSEncryptCardStrList().size();
       }
       {
         int dataSize = 0;
@@ -320788,23 +320829,23 @@ public final class TexasPoker {
         size += dataSize;
         size += 1 * getIPlanTextList().size();
       }
-      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(7, eTriggerCmd_.getNumber());
       }
-      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(8, eTriggerGameResult_.getNumber());
       }
-      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(9, getSKeyBytes());
       }
-      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(10, iDeviceType_);
       }
-      if (((bitField0_ & 0x00000200) == 0x00000200)) {
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(11, iDecryptResult_);
       }
@@ -320817,15 +320858,15 @@ public final class TexasPoker {
         size += dataSize;
         size += 1 * getIDeskHandCardList().size();
       }
-      if (((bitField0_ & 0x00000400) == 0x00000400)) {
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(13, iShowHandid_);
       }
-      if (((bitField0_ & 0x00000800) == 0x00000800)) {
+      if (((bitField0_ & 0x00000200) == 0x00000200)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(14, lMsgID_);
       }
-      if (((bitField0_ & 0x00001000) == 0x00001000)) {
+      if (((bitField0_ & 0x00000400) == 0x00000400)) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(15, eGameMessageType_.getNumber());
       }
@@ -320952,9 +320993,9 @@ public final class TexasPoker {
         bitField0_ = (bitField0_ & ~0x00000002);
         iHandid_ = 0;
         bitField0_ = (bitField0_ & ~0x00000004);
-        vHandBytes_ = com.google.protobuf.ByteString.EMPTY;
+        vHandBytes_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000008);
-        sEncryptCardStr_ = "";
+        sEncryptCardStr_ = com.google.protobuf.LazyStringArrayList.EMPTY;
         bitField0_ = (bitField0_ & ~0x00000010);
         iPlanText_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000020);
@@ -321016,12 +321057,14 @@ public final class TexasPoker {
           to_bitField0_ |= 0x00000004;
         }
         result.iHandid_ = iHandid_;
-        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
-          to_bitField0_ |= 0x00000008;
+        if (((bitField0_ & 0x00000008) == 0x00000008)) {
+          vHandBytes_ = java.util.Collections.unmodifiableList(vHandBytes_);
+          bitField0_ = (bitField0_ & ~0x00000008);
         }
         result.vHandBytes_ = vHandBytes_;
-        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
-          to_bitField0_ |= 0x00000010;
+        if (((bitField0_ & 0x00000010) == 0x00000010)) {
+          sEncryptCardStr_ = sEncryptCardStr_.getUnmodifiableView();
+          bitField0_ = (bitField0_ & ~0x00000010);
         }
         result.sEncryptCardStr_ = sEncryptCardStr_;
         if (((bitField0_ & 0x00000020) == 0x00000020)) {
@@ -321030,23 +321073,23 @@ public final class TexasPoker {
         }
         result.iPlanText_ = iPlanText_;
         if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
-          to_bitField0_ |= 0x00000020;
+          to_bitField0_ |= 0x00000008;
         }
         result.eTriggerCmd_ = eTriggerCmd_;
         if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
-          to_bitField0_ |= 0x00000040;
+          to_bitField0_ |= 0x00000010;
         }
         result.eTriggerGameResult_ = eTriggerGameResult_;
         if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
-          to_bitField0_ |= 0x00000080;
+          to_bitField0_ |= 0x00000020;
         }
         result.sKey_ = sKey_;
         if (((from_bitField0_ & 0x00000200) == 0x00000200)) {
-          to_bitField0_ |= 0x00000100;
+          to_bitField0_ |= 0x00000040;
         }
         result.iDeviceType_ = iDeviceType_;
         if (((from_bitField0_ & 0x00000400) == 0x00000400)) {
-          to_bitField0_ |= 0x00000200;
+          to_bitField0_ |= 0x00000080;
         }
         result.iDecryptResult_ = iDecryptResult_;
         if (((bitField0_ & 0x00000800) == 0x00000800)) {
@@ -321055,15 +321098,15 @@ public final class TexasPoker {
         }
         result.iDeskHandCard_ = iDeskHandCard_;
         if (((from_bitField0_ & 0x00001000) == 0x00001000)) {
-          to_bitField0_ |= 0x00000400;
+          to_bitField0_ |= 0x00000100;
         }
         result.iShowHandid_ = iShowHandid_;
         if (((from_bitField0_ & 0x00002000) == 0x00002000)) {
-          to_bitField0_ |= 0x00000800;
+          to_bitField0_ |= 0x00000200;
         }
         result.lMsgID_ = lMsgID_;
         if (((from_bitField0_ & 0x00004000) == 0x00004000)) {
-          to_bitField0_ |= 0x00001000;
+          to_bitField0_ |= 0x00000400;
         }
         result.eGameMessageType_ = eGameMessageType_;
         result.bitField0_ = to_bitField0_;
@@ -321091,12 +321134,24 @@ public final class TexasPoker {
         if (other.hasIHandid()) {
           setIHandid(other.getIHandid());
         }
-        if (other.hasVHandBytes()) {
-          setVHandBytes(other.getVHandBytes());
+        if (!other.vHandBytes_.isEmpty()) {
+          if (vHandBytes_.isEmpty()) {
+            vHandBytes_ = other.vHandBytes_;
+            bitField0_ = (bitField0_ & ~0x00000008);
+          } else {
+            ensureVHandBytesIsMutable();
+            vHandBytes_.addAll(other.vHandBytes_);
+          }
+          onChanged();
         }
-        if (other.hasSEncryptCardStr()) {
-          bitField0_ |= 0x00000010;
-          sEncryptCardStr_ = other.sEncryptCardStr_;
+        if (!other.sEncryptCardStr_.isEmpty()) {
+          if (sEncryptCardStr_.isEmpty()) {
+            sEncryptCardStr_ = other.sEncryptCardStr_;
+            bitField0_ = (bitField0_ & ~0x00000010);
+          } else {
+            ensureSEncryptCardStrIsMutable();
+            sEncryptCardStr_.addAll(other.sEncryptCardStr_);
+          }
           onChanged();
         }
         if (!other.iPlanText_.isEmpty()) {
@@ -321324,153 +321379,231 @@ public final class TexasPoker {
         return this;
       }
 
-      private com.google.protobuf.ByteString vHandBytes_ = com.google.protobuf.ByteString.EMPTY;
-      /**
-       * <code>optional bytes vHandBytes = 4;</code>
-       *
-       * <pre>
-       *即将展示密文数据  用于桌面展示手牌的密文数据
-       * </pre>
-       */
-      public boolean hasVHandBytes() {
-        return ((bitField0_ & 0x00000008) == 0x00000008);
+      private java.util.List<com.google.protobuf.ByteString> vHandBytes_ = java.util.Collections.emptyList();
+      private void ensureVHandBytesIsMutable() {
+        if (!((bitField0_ & 0x00000008) == 0x00000008)) {
+          vHandBytes_ = new java.util.ArrayList<com.google.protobuf.ByteString>(vHandBytes_);
+          bitField0_ |= 0x00000008;
+         }
       }
       /**
-       * <code>optional bytes vHandBytes = 4;</code>
+       * <code>repeated bytes vHandBytes = 4;</code>
        *
        * <pre>
        *即将展示密文数据  用于桌面展示手牌的密文数据
        * </pre>
        */
-      public com.google.protobuf.ByteString getVHandBytes() {
-        return vHandBytes_;
+      public java.util.List<com.google.protobuf.ByteString>
+          getVHandBytesList() {
+        return java.util.Collections.unmodifiableList(vHandBytes_);
       }
       /**
-       * <code>optional bytes vHandBytes = 4;</code>
+       * <code>repeated bytes vHandBytes = 4;</code>
        *
        * <pre>
        *即将展示密文数据  用于桌面展示手牌的密文数据
        * </pre>
        */
-      public Builder setVHandBytes(com.google.protobuf.ByteString value) {
+      public int getVHandBytesCount() {
+        return vHandBytes_.size();
+      }
+      /**
+       * <code>repeated bytes vHandBytes = 4;</code>
+       *
+       * <pre>
+       *即将展示密文数据  用于桌面展示手牌的密文数据
+       * </pre>
+       */
+      public com.google.protobuf.ByteString getVHandBytes(int index) {
+        return vHandBytes_.get(index);
+      }
+      /**
+       * <code>repeated bytes vHandBytes = 4;</code>
+       *
+       * <pre>
+       *即将展示密文数据  用于桌面展示手牌的密文数据
+       * </pre>
+       */
+      public Builder setVHandBytes(
+          int index, com.google.protobuf.ByteString value) {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00000008;
-        vHandBytes_ = value;
+  ensureVHandBytesIsMutable();
+        vHandBytes_.set(index, value);
         onChanged();
         return this;
       }
       /**
-       * <code>optional bytes vHandBytes = 4;</code>
+       * <code>repeated bytes vHandBytes = 4;</code>
+       *
+       * <pre>
+       *即将展示密文数据  用于桌面展示手牌的密文数据
+       * </pre>
+       */
+      public Builder addVHandBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  ensureVHandBytesIsMutable();
+        vHandBytes_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated bytes vHandBytes = 4;</code>
+       *
+       * <pre>
+       *即将展示密文数据  用于桌面展示手牌的密文数据
+       * </pre>
+       */
+      public Builder addAllVHandBytes(
+          java.lang.Iterable<? extends com.google.protobuf.ByteString> values) {
+        ensureVHandBytesIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, vHandBytes_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated bytes vHandBytes = 4;</code>
        *
        * <pre>
        *即将展示密文数据  用于桌面展示手牌的密文数据
        * </pre>
        */
       public Builder clearVHandBytes() {
+        vHandBytes_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000008);
-        vHandBytes_ = getDefaultInstance().getVHandBytes();
         onChanged();
         return this;
       }
 
-      private java.lang.Object sEncryptCardStr_ = "";
+      private com.google.protobuf.LazyStringList sEncryptCardStr_ = com.google.protobuf.LazyStringArrayList.EMPTY;
+      private void ensureSEncryptCardStrIsMutable() {
+        if (!((bitField0_ & 0x00000010) == 0x00000010)) {
+          sEncryptCardStr_ = new com.google.protobuf.LazyStringArrayList(sEncryptCardStr_);
+          bitField0_ |= 0x00000010;
+         }
+      }
       /**
-       * <code>optional string sEncryptCardStr = 5;</code>
+       * <code>repeated string sEncryptCardStr = 5;</code>
        *
        * <pre>
        *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
        * </pre>
        */
-      public boolean hasSEncryptCardStr() {
-        return ((bitField0_ & 0x00000010) == 0x00000010);
+      public com.google.protobuf.ProtocolStringList
+          getSEncryptCardStrList() {
+        return sEncryptCardStr_.getUnmodifiableView();
       }
       /**
-       * <code>optional string sEncryptCardStr = 5;</code>
+       * <code>repeated string sEncryptCardStr = 5;</code>
        *
        * <pre>
        *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
        * </pre>
        */
-      public java.lang.String getSEncryptCardStr() {
-        java.lang.Object ref = sEncryptCardStr_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          if (bs.isValidUtf8()) {
-            sEncryptCardStr_ = s;
-          }
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
+      public int getSEncryptCardStrCount() {
+        return sEncryptCardStr_.size();
       }
       /**
-       * <code>optional string sEncryptCardStr = 5;</code>
+       * <code>repeated string sEncryptCardStr = 5;</code>
+       *
+       * <pre>
+       *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
+       * </pre>
+       */
+      public java.lang.String getSEncryptCardStr(int index) {
+        return sEncryptCardStr_.get(index);
+      }
+      /**
+       * <code>repeated string sEncryptCardStr = 5;</code>
        *
        * <pre>
        *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
        * </pre>
        */
       public com.google.protobuf.ByteString
-          getSEncryptCardStrBytes() {
-        java.lang.Object ref = sEncryptCardStr_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          sEncryptCardStr_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
+          getSEncryptCardStrBytes(int index) {
+        return sEncryptCardStr_.getByteString(index);
       }
       /**
-       * <code>optional string sEncryptCardStr = 5;</code>
+       * <code>repeated string sEncryptCardStr = 5;</code>
        *
        * <pre>
        *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
        * </pre>
        */
       public Builder setSEncryptCardStr(
-          java.lang.String value) {
+          int index, java.lang.String value) {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00000010;
-        sEncryptCardStr_ = value;
+  ensureSEncryptCardStrIsMutable();
+        sEncryptCardStr_.set(index, value);
         onChanged();
         return this;
       }
       /**
-       * <code>optional string sEncryptCardStr = 5;</code>
+       * <code>repeated string sEncryptCardStr = 5;</code>
+       *
+       * <pre>
+       *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
+       * </pre>
+       */
+      public Builder addSEncryptCardStr(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  ensureSEncryptCardStrIsMutable();
+        sEncryptCardStr_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string sEncryptCardStr = 5;</code>
+       *
+       * <pre>
+       *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
+       * </pre>
+       */
+      public Builder addAllSEncryptCardStr(
+          java.lang.Iterable<java.lang.String> values) {
+        ensureSEncryptCardStrIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, sEncryptCardStr_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated string sEncryptCardStr = 5;</code>
        *
        * <pre>
        *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
        * </pre>
        */
       public Builder clearSEncryptCardStr() {
+        sEncryptCardStr_ = com.google.protobuf.LazyStringArrayList.EMPTY;
         bitField0_ = (bitField0_ & ~0x00000010);
-        sEncryptCardStr_ = getDefaultInstance().getSEncryptCardStr();
         onChanged();
         return this;
       }
       /**
-       * <code>optional string sEncryptCardStr = 5;</code>
+       * <code>repeated string sEncryptCardStr = 5;</code>
        *
        * <pre>
        *即将展示密文解密数据字符串  card1,card2,uuid,roomid,handid
        * </pre>
        */
-      public Builder setSEncryptCardStrBytes(
+      public Builder addSEncryptCardStrBytes(
           com.google.protobuf.ByteString value) {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00000010;
-        sEncryptCardStr_ = value;
+  ensureSEncryptCardStrIsMutable();
+        sEncryptCardStr_.add(value);
         onChanged();
         return this;
       }
@@ -324821,7 +324954,7 @@ public final class TexasPoker {
       "-\n\010eErrCode\030\001 \002(\0162\033.texaspoker.ERROR_COD" +
       "E_TYPE\"\236\003\n\014GameCardInfo\022\017\n\007lRoomid\030\001 \001(\003" +
       "\022\r\n\005lUuid\030\002 \001(\003\022\017\n\007iHandid\030\003 \001(\005\022\022\n\nvHan" +
-      "dBytes\030\004 \001(\014\022\027\n\017sEncryptCardStr\030\005 \001(\t\022\021\n" +
+      "dBytes\030\004 \003(\014\022\027\n\017sEncryptCardStr\030\005 \003(\t\022\021\n" +
       "\tiPlanText\030\006 \003(\005\022*\n\013eTriggerCmd\030\007 \001(\0162\025." +
       "texaspoker.TEXAS_CMD\022<\n\022eTriggerGameResu" +
       "lt\030\010 \001(\0162 .texaspoker.GAME_ROOM_GAME_STA" +
