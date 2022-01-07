@@ -119768,8 +119768,8 @@ static SCReportGameCardLogRsp* defaultSCReportGameCardLogRspInstance = nil;
 @property SInt64 lRoomid;
 @property SInt64 lUuid;
 @property SInt32 iHandid;
-@property (strong) NSData* vHandBytes;
-@property (strong) NSString* sEncryptCardStr;
+@property (strong) NSMutableArray * vHandBytesArray;
+@property (strong) NSMutableArray * sEncryptCardStrArray;
 @property (strong) PBAppendableArray * iPlanTextArray;
 @property TEXAS_CMD eTriggerCmd;
 @property GAME_ROOM_GAME_STATE eTriggerGameResult;
@@ -119805,20 +119805,10 @@ static SCReportGameCardLogRsp* defaultSCReportGameCardLogRspInstance = nil;
   hasIHandid_ = !!value_;
 }
 @synthesize iHandid;
-- (BOOL) hasVHandBytes {
-  return !!hasVHandBytes_;
-}
-- (void) setHasVHandBytes:(BOOL) value_ {
-  hasVHandBytes_ = !!value_;
-}
-@synthesize vHandBytes;
-- (BOOL) hasSEncryptCardStr {
-  return !!hasSEncryptCardStr_;
-}
-- (void) setHasSEncryptCardStr:(BOOL) value_ {
-  hasSEncryptCardStr_ = !!value_;
-}
-@synthesize sEncryptCardStr;
+@synthesize vHandBytesArray;
+@dynamic vHandBytes;
+@synthesize sEncryptCardStrArray;
+@dynamic sEncryptCardStr;
 @synthesize iPlanTextArray;
 @dynamic iPlanText;
 - (BOOL) hasETriggerCmd {
@@ -119884,8 +119874,6 @@ static SCReportGameCardLogRsp* defaultSCReportGameCardLogRspInstance = nil;
     self.lRoomid = 0L;
     self.lUuid = 0L;
     self.iHandid = 0;
-    self.vHandBytes = [NSData data];
-    self.sEncryptCardStr = @"";
     self.eTriggerCmd = TEXAS_CMDCmdCsregister;
     self.eTriggerGameResult = GAME_ROOM_GAME_STATERoomGameStateGameWait;
     self.sKey = @"";
@@ -119908,6 +119896,18 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
 }
 - (GameCardInfo*) defaultInstance {
   return defaultGameCardInfoInstance;
+}
+- (NSArray *)vHandBytes {
+  return vHandBytesArray;
+}
+- (NSData*)vHandBytesAtIndex:(NSUInteger)index {
+  return [vHandBytesArray objectAtIndex:index];
+}
+- (NSArray *)sEncryptCardStr {
+  return sEncryptCardStrArray;
+}
+- (NSString*)sEncryptCardStrAtIndex:(NSUInteger)index {
+  return [sEncryptCardStrArray objectAtIndex:index];
 }
 - (PBArray *)iPlanText {
   return iPlanTextArray;
@@ -119940,12 +119940,12 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
   if (self.hasIHandid) {
     [output writeInt32:3 value:self.iHandid];
   }
-  if (self.hasVHandBytes) {
-    [output writeData:4 value:self.vHandBytes];
-  }
-  if (self.hasSEncryptCardStr) {
-    [output writeString:5 value:self.sEncryptCardStr];
-  }
+  [self.vHandBytesArray enumerateObjectsUsingBlock:^(NSData *element, NSUInteger idx, BOOL *stop) {
+    [output writeData:4 value:element];
+  }];
+  [self.sEncryptCardStrArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
+    [output writeString:5 value:element];
+  }];
   const NSUInteger iPlanTextArrayCount = self.iPlanTextArray.count;
   if (iPlanTextArrayCount > 0) {
     const SInt32 *values = (const SInt32 *)self.iPlanTextArray.data;
@@ -120002,11 +120002,23 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
   if (self.hasIHandid) {
     size_ += computeInt32Size(3, self.iHandid);
   }
-  if (self.hasVHandBytes) {
-    size_ += computeDataSize(4, self.vHandBytes);
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.vHandBytesArray.count;
+    [self.vHandBytesArray enumerateObjectsUsingBlock:^(NSData *element, NSUInteger idx, BOOL *stop) {
+      dataSize += computeDataSizeNoTag(element);
+    }];
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
   }
-  if (self.hasSEncryptCardStr) {
-    size_ += computeStringSize(5, self.sEncryptCardStr);
+  {
+    __block SInt32 dataSize = 0;
+    const NSUInteger count = self.sEncryptCardStrArray.count;
+    [self.sEncryptCardStrArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
+      dataSize += computeStringSizeNoTag(element);
+    }];
+    size_ += dataSize;
+    size_ += (SInt32)(1 * count);
   }
   {
     __block SInt32 dataSize = 0;
@@ -120096,12 +120108,12 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
   if (self.hasIHandid) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iHandid", [NSNumber numberWithInteger:self.iHandid]];
   }
-  if (self.hasVHandBytes) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"vHandBytes", self.vHandBytes];
-  }
-  if (self.hasSEncryptCardStr) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"sEncryptCardStr", self.sEncryptCardStr];
-  }
+  [self.vHandBytesArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"vHandBytes", obj];
+  }];
+  [self.sEncryptCardStrArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sEncryptCardStr", obj];
+  }];
   [self.iPlanTextArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iPlanText", obj];
   }];
@@ -120149,10 +120161,8 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
       (!self.hasLUuid || self.lUuid == otherMessage.lUuid) &&
       self.hasIHandid == otherMessage.hasIHandid &&
       (!self.hasIHandid || self.iHandid == otherMessage.iHandid) &&
-      self.hasVHandBytes == otherMessage.hasVHandBytes &&
-      (!self.hasVHandBytes || [self.vHandBytes isEqual:otherMessage.vHandBytes]) &&
-      self.hasSEncryptCardStr == otherMessage.hasSEncryptCardStr &&
-      (!self.hasSEncryptCardStr || [self.sEncryptCardStr isEqual:otherMessage.sEncryptCardStr]) &&
+      [self.vHandBytesArray isEqualToArray:otherMessage.vHandBytesArray] &&
+      [self.sEncryptCardStrArray isEqualToArray:otherMessage.sEncryptCardStrArray] &&
       [self.iPlanTextArray isEqualToArray:otherMessage.iPlanTextArray] &&
       self.hasETriggerCmd == otherMessage.hasETriggerCmd &&
       (!self.hasETriggerCmd || self.eTriggerCmd == otherMessage.eTriggerCmd) &&
@@ -120184,12 +120194,12 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
   if (self.hasIHandid) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iHandid] hash];
   }
-  if (self.hasVHandBytes) {
-    hashCode = hashCode * 31 + [self.vHandBytes hash];
-  }
-  if (self.hasSEncryptCardStr) {
-    hashCode = hashCode * 31 + [self.sEncryptCardStr hash];
-  }
+  [self.vHandBytesArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
+  [self.sEncryptCardStrArray enumerateObjectsUsingBlock:^(id element, NSUInteger idx, BOOL *stop) {
+    hashCode = hashCode * 31 + [element hash];
+  }];
   [self.iPlanTextArray enumerateObjectsUsingBlock:^(id obj, NSUInteger idx, BOOL *stop) {
     hashCode = hashCode * 31 + [obj longValue];
   }];
@@ -120272,11 +120282,19 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
   if (other.hasIHandid) {
     [self setIHandid:other.iHandid];
   }
-  if (other.hasVHandBytes) {
-    [self setVHandBytes:other.vHandBytes];
+  if (other.vHandBytesArray.count > 0) {
+    if (result.vHandBytesArray == nil) {
+      result.vHandBytesArray = [[NSMutableArray alloc] initWithArray:other.vHandBytesArray];
+    } else {
+      [result.vHandBytesArray addObjectsFromArray:other.vHandBytesArray];
+    }
   }
-  if (other.hasSEncryptCardStr) {
-    [self setSEncryptCardStr:other.sEncryptCardStr];
+  if (other.sEncryptCardStrArray.count > 0) {
+    if (result.sEncryptCardStrArray == nil) {
+      result.sEncryptCardStrArray = [[NSMutableArray alloc] initWithArray:other.sEncryptCardStrArray];
+    } else {
+      [result.sEncryptCardStrArray addObjectsFromArray:other.sEncryptCardStrArray];
+    }
   }
   if (other.iPlanTextArray.count > 0) {
     if (result.iPlanTextArray == nil) {
@@ -120350,11 +120368,11 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
         break;
       }
       case 34: {
-        [self setVHandBytes:[input readData]];
+        [self addVHandBytes:[input readData]];
         break;
       }
       case 42: {
-        [self setSEncryptCardStr:[input readString]];
+        [self addSEncryptCardStr:[input readString]];
         break;
       }
       case 48: {
@@ -120463,36 +120481,46 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
   result.iHandid = 0;
   return self;
 }
-- (BOOL) hasVHandBytes {
-  return result.hasVHandBytes;
+- (NSMutableArray *)vHandBytes {
+  return result.vHandBytesArray;
 }
-- (NSData*) vHandBytes {
-  return result.vHandBytes;
+- (NSData*)vHandBytesAtIndex:(NSUInteger)index {
+  return [result vHandBytesAtIndex:index];
 }
-- (GameCardInfoBuilder*) setVHandBytes:(NSData*) value {
-  result.hasVHandBytes = YES;
-  result.vHandBytes = value;
+- (GameCardInfoBuilder *)addVHandBytes:(NSData*)value {
+  if (result.vHandBytesArray == nil) {
+    result.vHandBytesArray = [[NSMutableArray alloc]init];
+  }
+  [result.vHandBytesArray addObject:value];
   return self;
 }
-- (GameCardInfoBuilder*) clearVHandBytes {
-  result.hasVHandBytes = NO;
-  result.vHandBytes = [NSData data];
+- (GameCardInfoBuilder *)setVHandBytesArray:(NSArray *)array {
+  result.vHandBytesArray = [[NSMutableArray alloc] initWithArray:array];
   return self;
 }
-- (BOOL) hasSEncryptCardStr {
-  return result.hasSEncryptCardStr;
-}
-- (NSString*) sEncryptCardStr {
-  return result.sEncryptCardStr;
-}
-- (GameCardInfoBuilder*) setSEncryptCardStr:(NSString*) value {
-  result.hasSEncryptCardStr = YES;
-  result.sEncryptCardStr = value;
+- (GameCardInfoBuilder *)clearVHandBytes {
+  result.vHandBytesArray = nil;
   return self;
 }
-- (GameCardInfoBuilder*) clearSEncryptCardStr {
-  result.hasSEncryptCardStr = NO;
-  result.sEncryptCardStr = @"";
+- (NSMutableArray *)sEncryptCardStr {
+  return result.sEncryptCardStrArray;
+}
+- (NSString*)sEncryptCardStrAtIndex:(NSUInteger)index {
+  return [result sEncryptCardStrAtIndex:index];
+}
+- (GameCardInfoBuilder *)addSEncryptCardStr:(NSString*)value {
+  if (result.sEncryptCardStrArray == nil) {
+    result.sEncryptCardStrArray = [[NSMutableArray alloc]init];
+  }
+  [result.sEncryptCardStrArray addObject:value];
+  return self;
+}
+- (GameCardInfoBuilder *)setSEncryptCardStrArray:(NSArray *)array {
+  result.sEncryptCardStrArray = [[NSMutableArray alloc] initWithArray:array];
+  return self;
+}
+- (GameCardInfoBuilder *)clearSEncryptCardStr {
+  result.sEncryptCardStrArray = nil;
   return self;
 }
 - (PBAppendableArray *)iPlanText {
