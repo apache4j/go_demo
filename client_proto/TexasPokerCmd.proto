@@ -1000,7 +1000,7 @@ enum TEXAS_CMD{
 
     //安全加密
     Cmd_CSSendCryptKey = 9100;                 //客户端获取公钥
-    Cmd_SCReportGameCardLog =9110;             //上传cardlog
+    Cmd_CSReportGameCardLog =9110;             //上传cardlog
 
 	Cmd_SCRedAndBlackEnterRoomRsp = 19010;    //玩家进入房间命令回包
 	Cmd_SCRedAndBlackChangeTableRsp = 19011;  //玩家更换牌桌命令回包
