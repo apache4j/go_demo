@@ -119900,7 +119900,7 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
 - (NSArray *)vHandBytes {
   return vHandBytesArray;
 }
-- (NSData*)vHandBytesAtIndex:(NSUInteger)index {
+- (NSString*)vHandBytesAtIndex:(NSUInteger)index {
   return [vHandBytesArray objectAtIndex:index];
 }
 - (NSArray *)sEncryptCardStr {
@@ -119940,8 +119940,8 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
   if (self.hasIHandid) {
     [output writeInt32:3 value:self.iHandid];
   }
-  [self.vHandBytesArray enumerateObjectsUsingBlock:^(NSData *element, NSUInteger idx, BOOL *stop) {
-    [output writeData:4 value:element];
+  [self.vHandBytesArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
+    [output writeString:4 value:element];
   }];
   [self.sEncryptCardStrArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
     [output writeString:5 value:element];
@@ -120005,8 +120005,8 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
   {
     __block SInt32 dataSize = 0;
     const NSUInteger count = self.vHandBytesArray.count;
-    [self.vHandBytesArray enumerateObjectsUsingBlock:^(NSData *element, NSUInteger idx, BOOL *stop) {
-      dataSize += computeDataSizeNoTag(element);
+    [self.vHandBytesArray enumerateObjectsUsingBlock:^(NSString *element, NSUInteger idx, BOOL *stop) {
+      dataSize += computeStringSizeNoTag(element);
     }];
     size_ += dataSize;
     size_ += (SInt32)(1 * count);
@@ -120368,7 +120368,7 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
         break;
       }
       case 34: {
-        [self addVHandBytes:[input readData]];
+        [self addVHandBytes:[input readString]];
         break;
       }
       case 42: {
@@ -120484,10 +120484,10 @@ static GameCardInfo* defaultGameCardInfoInstance = nil;
 - (NSMutableArray *)vHandBytes {
   return result.vHandBytesArray;
 }
-- (NSData*)vHandBytesAtIndex:(NSUInteger)index {
+- (NSString*)vHandBytesAtIndex:(NSUInteger)index {
   return [result vHandBytesAtIndex:index];
 }
-- (GameCardInfoBuilder *)addVHandBytes:(NSData*)value {
+- (GameCardInfoBuilder *)addVHandBytes:(NSString*)value {
   if (result.vHandBytesArray == nil) {
     result.vHandBytesArray = [[NSMutableArray alloc]init];
   }

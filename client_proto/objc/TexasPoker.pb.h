@@ -26269,8 +26269,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   GAME_ROOM_MESSAGE_TYPE eGameMessageType;
   PBAppendableArray * iPlanTextArray;
   PBAppendableArray * iDeskHandCardArray;
-  NSMutableArray * sEncryptCardStrArray;
   NSMutableArray * vHandBytesArray;
+  NSMutableArray * sEncryptCardStrArray;
 }
 - (BOOL) hasLRoomid;
 - (BOOL) hasLUuid;
@@ -26298,7 +26298,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 iShowHandid;
 @property (readonly) SInt64 lMsgId;
 @property (readonly) GAME_ROOM_MESSAGE_TYPE eGameMessageType;
-- (NSData*)vHandBytesAtIndex:(NSUInteger)index;
+- (NSString*)vHandBytesAtIndex:(NSUInteger)index;
 - (NSString*)sEncryptCardStrAtIndex:(NSUInteger)index;
 - (SInt32)iPlanTextAtIndex:(NSUInteger)index;
 - (SInt32)iDeskHandCardAtIndex:(NSUInteger)index;
@@ -26354,8 +26354,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (GameCardInfoBuilder*) clearIHandid;
 
 - (NSMutableArray *)vHandBytes;
-- (NSData*)vHandBytesAtIndex:(NSUInteger)index;
-- (GameCardInfoBuilder *)addVHandBytes:(NSData*)value;
+- (NSString*)vHandBytesAtIndex:(NSUInteger)index;
+- (GameCardInfoBuilder *)addVHandBytes:(NSString*)value;
 - (GameCardInfoBuilder *)setVHandBytesArray:(NSArray *)array;
 - (GameCardInfoBuilder *)clearVHandBytes;
 
