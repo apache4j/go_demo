@@ -85106,7 +85106,7 @@ public final class TexasPokerHttp {
      * <code>required int32 iType = 2;</code>
      *
      * <pre>
-     *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链
+     *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链 7 获取rd转账链接
      * </pre>
      */
     boolean hasIType();
@@ -85114,7 +85114,7 @@ public final class TexasPokerHttp {
      * <code>required int32 iType = 2;</code>
      *
      * <pre>
-     *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链
+     *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链 7 获取rd转账链接
      * </pre>
      */
     int getIType();
@@ -85286,7 +85286,7 @@ public final class TexasPokerHttp {
      * <code>required int32 iType = 2;</code>
      *
      * <pre>
-     *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链
+     *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链 7 获取rd转账链接
      * </pre>
      */
     public boolean hasIType() {
@@ -85296,7 +85296,7 @@ public final class TexasPokerHttp {
      * <code>required int32 iType = 2;</code>
      *
      * <pre>
-     *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链
+     *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链 7 获取rd转账链接
      * </pre>
      */
     public int getIType() {
@@ -85703,7 +85703,7 @@ public final class TexasPokerHttp {
        * <code>required int32 iType = 2;</code>
        *
        * <pre>
-       *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链
+       *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链 7 获取rd转账链接
        * </pre>
        */
       public boolean hasIType() {
@@ -85713,7 +85713,7 @@ public final class TexasPokerHttp {
        * <code>required int32 iType = 2;</code>
        *
        * <pre>
-       *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链
+       *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链 7 获取rd转账链接
        * </pre>
        */
       public int getIType() {
@@ -85723,7 +85723,7 @@ public final class TexasPokerHttp {
        * <code>required int32 iType = 2;</code>
        *
        * <pre>
-       *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链
+       *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链 7 获取rd转账链接
        * </pre>
        */
       public Builder setIType(int value) {
@@ -85736,7 +85736,7 @@ public final class TexasPokerHttp {
        * <code>required int32 iType = 2;</code>
        *
        * <pre>
-       *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链
+       *type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链 7 获取rd转账链接
        * </pre>
        */
       public Builder clearIType() {
