@@ -1926,7 +1926,7 @@ message TransferRdcRequest{
     required int64 lTraderId=2;                                          //银商id
     required int64 lPlayerId=3;                                          //玩家id
     required int64 lClubId =4;                                           //玩家俱乐部id
-    optional int64 lRdcAmount=5;                                         //数量
+    optional double dRdcAmount=5;                                         //数量
 }
 
 message TransferRdcResponse{
