@@ -1920,9 +1920,18 @@ message UpdateOfficialLimitListResponse{
 }
 
 
+//rd转账功能(rd银商俱乐部玩家->普通玩家/银商玩家&普通玩家->银商)
+message TransferRdcRequest{
+    required int32 itype=1;                                              //0玩家下分 1银商上分
+    required int64 lTraderId=2;                                          //银商id
+    required int64 lPlayerId=3;                                          //玩家id
+    required int64 lClubId =4;                                           //玩家俱乐部id
+    optional int64 lRdcAmount=5;                                         //数量
+}
 
-
-
+message TransferRdcResponse{
+    required int32 iErrorCode =1;                                       //成功码 1成功 0失败
+}
 
 service ClubService {
     //俱乐部相关接口
@@ -2098,6 +2107,8 @@ service ClubService {
     rpc setCreditLeagueSynList(SetCreditLeagueSynListRequest) returns(SetCreditLeagueSynListResponse);
     rpc updateOfficialLimitList(UpdateOfficialLimitListRequest) returns(UpdateOfficialLimitListResponse);
 
+    //rd转账
+    rpc transferRdc(TransferRdcRequest) returns(TransferRdcResponse);
 
     //调试接口
     rpc getClubInfoDebug(GetClubInfoDebugRequest) returns (GetClubInfoDebugResponse);
