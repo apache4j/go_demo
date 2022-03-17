@@ -1120,6 +1120,22 @@ public final class TexasPokerHttpClub {
      * </pre>
      */
     CREDIT_MSG_TYPE_USER_MTT_CANCEL(37, 38),
+    /**
+     * <code>CREDIT_MSG_TYPE_USER_CASH_IN = 39;</code>
+     *
+     * <pre>
+     *收款
+     * </pre>
+     */
+    CREDIT_MSG_TYPE_USER_CASH_IN(38, 39),
+    /**
+     * <code>CREDIT_MSG_TYPE_USER_TRANSFER_OUT = 40;</code>
+     *
+     * <pre>
+     *转账
+     * </pre>
+     */
+    CREDIT_MSG_TYPE_USER_TRANSFER_OUT(39, 40),
     ;
 
     /**
@@ -1426,6 +1442,22 @@ public final class TexasPokerHttpClub {
      * </pre>
      */
     public static final int CREDIT_MSG_TYPE_USER_MTT_CANCEL_VALUE = 38;
+    /**
+     * <code>CREDIT_MSG_TYPE_USER_CASH_IN = 39;</code>
+     *
+     * <pre>
+     *收款
+     * </pre>
+     */
+    public static final int CREDIT_MSG_TYPE_USER_CASH_IN_VALUE = 39;
+    /**
+     * <code>CREDIT_MSG_TYPE_USER_TRANSFER_OUT = 40;</code>
+     *
+     * <pre>
+     *转账
+     * </pre>
+     */
+    public static final int CREDIT_MSG_TYPE_USER_TRANSFER_OUT_VALUE = 40;
 
 
     public final int getNumber() { return value; }
@@ -1470,6 +1502,8 @@ public final class TexasPokerHttpClub {
         case 36: return CREDIT_MSG_TYPE_USER_MTT_REWARD;
         case 37: return CREDIT_MSG_TYPE_USER_MTT_BUYIN;
         case 38: return CREDIT_MSG_TYPE_USER_MTT_CANCEL;
+        case 39: return CREDIT_MSG_TYPE_USER_CASH_IN;
+        case 40: return CREDIT_MSG_TYPE_USER_TRANSFER_OUT;
         default: return null;
       }
     }
@@ -94761,7 +94795,7 @@ public final class TexasPokerHttpClub {
       "LING_ITEM_POPULARITY\020\002*o\n\023APPLY_CREDIT_S" +
       "TATUS\022\036\n\032APPLY_CREDIT_STATUS_BUYING\020\001\022\032\n",
       "\026APPLY_CREDIT_STATUS_OK\020\002\022\034\n\030APPLY_CREDI" +
-      "T_STATUS_DENY\020\003*\360\n\n\017CREDIT_MSG_TYPE\022\031\n\025C" +
+      "T_STATUS_DENY\020\003*\271\013\n\017CREDIT_MSG_TYPE\022\031\n\025C" +
       "REDIT_MSG_TYPE_COUNT\020\001\022\030\n\024CREDIT_MSG_TYP" +
       "E_DRAW\020\002\022#\n\037CREDIT_MSG_TYPE_LEAGUE_DISPA" +
       "TCH\020\003\022\031\n\025CREDIT_MSG_TYPE_PROXY\020\004\022\035\n\031CRED" +
@@ -94796,8 +94830,10 @@ public final class TexasPokerHttpClub {
       "_TYPE_MTT_DISPATCH\020#\022#\n\037CREDIT_MSG_TYPE_" +
       "USER_MTT_REWARD\020$\022\"\n\036CREDIT_MSG_TYPE_USE" +
       "R_MTT_BUYIN\020%\022#\n\037CREDIT_MSG_TYPE_USER_MT" +
-      "T_CANCEL\020&B+\n\025com.texaspoker.momentB\022Tex" +
-      "asPokerHttpClub"
+      "T_CANCEL\020&\022 \n\034CREDIT_MSG_TYPE_USER_CASH_" +
+      "IN\020\'\022%\n!CREDIT_MSG_TYPE_USER_TRANSFER_OU" +
+      "T\020(B+\n\025com.texaspoker.momentB\022TexasPoker" +
+      "HttpClub"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {

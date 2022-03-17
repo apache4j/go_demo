@@ -1315,6 +1315,8 @@ typedef enum {
   CREDIT_MSG_TYPECreditMsgTypeUserMttReward = 36,
   CREDIT_MSG_TYPECreditMsgTypeUserMttBuyin = 37,
   CREDIT_MSG_TYPECreditMsgTypeUserMttCancel = 38,
+  CREDIT_MSG_TYPECreditMsgTypeUserCashIn = 39,
+  CREDIT_MSG_TYPECreditMsgTypeUserTransferOut = 40,
 } CREDIT_MSG_TYPE;
 
 BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);

@@ -132,6 +132,8 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value) {
     case CREDIT_MSG_TYPECreditMsgTypeUserMttReward:
     case CREDIT_MSG_TYPECreditMsgTypeUserMttBuyin:
     case CREDIT_MSG_TYPECreditMsgTypeUserMttCancel:
+    case CREDIT_MSG_TYPECreditMsgTypeUserCashIn:
+    case CREDIT_MSG_TYPECreditMsgTypeUserTransferOut:
       return YES;
     default:
       return NO;
