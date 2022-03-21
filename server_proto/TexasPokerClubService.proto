@@ -1929,6 +1929,7 @@ message TransferRdcRequest{
     optional double dRdcAmount=5;                                         //数量
 }
 
+
 message TransferRdcResponse{
     required int32 iErrorCode =1;                                       //成功码 1成功 0失败
 }

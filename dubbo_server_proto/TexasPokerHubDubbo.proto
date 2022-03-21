@@ -1,9 +1,9 @@
 package texaspoker;
 
-import "client_proto/TexasPokerCommon.proto";
-
 option java_package = "com.texaspoker.moment";
 option java_outer_classname = "TexasPokerHubDubbo";
+import "client_proto/TexasPokerCommon.proto";
+
 
 //rd转账功能(rd银商俱乐部玩家->普通玩家/银商玩家&普通玩家->银商)
 message TransferHubRdcRequest{
@@ -21,6 +21,6 @@ message TransferHubRdcResponse{
 service HubService {
   //rd转账
   rpc transferHubRdc(TransferHubRdcRequest) returns(TransferHubRdcResponse);
-};
+}
 
 option java_generic_services = true;
