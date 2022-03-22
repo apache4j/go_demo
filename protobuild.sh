@@ -96,6 +96,7 @@ protoc  --java_out=./dubbo_server_proto ./dubbo_server_proto/TexasPokerECMSDubbo
 protoc  --java_out=./dubbo_server_proto ./dubbo_server_proto/TexasPokerUserAuthenticationDubbo.proto
 protoc  --java_out=./dubbo_server_proto ./dubbo_server_proto/TexasPokerClubCreditService.proto
 protoc  --java_out=./dubbo_server_proto ./dubbo_server_proto/TexasPokerMttDubbo.proto
+protoc  --java_out=./dubbo_server_proto ./dubbo_server_proto/TexasPokerHubDubbo.proto
 
 
 #客户端用协议
