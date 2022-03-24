@@ -1931,7 +1931,7 @@ message TransferRdcRequest{
 
 
 message TransferRdcResponse{
-    required int32 iErrorCode =1;                                       //成功码 1成功 0失败
+    required int32 iErrorCode =1;                                       //成功码 1成功 0失败 2 玩家不在俱乐部内 3非银商俱乐部玩家 4 转账金额不能小于0 5玩家余额不足
 }
 
 service ClubService {
