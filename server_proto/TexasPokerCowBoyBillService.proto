@@ -127,6 +127,7 @@ message StandUpToBillRequest {
     required int64 uuid = 1;
     required int64 lBillID = 2;
     optional int64 lRemainChips = 3;                  // 剩余筹码
+    optional int64 lTotalBuyin = 4;                  // 总代入
 }
 
 message StandUpToBillResponse{
