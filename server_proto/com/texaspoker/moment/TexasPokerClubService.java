@@ -191187,7 +191187,7 @@ public final class TexasPokerClubService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     *成功码 1成功 0失败
+     *成功码 1成功 0失败 2 玩家不在俱乐部内 3非银商俱乐部玩家 4 转账金额不能小于0 5玩家余额不足
      * </pre>
      */
     boolean hasIErrorCode();
@@ -191195,7 +191195,7 @@ public final class TexasPokerClubService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     *成功码 1成功 0失败
+     *成功码 1成功 0失败 2 玩家不在俱乐部内 3非银商俱乐部玩家 4 转账金额不能小于0 5玩家余额不足
      * </pre>
      */
     int getIErrorCode();
@@ -191303,7 +191303,7 @@ public final class TexasPokerClubService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     *成功码 1成功 0失败
+     *成功码 1成功 0失败 2 玩家不在俱乐部内 3非银商俱乐部玩家 4 转账金额不能小于0 5玩家余额不足
      * </pre>
      */
     public boolean hasIErrorCode() {
@@ -191313,7 +191313,7 @@ public final class TexasPokerClubService {
      * <code>required int32 iErrorCode = 1;</code>
      *
      * <pre>
-     *成功码 1成功 0失败
+     *成功码 1成功 0失败 2 玩家不在俱乐部内 3非银商俱乐部玩家 4 转账金额不能小于0 5玩家余额不足
      * </pre>
      */
     public int getIErrorCode() {
@@ -191562,7 +191562,7 @@ public final class TexasPokerClubService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       *成功码 1成功 0失败
+       *成功码 1成功 0失败 2 玩家不在俱乐部内 3非银商俱乐部玩家 4 转账金额不能小于0 5玩家余额不足
        * </pre>
        */
       public boolean hasIErrorCode() {
@@ -191572,7 +191572,7 @@ public final class TexasPokerClubService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       *成功码 1成功 0失败
+       *成功码 1成功 0失败 2 玩家不在俱乐部内 3非银商俱乐部玩家 4 转账金额不能小于0 5玩家余额不足
        * </pre>
        */
       public int getIErrorCode() {
@@ -191582,7 +191582,7 @@ public final class TexasPokerClubService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       *成功码 1成功 0失败
+       *成功码 1成功 0失败 2 玩家不在俱乐部内 3非银商俱乐部玩家 4 转账金额不能小于0 5玩家余额不足
        * </pre>
        */
       public Builder setIErrorCode(int value) {
@@ -191595,7 +191595,7 @@ public final class TexasPokerClubService {
        * <code>required int32 iErrorCode = 1;</code>
        *
        * <pre>
-       *成功码 1成功 0失败
+       *成功码 1成功 0失败 2 玩家不在俱乐部内 3非银商俱乐部玩家 4 转账金额不能小于0 5玩家余额不足
        * </pre>
        */
       public Builder clearIErrorCode() {
