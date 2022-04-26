@@ -8003,6 +8003,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   BOOL hasLExtraUserId_:1;
   BOOL hasLHandId_:1;
   BOOL hasId_:1;
+  BOOL hasLExtraClubId_:1;
   BOOL hasIType_:1;
   BOOL hasIChannel_:1;
   BOOL hasIMsgType_:1;
@@ -8031,6 +8032,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
   SInt64 lExtraUserId;
   SInt64 lHandId;
   SInt64 id;
+  SInt64 lExtraClubId;
   SInt32 iType;
   SInt32 iChannel;
   SInt32 iMsgType;
@@ -8075,6 +8077,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (BOOL) hasLHandId;
 - (BOOL) hasId;
 - (BOOL) hasIDataType;
+- (BOOL) hasLExtraClubId;
 @property (readonly) SInt32 iType;
 @property (readonly) CREDIT_MSG_TYPE eMsgType;
 @property (readonly) SInt64 lTime;
@@ -8103,6 +8106,7 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 @property (readonly) SInt64 lHandId;
 @property (readonly) SInt64 id;
 @property (readonly) SInt32 iDataType;
+@property (readonly) SInt64 lExtraClubId;
 
 + (CreditMsgData*) defaultInstance;
 - (CreditMsgData*) defaultInstance;
@@ -8278,6 +8282,11 @@ BOOL CREDIT_MSG_TYPEIsValidValue(CREDIT_MSG_TYPE value);
 - (SInt32) iDataType;
 - (CreditMsgDataBuilder*) setIDataType:(SInt32) value;
 - (CreditMsgDataBuilder*) clearIDataType;
+
+- (BOOL) hasLExtraClubId;
+- (SInt64) lExtraClubId;
+- (CreditMsgDataBuilder*) setLExtraClubId:(SInt64) value;
+- (CreditMsgDataBuilder*) clearLExtraClubId;
 @end
 
 @interface CSGetUserCreditCoinDetail : PBGeneratedMessage {

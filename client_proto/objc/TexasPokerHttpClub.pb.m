@@ -31276,6 +31276,7 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
 @property SInt64 lHandId;
 @property SInt64 id;
 @property SInt32 iDataType;
+@property SInt64 lExtraClubId;
 @end
 
 @implementation CreditMsgData
@@ -31476,6 +31477,13 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
   hasIDataType_ = !!value_;
 }
 @synthesize iDataType;
+- (BOOL) hasLExtraClubId {
+  return !!hasLExtraClubId_;
+}
+- (void) setHasLExtraClubId:(BOOL) value_ {
+  hasLExtraClubId_ = !!value_;
+}
+@synthesize lExtraClubId;
 - (id) init {
   if ((self = [super init])) {
     self.iType = 0;
@@ -31506,6 +31514,7 @@ static SCSetCreditCoinToLeagueMemberRsp* defaultSCSetCreditCoinToLeagueMemberRsp
     self.lHandId = 0L;
     self.id = 0L;
     self.iDataType = 0;
+    self.lExtraClubId = 0L;
   }
   return self;
 }
@@ -31609,6 +31618,9 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   if (self.hasIDataType) {
     [output writeInt32:28 value:self.iDataType];
   }
+  if (self.hasLExtraClubId) {
+    [output writeInt64:29 value:self.lExtraClubId];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -31701,6 +31713,9 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   }
   if (self.hasIDataType) {
     size_ += computeInt32Size(28, self.iDataType);
+  }
+  if (self.hasLExtraClubId) {
+    size_ += computeInt64Size(29, self.lExtraClubId);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -31821,6 +31836,9 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   if (self.hasIDataType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iDataType", [NSNumber numberWithInteger:self.iDataType]];
   }
+  if (self.hasLExtraClubId) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lExtraClubId", [NSNumber numberWithLongLong:self.lExtraClubId]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -31888,6 +31906,8 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
       (!self.hasId || self.id == otherMessage.id) &&
       self.hasIDataType == otherMessage.hasIDataType &&
       (!self.hasIDataType || self.iDataType == otherMessage.iDataType) &&
+      self.hasLExtraClubId == otherMessage.hasLExtraClubId &&
+      (!self.hasLExtraClubId || self.lExtraClubId == otherMessage.lExtraClubId) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -31975,6 +31995,9 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   }
   if (self.hasIDataType) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iDataType] hash];
+  }
+  if (self.hasLExtraClubId) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lExtraClubId] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -32102,6 +32125,9 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
   }
   if (other.hasIDataType) {
     [self setIDataType:other.iDataType];
+  }
+  if (other.hasLExtraClubId) {
+    [self setLExtraClubId:other.lExtraClubId];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -32239,6 +32265,10 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
       }
       case 224: {
         [self setIDataType:[input readInt32]];
+        break;
+      }
+      case 232: {
+        [self setLExtraClubId:[input readInt64]];
         break;
       }
     }
@@ -32690,6 +32720,22 @@ static CreditMsgData* defaultCreditMsgDataInstance = nil;
 - (CreditMsgDataBuilder*) clearIDataType {
   result.hasIDataType = NO;
   result.iDataType = 0;
+  return self;
+}
+- (BOOL) hasLExtraClubId {
+  return result.hasLExtraClubId;
+}
+- (SInt64) lExtraClubId {
+  return result.lExtraClubId;
+}
+- (CreditMsgDataBuilder*) setLExtraClubId:(SInt64) value {
+  result.hasLExtraClubId = YES;
+  result.lExtraClubId = value;
+  return self;
+}
+- (CreditMsgDataBuilder*) clearLExtraClubId {
+  result.hasLExtraClubId = NO;
+  result.lExtraClubId = 0L;
   return self;
 }
 @end
