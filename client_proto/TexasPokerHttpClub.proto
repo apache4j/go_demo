@@ -797,6 +797,7 @@ message CreditMsgData
     optional int64 lHandID = 26;                    //手数id
     optional int64 id = 27;                         //数据库记录id
     optional int32 iDataType = 28;                  //数据统计字段  1 为老板号
+    optional int64 lExtraClubID =29;                //相关俱乐部id
 }
 
 //玩家拉取联盟币详情页
