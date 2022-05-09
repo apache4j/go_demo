@@ -82,7 +82,7 @@ message UserBaseInfoNet
     optional string sCountryCode=25;            //用户的国家码
     optional string sRemark=26;                 //用户的备注
     optional int32 iFriendInviteMute = 27;      //好友申请免打扰
-    optional string sShowID = 28;               //展示的用户id
+    optional string sShowID = 28;               //展示的用户idERROR_CODE_TYPE
     optional int32 iLanguageType = 29;          //用户的语言类型
     optional int32 iAppType = 30;                
     optional int32 iCurrentVersion = 31;        //用户当前使用的版本 
@@ -92,6 +92,11 @@ message UserBaseInfoNet
     optional int32 iSecurityProtectStatus = 35 ;  //安全码模式保护开关  (在开启安全码模式下才生效) 
     optional int32 iVoiceRecognition = 36 ;       //声纹识别 0未录入 1 录入
     optional string sTimeZoneId = 37;             //用户时区
+    optional int32 iVerifyAccountStatus =38;      //开启验证帐号开关 0 未打开 1打开
+    optional int32 iBindAccountNumerStatus =39;   //是否绑定帐号 0 未绑定 1已绑定
+    optional string sBindPhoneNumber=40;                //绑定帐号 邮箱或者手机号
+    optional string sBindEmail=41;                      //绑定邮箱
+
 }
 
 // [玩家基本信息]

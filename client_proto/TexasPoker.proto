@@ -575,7 +575,7 @@ message CSLogin
 
 message SCLoginRsp
 {
-	 required ERROR_CODE_TYPE eErrCode = 1;			//0登录成功，1登录失败 2后台维护登录失败
+     required ERROR_CODE_TYPE eErrCode = 1;			//0登录成功，1登录失败 2后台维护登录失败
      optional UserBaseInfoNet stUserBaseInfoNet = 2;
      optional DefaultSettingInfoNet stDefaultSettingInfo=3;     //用户对应权限所具有的默认设置
      optional string sAccessToken = 4;                          //用户的Token
@@ -2665,6 +2665,94 @@ message SCSetSecurityCodeRsp{
      optional int32 iSecurityStatus=3;                                           //0关闭 1开启   回包携带
 };
 
+//验证码开关
+message CSSetVerifyStatus{
+    required int64 uuid = 1 ;
+    optional int32 iStatus = 2 ;                    //0关闭 1开启
+};
+message SCSetVerifyStatusRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                                      //错误类型
+    optional int32 iVerifyStatus=3;                                            //0关闭 1开启   回包携带
+};
+
+//验证码验证获取验证码
+message CSGetVerifySecurityVerifyCode{
+    required UserBaseInfoNet stUserBaseInfo=1;
+    optional int32  bPhone=2;                                   //0 绑定手机 1绑定邮箱
+    optional string sCountryCode=3;                            //区号
+    optional string sBindPhoneNumber=4;                        //需要绑定的手机号
+    optional string sEmail=5;                                  //需要绑定的邮箱
+
+}
+
+message SCGetVerifySecurityVerifyCodeRsp{
+    required ERROR_CODE_TYPE eErrCode=1;                        //错误码
+}
+
+//验证码校验上传验证码
+message CSUploadVerifySecurityCode{
+    required UserBaseInfoNet stUserBaseInfo = 1;
+    required string sVeryifyCode = 2;
+    optional string strIosToken = 3;
+    optional string strSSOToken = 4;
+    optional DEVICE_TYPE eDeviceType = 5;
+    optional LANGUAGE_TYPE eLanguageType = 6;               //用户使用的语言包
+    optional int32 bRegister = 7;                           //代表是否为登陆命令收到的验证码
+    optional string sExtra = 8;
+    optional int32 iLanguageType = 9;                      //用户使用的语言包
+    optional int32 iVerifyCodeType = 10;                   //0(默认)手机 1邮箱(邮箱写入 UserBaseInfoNet里)
+};
+
+message SCUploadVerifySecurityCodeRsp{
+    required ERROR_CODE_TYPE eErrCode = 1;                          //0登录成功，1登录失败 2后台维护登录失败
+    optional UserBaseInfoNet stUserBaseInfo = 2;                    //返回用户基本信息，用于客户端保存
+    optional DefaultSettingInfoNet stDefaultSettingInfo=3;          //用户对应权限所具有的默认设置
+    optional string sAccessToken = 4;                               //用户的Token
+    optional string sEncryptKey = 5;                                //加密密钥
+    optional int32 bRegister = 6;                                   //代表是否为登陆命令收到的验证码
+};
+
+//获取绑定用户手机或邮箱号验证码
+message CSGetBindUserInfoVerifyCode {
+    required int64 uuid=1;
+    required int32 bBindTelOrEmail =2;                           // 绑定类型 0 手机 1邮箱
+    optional string sCountryCode=3;                              //区号
+    optional string sPhoneNumber=4;                              //手机号
+    optional string sEmail=5;                                    //邮箱
+}
+
+message SCGetBindUserInfoVerifyCodeRsp {
+    required ERROR_CODE_TYPE eErrCode =1;                           //错误码 0 成功 1失败
+}
+
+//绑定手机/邮箱
+message CSBindUserPhoneNumberOrEmail{
+    required int64 uuid =1;
+    required int32 iVerifyCode=2;
+    optional int32 bBindTelOrEmail=3;                               // 绑定类型 0 手机 1邮箱
+    optional string sCountryCode=4;                                 //区号
+    optional string sPhoneNumber=5;                                 //手机号
+    optional string sEmail=6;                                       //邮箱
+}
+
+message SCBindUserPhoneNumberOrEmailRsp {
+    required ERROR_CODE_TYPE eErrCode =1;                           //错误码 0 成功 1失败
+}
+
+//跟换绑定邮箱或者手机号
+message CSChangeBindUserPhoneNumberOrEmail {
+    required int64 uuid=1;
+    required string strPWD = 2;                                     //如果是使用自有账号体系登录的用户，登录的时候需要带上密码信息
+    optional int32  bBindTelOrEmail=3;                               // 绑定类型 0 手机 1邮箱
+    optional string sCountryCode=4;                                 //新手机区号
+    optional string sPhoneNumber=5;                                 //手机号
+    optional string sEmail=6;                                       //邮箱
+    required int32 iVerfiyCode=7;                                   //验证码
+}
+message SCChangeBindUserPhoneNumberOrEmailRsp {
+    required ERROR_CODE_TYPE eErrCode =1;                           //错误码 0 成功 1失败
+}
+
 
 //发送验证码
 message CSResetSecurityCode{
@@ -2792,6 +2880,10 @@ message SCGetGameRoomInfoByRoomIDH5Rsp{
     optional GameRoomInfo stGameRoomInfo=2;                             //聊天室信息
     optional int64 lGameRoomID=3;                                       //牌局的id
 };
+
+
+
+
 
 
 message CSCreateGameRoomH5{

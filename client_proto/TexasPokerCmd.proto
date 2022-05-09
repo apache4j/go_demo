@@ -456,6 +456,12 @@ enum TEXAS_CMD{
     Cmd_SCPushVoicePrintVerification = 453;             //声纹验证push
 
     Cmd_CSGetLeagueClubMembers = 454;                   //拉取联盟所有管理员id
+    Cmd_CSSetVerifyStatus=455;                          //验证码开关
+    Cmd_CSUploadVerifySecurityCode=456;                 //绑定安全验证流程验证码上传
+    Cmd_CSGetVerifySecurityVerifyCode=457;              //获取安全验证流程验证码获取
+    Cmd_CSGetBindUserInfoVerifyCode=458;                //获取绑定用户手机或邮箱号验证码
+    Cmd_CSBindUserPhoneNumberOrEmail=459;               //绑定手机/邮箱
+    Cmd_CSChangeBindUserPhoneNumberOrEmail=460;         //跟换绑定邮箱或者手机号
 
     //H5客户端预研   预留一部分数字给主线
     Cmd_CSEnterGameRoomH5 = 470;                        //H5客户端 加入游戏房间
@@ -1017,6 +1023,6 @@ enum TEXAS_CMD{
 	Cmd_SCRedAndBlackTablePlayerBet = 19016;  //在桌可见玩家下注消息
 	Cmd_SCRedAndBlackPlayerLeave = 19017;     //在桌可见玩家离开此桌
 	Cmd_SCRedAndBlackPushBetZone = 19018;     //牌桌各个下注区筹码息
-    Cmd_SCRedAndBlackLinkBroken = 19019;      //超时断开通知
+     Cmd_SCRedAndBlackLinkBroken = 19019;      //超时断开通知
 
 };
