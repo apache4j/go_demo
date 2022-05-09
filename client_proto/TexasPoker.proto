@@ -571,6 +571,8 @@ message CSLogin
     optional string sCryptKey = 17;                          //加密用户手牌的秘钥
     optional string sExtraNew = 18;                         //签名字符串，目前只上传时间戳
     optional string sSign = 19;                              //签名
+    optional string sBindTelOrEmail=20;                     //绑定邮箱或者手机
+    optional string sBindVerifyCode = 21;                   //二次验证验证码
 };
 
 message SCLoginRsp
@@ -580,6 +582,7 @@ message SCLoginRsp
      optional DefaultSettingInfoNet stDefaultSettingInfo=3;     //用户对应权限所具有的默认设置
      optional string sAccessToken = 4;                          //用户的Token
      optional string sEncryptKey = 5;                           //加密密钥
+     optional int32 bBindingStatus = 6;                         //是否配置绑定(0-否 1-是),当它为1时,eErrCode也为1
 };
 
 message CSLoginThirdParty{
