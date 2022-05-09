@@ -457,7 +457,7 @@ enum TEXAS_CMD{
 
     Cmd_CSGetLeagueClubMembers = 454;                   //拉取联盟所有管理员id
     Cmd_CSSetVerifyStatus=455;                          //验证码开关
-    Cmd_CSUploadVerifySecurityCode=456;                 //绑定安全验证流程验证码上传
+//    Cmd_CSUploadVerifySecurityCode=456;                 //绑定安全验证流程验证码上传
     Cmd_CSGetVerifySecurityVerifyCode=457;              //获取安全验证流程验证码获取
     Cmd_CSGetBindUserInfoVerifyCode=458;                //获取绑定用户手机或邮箱号验证码
     Cmd_CSBindUserPhoneNumberOrEmail=459;               //绑定手机/邮箱

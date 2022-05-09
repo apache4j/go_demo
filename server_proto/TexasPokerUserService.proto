@@ -826,6 +826,41 @@ message GetUserTimeZoneResponse{
     optional string sTimeZoneId = 2;                                        //客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换
 }
 
+//用户绑定帐号邮箱或者手机号
+message SetUserBindPhoneOrEmailRequest{
+    required int64 uuid =1;
+    required int32 bBindType=2;                                              //0手机 1 邮箱
+    optional string sCountryCode=3;                                          //区号
+    optional string sPhoneNumber=4;                                          //手机号
+    optional string sEmail=5;                                                //邮箱
+}
+
+message SetUserBindPhoneOrEmailResponse {
+    required int32 iErrCode=1;                                              //成功码
+}
+
+
+//删除绑定用户手机或者邮箱（oms）
+message ClearUserBindPhoneOrEmailRequest {
+    required int64 uuid = 1;
+}
+
+message ClearUserBindPhoneOrEmailResponse {
+    required int32 iErrCode = 1;                                            //0 失败 1成功
+}
+// 验证码开关
+
+message SetVerifySecurityStatusRequest {
+    required int64 uuid = 1;
+    optional int32 iType = 2;                                              //0关闭 1开启
+}
+
+message  SetVerifySecurityStatusResponse {
+    required int32  iErrCode = 1;                                       //错误码 0 失败 1成功
+}
+
+
+
 //debug接口 清理内存user信息
 message DebugClearUserInfoRequest{
      required int64 uuid = 1;
@@ -942,6 +977,11 @@ service UserService {
     //用户时区
     rpc updateUserTimeZone(UpdateUserTimeZoneRequest) returns(UpdateUserTimeZoneResponse);
     rpc getUserTimeZone(GetUserTimeZoneRequest) returns(GetUserTimeZoneResponse);
+
+    //绑定手机或者邮箱
+    rpc setUserBindPhoneOrEmail(SetUserBindPhoneOrEmailRequest) returns(SetUserBindPhoneOrEmailResponse);
+    rpc clearUserBindPhoneOrEmail(ClearUserBindPhoneOrEmailRequest) returns(ClearUserBindPhoneOrEmailResponse);
+    rpc setVerifySecurityStatus(SetVerifySecurityStatusRequest) returns(SetVerifySecurityStatusResponse);
 
     rpc debugClearUserInfo(DebugClearUserInfoRequest) returns(DebugClearUserInfoResponse);
 
