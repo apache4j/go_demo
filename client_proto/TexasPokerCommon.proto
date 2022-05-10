@@ -512,6 +512,9 @@ enum ERROR_CODE_TYPE{
 
     ERROR_CODE_TYPE_OFC_AUTO_PLACE_FAILED=202;              //大菠萝自动摆牌失败
 
+    ERROR_CODE_TYPE_SAFE_REMINDER_POP_UP=203;               //安全提醒
+    ERROR_CODE_TYPE_VERIFY_BIND_NUMBER=204;                 //验证码邮箱或者密码
+
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
     ERROR_CODE_TYPE_MINI_GAME_NO_MONEY = 9002;              //余额不足
     ERROR_CODE_TYPE_MINI_GAME_INVALID_CMD = 9003;           //非法命令
