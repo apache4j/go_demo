@@ -583,6 +583,7 @@ message SCLoginRsp
      optional string sAccessToken = 4;                          //用户的Token
      optional string sEncryptKey = 5;                           //加密密钥
      optional int32 bBindingStatus = 6;                         //是否配置绑定(0-否 1-是),当它为1时,eErrCode也为1
+     optional int32 iVerifyTimes = 7;                           //验证次数
 };
 
 message CSLoginThirdParty{
