@@ -2692,28 +2692,6 @@ message SCGetVerifySecurityVerifyCodeRsp{
     required ERROR_CODE_TYPE eErrCode=1;                        //错误码
 }
 
-////验证码校验上传验证码
-//message CSUploadVerifySecurityCode{
-//    required UserBaseInfoNet stUserBaseInfo = 1;
-//    required string sVeryifyCode = 2;
-//    optional string strIosToken = 3;
-//    optional string strSSOToken = 4;
-//    optional DEVICE_TYPE eDeviceType = 5;
-//    optional LANGUAGE_TYPE eLanguageType = 6;               //用户使用的语言包
-//    optional int32 bRegister = 7;                           //代表是否为登陆命令收到的验证码
-//    optional string sExtra = 8;
-//    optional int32 iLanguageType = 9;                      //用户使用的语言包
-//    optional int32 iVerifyCodeType = 10;                   //0(默认)手机 1邮箱(邮箱写入 UserBaseInfoNet里)
-//};
-//
-//message SCUploadVerifySecurityCodeRsp{
-//    required ERROR_CODE_TYPE eErrCode = 1;                          //0登录成功，1登录失败 2后台维护登录失败
-//    optional UserBaseInfoNet stUserBaseInfo = 2;                    //返回用户基本信息，用于客户端保存
-//    optional DefaultSettingInfoNet stDefaultSettingInfo=3;          //用户对应权限所具有的默认设置
-//    optional string sAccessToken = 4;                               //用户的Token
-//    optional string sEncryptKey = 5;                                //加密密钥
-//    optional int32 bRegister = 6;                                   //代表是否为登陆命令收到的验证码
-//};
 
 //获取绑定用户手机或邮箱号验证码
 message CSGetBindUserInfoVerifyCode {
