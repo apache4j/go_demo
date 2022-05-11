@@ -302306,10 +302306,18 @@ public final class TexasPoker {
 
     /**
      * <code>required int32 iVerifyCode = 2;</code>
+     *
+     * <pre>
+     *验证码
+     * </pre>
      */
     boolean hasIVerifyCode();
     /**
      * <code>required int32 iVerifyCode = 2;</code>
+     *
+     * <pre>
+     *验证码
+     * </pre>
      */
     int getIVerifyCode();
 
@@ -302556,12 +302564,20 @@ public final class TexasPoker {
     private int iVerifyCode_;
     /**
      * <code>required int32 iVerifyCode = 2;</code>
+     *
+     * <pre>
+     *验证码
+     * </pre>
      */
     public boolean hasIVerifyCode() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
      * <code>required int32 iVerifyCode = 2;</code>
+     *
+     * <pre>
+     *验证码
+     * </pre>
      */
     public int getIVerifyCode() {
       return iVerifyCode_;
@@ -303127,18 +303143,30 @@ public final class TexasPoker {
       private int iVerifyCode_ ;
       /**
        * <code>required int32 iVerifyCode = 2;</code>
+       *
+       * <pre>
+       *验证码
+       * </pre>
        */
       public boolean hasIVerifyCode() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
        * <code>required int32 iVerifyCode = 2;</code>
+       *
+       * <pre>
+       *验证码
+       * </pre>
        */
       public int getIVerifyCode() {
         return iVerifyCode_;
       }
       /**
        * <code>required int32 iVerifyCode = 2;</code>
+       *
+       * <pre>
+       *验证码
+       * </pre>
        */
       public Builder setIVerifyCode(int value) {
         bitField0_ |= 0x00000002;
@@ -303148,6 +303176,10 @@ public final class TexasPoker {
       }
       /**
        * <code>required int32 iVerifyCode = 2;</code>
+       *
+       * <pre>
+       *验证码
+       * </pre>
        */
       public Builder clearIVerifyCode() {
         bitField0_ = (bitField0_ & ~0x00000002);

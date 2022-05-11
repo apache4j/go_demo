@@ -966,7 +966,6 @@ static BannerInfo* defaultBannerInfoInstance = nil;
 @property SInt32 iVoiceRecognition;
 @property (strong) NSString* sTimeZoneId;
 @property SInt32 iVerifyAccountStatus;
-@property SInt32 iBindAccountNumerStatus;
 @property (strong) NSString* sBindPhoneNumber;
 @property (strong) NSString* sBindEmail;
 @end
@@ -1229,13 +1228,6 @@ static BannerInfo* defaultBannerInfoInstance = nil;
   hasIVerifyAccountStatus_ = !!value_;
 }
 @synthesize iVerifyAccountStatus;
-- (BOOL) hasIBindAccountNumerStatus {
-  return !!hasIBindAccountNumerStatus_;
-}
-- (void) setHasIBindAccountNumerStatus:(BOOL) value_ {
-  hasIBindAccountNumerStatus_ = !!value_;
-}
-@synthesize iBindAccountNumerStatus;
 - (BOOL) hasSBindPhoneNumber {
   return !!hasSBindPhoneNumber_;
 }
@@ -1288,7 +1280,6 @@ static BannerInfo* defaultBannerInfoInstance = nil;
     self.iVoiceRecognition = 0;
     self.sTimeZoneId = @"";
     self.iVerifyAccountStatus = 0;
-    self.iBindAccountNumerStatus = 0;
     self.sBindPhoneNumber = @"";
     self.sBindEmail = @"";
   }
@@ -1448,14 +1439,11 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   if (self.hasIVerifyAccountStatus) {
     [output writeInt32:38 value:self.iVerifyAccountStatus];
   }
-  if (self.hasIBindAccountNumerStatus) {
-    [output writeInt32:39 value:self.iBindAccountNumerStatus];
-  }
   if (self.hasSBindPhoneNumber) {
-    [output writeString:40 value:self.sBindPhoneNumber];
+    [output writeString:39 value:self.sBindPhoneNumber];
   }
   if (self.hasSBindEmail) {
-    [output writeString:41 value:self.sBindEmail];
+    [output writeString:40 value:self.sBindEmail];
   }
   [self.unknownFields writeToCodedOutputStream:output];
 }
@@ -1592,14 +1580,11 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   if (self.hasIVerifyAccountStatus) {
     size_ += computeInt32Size(38, self.iVerifyAccountStatus);
   }
-  if (self.hasIBindAccountNumerStatus) {
-    size_ += computeInt32Size(39, self.iBindAccountNumerStatus);
-  }
   if (self.hasSBindPhoneNumber) {
-    size_ += computeStringSize(40, self.sBindPhoneNumber);
+    size_ += computeStringSize(39, self.sBindPhoneNumber);
   }
   if (self.hasSBindEmail) {
-    size_ += computeStringSize(41, self.sBindEmail);
+    size_ += computeStringSize(40, self.sBindEmail);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1750,9 +1735,6 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   if (self.hasIVerifyAccountStatus) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iVerifyAccountStatus", [NSNumber numberWithInteger:self.iVerifyAccountStatus]];
   }
-  if (self.hasIBindAccountNumerStatus) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"iBindAccountNumerStatus", [NSNumber numberWithInteger:self.iBindAccountNumerStatus]];
-  }
   if (self.hasSBindPhoneNumber) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sBindPhoneNumber", self.sBindPhoneNumber];
   }
@@ -1844,8 +1826,6 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
       (!self.hasSTimeZoneId || [self.sTimeZoneId isEqual:otherMessage.sTimeZoneId]) &&
       self.hasIVerifyAccountStatus == otherMessage.hasIVerifyAccountStatus &&
       (!self.hasIVerifyAccountStatus || self.iVerifyAccountStatus == otherMessage.iVerifyAccountStatus) &&
-      self.hasIBindAccountNumerStatus == otherMessage.hasIBindAccountNumerStatus &&
-      (!self.hasIBindAccountNumerStatus || self.iBindAccountNumerStatus == otherMessage.iBindAccountNumerStatus) &&
       self.hasSBindPhoneNumber == otherMessage.hasSBindPhoneNumber &&
       (!self.hasSBindPhoneNumber || [self.sBindPhoneNumber isEqual:otherMessage.sBindPhoneNumber]) &&
       self.hasSBindEmail == otherMessage.hasSBindEmail &&
@@ -1967,9 +1947,6 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (self.hasIVerifyAccountStatus) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iVerifyAccountStatus] hash];
-  }
-  if (self.hasIBindAccountNumerStatus) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iBindAccountNumerStatus] hash];
   }
   if (self.hasSBindPhoneNumber) {
     hashCode = hashCode * 31 + [self.sBindPhoneNumber hash];
@@ -2141,9 +2118,6 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (other.hasIVerifyAccountStatus) {
     [self setIVerifyAccountStatus:other.iVerifyAccountStatus];
-  }
-  if (other.hasIBindAccountNumerStatus) {
-    [self setIBindAccountNumerStatus:other.iBindAccountNumerStatus];
   }
   if (other.hasSBindPhoneNumber) {
     [self setSBindPhoneNumber:other.sBindPhoneNumber];
@@ -2344,15 +2318,11 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
         [self setIVerifyAccountStatus:[input readInt32]];
         break;
       }
-      case 312: {
-        [self setIBindAccountNumerStatus:[input readInt32]];
-        break;
-      }
-      case 322: {
+      case 314: {
         [self setSBindPhoneNumber:[input readString]];
         break;
       }
-      case 330: {
+      case 322: {
         [self setSBindEmail:[input readString]];
         break;
       }
@@ -2975,22 +2945,6 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
 - (UserBaseInfoNetBuilder*) clearIVerifyAccountStatus {
   result.hasIVerifyAccountStatus = NO;
   result.iVerifyAccountStatus = 0;
-  return self;
-}
-- (BOOL) hasIBindAccountNumerStatus {
-  return result.hasIBindAccountNumerStatus;
-}
-- (SInt32) iBindAccountNumerStatus {
-  return result.iBindAccountNumerStatus;
-}
-- (UserBaseInfoNetBuilder*) setIBindAccountNumerStatus:(SInt32) value {
-  result.hasIBindAccountNumerStatus = YES;
-  result.iBindAccountNumerStatus = value;
-  return self;
-}
-- (UserBaseInfoNetBuilder*) clearIBindAccountNumerStatus {
-  result.hasIBindAccountNumerStatus = NO;
-  result.iBindAccountNumerStatus = 0;
   return self;
 }
 - (BOOL) hasSBindPhoneNumber {
