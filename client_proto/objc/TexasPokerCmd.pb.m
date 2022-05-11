@@ -457,6 +457,11 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsgetUserStrId:
     case TEXAS_CMDCmdScpushVoicePrintVerification:
     case TEXAS_CMDCmdCsgetLeagueClubMembers:
+    case TEXAS_CMDCmdCssetVerifyStatus:
+    case TEXAS_CMDCmdCsgetVerifySecurityVerifyCode:
+    case TEXAS_CMDCmdCsgetBindUserInfoVerifyCode:
+    case TEXAS_CMDCmdCsbindUserPhoneNumberOrEmail:
+    case TEXAS_CMDCmdCschangeBindUserPhoneNumberOrEmail:
     case TEXAS_CMDCmdCsenterGameRoomH5:
     case TEXAS_CMDCmdCsshowCardsH5:
     case TEXAS_CMDCmdCsgetGameRoomInfoByRoomIdh5:

@@ -32,6 +32,8 @@
 @class CSAddChatRoomUserBuilder;
 @class CSAutoPlaceCards;
 @class CSAutoPlaceCardsBuilder;
+@class CSBindUserPhoneNumberOrEmail;
+@class CSBindUserPhoneNumberOrEmailBuilder;
 @class CSBuyBuyInV2;
 @class CSBuyBuyInV2Builder;
 @class CSBuyInsurance;
@@ -50,6 +52,8 @@
 @class CSCancelGameBuilder;
 @class CSCancelOfcGame;
 @class CSCancelOfcGameBuilder;
+@class CSChangeBindUserPhoneNumberOrEmail;
+@class CSChangeBindUserPhoneNumberOrEmailBuilder;
 @class CSCheckClientAutoPlaceFee;
 @class CSCheckClientAutoPlaceFeeBuilder;
 @class CSCheckNicknameStatus;
@@ -106,6 +110,8 @@
 @class CSGetBillInfoByRoomIDBuilder;
 @class CSGetBillInfosV3;
 @class CSGetBillInfosV3Builder;
+@class CSGetBindUserInfoVerifyCode;
+@class CSGetBindUserInfoVerifyCodeBuilder;
 @class CSGetCaptcha;
 @class CSGetCaptchaBuilder;
 @class CSGetChatRoomGamesByRoomID;
@@ -190,6 +196,8 @@
 @class CSGetUserInfoV4Builder;
 @class CSGetUserStrID;
 @class CSGetUserStrIDBuilder;
+@class CSGetVerifySecurityVerifyCode;
+@class CSGetVerifySecurityVerifyCodeBuilder;
 @class CSGiveMoney;
 @class CSGiveMoneyBuilder;
 @class CSGiveMoneyPushMsgRsp;
@@ -356,6 +364,8 @@
 @class CSSetUserInfoNewBuilder;
 @class CSSetUserInfoSetting;
 @class CSSetUserInfoSettingBuilder;
+@class CSSetVerifyStatus;
+@class CSSetVerifyStatusBuilder;
 @class CSShareOut;
 @class CSShareOutBuilder;
 @class CSShowCard;
@@ -614,6 +624,8 @@
 @class SCAddChatRoomUserRspBuilder;
 @class SCAutoPlaceCardsRsp;
 @class SCAutoPlaceCardsRspBuilder;
+@class SCBindUserPhoneNumberOrEmailRsp;
+@class SCBindUserPhoneNumberOrEmailRspBuilder;
 @class SCBuyBuyInV2Rsp;
 @class SCBuyBuyInV2RspBuilder;
 @class SCBuyInsuranceDelayRsp;
@@ -632,6 +644,8 @@
 @class SCCancelGameRspBuilder;
 @class SCCancelOfcGameRsp;
 @class SCCancelOfcGameRspBuilder;
+@class SCChangeBindUserPhoneNumberOrEmailRsp;
+@class SCChangeBindUserPhoneNumberOrEmailRspBuilder;
 @class SCCheckClientAutoPlaceFeeRsp;
 @class SCCheckClientAutoPlaceFeeRspBuilder;
 @class SCCheckNicknameStatusRsp;
@@ -690,6 +704,8 @@
 @class SCGetBillInfoByRoomIDRspBuilder;
 @class SCGetBillInfosV3Rsp;
 @class SCGetBillInfosV3RspBuilder;
+@class SCGetBindUserInfoVerifyCodeRsp;
+@class SCGetBindUserInfoVerifyCodeRspBuilder;
 @class SCGetCaptchaRsp;
 @class SCGetCaptchaRspBuilder;
 @class SCGetChatRoomGamesByRoomIDRsp;
@@ -774,6 +790,8 @@
 @class SCGetUserInfoV4RspBuilder;
 @class SCGetUserStrIDRsp;
 @class SCGetUserStrIDRspBuilder;
+@class SCGetVerifySecurityVerifyCodeRsp;
+@class SCGetVerifySecurityVerifyCodeRspBuilder;
 @class SCGiveMoneyPushMsg;
 @class SCGiveMoneyPushMsgBuilder;
 @class SCGiveMoneyRsp;
@@ -942,6 +960,8 @@
 @class SCSetUserInfoRspBuilder;
 @class SCSetUserInfoSettingRsp;
 @class SCSetUserInfoSettingRspBuilder;
+@class SCSetVerifyStatusRsp;
+@class SCSetVerifyStatusRspBuilder;
 @class SCShareOutRsp;
 @class SCShareOutRspBuilder;
 @class SCShowCardH5Rsp;

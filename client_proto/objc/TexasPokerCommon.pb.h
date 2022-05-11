@@ -348,6 +348,8 @@ typedef enum {
   ERROR_CODE_TYPEErrorCodeTypeCanNotDealLeagueFrozeUser = 200,
   ERROR_CODE_TYPEErrorCodeTypeNotFriendMessageFailed = 201,
   ERROR_CODE_TYPEErrorCodeTypeOfcAutoPlaceFailed = 202,
+  ERROR_CODE_TYPEErrorCodeTypeSafeReminderPopUp = 203,
+  ERROR_CODE_TYPEErrorCodeTypeVerifyBindNumber = 204,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser = 9001,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney = 9002,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd = 9003,
@@ -639,75 +641,83 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 @interface UserBaseInfoNet : PBGeneratedMessage {
 @private
   BOOL hasUuid_:1;
-  BOOL hasLLoginTime_:1;
-  BOOL hasLCoin_:1;
-  BOOL hasLPopularity_:1;
-  BOOL hasLViplimitTime_:1;
   BOOL hasLAndroidPopularity_:1;
   BOOL hasLAndroidCoin_:1;
+  BOOL hasLViplimitTime_:1;
+  BOOL hasLPopularity_:1;
+  BOOL hasLCoin_:1;
+  BOOL hasLLoginTime_:1;
+  BOOL hasIGender_:1;
+  BOOL hasIBindAccountNumerStatus_:1;
+  BOOL hasIVerifyAccountStatus_:1;
   BOOL hasIVoiceRecognition_:1;
   BOOL hasISecurityProtectStatus_:1;
+  BOOL hasILevel_:1;
+  BOOL hasIExperience_:1;
   BOOL hasISecurityStatus_:1;
+  BOOL hasIMute_:1;
+  BOOL hasIVibrate_:1;
   BOOL hasICreateGameLimit_:1;
   BOOL hasICurrentVersion_:1;
   BOOL hasIAppType_:1;
-  BOOL hasIGender_:1;
   BOOL hasILanguageType_:1;
-  BOOL hasILevel_:1;
-  BOOL hasIExperience_:1;
-  BOOL hasIMute_:1;
-  BOOL hasIVibrate_:1;
   BOOL hasIFriendInviteMute_:1;
-  BOOL hasSTimeZoneId_:1;
   BOOL hasSCountryCode_:1;
   BOOL hasSRemark_:1;
-  BOOL hasStrSmallCover_:1;
   BOOL hasSShowId_:1;
-  BOOL hasStrDesc_:1;
-  BOOL hasStrPhoneNumber_:1;
-  BOOL hasStrNick_:1;
+  BOOL hasStrId_:1;
+  BOOL hasStrSmallCover_:1;
   BOOL hasSEmail_:1;
   BOOL hasStrCover_:1;
-  BOOL hasStrId_:1;
-  BOOL hasEDeviceType_:1;
+  BOOL hasStrNick_:1;
+  BOOL hasStrPhoneNumber_:1;
+  BOOL hasSTimeZoneId_:1;
+  BOOL hasStrDesc_:1;
+  BOOL hasSBindPhoneNumber_:1;
+  BOOL hasSBindEmail_:1;
   BOOL hasELanguageType_:1;
-  BOOL hasEVipType_:1;
+  BOOL hasEDeviceType_:1;
   BOOL hasEType_:1;
+  BOOL hasEVipType_:1;
   SInt64 uuid;
-  SInt64 lLoginTime;
-  SInt64 lCoin;
-  SInt64 lPopularity;
-  SInt64 lViplimitTime;
   SInt64 lAndroidPopularity;
   SInt64 lAndroidCoin;
+  SInt64 lViplimitTime;
+  SInt64 lPopularity;
+  SInt64 lCoin;
+  SInt64 lLoginTime;
+  SInt32 iGender;
+  SInt32 iBindAccountNumerStatus;
+  SInt32 iVerifyAccountStatus;
   SInt32 iVoiceRecognition;
   SInt32 iSecurityProtectStatus;
+  SInt32 iLevel;
+  SInt32 iExperience;
   SInt32 iSecurityStatus;
+  SInt32 iMute;
+  SInt32 iVibrate;
   SInt32 iCreateGameLimit;
   SInt32 iCurrentVersion;
   SInt32 iAppType;
-  SInt32 iGender;
   SInt32 iLanguageType;
-  SInt32 iLevel;
-  SInt32 iExperience;
-  SInt32 iMute;
-  SInt32 iVibrate;
   SInt32 iFriendInviteMute;
-  NSString* sTimeZoneId;
   NSString* sCountryCode;
   NSString* sRemark;
-  NSString* strSmallCover;
   NSString* sShowId;
-  NSString* strDesc;
-  NSString* strPhoneNumber;
-  NSString* strNick;
+  NSString* strId;
+  NSString* strSmallCover;
   NSString* sEmail;
   NSString* strCover;
-  NSString* strId;
-  DEVICE_TYPE eDeviceType;
+  NSString* strNick;
+  NSString* strPhoneNumber;
+  NSString* sTimeZoneId;
+  NSString* strDesc;
+  NSString* sBindPhoneNumber;
+  NSString* sBindEmail;
   LANGUAGE_TYPE eLanguageType;
-  VIP_TYPE eVipType;
+  DEVICE_TYPE eDeviceType;
   ID_TYPE eType;
+  VIP_TYPE eVipType;
   NSMutableArray * sBigAlbumsArray;
   NSMutableArray * sSmallAlbumsArray;
 }
@@ -746,6 +756,10 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 - (BOOL) hasISecurityProtectStatus;
 - (BOOL) hasIVoiceRecognition;
 - (BOOL) hasSTimeZoneId;
+- (BOOL) hasIVerifyAccountStatus;
+- (BOOL) hasIBindAccountNumerStatus;
+- (BOOL) hasSBindPhoneNumber;
+- (BOOL) hasSBindEmail;
 @property (readonly) SInt64 uuid;
 @property (readonly) ID_TYPE eType;
 @property (readonly, strong) NSString* strId;
@@ -783,6 +797,10 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 @property (readonly) SInt32 iSecurityProtectStatus;
 @property (readonly) SInt32 iVoiceRecognition;
 @property (readonly, strong) NSString* sTimeZoneId;
+@property (readonly) SInt32 iVerifyAccountStatus;
+@property (readonly) SInt32 iBindAccountNumerStatus;
+@property (readonly, strong) NSString* sBindPhoneNumber;
+@property (readonly, strong) NSString* sBindEmail;
 - (NSString*)sSmallAlbumsAtIndex:(NSUInteger)index;
 - (NSString*)sBigAlbumsAtIndex:(NSUInteger)index;
 
@@ -1007,6 +1025,26 @@ BOOL GAME_ROOM_FILTER_TYPEIsValidValue(GAME_ROOM_FILTER_TYPE value);
 - (NSString*) sTimeZoneId;
 - (UserBaseInfoNetBuilder*) setSTimeZoneId:(NSString*) value;
 - (UserBaseInfoNetBuilder*) clearSTimeZoneId;
+
+- (BOOL) hasIVerifyAccountStatus;
+- (SInt32) iVerifyAccountStatus;
+- (UserBaseInfoNetBuilder*) setIVerifyAccountStatus:(SInt32) value;
+- (UserBaseInfoNetBuilder*) clearIVerifyAccountStatus;
+
+- (BOOL) hasIBindAccountNumerStatus;
+- (SInt32) iBindAccountNumerStatus;
+- (UserBaseInfoNetBuilder*) setIBindAccountNumerStatus:(SInt32) value;
+- (UserBaseInfoNetBuilder*) clearIBindAccountNumerStatus;
+
+- (BOOL) hasSBindPhoneNumber;
+- (NSString*) sBindPhoneNumber;
+- (UserBaseInfoNetBuilder*) setSBindPhoneNumber:(NSString*) value;
+- (UserBaseInfoNetBuilder*) clearSBindPhoneNumber;
+
+- (BOOL) hasSBindEmail;
+- (NSString*) sBindEmail;
+- (UserBaseInfoNetBuilder*) setSBindEmail:(NSString*) value;
+- (UserBaseInfoNetBuilder*) clearSBindEmail;
 @end
 
 @interface UserTokenInfoNet : PBGeneratedMessage {

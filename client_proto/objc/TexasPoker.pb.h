@@ -35,6 +35,8 @@
 @class BuyinControlMsgBuilder;
 @class CSAddChatRoomUser;
 @class CSAddChatRoomUserBuilder;
+@class CSBindUserPhoneNumberOrEmail;
+@class CSBindUserPhoneNumberOrEmailBuilder;
 @class CSBuyBuyInV2;
 @class CSBuyBuyInV2Builder;
 @class CSBuyInsurance;
@@ -49,6 +51,8 @@
 @class CSBuyinControlMsgRspBuilder;
 @class CSCancelGame;
 @class CSCancelGameBuilder;
+@class CSChangeBindUserPhoneNumberOrEmail;
+@class CSChangeBindUserPhoneNumberOrEmailBuilder;
 @class CSCheckNicknameStatus;
 @class CSCheckNicknameStatusBuilder;
 @class CSCreateChatRoom;
@@ -91,6 +95,8 @@
 @class CSGetBillInfoByRoomIDBuilder;
 @class CSGetBillInfosV3;
 @class CSGetBillInfosV3Builder;
+@class CSGetBindUserInfoVerifyCode;
+@class CSGetBindUserInfoVerifyCodeBuilder;
 @class CSGetCaptcha;
 @class CSGetCaptchaBuilder;
 @class CSGetChatRoomGamesByRoomID;
@@ -163,6 +169,8 @@
 @class CSGetUserInfoV4Builder;
 @class CSGetUserStrID;
 @class CSGetUserStrIDBuilder;
+@class CSGetVerifySecurityVerifyCode;
+@class CSGetVerifySecurityVerifyCodeBuilder;
 @class CSGiveMoney;
 @class CSGiveMoneyBuilder;
 @class CSGiveMoneyPushMsgRsp;
@@ -311,6 +319,8 @@
 @class CSSetUserInfoNewBuilder;
 @class CSSetUserInfoSetting;
 @class CSSetUserInfoSettingBuilder;
+@class CSSetVerifyStatus;
+@class CSSetVerifyStatusBuilder;
 @class CSShareOut;
 @class CSShareOutBuilder;
 @class CSShowCard;
@@ -541,6 +551,8 @@
 @class RecommendUserInfoBuilder;
 @class SCAddChatRoomUserRsp;
 @class SCAddChatRoomUserRspBuilder;
+@class SCBindUserPhoneNumberOrEmailRsp;
+@class SCBindUserPhoneNumberOrEmailRspBuilder;
 @class SCBuyBuyInV2Rsp;
 @class SCBuyBuyInV2RspBuilder;
 @class SCBuyInsuranceDelayRsp;
@@ -555,6 +567,8 @@
 @class SCBuyinControlMsgBuilder;
 @class SCCancelGameRsp;
 @class SCCancelGameRspBuilder;
+@class SCChangeBindUserPhoneNumberOrEmailRsp;
+@class SCChangeBindUserPhoneNumberOrEmailRspBuilder;
 @class SCCheckNicknameStatusRsp;
 @class SCCheckNicknameStatusRspBuilder;
 @class SCCreateChatRoomRsp;
@@ -599,6 +613,8 @@
 @class SCGetBillInfoByRoomIDRspBuilder;
 @class SCGetBillInfosV3Rsp;
 @class SCGetBillInfosV3RspBuilder;
+@class SCGetBindUserInfoVerifyCodeRsp;
+@class SCGetBindUserInfoVerifyCodeRspBuilder;
 @class SCGetCaptchaRsp;
 @class SCGetCaptchaRspBuilder;
 @class SCGetChatRoomGamesByRoomIDRsp;
@@ -671,6 +687,8 @@
 @class SCGetUserInfoV4RspBuilder;
 @class SCGetUserStrIDRsp;
 @class SCGetUserStrIDRspBuilder;
+@class SCGetVerifySecurityVerifyCodeRsp;
+@class SCGetVerifySecurityVerifyCodeRspBuilder;
 @class SCGiveMoneyPushMsg;
 @class SCGiveMoneyPushMsgBuilder;
 @class SCGiveMoneyRsp;
@@ -821,6 +839,8 @@
 @class SCSetUserInfoRspBuilder;
 @class SCSetUserInfoSettingRsp;
 @class SCSetUserInfoSettingRspBuilder;
+@class SCSetVerifyStatusRsp;
+@class SCSetVerifyStatusRspBuilder;
 @class SCShareOutRsp;
 @class SCShareOutRspBuilder;
 @class SCShowCardH5Rsp;
@@ -4268,6 +4288,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasSCryptKey_:1;
   BOOL hasSExtraNew_:1;
   BOOL hasSSign_:1;
+  BOOL hasSBindTelOrEmail_:1;
+  BOOL hasSBindVerifyCode_:1;
   BOOL hasEDeviceType_:1;
   BOOL hasELanguageType_:1;
   SInt32 iLanguageType;
@@ -4287,6 +4309,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   NSString* sCryptKey;
   NSString* sExtraNew;
   NSString* sSign;
+  NSString* sBindTelOrEmail;
+  NSString* sBindVerifyCode;
   DEVICE_TYPE eDeviceType;
   LANGUAGE_TYPE eLanguageType;
 }
@@ -4309,6 +4333,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasSCryptKey;
 - (BOOL) hasSExtraNew;
 - (BOOL) hasSSign;
+- (BOOL) hasSBindTelOrEmail;
+- (BOOL) hasSBindVerifyCode;
 @property (readonly, strong) NSString* strId;
 @property (readonly, strong) NSString* strPwd;
 @property (readonly, strong) NSString* strIosToken;
@@ -4328,6 +4354,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) NSString* sCryptKey;
 @property (readonly, strong) NSString* sExtraNew;
 @property (readonly, strong) NSString* sSign;
+@property (readonly, strong) NSString* sBindTelOrEmail;
+@property (readonly, strong) NSString* sBindVerifyCode;
 
 + (CSLogin*) defaultInstance;
 - (CSLogin*) defaultInstance;
@@ -4458,15 +4486,29 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) sSign;
 - (CSLoginBuilder*) setSSign:(NSString*) value;
 - (CSLoginBuilder*) clearSSign;
+
+- (BOOL) hasSBindTelOrEmail;
+- (NSString*) sBindTelOrEmail;
+- (CSLoginBuilder*) setSBindTelOrEmail:(NSString*) value;
+- (CSLoginBuilder*) clearSBindTelOrEmail;
+
+- (BOOL) hasSBindVerifyCode;
+- (NSString*) sBindVerifyCode;
+- (CSLoginBuilder*) setSBindVerifyCode:(NSString*) value;
+- (CSLoginBuilder*) clearSBindVerifyCode;
 @end
 
 @interface SCLoginRsp : PBGeneratedMessage {
 @private
+  BOOL hasBBindingStatus_:1;
+  BOOL hasIVerifyTimes_:1;
   BOOL hasSAccessToken_:1;
   BOOL hasSEncryptKey_:1;
   BOOL hasStUserBaseInfoNet_:1;
   BOOL hasStDefaultSettingInfo_:1;
   BOOL hasEErrCode_:1;
+  SInt32 bBindingStatus;
+  SInt32 iVerifyTimes;
   NSString* sAccessToken;
   NSString* sEncryptKey;
   UserBaseInfoNet* stUserBaseInfoNet;
@@ -4478,11 +4520,15 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasStDefaultSettingInfo;
 - (BOOL) hasSAccessToken;
 - (BOOL) hasSEncryptKey;
+- (BOOL) hasBBindingStatus;
+- (BOOL) hasIVerifyTimes;
 @property (readonly) ERROR_CODE_TYPE eErrCode;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfoNet;
 @property (readonly, strong) DefaultSettingInfoNet* stDefaultSettingInfo;
 @property (readonly, strong) NSString* sAccessToken;
 @property (readonly, strong) NSString* sEncryptKey;
+@property (readonly) SInt32 bBindingStatus;
+@property (readonly) SInt32 iVerifyTimes;
 
 + (SCLoginRsp*) defaultInstance;
 - (SCLoginRsp*) defaultInstance;
@@ -4547,6 +4593,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) sEncryptKey;
 - (SCLoginRspBuilder*) setSEncryptKey:(NSString*) value;
 - (SCLoginRspBuilder*) clearSEncryptKey;
+
+- (BOOL) hasBBindingStatus;
+- (SInt32) bBindingStatus;
+- (SCLoginRspBuilder*) setBBindingStatus:(SInt32) value;
+- (SCLoginRspBuilder*) clearBBindingStatus;
+
+- (BOOL) hasIVerifyTimes;
+- (SInt32) iVerifyTimes;
+- (SCLoginRspBuilder*) setIVerifyTimes:(SInt32) value;
+- (SCLoginRspBuilder*) clearIVerifyTimes;
 @end
 
 @interface CSLoginThirdParty : PBGeneratedMessage {
@@ -24090,6 +24146,687 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) iSecurityStatus;
 - (SCSetSecurityCodeRspBuilder*) setISecurityStatus:(SInt32) value;
 - (SCSetSecurityCodeRspBuilder*) clearISecurityStatus;
+@end
+
+@interface CSSetVerifyStatus : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasIStatus_:1;
+  SInt64 uuid;
+  SInt32 iStatus;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasIStatus;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt32 iStatus;
+
++ (CSSetVerifyStatus*) defaultInstance;
+- (CSSetVerifyStatus*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSSetVerifyStatusBuilder*) builder;
++ (CSSetVerifyStatusBuilder*) builder;
++ (CSSetVerifyStatusBuilder*) builderWithPrototype:(CSSetVerifyStatus*) prototype;
+- (CSSetVerifyStatusBuilder*) toBuilder;
+
++ (CSSetVerifyStatus*) parseFromData:(NSData*) data;
++ (CSSetVerifyStatus*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSSetVerifyStatus*) parseFromInputStream:(NSInputStream*) input;
++ (CSSetVerifyStatus*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSSetVerifyStatus*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSSetVerifyStatus*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSSetVerifyStatusBuilder : PBGeneratedMessageBuilder {
+@private
+  CSSetVerifyStatus* result;
+}
+
+- (CSSetVerifyStatus*) defaultInstance;
+
+- (CSSetVerifyStatusBuilder*) clear;
+- (CSSetVerifyStatusBuilder*) clone;
+
+- (CSSetVerifyStatus*) build;
+- (CSSetVerifyStatus*) buildPartial;
+
+- (CSSetVerifyStatusBuilder*) mergeFrom:(CSSetVerifyStatus*) other;
+- (CSSetVerifyStatusBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSSetVerifyStatusBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSSetVerifyStatusBuilder*) setUuid:(SInt64) value;
+- (CSSetVerifyStatusBuilder*) clearUuid;
+
+- (BOOL) hasIStatus;
+- (SInt32) iStatus;
+- (CSSetVerifyStatusBuilder*) setIStatus:(SInt32) value;
+- (CSSetVerifyStatusBuilder*) clearIStatus;
+@end
+
+@interface SCSetVerifyStatusRsp : PBGeneratedMessage {
+@private
+  BOOL hasIVerifyStatus_:1;
+  BOOL hasEErrCode_:1;
+  SInt32 iVerifyStatus;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+- (BOOL) hasIVerifyStatus;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+@property (readonly) SInt32 iVerifyStatus;
+
++ (SCSetVerifyStatusRsp*) defaultInstance;
+- (SCSetVerifyStatusRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCSetVerifyStatusRspBuilder*) builder;
++ (SCSetVerifyStatusRspBuilder*) builder;
++ (SCSetVerifyStatusRspBuilder*) builderWithPrototype:(SCSetVerifyStatusRsp*) prototype;
+- (SCSetVerifyStatusRspBuilder*) toBuilder;
+
++ (SCSetVerifyStatusRsp*) parseFromData:(NSData*) data;
++ (SCSetVerifyStatusRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCSetVerifyStatusRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCSetVerifyStatusRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCSetVerifyStatusRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCSetVerifyStatusRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCSetVerifyStatusRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCSetVerifyStatusRsp* result;
+}
+
+- (SCSetVerifyStatusRsp*) defaultInstance;
+
+- (SCSetVerifyStatusRspBuilder*) clear;
+- (SCSetVerifyStatusRspBuilder*) clone;
+
+- (SCSetVerifyStatusRsp*) build;
+- (SCSetVerifyStatusRsp*) buildPartial;
+
+- (SCSetVerifyStatusRspBuilder*) mergeFrom:(SCSetVerifyStatusRsp*) other;
+- (SCSetVerifyStatusRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCSetVerifyStatusRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCSetVerifyStatusRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCSetVerifyStatusRspBuilder*) clearEErrCode;
+
+- (BOOL) hasIVerifyStatus;
+- (SInt32) iVerifyStatus;
+- (SCSetVerifyStatusRspBuilder*) setIVerifyStatus:(SInt32) value;
+- (SCSetVerifyStatusRspBuilder*) clearIVerifyStatus;
+@end
+
+@interface CSGetVerifySecurityVerifyCode : PBGeneratedMessage {
+@private
+  BOOL hasBPhone_:1;
+  BOOL hasSCountryCode_:1;
+  BOOL hasSBindPhoneNumber_:1;
+  BOOL hasSEmail_:1;
+  BOOL hasStUserBaseInfo_:1;
+  SInt32 bPhone;
+  NSString* sCountryCode;
+  NSString* sBindPhoneNumber;
+  NSString* sEmail;
+  UserBaseInfoNet* stUserBaseInfo;
+}
+- (BOOL) hasStUserBaseInfo;
+- (BOOL) hasBPhone;
+- (BOOL) hasSCountryCode;
+- (BOOL) hasSBindPhoneNumber;
+- (BOOL) hasSEmail;
+@property (readonly, strong) UserBaseInfoNet* stUserBaseInfo;
+@property (readonly) SInt32 bPhone;
+@property (readonly, strong) NSString* sCountryCode;
+@property (readonly, strong) NSString* sBindPhoneNumber;
+@property (readonly, strong) NSString* sEmail;
+
++ (CSGetVerifySecurityVerifyCode*) defaultInstance;
+- (CSGetVerifySecurityVerifyCode*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetVerifySecurityVerifyCodeBuilder*) builder;
++ (CSGetVerifySecurityVerifyCodeBuilder*) builder;
++ (CSGetVerifySecurityVerifyCodeBuilder*) builderWithPrototype:(CSGetVerifySecurityVerifyCode*) prototype;
+- (CSGetVerifySecurityVerifyCodeBuilder*) toBuilder;
+
++ (CSGetVerifySecurityVerifyCode*) parseFromData:(NSData*) data;
++ (CSGetVerifySecurityVerifyCode*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetVerifySecurityVerifyCode*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetVerifySecurityVerifyCode*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetVerifySecurityVerifyCode*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetVerifySecurityVerifyCode*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetVerifySecurityVerifyCodeBuilder : PBGeneratedMessageBuilder {
+@private
+  CSGetVerifySecurityVerifyCode* result;
+}
+
+- (CSGetVerifySecurityVerifyCode*) defaultInstance;
+
+- (CSGetVerifySecurityVerifyCodeBuilder*) clear;
+- (CSGetVerifySecurityVerifyCodeBuilder*) clone;
+
+- (CSGetVerifySecurityVerifyCode*) build;
+- (CSGetVerifySecurityVerifyCode*) buildPartial;
+
+- (CSGetVerifySecurityVerifyCodeBuilder*) mergeFrom:(CSGetVerifySecurityVerifyCode*) other;
+- (CSGetVerifySecurityVerifyCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetVerifySecurityVerifyCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasStUserBaseInfo;
+- (UserBaseInfoNet*) stUserBaseInfo;
+- (CSGetVerifySecurityVerifyCodeBuilder*) setStUserBaseInfo:(UserBaseInfoNet*) value;
+- (CSGetVerifySecurityVerifyCodeBuilder*) setStUserBaseInfoBuilder:(UserBaseInfoNetBuilder*) builderForValue;
+- (CSGetVerifySecurityVerifyCodeBuilder*) mergeStUserBaseInfo:(UserBaseInfoNet*) value;
+- (CSGetVerifySecurityVerifyCodeBuilder*) clearStUserBaseInfo;
+
+- (BOOL) hasBPhone;
+- (SInt32) bPhone;
+- (CSGetVerifySecurityVerifyCodeBuilder*) setBPhone:(SInt32) value;
+- (CSGetVerifySecurityVerifyCodeBuilder*) clearBPhone;
+
+- (BOOL) hasSCountryCode;
+- (NSString*) sCountryCode;
+- (CSGetVerifySecurityVerifyCodeBuilder*) setSCountryCode:(NSString*) value;
+- (CSGetVerifySecurityVerifyCodeBuilder*) clearSCountryCode;
+
+- (BOOL) hasSBindPhoneNumber;
+- (NSString*) sBindPhoneNumber;
+- (CSGetVerifySecurityVerifyCodeBuilder*) setSBindPhoneNumber:(NSString*) value;
+- (CSGetVerifySecurityVerifyCodeBuilder*) clearSBindPhoneNumber;
+
+- (BOOL) hasSEmail;
+- (NSString*) sEmail;
+- (CSGetVerifySecurityVerifyCodeBuilder*) setSEmail:(NSString*) value;
+- (CSGetVerifySecurityVerifyCodeBuilder*) clearSEmail;
+@end
+
+@interface SCGetVerifySecurityVerifyCodeRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCGetVerifySecurityVerifyCodeRsp*) defaultInstance;
+- (SCGetVerifySecurityVerifyCodeRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetVerifySecurityVerifyCodeRspBuilder*) builder;
++ (SCGetVerifySecurityVerifyCodeRspBuilder*) builder;
++ (SCGetVerifySecurityVerifyCodeRspBuilder*) builderWithPrototype:(SCGetVerifySecurityVerifyCodeRsp*) prototype;
+- (SCGetVerifySecurityVerifyCodeRspBuilder*) toBuilder;
+
++ (SCGetVerifySecurityVerifyCodeRsp*) parseFromData:(NSData*) data;
++ (SCGetVerifySecurityVerifyCodeRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetVerifySecurityVerifyCodeRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetVerifySecurityVerifyCodeRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetVerifySecurityVerifyCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetVerifySecurityVerifyCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetVerifySecurityVerifyCodeRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetVerifySecurityVerifyCodeRsp* result;
+}
+
+- (SCGetVerifySecurityVerifyCodeRsp*) defaultInstance;
+
+- (SCGetVerifySecurityVerifyCodeRspBuilder*) clear;
+- (SCGetVerifySecurityVerifyCodeRspBuilder*) clone;
+
+- (SCGetVerifySecurityVerifyCodeRsp*) build;
+- (SCGetVerifySecurityVerifyCodeRsp*) buildPartial;
+
+- (SCGetVerifySecurityVerifyCodeRspBuilder*) mergeFrom:(SCGetVerifySecurityVerifyCodeRsp*) other;
+- (SCGetVerifySecurityVerifyCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetVerifySecurityVerifyCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetVerifySecurityVerifyCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetVerifySecurityVerifyCodeRspBuilder*) clearEErrCode;
+@end
+
+@interface CSGetBindUserInfoVerifyCode : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasBBindTelOrEmail_:1;
+  BOOL hasSCountryCode_:1;
+  BOOL hasSPhoneNumber_:1;
+  BOOL hasSEmail_:1;
+  SInt64 uuid;
+  SInt32 bBindTelOrEmail;
+  NSString* sCountryCode;
+  NSString* sPhoneNumber;
+  NSString* sEmail;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasBBindTelOrEmail;
+- (BOOL) hasSCountryCode;
+- (BOOL) hasSPhoneNumber;
+- (BOOL) hasSEmail;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt32 bBindTelOrEmail;
+@property (readonly, strong) NSString* sCountryCode;
+@property (readonly, strong) NSString* sPhoneNumber;
+@property (readonly, strong) NSString* sEmail;
+
++ (CSGetBindUserInfoVerifyCode*) defaultInstance;
+- (CSGetBindUserInfoVerifyCode*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSGetBindUserInfoVerifyCodeBuilder*) builder;
++ (CSGetBindUserInfoVerifyCodeBuilder*) builder;
++ (CSGetBindUserInfoVerifyCodeBuilder*) builderWithPrototype:(CSGetBindUserInfoVerifyCode*) prototype;
+- (CSGetBindUserInfoVerifyCodeBuilder*) toBuilder;
+
++ (CSGetBindUserInfoVerifyCode*) parseFromData:(NSData*) data;
++ (CSGetBindUserInfoVerifyCode*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetBindUserInfoVerifyCode*) parseFromInputStream:(NSInputStream*) input;
++ (CSGetBindUserInfoVerifyCode*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSGetBindUserInfoVerifyCode*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSGetBindUserInfoVerifyCode*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSGetBindUserInfoVerifyCodeBuilder : PBGeneratedMessageBuilder {
+@private
+  CSGetBindUserInfoVerifyCode* result;
+}
+
+- (CSGetBindUserInfoVerifyCode*) defaultInstance;
+
+- (CSGetBindUserInfoVerifyCodeBuilder*) clear;
+- (CSGetBindUserInfoVerifyCodeBuilder*) clone;
+
+- (CSGetBindUserInfoVerifyCode*) build;
+- (CSGetBindUserInfoVerifyCode*) buildPartial;
+
+- (CSGetBindUserInfoVerifyCodeBuilder*) mergeFrom:(CSGetBindUserInfoVerifyCode*) other;
+- (CSGetBindUserInfoVerifyCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSGetBindUserInfoVerifyCodeBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSGetBindUserInfoVerifyCodeBuilder*) setUuid:(SInt64) value;
+- (CSGetBindUserInfoVerifyCodeBuilder*) clearUuid;
+
+- (BOOL) hasBBindTelOrEmail;
+- (SInt32) bBindTelOrEmail;
+- (CSGetBindUserInfoVerifyCodeBuilder*) setBBindTelOrEmail:(SInt32) value;
+- (CSGetBindUserInfoVerifyCodeBuilder*) clearBBindTelOrEmail;
+
+- (BOOL) hasSCountryCode;
+- (NSString*) sCountryCode;
+- (CSGetBindUserInfoVerifyCodeBuilder*) setSCountryCode:(NSString*) value;
+- (CSGetBindUserInfoVerifyCodeBuilder*) clearSCountryCode;
+
+- (BOOL) hasSPhoneNumber;
+- (NSString*) sPhoneNumber;
+- (CSGetBindUserInfoVerifyCodeBuilder*) setSPhoneNumber:(NSString*) value;
+- (CSGetBindUserInfoVerifyCodeBuilder*) clearSPhoneNumber;
+
+- (BOOL) hasSEmail;
+- (NSString*) sEmail;
+- (CSGetBindUserInfoVerifyCodeBuilder*) setSEmail:(NSString*) value;
+- (CSGetBindUserInfoVerifyCodeBuilder*) clearSEmail;
+@end
+
+@interface SCGetBindUserInfoVerifyCodeRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCGetBindUserInfoVerifyCodeRsp*) defaultInstance;
+- (SCGetBindUserInfoVerifyCodeRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCGetBindUserInfoVerifyCodeRspBuilder*) builder;
++ (SCGetBindUserInfoVerifyCodeRspBuilder*) builder;
++ (SCGetBindUserInfoVerifyCodeRspBuilder*) builderWithPrototype:(SCGetBindUserInfoVerifyCodeRsp*) prototype;
+- (SCGetBindUserInfoVerifyCodeRspBuilder*) toBuilder;
+
++ (SCGetBindUserInfoVerifyCodeRsp*) parseFromData:(NSData*) data;
++ (SCGetBindUserInfoVerifyCodeRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetBindUserInfoVerifyCodeRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCGetBindUserInfoVerifyCodeRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCGetBindUserInfoVerifyCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCGetBindUserInfoVerifyCodeRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCGetBindUserInfoVerifyCodeRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCGetBindUserInfoVerifyCodeRsp* result;
+}
+
+- (SCGetBindUserInfoVerifyCodeRsp*) defaultInstance;
+
+- (SCGetBindUserInfoVerifyCodeRspBuilder*) clear;
+- (SCGetBindUserInfoVerifyCodeRspBuilder*) clone;
+
+- (SCGetBindUserInfoVerifyCodeRsp*) build;
+- (SCGetBindUserInfoVerifyCodeRsp*) buildPartial;
+
+- (SCGetBindUserInfoVerifyCodeRspBuilder*) mergeFrom:(SCGetBindUserInfoVerifyCodeRsp*) other;
+- (SCGetBindUserInfoVerifyCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCGetBindUserInfoVerifyCodeRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCGetBindUserInfoVerifyCodeRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCGetBindUserInfoVerifyCodeRspBuilder*) clearEErrCode;
+@end
+
+@interface CSBindUserPhoneNumberOrEmail : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasIVerifyCode_:1;
+  BOOL hasBBindTelOrEmail_:1;
+  BOOL hasSCountryCode_:1;
+  BOOL hasSPhoneNumber_:1;
+  BOOL hasSEmail_:1;
+  SInt64 uuid;
+  SInt32 iVerifyCode;
+  SInt32 bBindTelOrEmail;
+  NSString* sCountryCode;
+  NSString* sPhoneNumber;
+  NSString* sEmail;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasIVerifyCode;
+- (BOOL) hasBBindTelOrEmail;
+- (BOOL) hasSCountryCode;
+- (BOOL) hasSPhoneNumber;
+- (BOOL) hasSEmail;
+@property (readonly) SInt64 uuid;
+@property (readonly) SInt32 iVerifyCode;
+@property (readonly) SInt32 bBindTelOrEmail;
+@property (readonly, strong) NSString* sCountryCode;
+@property (readonly, strong) NSString* sPhoneNumber;
+@property (readonly, strong) NSString* sEmail;
+
++ (CSBindUserPhoneNumberOrEmail*) defaultInstance;
+- (CSBindUserPhoneNumberOrEmail*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSBindUserPhoneNumberOrEmailBuilder*) builder;
++ (CSBindUserPhoneNumberOrEmailBuilder*) builder;
++ (CSBindUserPhoneNumberOrEmailBuilder*) builderWithPrototype:(CSBindUserPhoneNumberOrEmail*) prototype;
+- (CSBindUserPhoneNumberOrEmailBuilder*) toBuilder;
+
++ (CSBindUserPhoneNumberOrEmail*) parseFromData:(NSData*) data;
++ (CSBindUserPhoneNumberOrEmail*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSBindUserPhoneNumberOrEmail*) parseFromInputStream:(NSInputStream*) input;
++ (CSBindUserPhoneNumberOrEmail*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSBindUserPhoneNumberOrEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSBindUserPhoneNumberOrEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSBindUserPhoneNumberOrEmailBuilder : PBGeneratedMessageBuilder {
+@private
+  CSBindUserPhoneNumberOrEmail* result;
+}
+
+- (CSBindUserPhoneNumberOrEmail*) defaultInstance;
+
+- (CSBindUserPhoneNumberOrEmailBuilder*) clear;
+- (CSBindUserPhoneNumberOrEmailBuilder*) clone;
+
+- (CSBindUserPhoneNumberOrEmail*) build;
+- (CSBindUserPhoneNumberOrEmail*) buildPartial;
+
+- (CSBindUserPhoneNumberOrEmailBuilder*) mergeFrom:(CSBindUserPhoneNumberOrEmail*) other;
+- (CSBindUserPhoneNumberOrEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSBindUserPhoneNumberOrEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSBindUserPhoneNumberOrEmailBuilder*) setUuid:(SInt64) value;
+- (CSBindUserPhoneNumberOrEmailBuilder*) clearUuid;
+
+- (BOOL) hasIVerifyCode;
+- (SInt32) iVerifyCode;
+- (CSBindUserPhoneNumberOrEmailBuilder*) setIVerifyCode:(SInt32) value;
+- (CSBindUserPhoneNumberOrEmailBuilder*) clearIVerifyCode;
+
+- (BOOL) hasBBindTelOrEmail;
+- (SInt32) bBindTelOrEmail;
+- (CSBindUserPhoneNumberOrEmailBuilder*) setBBindTelOrEmail:(SInt32) value;
+- (CSBindUserPhoneNumberOrEmailBuilder*) clearBBindTelOrEmail;
+
+- (BOOL) hasSCountryCode;
+- (NSString*) sCountryCode;
+- (CSBindUserPhoneNumberOrEmailBuilder*) setSCountryCode:(NSString*) value;
+- (CSBindUserPhoneNumberOrEmailBuilder*) clearSCountryCode;
+
+- (BOOL) hasSPhoneNumber;
+- (NSString*) sPhoneNumber;
+- (CSBindUserPhoneNumberOrEmailBuilder*) setSPhoneNumber:(NSString*) value;
+- (CSBindUserPhoneNumberOrEmailBuilder*) clearSPhoneNumber;
+
+- (BOOL) hasSEmail;
+- (NSString*) sEmail;
+- (CSBindUserPhoneNumberOrEmailBuilder*) setSEmail:(NSString*) value;
+- (CSBindUserPhoneNumberOrEmailBuilder*) clearSEmail;
+@end
+
+@interface SCBindUserPhoneNumberOrEmailRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCBindUserPhoneNumberOrEmailRsp*) defaultInstance;
+- (SCBindUserPhoneNumberOrEmailRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCBindUserPhoneNumberOrEmailRspBuilder*) builder;
++ (SCBindUserPhoneNumberOrEmailRspBuilder*) builder;
++ (SCBindUserPhoneNumberOrEmailRspBuilder*) builderWithPrototype:(SCBindUserPhoneNumberOrEmailRsp*) prototype;
+- (SCBindUserPhoneNumberOrEmailRspBuilder*) toBuilder;
+
++ (SCBindUserPhoneNumberOrEmailRsp*) parseFromData:(NSData*) data;
++ (SCBindUserPhoneNumberOrEmailRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCBindUserPhoneNumberOrEmailRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCBindUserPhoneNumberOrEmailRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCBindUserPhoneNumberOrEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCBindUserPhoneNumberOrEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCBindUserPhoneNumberOrEmailRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCBindUserPhoneNumberOrEmailRsp* result;
+}
+
+- (SCBindUserPhoneNumberOrEmailRsp*) defaultInstance;
+
+- (SCBindUserPhoneNumberOrEmailRspBuilder*) clear;
+- (SCBindUserPhoneNumberOrEmailRspBuilder*) clone;
+
+- (SCBindUserPhoneNumberOrEmailRsp*) build;
+- (SCBindUserPhoneNumberOrEmailRsp*) buildPartial;
+
+- (SCBindUserPhoneNumberOrEmailRspBuilder*) mergeFrom:(SCBindUserPhoneNumberOrEmailRsp*) other;
+- (SCBindUserPhoneNumberOrEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCBindUserPhoneNumberOrEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCBindUserPhoneNumberOrEmailRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCBindUserPhoneNumberOrEmailRspBuilder*) clearEErrCode;
+@end
+
+@interface CSChangeBindUserPhoneNumberOrEmail : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasBBindTelOrEmail_:1;
+  BOOL hasIVerfiyCode_:1;
+  BOOL hasStrPwd_:1;
+  BOOL hasSCountryCode_:1;
+  BOOL hasSPhoneNumber_:1;
+  BOOL hasSEmail_:1;
+  SInt64 uuid;
+  SInt32 bBindTelOrEmail;
+  SInt32 iVerfiyCode;
+  NSString* strPwd;
+  NSString* sCountryCode;
+  NSString* sPhoneNumber;
+  NSString* sEmail;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasStrPwd;
+- (BOOL) hasBBindTelOrEmail;
+- (BOOL) hasSCountryCode;
+- (BOOL) hasSPhoneNumber;
+- (BOOL) hasSEmail;
+- (BOOL) hasIVerfiyCode;
+@property (readonly) SInt64 uuid;
+@property (readonly, strong) NSString* strPwd;
+@property (readonly) SInt32 bBindTelOrEmail;
+@property (readonly, strong) NSString* sCountryCode;
+@property (readonly, strong) NSString* sPhoneNumber;
+@property (readonly, strong) NSString* sEmail;
+@property (readonly) SInt32 iVerfiyCode;
+
++ (CSChangeBindUserPhoneNumberOrEmail*) defaultInstance;
+- (CSChangeBindUserPhoneNumberOrEmail*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) builder;
++ (CSChangeBindUserPhoneNumberOrEmailBuilder*) builder;
++ (CSChangeBindUserPhoneNumberOrEmailBuilder*) builderWithPrototype:(CSChangeBindUserPhoneNumberOrEmail*) prototype;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) toBuilder;
+
++ (CSChangeBindUserPhoneNumberOrEmail*) parseFromData:(NSData*) data;
++ (CSChangeBindUserPhoneNumberOrEmail*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSChangeBindUserPhoneNumberOrEmail*) parseFromInputStream:(NSInputStream*) input;
++ (CSChangeBindUserPhoneNumberOrEmail*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSChangeBindUserPhoneNumberOrEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSChangeBindUserPhoneNumberOrEmail*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSChangeBindUserPhoneNumberOrEmailBuilder : PBGeneratedMessageBuilder {
+@private
+  CSChangeBindUserPhoneNumberOrEmail* result;
+}
+
+- (CSChangeBindUserPhoneNumberOrEmail*) defaultInstance;
+
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) clear;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) clone;
+
+- (CSChangeBindUserPhoneNumberOrEmail*) build;
+- (CSChangeBindUserPhoneNumberOrEmail*) buildPartial;
+
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) mergeFrom:(CSChangeBindUserPhoneNumberOrEmail*) other;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) setUuid:(SInt64) value;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) clearUuid;
+
+- (BOOL) hasStrPwd;
+- (NSString*) strPwd;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) setStrPwd:(NSString*) value;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) clearStrPwd;
+
+- (BOOL) hasBBindTelOrEmail;
+- (SInt32) bBindTelOrEmail;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) setBBindTelOrEmail:(SInt32) value;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) clearBBindTelOrEmail;
+
+- (BOOL) hasSCountryCode;
+- (NSString*) sCountryCode;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) setSCountryCode:(NSString*) value;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) clearSCountryCode;
+
+- (BOOL) hasSPhoneNumber;
+- (NSString*) sPhoneNumber;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) setSPhoneNumber:(NSString*) value;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) clearSPhoneNumber;
+
+- (BOOL) hasSEmail;
+- (NSString*) sEmail;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) setSEmail:(NSString*) value;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) clearSEmail;
+
+- (BOOL) hasIVerfiyCode;
+- (SInt32) iVerfiyCode;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) setIVerfiyCode:(SInt32) value;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) clearIVerfiyCode;
+@end
+
+@interface SCChangeBindUserPhoneNumberOrEmailRsp : PBGeneratedMessage {
+@private
+  BOOL hasEErrCode_:1;
+  ERROR_CODE_TYPE eErrCode;
+}
+- (BOOL) hasEErrCode;
+@property (readonly) ERROR_CODE_TYPE eErrCode;
+
++ (SCChangeBindUserPhoneNumberOrEmailRsp*) defaultInstance;
+- (SCChangeBindUserPhoneNumberOrEmailRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCChangeBindUserPhoneNumberOrEmailRspBuilder*) builder;
++ (SCChangeBindUserPhoneNumberOrEmailRspBuilder*) builder;
++ (SCChangeBindUserPhoneNumberOrEmailRspBuilder*) builderWithPrototype:(SCChangeBindUserPhoneNumberOrEmailRsp*) prototype;
+- (SCChangeBindUserPhoneNumberOrEmailRspBuilder*) toBuilder;
+
++ (SCChangeBindUserPhoneNumberOrEmailRsp*) parseFromData:(NSData*) data;
++ (SCChangeBindUserPhoneNumberOrEmailRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCChangeBindUserPhoneNumberOrEmailRsp*) parseFromInputStream:(NSInputStream*) input;
++ (SCChangeBindUserPhoneNumberOrEmailRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCChangeBindUserPhoneNumberOrEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCChangeBindUserPhoneNumberOrEmailRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCChangeBindUserPhoneNumberOrEmailRspBuilder : PBGeneratedMessageBuilder {
+@private
+  SCChangeBindUserPhoneNumberOrEmailRsp* result;
+}
+
+- (SCChangeBindUserPhoneNumberOrEmailRsp*) defaultInstance;
+
+- (SCChangeBindUserPhoneNumberOrEmailRspBuilder*) clear;
+- (SCChangeBindUserPhoneNumberOrEmailRspBuilder*) clone;
+
+- (SCChangeBindUserPhoneNumberOrEmailRsp*) build;
+- (SCChangeBindUserPhoneNumberOrEmailRsp*) buildPartial;
+
+- (SCChangeBindUserPhoneNumberOrEmailRspBuilder*) mergeFrom:(SCChangeBindUserPhoneNumberOrEmailRsp*) other;
+- (SCChangeBindUserPhoneNumberOrEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCChangeBindUserPhoneNumberOrEmailRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasEErrCode;
+- (ERROR_CODE_TYPE) eErrCode;
+- (SCChangeBindUserPhoneNumberOrEmailRspBuilder*) setEErrCode:(ERROR_CODE_TYPE) value;
+- (SCChangeBindUserPhoneNumberOrEmailRspBuilder*) clearEErrCode;
 @end
 
 @interface CSResetSecurityCode : PBGeneratedMessage {

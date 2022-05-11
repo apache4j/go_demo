@@ -269,6 +269,8 @@ BOOL ERROR_CODE_TYPEIsValidValue(ERROR_CODE_TYPE value) {
     case ERROR_CODE_TYPEErrorCodeTypeCanNotDealLeagueFrozeUser:
     case ERROR_CODE_TYPEErrorCodeTypeNotFriendMessageFailed:
     case ERROR_CODE_TYPEErrorCodeTypeOfcAutoPlaceFailed:
+    case ERROR_CODE_TYPEErrorCodeTypeSafeReminderPopUp:
+    case ERROR_CODE_TYPEErrorCodeTypeVerifyBindNumber:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd:
@@ -963,6 +965,10 @@ static BannerInfo* defaultBannerInfoInstance = nil;
 @property SInt32 iSecurityProtectStatus;
 @property SInt32 iVoiceRecognition;
 @property (strong) NSString* sTimeZoneId;
+@property SInt32 iVerifyAccountStatus;
+@property SInt32 iBindAccountNumerStatus;
+@property (strong) NSString* sBindPhoneNumber;
+@property (strong) NSString* sBindEmail;
 @end
 
 @implementation UserBaseInfoNet
@@ -1216,6 +1222,34 @@ static BannerInfo* defaultBannerInfoInstance = nil;
   hasSTimeZoneId_ = !!value_;
 }
 @synthesize sTimeZoneId;
+- (BOOL) hasIVerifyAccountStatus {
+  return !!hasIVerifyAccountStatus_;
+}
+- (void) setHasIVerifyAccountStatus:(BOOL) value_ {
+  hasIVerifyAccountStatus_ = !!value_;
+}
+@synthesize iVerifyAccountStatus;
+- (BOOL) hasIBindAccountNumerStatus {
+  return !!hasIBindAccountNumerStatus_;
+}
+- (void) setHasIBindAccountNumerStatus:(BOOL) value_ {
+  hasIBindAccountNumerStatus_ = !!value_;
+}
+@synthesize iBindAccountNumerStatus;
+- (BOOL) hasSBindPhoneNumber {
+  return !!hasSBindPhoneNumber_;
+}
+- (void) setHasSBindPhoneNumber:(BOOL) value_ {
+  hasSBindPhoneNumber_ = !!value_;
+}
+@synthesize sBindPhoneNumber;
+- (BOOL) hasSBindEmail {
+  return !!hasSBindEmail_;
+}
+- (void) setHasSBindEmail:(BOOL) value_ {
+  hasSBindEmail_ = !!value_;
+}
+@synthesize sBindEmail;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -1253,6 +1287,10 @@ static BannerInfo* defaultBannerInfoInstance = nil;
     self.iSecurityProtectStatus = 0;
     self.iVoiceRecognition = 0;
     self.sTimeZoneId = @"";
+    self.iVerifyAccountStatus = 0;
+    self.iBindAccountNumerStatus = 0;
+    self.sBindPhoneNumber = @"";
+    self.sBindEmail = @"";
   }
   return self;
 }
@@ -1407,6 +1445,18 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   if (self.hasSTimeZoneId) {
     [output writeString:37 value:self.sTimeZoneId];
   }
+  if (self.hasIVerifyAccountStatus) {
+    [output writeInt32:38 value:self.iVerifyAccountStatus];
+  }
+  if (self.hasIBindAccountNumerStatus) {
+    [output writeInt32:39 value:self.iBindAccountNumerStatus];
+  }
+  if (self.hasSBindPhoneNumber) {
+    [output writeString:40 value:self.sBindPhoneNumber];
+  }
+  if (self.hasSBindEmail) {
+    [output writeString:41 value:self.sBindEmail];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -1538,6 +1588,18 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (self.hasSTimeZoneId) {
     size_ += computeStringSize(37, self.sTimeZoneId);
+  }
+  if (self.hasIVerifyAccountStatus) {
+    size_ += computeInt32Size(38, self.iVerifyAccountStatus);
+  }
+  if (self.hasIBindAccountNumerStatus) {
+    size_ += computeInt32Size(39, self.iBindAccountNumerStatus);
+  }
+  if (self.hasSBindPhoneNumber) {
+    size_ += computeStringSize(40, self.sBindPhoneNumber);
+  }
+  if (self.hasSBindEmail) {
+    size_ += computeStringSize(41, self.sBindEmail);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -1685,6 +1747,18 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   if (self.hasSTimeZoneId) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sTimeZoneId", self.sTimeZoneId];
   }
+  if (self.hasIVerifyAccountStatus) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iVerifyAccountStatus", [NSNumber numberWithInteger:self.iVerifyAccountStatus]];
+  }
+  if (self.hasIBindAccountNumerStatus) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iBindAccountNumerStatus", [NSNumber numberWithInteger:self.iBindAccountNumerStatus]];
+  }
+  if (self.hasSBindPhoneNumber) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sBindPhoneNumber", self.sBindPhoneNumber];
+  }
+  if (self.hasSBindEmail) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sBindEmail", self.sBindEmail];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -1768,6 +1842,14 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
       (!self.hasIVoiceRecognition || self.iVoiceRecognition == otherMessage.iVoiceRecognition) &&
       self.hasSTimeZoneId == otherMessage.hasSTimeZoneId &&
       (!self.hasSTimeZoneId || [self.sTimeZoneId isEqual:otherMessage.sTimeZoneId]) &&
+      self.hasIVerifyAccountStatus == otherMessage.hasIVerifyAccountStatus &&
+      (!self.hasIVerifyAccountStatus || self.iVerifyAccountStatus == otherMessage.iVerifyAccountStatus) &&
+      self.hasIBindAccountNumerStatus == otherMessage.hasIBindAccountNumerStatus &&
+      (!self.hasIBindAccountNumerStatus || self.iBindAccountNumerStatus == otherMessage.iBindAccountNumerStatus) &&
+      self.hasSBindPhoneNumber == otherMessage.hasSBindPhoneNumber &&
+      (!self.hasSBindPhoneNumber || [self.sBindPhoneNumber isEqual:otherMessage.sBindPhoneNumber]) &&
+      self.hasSBindEmail == otherMessage.hasSBindEmail &&
+      (!self.hasSBindEmail || [self.sBindEmail isEqual:otherMessage.sBindEmail]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -1882,6 +1964,18 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (self.hasSTimeZoneId) {
     hashCode = hashCode * 31 + [self.sTimeZoneId hash];
+  }
+  if (self.hasIVerifyAccountStatus) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iVerifyAccountStatus] hash];
+  }
+  if (self.hasIBindAccountNumerStatus) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iBindAccountNumerStatus] hash];
+  }
+  if (self.hasSBindPhoneNumber) {
+    hashCode = hashCode * 31 + [self.sBindPhoneNumber hash];
+  }
+  if (self.hasSBindEmail) {
+    hashCode = hashCode * 31 + [self.sBindEmail hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -2044,6 +2138,18 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
   }
   if (other.hasSTimeZoneId) {
     [self setSTimeZoneId:other.sTimeZoneId];
+  }
+  if (other.hasIVerifyAccountStatus) {
+    [self setIVerifyAccountStatus:other.iVerifyAccountStatus];
+  }
+  if (other.hasIBindAccountNumerStatus) {
+    [self setIBindAccountNumerStatus:other.iBindAccountNumerStatus];
+  }
+  if (other.hasSBindPhoneNumber) {
+    [self setSBindPhoneNumber:other.sBindPhoneNumber];
+  }
+  if (other.hasSBindEmail) {
+    [self setSBindEmail:other.sBindEmail];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -2232,6 +2338,22 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
       }
       case 298: {
         [self setSTimeZoneId:[input readString]];
+        break;
+      }
+      case 304: {
+        [self setIVerifyAccountStatus:[input readInt32]];
+        break;
+      }
+      case 312: {
+        [self setIBindAccountNumerStatus:[input readInt32]];
+        break;
+      }
+      case 322: {
+        [self setSBindPhoneNumber:[input readString]];
+        break;
+      }
+      case 330: {
+        [self setSBindEmail:[input readString]];
         break;
       }
     }
@@ -2837,6 +2959,70 @@ static UserBaseInfoNet* defaultUserBaseInfoNetInstance = nil;
 - (UserBaseInfoNetBuilder*) clearSTimeZoneId {
   result.hasSTimeZoneId = NO;
   result.sTimeZoneId = @"";
+  return self;
+}
+- (BOOL) hasIVerifyAccountStatus {
+  return result.hasIVerifyAccountStatus;
+}
+- (SInt32) iVerifyAccountStatus {
+  return result.iVerifyAccountStatus;
+}
+- (UserBaseInfoNetBuilder*) setIVerifyAccountStatus:(SInt32) value {
+  result.hasIVerifyAccountStatus = YES;
+  result.iVerifyAccountStatus = value;
+  return self;
+}
+- (UserBaseInfoNetBuilder*) clearIVerifyAccountStatus {
+  result.hasIVerifyAccountStatus = NO;
+  result.iVerifyAccountStatus = 0;
+  return self;
+}
+- (BOOL) hasIBindAccountNumerStatus {
+  return result.hasIBindAccountNumerStatus;
+}
+- (SInt32) iBindAccountNumerStatus {
+  return result.iBindAccountNumerStatus;
+}
+- (UserBaseInfoNetBuilder*) setIBindAccountNumerStatus:(SInt32) value {
+  result.hasIBindAccountNumerStatus = YES;
+  result.iBindAccountNumerStatus = value;
+  return self;
+}
+- (UserBaseInfoNetBuilder*) clearIBindAccountNumerStatus {
+  result.hasIBindAccountNumerStatus = NO;
+  result.iBindAccountNumerStatus = 0;
+  return self;
+}
+- (BOOL) hasSBindPhoneNumber {
+  return result.hasSBindPhoneNumber;
+}
+- (NSString*) sBindPhoneNumber {
+  return result.sBindPhoneNumber;
+}
+- (UserBaseInfoNetBuilder*) setSBindPhoneNumber:(NSString*) value {
+  result.hasSBindPhoneNumber = YES;
+  result.sBindPhoneNumber = value;
+  return self;
+}
+- (UserBaseInfoNetBuilder*) clearSBindPhoneNumber {
+  result.hasSBindPhoneNumber = NO;
+  result.sBindPhoneNumber = @"";
+  return self;
+}
+- (BOOL) hasSBindEmail {
+  return result.hasSBindEmail;
+}
+- (NSString*) sBindEmail {
+  return result.sBindEmail;
+}
+- (UserBaseInfoNetBuilder*) setSBindEmail:(NSString*) value {
+  result.hasSBindEmail = YES;
+  result.sBindEmail = value;
+  return self;
+}
+- (UserBaseInfoNetBuilder*) clearSBindEmail {
+  result.hasSBindEmail = NO;
+  result.sBindEmail = @"";
   return self;
 }
 @end
