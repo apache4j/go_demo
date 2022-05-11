@@ -2710,7 +2710,7 @@ message SCGetBindUserInfoVerifyCodeRsp {
 //绑定手机/邮箱
 message CSBindUserPhoneNumberOrEmail{
     required int64 uuid =1;
-    required int32 iVerifyCode=2;
+    required int32 iVerifyCode=2;                                   //验证码
     optional int32 bBindTelOrEmail=3;                               // 绑定类型 0 手机 1邮箱
     optional string sCountryCode=4;                                 //区号
     optional string sPhoneNumber=5;                                 //手机号
