@@ -842,7 +842,8 @@ message SetUserBindPhoneOrEmailResponse {
 
 //删除绑定用户手机或者邮箱（oms）
 message ClearUserBindPhoneOrEmailRequest {
-    required int64 uuid = 1;
+    required int64 uuid =1;
+    required int32 bBindType=2;                                              //0手机 1 邮箱
 }
 
 message ClearUserBindPhoneOrEmailResponse {
