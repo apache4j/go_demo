@@ -82774,6 +82774,23 @@ public final class TexasPokerUserService {
      * <code>required int64 uuid = 1;</code>
      */
     long getUuid();
+
+    /**
+     * <code>required int32 bBindType = 2;</code>
+     *
+     * <pre>
+     *0手机 1 邮箱
+     * </pre>
+     */
+    boolean hasBBindType();
+    /**
+     * <code>required int32 bBindType = 2;</code>
+     *
+     * <pre>
+     *0手机 1 邮箱
+     * </pre>
+     */
+    int getBBindType();
   }
   /**
    * Protobuf type {@code texaspoker.ClearUserBindPhoneOrEmailRequest}
@@ -82836,6 +82853,11 @@ public final class TexasPokerUserService {
               uuid_ = input.readInt64();
               break;
             }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              bBindType_ = input.readInt32();
+              break;
+            }
           }
         }
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
@@ -82891,8 +82913,32 @@ public final class TexasPokerUserService {
       return uuid_;
     }
 
+    public static final int BBINDTYPE_FIELD_NUMBER = 2;
+    private int bBindType_;
+    /**
+     * <code>required int32 bBindType = 2;</code>
+     *
+     * <pre>
+     *0手机 1 邮箱
+     * </pre>
+     */
+    public boolean hasBBindType() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int32 bBindType = 2;</code>
+     *
+     * <pre>
+     *0手机 1 邮箱
+     * </pre>
+     */
+    public int getBBindType() {
+      return bBindType_;
+    }
+
     private void initFields() {
       uuid_ = 0L;
+      bBindType_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -82901,6 +82947,10 @@ public final class TexasPokerUserService {
       if (isInitialized == 0) return false;
 
       if (!hasUuid()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasBBindType()) {
         memoizedIsInitialized = 0;
         return false;
       }
@@ -82914,6 +82964,9 @@ public final class TexasPokerUserService {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         output.writeInt64(1, uuid_);
       }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, bBindType_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -82926,6 +82979,10 @@ public final class TexasPokerUserService {
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(1, uuid_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, bBindType_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -83050,6 +83107,8 @@ public final class TexasPokerUserService {
         super.clear();
         uuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000001);
+        bBindType_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
 
@@ -83082,6 +83141,10 @@ public final class TexasPokerUserService {
           to_bitField0_ |= 0x00000001;
         }
         result.uuid_ = uuid_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.bBindType_ = bBindType_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -83101,12 +83164,19 @@ public final class TexasPokerUserService {
         if (other.hasUuid()) {
           setUuid(other.getUuid());
         }
+        if (other.hasBBindType()) {
+          setBBindType(other.getBBindType());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
 
       public final boolean isInitialized() {
         if (!hasUuid()) {
+          
+          return false;
+        }
+        if (!hasBBindType()) {
           
           return false;
         }
@@ -83160,6 +83230,54 @@ public final class TexasPokerUserService {
       public Builder clearUuid() {
         bitField0_ = (bitField0_ & ~0x00000001);
         uuid_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int bBindType_ ;
+      /**
+       * <code>required int32 bBindType = 2;</code>
+       *
+       * <pre>
+       *0手机 1 邮箱
+       * </pre>
+       */
+      public boolean hasBBindType() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int32 bBindType = 2;</code>
+       *
+       * <pre>
+       *0手机 1 邮箱
+       * </pre>
+       */
+      public int getBBindType() {
+        return bBindType_;
+      }
+      /**
+       * <code>required int32 bBindType = 2;</code>
+       *
+       * <pre>
+       *0手机 1 邮箱
+       * </pre>
+       */
+      public Builder setBBindType(int value) {
+        bitField0_ |= 0x00000002;
+        bBindType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 bBindType = 2;</code>
+       *
+       * <pre>
+       *0手机 1 邮箱
+       * </pre>
+       */
+      public Builder clearBBindType() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        bBindType_ = 0;
         onChanged();
         return this;
       }
@@ -92167,213 +92285,213 @@ public final class TexasPokerUserService {
       "indType\030\002 \002(\005\022\024\n\014sCountryCode\030\003 \001(\t\022\024\n\014s" +
       "PhoneNumber\030\004 \001(\t\022\016\n\006sEmail\030\005 \001(\t\"3\n\037Set" +
       "UserBindPhoneOrEmailResponse\022\020\n\010iErrCode" +
-      "\030\001 \002(\005\"0\n ClearUserBindPhoneOrEmailReque" +
-      "st\022\014\n\004uuid\030\001 \002(\003\"5\n!ClearUserBindPhoneOr" +
-      "EmailResponse\022\020\n\010iErrCode\030\001 \002(\005\"=\n\036SetVe" +
-      "rifySecurityStatusRequest\022\014\n\004uuid\030\001 \002(\003\022" +
-      "\r\n\005iType\030\002 \001(\005\"3\n\037SetVerifySecurityStatu" +
-      "sResponse\022\020\n\010iErrCode\030\001 \002(\005\")\n\031DebugClea" +
-      "rUserInfoRequest\022\014\n\004uuid\030\001 \002(\003\"0\n\032DebugC",
-      "learUserInfoResponse\022\022\n\niErrorCode\030\001 \002(\005" +
-      "2\273=\n\013UserService\022L\n\017getUserBaseInfo\022\034.te" +
-      "xaspoker.UserBaseInfoUuid\032\033.texaspoker.U" +
-      "serBaseInfoNet\022r\n\027getUserBaseInfoByShowI" +
-      "D\022*.texaspoker.GetUserBaseInfoByShowIDRe" +
-      "quest\032+.texaspoker.GetUserBaseInfoByShow" +
-      "IDResponse\022c\n\022addNewUserBaseInfo\022%.texas" +
-      "poker.AddNewUserBaseInfoRequest\032&.texasp" +
-      "oker.AddNewUserBaseInfoResponse\022`\n\021addUs" +
-      "erPopularity\022$.texaspoker.UserAddPopular",
-      "ityRequest\032%.texaspoker.UserAddPopularit" +
-      "yResponse\022N\n\013addUserCoin\022\036.texaspoker.Us" +
-      "erAddCoinRequest\032\037.texaspoker.UserAddCoi" +
-      "nResponse\022l\n\025addUserPopularityType\022(.tex" +
-      "aspoker.AddUserPopularityTypeRequest\032).t" +
-      "exaspoker.AddUserPopularityTypeResponse\022" +
-      "Z\n\017addUserCoinType\022\".texaspoker.AddUserC" +
-      "oinTypeRequest\032#.texaspoker.AddUserCoinT" +
-      "ypeResponse\022N\n\013setUserType\022\036.texaspoker." +
-      "SetUserTypeRequest\032\037.texaspoker.SetUserT",
-      "ypeResponse\022l\n\025setUserBaseInfoAlbume\022(.t" +
-      "exaspoker.SetUserBaseInfoAlbumeRequest\032)" +
-      ".texaspoker.SetUserBaseInfoAlbumeRespons" +
-      "e\022i\n\024setUserBaseInfoCover\022\'.texaspoker.S" +
-      "etUserBaseInfoCoverRequest\032(.texaspoker." +
-      "SetUserBaseInfoCoverResponse\022c\n\022setUserB" +
-      "aseInfoVIP\022%.texaspoker.SetUserBaseInfoV" +
-      "IPRequest\032&.texaspoker.SetUserBaseInfoVI" +
-      "PResponse\022u\n\030setUserBaseInfoLoginTime\022+." +
-      "texaspoker.SetUserBaseInfoLoginTimeReque",
-      "st\032,.texaspoker.SetUserBaseInfoLoginTime" +
-      "Response\022Y\n\026setUserBaseInfoSetting\022\036.tex" +
-      "aspoker.SetUserInfoRequest\032\037.texaspoker." +
-      "SetUserInfoResponse\022l\n\033setUserBaseInfoLo" +
-      "calSetting\022%.texaspoker.SetUserInfoSetti" +
-      "ngRequest\032&.texaspoker.SetUserInfoSettin" +
-      "gResponse\022o\n\026setUserBaseInfoAppType\022).te" +
-      "xaspoker.SetUserBaseInfoAppTypeRequest\032*" +
-      ".texaspoker.SetUserBaseInfoAppTypeRespon" +
-      "se\022\204\001\n\035setUserBaseInfoCurrentVersion\0220.t",
-      "exaspoker.SetUserBaseInfoCurrentVersionR" +
-      "equest\0321.texaspoker.SetUserBaseInfoCurre" +
-      "ntVersionResponse\022Z\n\017UploadUserCover\022\".t" +
-      "exaspoker.UploadUserCoverRequest\032#.texas" +
-      "poker.UploadUserCoverResponse\022Z\n\017DeleteU" +
-      "serCover\022\".texaspoker.DeleteUserCoverReq" +
-      "uest\032#.texaspoker.DeleteUserCoverRespons" +
-      "e\022Z\n\022setUserRegisterPWD\022!.texaspoker.Set" +
-      "UserRegisterPWDReq\032!.texaspoker.SetUserR" +
-      "egisterPWDRsp\022Z\n\022getUserRegisterPWD\022!.te",
-      "xaspoker.GetUserRegisterPWDReq\032!.texaspo" +
-      "ker.GetUserRegisterPWDRsp\022]\n\023setUserRegi" +
-      "sterData\022\".texaspoker.SetUserRegisterDat" +
-      "aReq\032\".texaspoker.SetUserRegisterDataRsp" +
-      "\022]\n\023getUserRegisterData\022\".texaspoker.Get" +
-      "UserRegisterDataReq\032\".texaspoker.GetUser" +
-      "RegisterDataRsp\022o\n\031setUserRegisterVerify" +
-      "Code\022(.texaspoker.SetUserRegisterVerifyC" +
-      "odeReq\032(.texaspoker.SetUserRegisterVerif" +
-      "yCodeRsp\022o\n\031getUserRegisterVerifyCode\022(.",
-      "texaspoker.GetUserRegisterVerifyCodeReq\032" +
-      "(.texaspoker.GetUserRegisterVerifyCodeRs" +
-      "p\022H\n\ngetNewUuid\022\034.texaspoker.UserBaseInf" +
-      "oUuid\032\034.texaspoker.UserBaseInfoUuid\022p\n\026a" +
-      "ddUserCreateGameRooms\022).texaspoker.AddUs" +
-      "erCreateGameRoomsRequest\032+.texaspoker.Ad" +
-      "dUserCreateGameRoomsReqsponse\022x\n\031removeU" +
-      "serCreateGameRooms\022,.texaspoker.RemoveUs" +
-      "erCreateGameRoomsRequest\032-.texaspoker.Re" +
-      "moveUserCreateGameRoomsResponse\022o\n\026getUs",
-      "erCreateGameRooms\022).texaspoker.GetUserCr" +
-      "eateGameRoomsRequest\032*.texaspoker.GetUse" +
-      "rCreateGameRoomsResponse\022I\n\014addUserClubs" +
-      "\022\033.texaspoker.UserClubRequest\032\034.texaspok" +
-      "er.UserBaseInfoUuid\022F\n\014getUserClubs\022\034.te" +
-      "xaspoker.UserBaseInfoUuid\032\030.texaspoker.U" +
-      "serClubsNet\022L\n\017removeUserClubs\022\033.texaspo" +
-      "ker.UserClubRequest\032\034.texaspoker.UserBas" +
-      "eInfoUuid\022]\n\020addUserChatRooms\022#.texaspok" +
-      "er.AddUserChatRoomsRequest\032$.texaspoker.",
-      "AddUserChatRoomsResponse\022f\n\023removeUserCh" +
-      "atRooms\022&.texaspoker.RemoveUserChatRooms" +
-      "Request\032\'.texaspoker.RemoveUserChatRooms" +
-      "Response\022]\n\020getUserChatRooms\022#.texaspoke" +
-      "r.GetUserChatRoomsRequest\032$.texaspoker.G" +
-      "etUserChatRoomsResponse\022W\n\016setUserInTabl" +
-      "e\022!.texaspoker.SetUserInTableRequest\032\".t" +
-      "exaspoker.SetUserInTableResponse\022`\n\021remo" +
-      "veUserInTable\022$.texaspoker.RemoveUserInT" +
-      "ableRequest\032%.texaspoker.RemoveUserInTab",
-      "leResponse\022W\n\016getUserInTable\022!.texaspoke" +
-      "r.GetUserInTableRequest\032\".texaspoker.Get" +
-      "UserInTableResponse\022]\n\020getUserTokenInfo\022" +
-      "#.texaspoker.GetUserTokenInfoRequest\032$.t" +
-      "exaspoker.GetUserTokenInfoResponse\022f\n\023se" +
-      "tUserSSOTokenInfo\022&.texaspoker.SetUserSS" +
-      "OTokenInfoRequest\032\'.texaspoker.SetUserSS" +
-      "OTokenInfoResponse\022f\n\023setUserAPNTokenInf" +
-      "o\022&.texaspoker.SetUserAPNTokenInfoReques" +
-      "t\032\'.texaspoker.SetUserAPNTokenInfoRespon",
-      "se\022`\n\021clearAPNTokenInfo\022$.texaspoker.Cle" +
-      "arAPNTokenInfoRequest\032%.texaspoker.Clear" +
-      "APNTokenInfoResponse\022`\n\021setUserQuickRoom" +
-      "s\022$.texaspoker.SetUserQuickRoomsRequest\032" +
-      "%.texaspoker.SetUserQuickRoomsResponse\022`" +
-      "\n\021getUserQuickRooms\022$.texaspoker.GetUser" +
-      "QuickRoomsRequest\032%.texaspoker.GetUserQu" +
-      "ickRoomsResponse\022i\n\024removeUserQuickRooms" +
-      "\022\'.texaspoker.RemoveUserQuickRoomsReques" +
-      "t\032(.texaspoker.RemoveUserQuickRoomsRespo",
-      "nse\022f\n\023setUserStandByRooms\022&.texaspoker." +
-      "SetUserStandByRoomsRequest\032\'.texaspoker." +
-      "SetUserStandByRoomsResponse\022o\n\026removeUse" +
-      "rStandByRooms\022).texaspoker.RemoveUserSta" +
-      "ndByRoomsRequest\032*.texaspoker.RemoveUser" +
-      "StandByRoomsResponse\022f\n\023GetUserStandByRo" +
-      "oms\022&.texaspoker.GetUserStandByRoomsRequ" +
-      "est\032\'.texaspoker.GetUserStandByRoomsResp" +
-      "onse\022`\n\021getUserBaseInfoID\022$.texaspoker.G" +
-      "etUserBaseInfoIDRequest\032%.texaspoker.Get",
-      "UserBaseInfoIDResponse\022c\n\022getUserAccessT" +
-      "oken\022%.texaspoker.GetUserAccessTokenRequ" +
-      "est\032&.texaspoker.GetUserAccessTokenRespo" +
-      "nse\022c\n\022setUserAccessToken\022%.texaspoker.S" +
-      "etUserAccessTokenRequest\032&.texaspoker.Se" +
-      "tUserAccessTokenResponse\022l\n\025removeUserAc" +
-      "cessToken\022(.texaspoker.RemoveUserAccessT" +
-      "okenRequest\032).texaspoker.RemoveUserAcces" +
-      "sTokenResponse\022Z\n\017getUserCryptKey\022\".texa" +
-      "spoker.GetUserCryptKeyRequest\032#.texaspok",
-      "er.GetUserCryptKeyResponse\022Z\n\017setUserCry" +
-      "ptKey\022\".texaspoker.SetUserCryptKeyReques" +
-      "t\032#.texaspoker.SetUserCryptKeyResponse\022c" +
-      "\n\022removeUserCryptKey\022%.texaspoker.Remove" +
-      "UserCryptKeyRequest\032&.texaspoker.RemoveU" +
-      "serCryptKeyResponse\022T\n\rcheckUserCoin\022 .t" +
-      "exaspoker.CheckUserCoinRequest\032!.texaspo" +
-      "ker.CheckUserCoinResponse\022f\n\023checkUserPo" +
-      "pularity\022&.texaspoker.CheckUserPopularit" +
-      "yRequest\032\'.texaspoker.CheckUserPopularit",
-      "yResponse\022W\n\016addUserMTTGame\022!.texaspoker" +
-      ".AddUserMTTGameRequest\032\".texaspoker.AddU" +
-      "serMTTGameResponse\022`\n\021removeUserMTTGame\022" +
-      "$.texaspoker.RemoveUserMTTGameRequest\032%." +
-      "texaspoker.RemoveUserMTTGameResponse\022Z\n\017" +
-      "getUserMTTGames\022\".texaspoker.GetUserMTTG" +
-      "amesRequest\032#.texaspoker.GetUserMTTGames" +
-      "Response\022W\n\016getUuidByStrid\022!.texaspoker." +
-      "GetUuidByStridRequest\032\".texaspoker.GetUu" +
-      "idByStridResponse\022r\n\027getUserBaseInfosByB",
-      "atch\022*.texaspoker.GetUserBaseInfosByBatc" +
-      "hRequest\032+.texaspoker.GetUserBaseInfosBy" +
-      "BatchResponse\022l\n\025setUserSecurityStatus\022(" +
-      ".texaspoker.SetUserSecurityStatusRequest" +
-      "\032).texaspoker.SetUserSecurityStatusRespo" +
-      "nse\022i\n\024setUserProtectStatus\022\'.texaspoker" +
-      ".SetUserProtectStatusRequest\032(.texaspoke" +
-      "r.SetUserProtectStatusResponse\022f\n\023setUse" +
-      "rSecurityCode\022&.texaspoker.SetUserSecuri" +
-      "tyCodeRequest\032\'.texaspoker.SetUserSecuri",
-      "tyCodeResponse\022f\n\023getUserSecurityCode\022&." +
-      "texaspoker.GetUserSecurityCodeRequest\032\'." +
-      "texaspoker.GetUserSecurityCodeResponse\022i" +
-      "\n\024updateUserLimitToken\022\'.texaspoker.Upda" +
-      "teUserLimitTokenRequest\032(.texaspoker.Upd" +
-      "ateUserLimitTokenResponse\022l\n\025setLastUser" +
-      "LoginToken\022(.texaspoker.SetLastUserLogin" +
-      "TokenRequest\032).texaspoker.SetLastUserLog" +
-      "inTokenResponse\022c\n\022checkUserLimtToken\022%." +
-      "texaspoker.CheckUserLimtTokenRequest\032&.t",
-      "exaspoker.CheckUserLimtTokenResponse\022r\n\027" +
-      "setUserVoiceRecognition\022*.texaspoker.Set" +
-      "UserVoiceRecognitionRequest\032+.texaspoker" +
-      ".SetUserVoiceRecognitionResponse\022U\n\022chec" +
-      "kReWardRequest\022\036.texaspoker.CheckReWardR" +
-      "equest\032\037.texaspoker.CheckReWardResponse\022" +
-      "l\n\025updateSuperVisaVesion\022(.texaspoker.Up" +
-      "dateSuperVisaVesionRequest\032).texaspoker." +
-      "UpdateSuperVisaVesionResponse\022o\n\026getSupe" +
-      "rVisaVesionInfo\022).texaspoker.GetSuperVis",
-      "aVesionInfoRequest\032*.texaspoker.GetSuper" +
-      "VisaVesionInfoResponse\022c\n\022updateUserTime" +
-      "Zone\022%.texaspoker.UpdateUserTimeZoneRequ" +
-      "est\032&.texaspoker.UpdateUserTimeZoneRespo" +
-      "nse\022Z\n\017getUserTimeZone\022\".texaspoker.GetU" +
-      "serTimeZoneRequest\032#.texaspoker.GetUserT" +
-      "imeZoneResponse\022r\n\027setUserBindPhoneOrEma" +
-      "il\022*.texaspoker.SetUserBindPhoneOrEmailR" +
-      "equest\032+.texaspoker.SetUserBindPhoneOrEm" +
-      "ailResponse\022x\n\031clearUserBindPhoneOrEmail",
-      "\022,.texaspoker.ClearUserBindPhoneOrEmailR" +
-      "equest\032-.texaspoker.ClearUserBindPhoneOr" +
-      "EmailResponse\022r\n\027setVerifySecurityStatus" +
-      "\022*.texaspoker.SetVerifySecurityStatusReq" +
-      "uest\032+.texaspoker.SetVerifySecurityStatu" +
-      "sResponse\022c\n\022debugClearUserInfo\022%.texasp" +
-      "oker.DebugClearUserInfoRequest\032&.texaspo" +
-      "ker.DebugClearUserInfoResponseB1\n\025com.te" +
-      "xaspoker.momentB\025TexasPokerUserService\210\001" +
-      "\001"
+      "\030\001 \002(\005\"C\n ClearUserBindPhoneOrEmailReque" +
+      "st\022\014\n\004uuid\030\001 \002(\003\022\021\n\tbBindType\030\002 \002(\005\"5\n!C" +
+      "learUserBindPhoneOrEmailResponse\022\020\n\010iErr" +
+      "Code\030\001 \002(\005\"=\n\036SetVerifySecurityStatusReq" +
+      "uest\022\014\n\004uuid\030\001 \002(\003\022\r\n\005iType\030\002 \001(\005\"3\n\037Set" +
+      "VerifySecurityStatusResponse\022\020\n\010iErrCode" +
+      "\030\001 \002(\005\")\n\031DebugClearUserInfoRequest\022\014\n\004u",
+      "uid\030\001 \002(\003\"0\n\032DebugClearUserInfoResponse\022" +
+      "\022\n\niErrorCode\030\001 \002(\0052\273=\n\013UserService\022L\n\017g" +
+      "etUserBaseInfo\022\034.texaspoker.UserBaseInfo" +
+      "Uuid\032\033.texaspoker.UserBaseInfoNet\022r\n\027get" +
+      "UserBaseInfoByShowID\022*.texaspoker.GetUse" +
+      "rBaseInfoByShowIDRequest\032+.texaspoker.Ge" +
+      "tUserBaseInfoByShowIDResponse\022c\n\022addNewU" +
+      "serBaseInfo\022%.texaspoker.AddNewUserBaseI" +
+      "nfoRequest\032&.texaspoker.AddNewUserBaseIn" +
+      "foResponse\022`\n\021addUserPopularity\022$.texasp",
+      "oker.UserAddPopularityRequest\032%.texaspok" +
+      "er.UserAddPopularityResponse\022N\n\013addUserC" +
+      "oin\022\036.texaspoker.UserAddCoinRequest\032\037.te" +
+      "xaspoker.UserAddCoinResponse\022l\n\025addUserP" +
+      "opularityType\022(.texaspoker.AddUserPopula" +
+      "rityTypeRequest\032).texaspoker.AddUserPopu" +
+      "larityTypeResponse\022Z\n\017addUserCoinType\022\"." +
+      "texaspoker.AddUserCoinTypeRequest\032#.texa" +
+      "spoker.AddUserCoinTypeResponse\022N\n\013setUse" +
+      "rType\022\036.texaspoker.SetUserTypeRequest\032\037.",
+      "texaspoker.SetUserTypeResponse\022l\n\025setUse" +
+      "rBaseInfoAlbume\022(.texaspoker.SetUserBase" +
+      "InfoAlbumeRequest\032).texaspoker.SetUserBa" +
+      "seInfoAlbumeResponse\022i\n\024setUserBaseInfoC" +
+      "over\022\'.texaspoker.SetUserBaseInfoCoverRe" +
+      "quest\032(.texaspoker.SetUserBaseInfoCoverR" +
+      "esponse\022c\n\022setUserBaseInfoVIP\022%.texaspok" +
+      "er.SetUserBaseInfoVIPRequest\032&.texaspoke" +
+      "r.SetUserBaseInfoVIPResponse\022u\n\030setUserB" +
+      "aseInfoLoginTime\022+.texaspoker.SetUserBas",
+      "eInfoLoginTimeRequest\032,.texaspoker.SetUs" +
+      "erBaseInfoLoginTimeResponse\022Y\n\026setUserBa" +
+      "seInfoSetting\022\036.texaspoker.SetUserInfoRe" +
+      "quest\032\037.texaspoker.SetUserInfoResponse\022l" +
+      "\n\033setUserBaseInfoLocalSetting\022%.texaspok" +
+      "er.SetUserInfoSettingRequest\032&.texaspoke" +
+      "r.SetUserInfoSettingResponse\022o\n\026setUserB" +
+      "aseInfoAppType\022).texaspoker.SetUserBaseI" +
+      "nfoAppTypeRequest\032*.texaspoker.SetUserBa" +
+      "seInfoAppTypeResponse\022\204\001\n\035setUserBaseInf",
+      "oCurrentVersion\0220.texaspoker.SetUserBase" +
+      "InfoCurrentVersionRequest\0321.texaspoker.S" +
+      "etUserBaseInfoCurrentVersionResponse\022Z\n\017" +
+      "UploadUserCover\022\".texaspoker.UploadUserC" +
+      "overRequest\032#.texaspoker.UploadUserCover" +
+      "Response\022Z\n\017DeleteUserCover\022\".texaspoker" +
+      ".DeleteUserCoverRequest\032#.texaspoker.Del" +
+      "eteUserCoverResponse\022Z\n\022setUserRegisterP" +
+      "WD\022!.texaspoker.SetUserRegisterPWDReq\032!." +
+      "texaspoker.SetUserRegisterPWDRsp\022Z\n\022getU",
+      "serRegisterPWD\022!.texaspoker.GetUserRegis" +
+      "terPWDReq\032!.texaspoker.GetUserRegisterPW" +
+      "DRsp\022]\n\023setUserRegisterData\022\".texaspoker" +
+      ".SetUserRegisterDataReq\032\".texaspoker.Set" +
+      "UserRegisterDataRsp\022]\n\023getUserRegisterDa" +
+      "ta\022\".texaspoker.GetUserRegisterDataReq\032\"" +
+      ".texaspoker.GetUserRegisterDataRsp\022o\n\031se" +
+      "tUserRegisterVerifyCode\022(.texaspoker.Set" +
+      "UserRegisterVerifyCodeReq\032(.texaspoker.S" +
+      "etUserRegisterVerifyCodeRsp\022o\n\031getUserRe",
+      "gisterVerifyCode\022(.texaspoker.GetUserReg" +
+      "isterVerifyCodeReq\032(.texaspoker.GetUserR" +
+      "egisterVerifyCodeRsp\022H\n\ngetNewUuid\022\034.tex" +
+      "aspoker.UserBaseInfoUuid\032\034.texaspoker.Us" +
+      "erBaseInfoUuid\022p\n\026addUserCreateGameRooms" +
+      "\022).texaspoker.AddUserCreateGameRoomsRequ" +
+      "est\032+.texaspoker.AddUserCreateGameRoomsR" +
+      "eqsponse\022x\n\031removeUserCreateGameRooms\022,." +
+      "texaspoker.RemoveUserCreateGameRoomsRequ" +
+      "est\032-.texaspoker.RemoveUserCreateGameRoo",
+      "msResponse\022o\n\026getUserCreateGameRooms\022).t" +
+      "exaspoker.GetUserCreateGameRoomsRequest\032" +
+      "*.texaspoker.GetUserCreateGameRoomsRespo" +
+      "nse\022I\n\014addUserClubs\022\033.texaspoker.UserClu" +
+      "bRequest\032\034.texaspoker.UserBaseInfoUuid\022F" +
+      "\n\014getUserClubs\022\034.texaspoker.UserBaseInfo" +
+      "Uuid\032\030.texaspoker.UserClubsNet\022L\n\017remove" +
+      "UserClubs\022\033.texaspoker.UserClubRequest\032\034" +
+      ".texaspoker.UserBaseInfoUuid\022]\n\020addUserC" +
+      "hatRooms\022#.texaspoker.AddUserChatRoomsRe",
+      "quest\032$.texaspoker.AddUserChatRoomsRespo" +
+      "nse\022f\n\023removeUserChatRooms\022&.texaspoker." +
+      "RemoveUserChatRoomsRequest\032\'.texaspoker." +
+      "RemoveUserChatRoomsResponse\022]\n\020getUserCh" +
+      "atRooms\022#.texaspoker.GetUserChatRoomsReq" +
+      "uest\032$.texaspoker.GetUserChatRoomsRespon" +
+      "se\022W\n\016setUserInTable\022!.texaspoker.SetUse" +
+      "rInTableRequest\032\".texaspoker.SetUserInTa" +
+      "bleResponse\022`\n\021removeUserInTable\022$.texas" +
+      "poker.RemoveUserInTableRequest\032%.texaspo",
+      "ker.RemoveUserInTableResponse\022W\n\016getUser" +
+      "InTable\022!.texaspoker.GetUserInTableReque" +
+      "st\032\".texaspoker.GetUserInTableResponse\022]" +
+      "\n\020getUserTokenInfo\022#.texaspoker.GetUserT" +
+      "okenInfoRequest\032$.texaspoker.GetUserToke" +
+      "nInfoResponse\022f\n\023setUserSSOTokenInfo\022&.t" +
+      "exaspoker.SetUserSSOTokenInfoRequest\032\'.t" +
+      "exaspoker.SetUserSSOTokenInfoResponse\022f\n" +
+      "\023setUserAPNTokenInfo\022&.texaspoker.SetUse" +
+      "rAPNTokenInfoRequest\032\'.texaspoker.SetUse",
+      "rAPNTokenInfoResponse\022`\n\021clearAPNTokenIn" +
+      "fo\022$.texaspoker.ClearAPNTokenInfoRequest" +
+      "\032%.texaspoker.ClearAPNTokenInfoResponse\022" +
+      "`\n\021setUserQuickRooms\022$.texaspoker.SetUse" +
+      "rQuickRoomsRequest\032%.texaspoker.SetUserQ" +
+      "uickRoomsResponse\022`\n\021getUserQuickRooms\022$" +
+      ".texaspoker.GetUserQuickRoomsRequest\032%.t" +
+      "exaspoker.GetUserQuickRoomsResponse\022i\n\024r" +
+      "emoveUserQuickRooms\022\'.texaspoker.RemoveU" +
+      "serQuickRoomsRequest\032(.texaspoker.Remove",
+      "UserQuickRoomsResponse\022f\n\023setUserStandBy" +
+      "Rooms\022&.texaspoker.SetUserStandByRoomsRe" +
+      "quest\032\'.texaspoker.SetUserStandByRoomsRe" +
+      "sponse\022o\n\026removeUserStandByRooms\022).texas" +
+      "poker.RemoveUserStandByRoomsRequest\032*.te" +
+      "xaspoker.RemoveUserStandByRoomsResponse\022" +
+      "f\n\023GetUserStandByRooms\022&.texaspoker.GetU" +
+      "serStandByRoomsRequest\032\'.texaspoker.GetU" +
+      "serStandByRoomsResponse\022`\n\021getUserBaseIn" +
+      "foID\022$.texaspoker.GetUserBaseInfoIDReque",
+      "st\032%.texaspoker.GetUserBaseInfoIDRespons" +
+      "e\022c\n\022getUserAccessToken\022%.texaspoker.Get" +
+      "UserAccessTokenRequest\032&.texaspoker.GetU" +
+      "serAccessTokenResponse\022c\n\022setUserAccessT" +
+      "oken\022%.texaspoker.SetUserAccessTokenRequ" +
+      "est\032&.texaspoker.SetUserAccessTokenRespo" +
+      "nse\022l\n\025removeUserAccessToken\022(.texaspoke" +
+      "r.RemoveUserAccessTokenRequest\032).texaspo" +
+      "ker.RemoveUserAccessTokenResponse\022Z\n\017get" +
+      "UserCryptKey\022\".texaspoker.GetUserCryptKe",
+      "yRequest\032#.texaspoker.GetUserCryptKeyRes" +
+      "ponse\022Z\n\017setUserCryptKey\022\".texaspoker.Se" +
+      "tUserCryptKeyRequest\032#.texaspoker.SetUse" +
+      "rCryptKeyResponse\022c\n\022removeUserCryptKey\022" +
+      "%.texaspoker.RemoveUserCryptKeyRequest\032&" +
+      ".texaspoker.RemoveUserCryptKeyResponse\022T" +
+      "\n\rcheckUserCoin\022 .texaspoker.CheckUserCo" +
+      "inRequest\032!.texaspoker.CheckUserCoinResp" +
+      "onse\022f\n\023checkUserPopularity\022&.texaspoker" +
+      ".CheckUserPopularityRequest\032\'.texaspoker",
+      ".CheckUserPopularityResponse\022W\n\016addUserM" +
+      "TTGame\022!.texaspoker.AddUserMTTGameReques" +
+      "t\032\".texaspoker.AddUserMTTGameResponse\022`\n" +
+      "\021removeUserMTTGame\022$.texaspoker.RemoveUs" +
+      "erMTTGameRequest\032%.texaspoker.RemoveUser" +
+      "MTTGameResponse\022Z\n\017getUserMTTGames\022\".tex" +
+      "aspoker.GetUserMTTGamesRequest\032#.texaspo" +
+      "ker.GetUserMTTGamesResponse\022W\n\016getUuidBy" +
+      "Strid\022!.texaspoker.GetUuidByStridRequest" +
+      "\032\".texaspoker.GetUuidByStridResponse\022r\n\027",
+      "getUserBaseInfosByBatch\022*.texaspoker.Get" +
+      "UserBaseInfosByBatchRequest\032+.texaspoker" +
+      ".GetUserBaseInfosByBatchResponse\022l\n\025setU" +
+      "serSecurityStatus\022(.texaspoker.SetUserSe" +
+      "curityStatusRequest\032).texaspoker.SetUser" +
+      "SecurityStatusResponse\022i\n\024setUserProtect" +
+      "Status\022\'.texaspoker.SetUserProtectStatus" +
+      "Request\032(.texaspoker.SetUserProtectStatu" +
+      "sResponse\022f\n\023setUserSecurityCode\022&.texas" +
+      "poker.SetUserSecurityCodeRequest\032\'.texas",
+      "poker.SetUserSecurityCodeResponse\022f\n\023get" +
+      "UserSecurityCode\022&.texaspoker.GetUserSec" +
+      "urityCodeRequest\032\'.texaspoker.GetUserSec" +
+      "urityCodeResponse\022i\n\024updateUserLimitToke" +
+      "n\022\'.texaspoker.UpdateUserLimitTokenReque" +
+      "st\032(.texaspoker.UpdateUserLimitTokenResp" +
+      "onse\022l\n\025setLastUserLoginToken\022(.texaspok" +
+      "er.SetLastUserLoginTokenRequest\032).texasp" +
+      "oker.SetLastUserLoginTokenResponse\022c\n\022ch" +
+      "eckUserLimtToken\022%.texaspoker.CheckUserL",
+      "imtTokenRequest\032&.texaspoker.CheckUserLi" +
+      "mtTokenResponse\022r\n\027setUserVoiceRecogniti" +
+      "on\022*.texaspoker.SetUserVoiceRecognitionR" +
+      "equest\032+.texaspoker.SetUserVoiceRecognit" +
+      "ionResponse\022U\n\022checkReWardRequest\022\036.texa" +
+      "spoker.CheckReWardRequest\032\037.texaspoker.C" +
+      "heckReWardResponse\022l\n\025updateSuperVisaVes" +
+      "ion\022(.texaspoker.UpdateSuperVisaVesionRe" +
+      "quest\032).texaspoker.UpdateSuperVisaVesion" +
+      "Response\022o\n\026getSuperVisaVesionInfo\022).tex",
+      "aspoker.GetSuperVisaVesionInfoRequest\032*." +
+      "texaspoker.GetSuperVisaVesionInfoRespons" +
+      "e\022c\n\022updateUserTimeZone\022%.texaspoker.Upd" +
+      "ateUserTimeZoneRequest\032&.texaspoker.Upda" +
+      "teUserTimeZoneResponse\022Z\n\017getUserTimeZon" +
+      "e\022\".texaspoker.GetUserTimeZoneRequest\032#." +
+      "texaspoker.GetUserTimeZoneResponse\022r\n\027se" +
+      "tUserBindPhoneOrEmail\022*.texaspoker.SetUs" +
+      "erBindPhoneOrEmailRequest\032+.texaspoker.S" +
+      "etUserBindPhoneOrEmailResponse\022x\n\031clearU",
+      "serBindPhoneOrEmail\022,.texaspoker.ClearUs" +
+      "erBindPhoneOrEmailRequest\032-.texaspoker.C" +
+      "learUserBindPhoneOrEmailResponse\022r\n\027setV" +
+      "erifySecurityStatus\022*.texaspoker.SetVeri" +
+      "fySecurityStatusRequest\032+.texaspoker.Set" +
+      "VerifySecurityStatusResponse\022c\n\022debugCle" +
+      "arUserInfo\022%.texaspoker.DebugClearUserIn" +
+      "foRequest\032&.texaspoker.DebugClearUserInf" +
+      "oResponseB1\n\025com.texaspoker.momentB\025Texa" +
+      "sPokerUserService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -93270,7 +93388,7 @@ public final class TexasPokerUserService {
     internal_static_texaspoker_ClearUserBindPhoneOrEmailRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_ClearUserBindPhoneOrEmailRequest_descriptor,
-        new java.lang.String[] { "Uuid", });
+        new java.lang.String[] { "Uuid", "BBindType", });
     internal_static_texaspoker_ClearUserBindPhoneOrEmailResponse_descriptor =
       getDescriptor().getMessageTypes().get(147);
     internal_static_texaspoker_ClearUserBindPhoneOrEmailResponse_fieldAccessorTable = new
