@@ -24270,11 +24270,15 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasSCountryCode_:1;
   BOOL hasSBindPhoneNumber_:1;
   BOOL hasSEmail_:1;
+  BOOL hasSTicket_:1;
+  BOOL hasSRandstr_:1;
   BOOL hasStUserBaseInfo_:1;
   SInt32 bPhone;
   NSString* sCountryCode;
   NSString* sBindPhoneNumber;
   NSString* sEmail;
+  NSString* sTicket;
+  NSString* sRandstr;
   UserBaseInfoNet* stUserBaseInfo;
 }
 - (BOOL) hasStUserBaseInfo;
@@ -24282,11 +24286,15 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasSCountryCode;
 - (BOOL) hasSBindPhoneNumber;
 - (BOOL) hasSEmail;
+- (BOOL) hasSTicket;
+- (BOOL) hasSRandstr;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfo;
 @property (readonly) SInt32 bPhone;
 @property (readonly, strong) NSString* sCountryCode;
 @property (readonly, strong) NSString* sBindPhoneNumber;
 @property (readonly, strong) NSString* sEmail;
+@property (readonly, strong) NSString* sTicket;
+@property (readonly, strong) NSString* sRandstr;
 
 + (CSGetVerifySecurityVerifyCode*) defaultInstance;
 - (CSGetVerifySecurityVerifyCode*) defaultInstance;
@@ -24349,6 +24357,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) sEmail;
 - (CSGetVerifySecurityVerifyCodeBuilder*) setSEmail:(NSString*) value;
 - (CSGetVerifySecurityVerifyCodeBuilder*) clearSEmail;
+
+- (BOOL) hasSTicket;
+- (NSString*) sTicket;
+- (CSGetVerifySecurityVerifyCodeBuilder*) setSTicket:(NSString*) value;
+- (CSGetVerifySecurityVerifyCodeBuilder*) clearSTicket;
+
+- (BOOL) hasSRandstr;
+- (NSString*) sRandstr;
+- (CSGetVerifySecurityVerifyCodeBuilder*) setSRandstr:(NSString*) value;
+- (CSGetVerifySecurityVerifyCodeBuilder*) clearSRandstr;
 @end
 
 @interface SCGetVerifySecurityVerifyCodeRsp : PBGeneratedMessage {
@@ -24407,22 +24425,30 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasSCountryCode_:1;
   BOOL hasSPhoneNumber_:1;
   BOOL hasSEmail_:1;
+  BOOL hasSTicket_:1;
+  BOOL hasSRandstr_:1;
   SInt64 uuid;
   SInt32 bBindTelOrEmail;
   NSString* sCountryCode;
   NSString* sPhoneNumber;
   NSString* sEmail;
+  NSString* sTicket;
+  NSString* sRandstr;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasBBindTelOrEmail;
 - (BOOL) hasSCountryCode;
 - (BOOL) hasSPhoneNumber;
 - (BOOL) hasSEmail;
+- (BOOL) hasSTicket;
+- (BOOL) hasSRandstr;
 @property (readonly) SInt64 uuid;
 @property (readonly) SInt32 bBindTelOrEmail;
 @property (readonly, strong) NSString* sCountryCode;
 @property (readonly, strong) NSString* sPhoneNumber;
 @property (readonly, strong) NSString* sEmail;
+@property (readonly, strong) NSString* sTicket;
+@property (readonly, strong) NSString* sRandstr;
 
 + (CSGetBindUserInfoVerifyCode*) defaultInstance;
 - (CSGetBindUserInfoVerifyCode*) defaultInstance;
@@ -24483,6 +24509,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) sEmail;
 - (CSGetBindUserInfoVerifyCodeBuilder*) setSEmail:(NSString*) value;
 - (CSGetBindUserInfoVerifyCodeBuilder*) clearSEmail;
+
+- (BOOL) hasSTicket;
+- (NSString*) sTicket;
+- (CSGetBindUserInfoVerifyCodeBuilder*) setSTicket:(NSString*) value;
+- (CSGetBindUserInfoVerifyCodeBuilder*) clearSTicket;
+
+- (BOOL) hasSRandstr;
+- (NSString*) sRandstr;
+- (CSGetBindUserInfoVerifyCodeBuilder*) setSRandstr:(NSString*) value;
+- (CSGetBindUserInfoVerifyCodeBuilder*) clearSRandstr;
 @end
 
 @interface SCGetBindUserInfoVerifyCodeRsp : PBGeneratedMessage {

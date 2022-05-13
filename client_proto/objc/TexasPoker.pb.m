@@ -110856,6 +110856,8 @@ static SCSetVerifyStatusRsp* defaultSCSetVerifyStatusRspInstance = nil;
 @property (strong) NSString* sCountryCode;
 @property (strong) NSString* sBindPhoneNumber;
 @property (strong) NSString* sEmail;
+@property (strong) NSString* sTicket;
+@property (strong) NSString* sRandstr;
 @end
 
 @implementation CSGetVerifySecurityVerifyCode
@@ -110895,6 +110897,20 @@ static SCSetVerifyStatusRsp* defaultSCSetVerifyStatusRspInstance = nil;
   hasSEmail_ = !!value_;
 }
 @synthesize sEmail;
+- (BOOL) hasSTicket {
+  return !!hasSTicket_;
+}
+- (void) setHasSTicket:(BOOL) value_ {
+  hasSTicket_ = !!value_;
+}
+@synthesize sTicket;
+- (BOOL) hasSRandstr {
+  return !!hasSRandstr_;
+}
+- (void) setHasSRandstr:(BOOL) value_ {
+  hasSRandstr_ = !!value_;
+}
+@synthesize sRandstr;
 - (id) init {
   if ((self = [super init])) {
     self.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
@@ -110902,6 +110918,8 @@ static SCSetVerifyStatusRsp* defaultSCSetVerifyStatusRspInstance = nil;
     self.sCountryCode = @"";
     self.sBindPhoneNumber = @"";
     self.sEmail = @"";
+    self.sTicket = @"";
+    self.sRandstr = @"";
   }
   return self;
 }
@@ -110942,6 +110960,12 @@ static CSGetVerifySecurityVerifyCode* defaultCSGetVerifySecurityVerifyCodeInstan
   if (self.hasSEmail) {
     [output writeString:5 value:self.sEmail];
   }
+  if (self.hasSTicket) {
+    [output writeString:6 value:self.sTicket];
+  }
+  if (self.hasSRandstr) {
+    [output writeString:7 value:self.sRandstr];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -110965,6 +110989,12 @@ static CSGetVerifySecurityVerifyCode* defaultCSGetVerifySecurityVerifyCodeInstan
   }
   if (self.hasSEmail) {
     size_ += computeStringSize(5, self.sEmail);
+  }
+  if (self.hasSTicket) {
+    size_ += computeStringSize(6, self.sTicket);
+  }
+  if (self.hasSRandstr) {
+    size_ += computeStringSize(7, self.sRandstr);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -111019,6 +111049,12 @@ static CSGetVerifySecurityVerifyCode* defaultCSGetVerifySecurityVerifyCodeInstan
   if (self.hasSEmail) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sEmail", self.sEmail];
   }
+  if (self.hasSTicket) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sTicket", self.sTicket];
+  }
+  if (self.hasSRandstr) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sRandstr", self.sRandstr];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -111040,6 +111076,10 @@ static CSGetVerifySecurityVerifyCode* defaultCSGetVerifySecurityVerifyCodeInstan
       (!self.hasSBindPhoneNumber || [self.sBindPhoneNumber isEqual:otherMessage.sBindPhoneNumber]) &&
       self.hasSEmail == otherMessage.hasSEmail &&
       (!self.hasSEmail || [self.sEmail isEqual:otherMessage.sEmail]) &&
+      self.hasSTicket == otherMessage.hasSTicket &&
+      (!self.hasSTicket || [self.sTicket isEqual:otherMessage.sTicket]) &&
+      self.hasSRandstr == otherMessage.hasSRandstr &&
+      (!self.hasSRandstr || [self.sRandstr isEqual:otherMessage.sRandstr]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -111058,6 +111098,12 @@ static CSGetVerifySecurityVerifyCode* defaultCSGetVerifySecurityVerifyCodeInstan
   }
   if (self.hasSEmail) {
     hashCode = hashCode * 31 + [self.sEmail hash];
+  }
+  if (self.hasSTicket) {
+    hashCode = hashCode * 31 + [self.sTicket hash];
+  }
+  if (self.hasSRandstr) {
+    hashCode = hashCode * 31 + [self.sRandstr hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -111117,6 +111163,12 @@ static CSGetVerifySecurityVerifyCode* defaultCSGetVerifySecurityVerifyCodeInstan
   if (other.hasSEmail) {
     [self setSEmail:other.sEmail];
   }
+  if (other.hasSTicket) {
+    [self setSTicket:other.sTicket];
+  }
+  if (other.hasSRandstr) {
+    [self setSRandstr:other.sRandstr];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -111161,6 +111213,14 @@ static CSGetVerifySecurityVerifyCode* defaultCSGetVerifySecurityVerifyCodeInstan
       }
       case 42: {
         [self setSEmail:[input readString]];
+        break;
+      }
+      case 50: {
+        [self setSTicket:[input readString]];
+        break;
+      }
+      case 58: {
+        [self setSRandstr:[input readString]];
         break;
       }
     }
@@ -111258,6 +111318,38 @@ static CSGetVerifySecurityVerifyCode* defaultCSGetVerifySecurityVerifyCodeInstan
 - (CSGetVerifySecurityVerifyCodeBuilder*) clearSEmail {
   result.hasSEmail = NO;
   result.sEmail = @"";
+  return self;
+}
+- (BOOL) hasSTicket {
+  return result.hasSTicket;
+}
+- (NSString*) sTicket {
+  return result.sTicket;
+}
+- (CSGetVerifySecurityVerifyCodeBuilder*) setSTicket:(NSString*) value {
+  result.hasSTicket = YES;
+  result.sTicket = value;
+  return self;
+}
+- (CSGetVerifySecurityVerifyCodeBuilder*) clearSTicket {
+  result.hasSTicket = NO;
+  result.sTicket = @"";
+  return self;
+}
+- (BOOL) hasSRandstr {
+  return result.hasSRandstr;
+}
+- (NSString*) sRandstr {
+  return result.sRandstr;
+}
+- (CSGetVerifySecurityVerifyCodeBuilder*) setSRandstr:(NSString*) value {
+  result.hasSRandstr = YES;
+  result.sRandstr = value;
+  return self;
+}
+- (CSGetVerifySecurityVerifyCodeBuilder*) clearSRandstr {
+  result.hasSRandstr = NO;
+  result.sRandstr = @"";
   return self;
 }
 @end
@@ -111476,6 +111568,8 @@ static SCGetVerifySecurityVerifyCodeRsp* defaultSCGetVerifySecurityVerifyCodeRsp
 @property (strong) NSString* sCountryCode;
 @property (strong) NSString* sPhoneNumber;
 @property (strong) NSString* sEmail;
+@property (strong) NSString* sTicket;
+@property (strong) NSString* sRandstr;
 @end
 
 @implementation CSGetBindUserInfoVerifyCode
@@ -111515,6 +111609,20 @@ static SCGetVerifySecurityVerifyCodeRsp* defaultSCGetVerifySecurityVerifyCodeRsp
   hasSEmail_ = !!value_;
 }
 @synthesize sEmail;
+- (BOOL) hasSTicket {
+  return !!hasSTicket_;
+}
+- (void) setHasSTicket:(BOOL) value_ {
+  hasSTicket_ = !!value_;
+}
+@synthesize sTicket;
+- (BOOL) hasSRandstr {
+  return !!hasSRandstr_;
+}
+- (void) setHasSRandstr:(BOOL) value_ {
+  hasSRandstr_ = !!value_;
+}
+@synthesize sRandstr;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -111522,6 +111630,8 @@ static SCGetVerifySecurityVerifyCodeRsp* defaultSCGetVerifySecurityVerifyCodeRsp
     self.sCountryCode = @"";
     self.sPhoneNumber = @"";
     self.sEmail = @"";
+    self.sTicket = @"";
+    self.sRandstr = @"";
   }
   return self;
 }
@@ -111562,6 +111672,12 @@ static CSGetBindUserInfoVerifyCode* defaultCSGetBindUserInfoVerifyCodeInstance =
   if (self.hasSEmail) {
     [output writeString:5 value:self.sEmail];
   }
+  if (self.hasSTicket) {
+    [output writeString:6 value:self.sTicket];
+  }
+  if (self.hasSRandstr) {
+    [output writeString:7 value:self.sRandstr];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -111585,6 +111701,12 @@ static CSGetBindUserInfoVerifyCode* defaultCSGetBindUserInfoVerifyCodeInstance =
   }
   if (self.hasSEmail) {
     size_ += computeStringSize(5, self.sEmail);
+  }
+  if (self.hasSTicket) {
+    size_ += computeStringSize(6, self.sTicket);
+  }
+  if (self.hasSRandstr) {
+    size_ += computeStringSize(7, self.sRandstr);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -111636,6 +111758,12 @@ static CSGetBindUserInfoVerifyCode* defaultCSGetBindUserInfoVerifyCodeInstance =
   if (self.hasSEmail) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sEmail", self.sEmail];
   }
+  if (self.hasSTicket) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sTicket", self.sTicket];
+  }
+  if (self.hasSRandstr) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sRandstr", self.sRandstr];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -111657,6 +111785,10 @@ static CSGetBindUserInfoVerifyCode* defaultCSGetBindUserInfoVerifyCodeInstance =
       (!self.hasSPhoneNumber || [self.sPhoneNumber isEqual:otherMessage.sPhoneNumber]) &&
       self.hasSEmail == otherMessage.hasSEmail &&
       (!self.hasSEmail || [self.sEmail isEqual:otherMessage.sEmail]) &&
+      self.hasSTicket == otherMessage.hasSTicket &&
+      (!self.hasSTicket || [self.sTicket isEqual:otherMessage.sTicket]) &&
+      self.hasSRandstr == otherMessage.hasSRandstr &&
+      (!self.hasSRandstr || [self.sRandstr isEqual:otherMessage.sRandstr]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -111675,6 +111807,12 @@ static CSGetBindUserInfoVerifyCode* defaultCSGetBindUserInfoVerifyCodeInstance =
   }
   if (self.hasSEmail) {
     hashCode = hashCode * 31 + [self.sEmail hash];
+  }
+  if (self.hasSTicket) {
+    hashCode = hashCode * 31 + [self.sTicket hash];
+  }
+  if (self.hasSRandstr) {
+    hashCode = hashCode * 31 + [self.sRandstr hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -111734,6 +111872,12 @@ static CSGetBindUserInfoVerifyCode* defaultCSGetBindUserInfoVerifyCodeInstance =
   if (other.hasSEmail) {
     [self setSEmail:other.sEmail];
   }
+  if (other.hasSTicket) {
+    [self setSTicket:other.sTicket];
+  }
+  if (other.hasSRandstr) {
+    [self setSRandstr:other.sRandstr];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -111773,6 +111917,14 @@ static CSGetBindUserInfoVerifyCode* defaultCSGetBindUserInfoVerifyCodeInstance =
       }
       case 42: {
         [self setSEmail:[input readString]];
+        break;
+      }
+      case 50: {
+        [self setSTicket:[input readString]];
+        break;
+      }
+      case 58: {
+        [self setSRandstr:[input readString]];
         break;
       }
     }
@@ -111856,6 +112008,38 @@ static CSGetBindUserInfoVerifyCode* defaultCSGetBindUserInfoVerifyCodeInstance =
 - (CSGetBindUserInfoVerifyCodeBuilder*) clearSEmail {
   result.hasSEmail = NO;
   result.sEmail = @"";
+  return self;
+}
+- (BOOL) hasSTicket {
+  return result.hasSTicket;
+}
+- (NSString*) sTicket {
+  return result.sTicket;
+}
+- (CSGetBindUserInfoVerifyCodeBuilder*) setSTicket:(NSString*) value {
+  result.hasSTicket = YES;
+  result.sTicket = value;
+  return self;
+}
+- (CSGetBindUserInfoVerifyCodeBuilder*) clearSTicket {
+  result.hasSTicket = NO;
+  result.sTicket = @"";
+  return self;
+}
+- (BOOL) hasSRandstr {
+  return result.hasSRandstr;
+}
+- (NSString*) sRandstr {
+  return result.sRandstr;
+}
+- (CSGetBindUserInfoVerifyCodeBuilder*) setSRandstr:(NSString*) value {
+  result.hasSRandstr = YES;
+  result.sRandstr = value;
+  return self;
+}
+- (CSGetBindUserInfoVerifyCodeBuilder*) clearSRandstr {
+  result.hasSRandstr = NO;
+  result.sRandstr = @"";
   return self;
 }
 @end
