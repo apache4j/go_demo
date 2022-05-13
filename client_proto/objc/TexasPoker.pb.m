@@ -112720,6 +112720,7 @@ static SCBindUserPhoneNumberOrEmailRsp* defaultSCBindUserPhoneNumberOrEmailRspIn
 @property (strong) NSString* sPhoneNumber;
 @property (strong) NSString* sEmail;
 @property SInt32 iVerfiyCode;
+@property (strong) NSString* sOldStrid;
 @end
 
 @implementation CSChangeBindUserPhoneNumberOrEmail
@@ -112773,6 +112774,13 @@ static SCBindUserPhoneNumberOrEmailRsp* defaultSCBindUserPhoneNumberOrEmailRspIn
   hasIVerfiyCode_ = !!value_;
 }
 @synthesize iVerfiyCode;
+- (BOOL) hasSOldStrid {
+  return !!hasSOldStrid_;
+}
+- (void) setHasSOldStrid:(BOOL) value_ {
+  hasSOldStrid_ = !!value_;
+}
+@synthesize sOldStrid;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -112782,6 +112790,7 @@ static SCBindUserPhoneNumberOrEmailRsp* defaultSCBindUserPhoneNumberOrEmailRspIn
     self.sPhoneNumber = @"";
     self.sEmail = @"";
     self.iVerfiyCode = 0;
+    self.sOldStrid = @"";
   }
   return self;
 }
@@ -112831,6 +112840,9 @@ static CSChangeBindUserPhoneNumberOrEmail* defaultCSChangeBindUserPhoneNumberOrE
   if (self.hasIVerfiyCode) {
     [output writeInt32:7 value:self.iVerfiyCode];
   }
+  if (self.hasSOldStrid) {
+    [output writeString:8 value:self.sOldStrid];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -112860,6 +112872,9 @@ static CSChangeBindUserPhoneNumberOrEmail* defaultCSChangeBindUserPhoneNumberOrE
   }
   if (self.hasIVerfiyCode) {
     size_ += computeInt32Size(7, self.iVerfiyCode);
+  }
+  if (self.hasSOldStrid) {
+    size_ += computeStringSize(8, self.sOldStrid);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -112917,6 +112932,9 @@ static CSChangeBindUserPhoneNumberOrEmail* defaultCSChangeBindUserPhoneNumberOrE
   if (self.hasIVerfiyCode) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iVerfiyCode", [NSNumber numberWithInteger:self.iVerfiyCode]];
   }
+  if (self.hasSOldStrid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sOldStrid", self.sOldStrid];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -112942,6 +112960,8 @@ static CSChangeBindUserPhoneNumberOrEmail* defaultCSChangeBindUserPhoneNumberOrE
       (!self.hasSEmail || [self.sEmail isEqual:otherMessage.sEmail]) &&
       self.hasIVerfiyCode == otherMessage.hasIVerfiyCode &&
       (!self.hasIVerfiyCode || self.iVerfiyCode == otherMessage.iVerfiyCode) &&
+      self.hasSOldStrid == otherMessage.hasSOldStrid &&
+      (!self.hasSOldStrid || [self.sOldStrid isEqual:otherMessage.sOldStrid]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -112966,6 +112986,9 @@ static CSChangeBindUserPhoneNumberOrEmail* defaultCSChangeBindUserPhoneNumberOrE
   }
   if (self.hasIVerfiyCode) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iVerfiyCode] hash];
+  }
+  if (self.hasSOldStrid) {
+    hashCode = hashCode * 31 + [self.sOldStrid hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -113031,6 +113054,9 @@ static CSChangeBindUserPhoneNumberOrEmail* defaultCSChangeBindUserPhoneNumberOrE
   if (other.hasIVerfiyCode) {
     [self setIVerfiyCode:other.iVerfiyCode];
   }
+  if (other.hasSOldStrid) {
+    [self setSOldStrid:other.sOldStrid];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -113078,6 +113104,10 @@ static CSChangeBindUserPhoneNumberOrEmail* defaultCSChangeBindUserPhoneNumberOrE
       }
       case 56: {
         [self setIVerfiyCode:[input readInt32]];
+        break;
+      }
+      case 66: {
+        [self setSOldStrid:[input readString]];
         break;
       }
     }
@@ -113193,6 +113223,22 @@ static CSChangeBindUserPhoneNumberOrEmail* defaultCSChangeBindUserPhoneNumberOrE
 - (CSChangeBindUserPhoneNumberOrEmailBuilder*) clearIVerfiyCode {
   result.hasIVerfiyCode = NO;
   result.iVerfiyCode = 0;
+  return self;
+}
+- (BOOL) hasSOldStrid {
+  return result.hasSOldStrid;
+}
+- (NSString*) sOldStrid {
+  return result.sOldStrid;
+}
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) setSOldStrid:(NSString*) value {
+  result.hasSOldStrid = YES;
+  result.sOldStrid = value;
+  return self;
+}
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) clearSOldStrid {
+  result.hasSOldStrid = NO;
+  result.sOldStrid = @"";
   return self;
 }
 @end

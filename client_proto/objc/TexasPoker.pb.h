@@ -24686,6 +24686,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasSCountryCode_:1;
   BOOL hasSPhoneNumber_:1;
   BOOL hasSEmail_:1;
+  BOOL hasSOldStrid_:1;
   SInt64 uuid;
   SInt32 bBindTelOrEmail;
   SInt32 iVerfiyCode;
@@ -24693,6 +24694,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   NSString* sCountryCode;
   NSString* sPhoneNumber;
   NSString* sEmail;
+  NSString* sOldStrid;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasStrPwd;
@@ -24701,6 +24703,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasSPhoneNumber;
 - (BOOL) hasSEmail;
 - (BOOL) hasIVerfiyCode;
+- (BOOL) hasSOldStrid;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* strPwd;
 @property (readonly) SInt32 bBindTelOrEmail;
@@ -24708,6 +24711,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) NSString* sPhoneNumber;
 @property (readonly, strong) NSString* sEmail;
 @property (readonly) SInt32 iVerfiyCode;
+@property (readonly, strong) NSString* sOldStrid;
 
 + (CSChangeBindUserPhoneNumberOrEmail*) defaultInstance;
 - (CSChangeBindUserPhoneNumberOrEmail*) defaultInstance;
@@ -24778,6 +24782,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) iVerfiyCode;
 - (CSChangeBindUserPhoneNumberOrEmailBuilder*) setIVerfiyCode:(SInt32) value;
 - (CSChangeBindUserPhoneNumberOrEmailBuilder*) clearIVerfiyCode;
+
+- (BOOL) hasSOldStrid;
+- (NSString*) sOldStrid;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) setSOldStrid:(NSString*) value;
+- (CSChangeBindUserPhoneNumberOrEmailBuilder*) clearSOldStrid;
 @end
 
 @interface SCChangeBindUserPhoneNumberOrEmailRsp : PBGeneratedMessage {
