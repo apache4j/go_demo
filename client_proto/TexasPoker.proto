@@ -2730,6 +2730,7 @@ message CSChangeBindUserPhoneNumberOrEmail {
     optional string sPhoneNumber=5;                                 //手机号
     optional string sEmail=6;                                       //邮箱
     required int32 iVerfiyCode=7;                                   //验证码
+    optional string sOldStrid = 8;                                 //旧手机号或者邮箱 手机号:86-150****0000 邮箱:1234@gmail.com
 }
 message SCChangeBindUserPhoneNumberOrEmailRsp {
     required ERROR_CODE_TYPE eErrCode =1;                           //错误码 0 成功 1失败
