@@ -4782,21 +4782,21 @@ public final class TexasPokerCmd {
      */
     Cmd_SCClientAutoPlaceCardsRsp(921, 10493),
     /**
-     * <code>Cmd_CSSetVerifyStatusRsp = 10494;</code>
+     * <code>Cmd_SCSetVerifyStatusRsp = 10494;</code>
      *
      * <pre>
      *邮箱/手机绑定相关回包
      * </pre>
      */
-    Cmd_CSSetVerifyStatusRsp(922, 10494),
+    Cmd_SCSetVerifyStatusRsp(922, 10494),
     /**
-     * <code>Cmd_CSGetVerifySecurityVerifyCodeRsp = 10495;</code>
+     * <code>Cmd_SCGetVerifySecurityVerifyCodeRsp = 10495;</code>
      *
      * <pre>
      *获取安全验证流程验证码获取
      * </pre>
      */
-    Cmd_CSGetVerifySecurityVerifyCodeRsp(923, 10495),
+    Cmd_SCGetVerifySecurityVerifyCodeRsp(923, 10495),
     /**
      * <code>Cmd_CSGetBindUserInfoVerifyCodeRsp = 10496;</code>
      *
@@ -4806,21 +4806,21 @@ public final class TexasPokerCmd {
      */
     Cmd_CSGetBindUserInfoVerifyCodeRsp(924, 10496),
     /**
-     * <code>Cmd_CSBindUserPhoneNumberOrEmailRsp = 10500;</code>
+     * <code>Cmd_SCBindUserPhoneNumberOrEmailRsp = 10500;</code>
      *
      * <pre>
      *绑定手机/邮箱
      * </pre>
      */
-    Cmd_CSBindUserPhoneNumberOrEmailRsp(925, 10500),
+    Cmd_SCBindUserPhoneNumberOrEmailRsp(925, 10500),
     /**
-     * <code>Cmd_CSChangeBindUserPhoneNumberOrEmailRsp = 10502;</code>
+     * <code>Cmd_SCChangeBindUserPhoneNumberOrEmailRsp = 10501;</code>
      *
      * <pre>
      *跟换绑定邮箱或者手机号
      * </pre>
      */
-    Cmd_CSChangeBindUserPhoneNumberOrEmailRsp(926, 10502),
+    Cmd_SCChangeBindUserPhoneNumberOrEmailRsp(926, 10501),
     /**
      * <code>Cmd_CSMiniGameStart = 9000;</code>
      *
@@ -9912,21 +9912,21 @@ public final class TexasPokerCmd {
      */
     public static final int Cmd_SCClientAutoPlaceCardsRsp_VALUE = 10493;
     /**
-     * <code>Cmd_CSSetVerifyStatusRsp = 10494;</code>
+     * <code>Cmd_SCSetVerifyStatusRsp = 10494;</code>
      *
      * <pre>
      *邮箱/手机绑定相关回包
      * </pre>
      */
-    public static final int Cmd_CSSetVerifyStatusRsp_VALUE = 10494;
+    public static final int Cmd_SCSetVerifyStatusRsp_VALUE = 10494;
     /**
-     * <code>Cmd_CSGetVerifySecurityVerifyCodeRsp = 10495;</code>
+     * <code>Cmd_SCGetVerifySecurityVerifyCodeRsp = 10495;</code>
      *
      * <pre>
      *获取安全验证流程验证码获取
      * </pre>
      */
-    public static final int Cmd_CSGetVerifySecurityVerifyCodeRsp_VALUE = 10495;
+    public static final int Cmd_SCGetVerifySecurityVerifyCodeRsp_VALUE = 10495;
     /**
      * <code>Cmd_CSGetBindUserInfoVerifyCodeRsp = 10496;</code>
      *
@@ -9936,21 +9936,21 @@ public final class TexasPokerCmd {
      */
     public static final int Cmd_CSGetBindUserInfoVerifyCodeRsp_VALUE = 10496;
     /**
-     * <code>Cmd_CSBindUserPhoneNumberOrEmailRsp = 10500;</code>
+     * <code>Cmd_SCBindUserPhoneNumberOrEmailRsp = 10500;</code>
      *
      * <pre>
      *绑定手机/邮箱
      * </pre>
      */
-    public static final int Cmd_CSBindUserPhoneNumberOrEmailRsp_VALUE = 10500;
+    public static final int Cmd_SCBindUserPhoneNumberOrEmailRsp_VALUE = 10500;
     /**
-     * <code>Cmd_CSChangeBindUserPhoneNumberOrEmailRsp = 10502;</code>
+     * <code>Cmd_SCChangeBindUserPhoneNumberOrEmailRsp = 10501;</code>
      *
      * <pre>
      *跟换绑定邮箱或者手机号
      * </pre>
      */
-    public static final int Cmd_CSChangeBindUserPhoneNumberOrEmailRsp_VALUE = 10502;
+    public static final int Cmd_SCChangeBindUserPhoneNumberOrEmailRsp_VALUE = 10501;
     /**
      * <code>Cmd_CSMiniGameStart = 9000;</code>
      *
@@ -11199,11 +11199,11 @@ public final class TexasPokerCmd {
         case 10491: return Cmd_SCAutoPlaceCardsRsp;
         case 10492: return Cmd_SCCheckClientAutoPlaceFeeRsp;
         case 10493: return Cmd_SCClientAutoPlaceCardsRsp;
-        case 10494: return Cmd_CSSetVerifyStatusRsp;
-        case 10495: return Cmd_CSGetVerifySecurityVerifyCodeRsp;
+        case 10494: return Cmd_SCSetVerifyStatusRsp;
+        case 10495: return Cmd_SCGetVerifySecurityVerifyCodeRsp;
         case 10496: return Cmd_CSGetBindUserInfoVerifyCodeRsp;
-        case 10500: return Cmd_CSBindUserPhoneNumberOrEmailRsp;
-        case 10502: return Cmd_CSChangeBindUserPhoneNumberOrEmailRsp;
+        case 10500: return Cmd_SCBindUserPhoneNumberOrEmailRsp;
+        case 10501: return Cmd_SCChangeBindUserPhoneNumberOrEmailRsp;
         case 9000: return Cmd_CSMiniGameStart;
         case 9001: return Cmd_CSMiniGameChange;
         case 9002: return Cmd_CSMiniGameDouble;
@@ -12026,12 +12026,12 @@ public final class TexasPokerCmd {
       "d_SCGetPortalDomainRsp\020\372Q\022\034\n\027Cmd_SCAutoP",
       "laceCardsRsp\020\373Q\022%\n Cmd_SCCheckClientAuto" +
       "PlaceFeeRsp\020\374Q\022\"\n\035Cmd_SCClientAutoPlaceC" +
-      "ardsRsp\020\375Q\022\035\n\030Cmd_CSSetVerifyStatusRsp\020\376" +
-      "Q\022)\n$Cmd_CSGetVerifySecurityVerifyCodeRs" +
+      "ardsRsp\020\375Q\022\035\n\030Cmd_SCSetVerifyStatusRsp\020\376" +
+      "Q\022)\n$Cmd_SCGetVerifySecurityVerifyCodeRs" +
       "p\020\377Q\022\'\n\"Cmd_CSGetBindUserInfoVerifyCodeR" +
-      "sp\020\200R\022(\n#Cmd_CSBindUserPhoneNumberOrEmai" +
-      "lRsp\020\204R\022.\n)Cmd_CSChangeBindUserPhoneNumb" +
-      "erOrEmailRsp\020\206R\022\030\n\023Cmd_CSMiniGameStart\020\250" +
+      "sp\020\200R\022(\n#Cmd_SCBindUserPhoneNumberOrEmai" +
+      "lRsp\020\204R\022.\n)Cmd_SCChangeBindUserPhoneNumb" +
+      "erOrEmailRsp\020\205R\022\030\n\023Cmd_CSMiniGameStart\020\250" +
       "F\022\031\n\024Cmd_CSMiniGameChange\020\251F\022\031\n\024Cmd_CSMi" +
       "niGameDouble\020\252F\022\030\n\023Cmd_CSMiniGameCheck\020\253",
       "F\022\027\n\022Cmd_CSMiniGameExit\020\254F\022\026\n\021Cmd_CSMini" +
