@@ -969,11 +969,11 @@ enum TEXAS_CMD{
     Cmd_SCClientAutoPlaceCardsRsp = 10493;              //大菠萝自动摆牌提交记录
 
     //邮箱/手机绑定相关回包
-    Cmd_CSSetVerifyStatusRsp=10494;                          //验证码开关
-    Cmd_CSGetVerifySecurityVerifyCodeRsp=10495;              //获取安全验证流程验证码获取
+    Cmd_SCSetVerifyStatusRsp=10494;                          //验证码开关
+    Cmd_SCGetVerifySecurityVerifyCodeRsp=10495;              //获取安全验证流程验证码获取
     Cmd_CSGetBindUserInfoVerifyCodeRsp=10496;                //获取绑定用户手机或邮箱号验证码
-    Cmd_CSBindUserPhoneNumberOrEmailRsp=10500;               //绑定手机/邮箱
-    Cmd_CSChangeBindUserPhoneNumberOrEmailRsp=10502;         //跟换绑定邮箱或者手机号
+    Cmd_SCBindUserPhoneNumberOrEmailRsp=10500;               //绑定手机/邮箱
+    Cmd_SCChangeBindUserPhoneNumberOrEmailRsp=10501;         //跟换绑定邮箱或者手机号
 
 
     //小游戏
