@@ -437,7 +437,7 @@ message SCRegisterByEmailRsp{
 //获取验证码协议
 message CSGetCaptcha{
     optional int32 iAppType = 1;
-    optional int32 iRequestType = 2;                            //1注册2注册重发3忘记密码4忘记密码重发 5安全验证重置 6 安全验证码重发
+    optional int32 iRequestType = 2;                            //1注册2注册重发3忘记密码4忘记密码重发 5安全验证重置 6 安全验证码重发 7登录验证 8登录验证重发 9绑定手机或者邮箱 10绑定手机或者邮箱重发 11修改绑定手机或邮箱 12修改绑定手机或邮箱
     optional int32 iLanguageType = 3;                           //用户使用的语言包   
 };
 
@@ -2686,6 +2686,8 @@ message CSGetVerifySecurityVerifyCode{
     optional string sCountryCode=3;                            //区号
     optional string sBindPhoneNumber=4;                        //需要绑定的手机号
     optional string sEmail=5;                                  //需要绑定的邮箱
+    optional string sTicket = 6;                                //验证码票据信息
+    optional string sRandstr = 7;                               //验证码客户端验证回调的随机串
 
 }
 
@@ -2701,6 +2703,8 @@ message CSGetBindUserInfoVerifyCode {
     optional string sCountryCode=3;                              //区号
     optional string sPhoneNumber=4;                              //手机号
     optional string sEmail=5;                                    //邮箱
+    optional string sTicket = 6;                                //验证码票据信息
+    optional string sRandstr = 7;                               //验证码客户端验证回调的随机串
 }
 
 message SCGetBindUserInfoVerifyCodeRsp {
