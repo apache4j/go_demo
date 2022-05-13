@@ -941,7 +941,7 @@ typedef enum {
   TEXAS_CMDCmdScclientAutoPlaceCardsRsp = 10493,
   TEXAS_CMDCmdScsetVerifyStatusRsp = 10494,
   TEXAS_CMDCmdScgetVerifySecurityVerifyCodeRsp = 10495,
-  TEXAS_CMDCmdCsgetBindUserInfoVerifyCodeRsp = 10496,
+  TEXAS_CMDCmdScgetBindUserInfoVerifyCodeRsp = 10496,
   TEXAS_CMDCmdScbindUserPhoneNumberOrEmailRsp = 10500,
   TEXAS_CMDCmdScchangeBindUserPhoneNumberOrEmailRsp = 10501,
   TEXAS_CMDCmdCsminiGameStart = 9000,
