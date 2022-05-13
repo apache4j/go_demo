@@ -946,7 +946,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScclientAutoPlaceCardsRsp:
     case TEXAS_CMDCmdScsetVerifyStatusRsp:
     case TEXAS_CMDCmdScgetVerifySecurityVerifyCodeRsp:
-    case TEXAS_CMDCmdCsgetBindUserInfoVerifyCodeRsp:
+    case TEXAS_CMDCmdScgetBindUserInfoVerifyCodeRsp:
     case TEXAS_CMDCmdScbindUserPhoneNumberOrEmailRsp:
     case TEXAS_CMDCmdScchangeBindUserPhoneNumberOrEmailRsp:
     case TEXAS_CMDCmdCsminiGameStart:

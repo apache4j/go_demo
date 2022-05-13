@@ -4798,13 +4798,13 @@ public final class TexasPokerCmd {
      */
     Cmd_SCGetVerifySecurityVerifyCodeRsp(923, 10495),
     /**
-     * <code>Cmd_CSGetBindUserInfoVerifyCodeRsp = 10496;</code>
+     * <code>Cmd_SCGetBindUserInfoVerifyCodeRsp = 10496;</code>
      *
      * <pre>
      *获取绑定用户手机或邮箱号验证码
      * </pre>
      */
-    Cmd_CSGetBindUserInfoVerifyCodeRsp(924, 10496),
+    Cmd_SCGetBindUserInfoVerifyCodeRsp(924, 10496),
     /**
      * <code>Cmd_SCBindUserPhoneNumberOrEmailRsp = 10500;</code>
      *
@@ -9928,13 +9928,13 @@ public final class TexasPokerCmd {
      */
     public static final int Cmd_SCGetVerifySecurityVerifyCodeRsp_VALUE = 10495;
     /**
-     * <code>Cmd_CSGetBindUserInfoVerifyCodeRsp = 10496;</code>
+     * <code>Cmd_SCGetBindUserInfoVerifyCodeRsp = 10496;</code>
      *
      * <pre>
      *获取绑定用户手机或邮箱号验证码
      * </pre>
      */
-    public static final int Cmd_CSGetBindUserInfoVerifyCodeRsp_VALUE = 10496;
+    public static final int Cmd_SCGetBindUserInfoVerifyCodeRsp_VALUE = 10496;
     /**
      * <code>Cmd_SCBindUserPhoneNumberOrEmailRsp = 10500;</code>
      *
@@ -11201,7 +11201,7 @@ public final class TexasPokerCmd {
         case 10493: return Cmd_SCClientAutoPlaceCardsRsp;
         case 10494: return Cmd_SCSetVerifyStatusRsp;
         case 10495: return Cmd_SCGetVerifySecurityVerifyCodeRsp;
-        case 10496: return Cmd_CSGetBindUserInfoVerifyCodeRsp;
+        case 10496: return Cmd_SCGetBindUserInfoVerifyCodeRsp;
         case 10500: return Cmd_SCBindUserPhoneNumberOrEmailRsp;
         case 10501: return Cmd_SCChangeBindUserPhoneNumberOrEmailRsp;
         case 9000: return Cmd_CSMiniGameStart;
@@ -12028,7 +12028,7 @@ public final class TexasPokerCmd {
       "PlaceFeeRsp\020\374Q\022\"\n\035Cmd_SCClientAutoPlaceC" +
       "ardsRsp\020\375Q\022\035\n\030Cmd_SCSetVerifyStatusRsp\020\376" +
       "Q\022)\n$Cmd_SCGetVerifySecurityVerifyCodeRs" +
-      "p\020\377Q\022\'\n\"Cmd_CSGetBindUserInfoVerifyCodeR" +
+      "p\020\377Q\022\'\n\"Cmd_SCGetBindUserInfoVerifyCodeR" +
       "sp\020\200R\022(\n#Cmd_SCBindUserPhoneNumberOrEmai" +
       "lRsp\020\204R\022.\n)Cmd_SCChangeBindUserPhoneNumb" +
       "erOrEmailRsp\020\205R\022\030\n\023Cmd_CSMiniGameStart\020\250" +
