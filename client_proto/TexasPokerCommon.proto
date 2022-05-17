@@ -513,6 +513,7 @@ enum ERROR_CODE_TYPE{
 
     ERROR_CODE_TYPE_SAFE_REMINDER_POP_UP=203;               //安全提醒
     ERROR_CODE_TYPE_VERIFY_BIND_NUMBER=204;                 //验证码邮箱或者密码
+    ERROR_CODE_TYPE_NOT_MATCH_BIND_NUMBER=205;              //非绑定帐号
 
     ERROR_CODE_TYPE_MINI_GAME_INVALID_USER = 9001;          //非法用户
     ERROR_CODE_TYPE_MINI_GAME_NO_MONEY = 9002;              //余额不足
