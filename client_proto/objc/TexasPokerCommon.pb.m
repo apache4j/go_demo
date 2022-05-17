@@ -271,6 +271,7 @@ BOOL ERROR_CODE_TYPEIsValidValue(ERROR_CODE_TYPE value) {
     case ERROR_CODE_TYPEErrorCodeTypeOfcAutoPlaceFailed:
     case ERROR_CODE_TYPEErrorCodeTypeSafeReminderPopUp:
     case ERROR_CODE_TYPEErrorCodeTypeVerifyBindNumber:
+    case ERROR_CODE_TYPEErrorCodeTypeNotMatchBindNumber:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney:
     case ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd:

@@ -350,6 +350,7 @@ typedef enum {
   ERROR_CODE_TYPEErrorCodeTypeOfcAutoPlaceFailed = 202,
   ERROR_CODE_TYPEErrorCodeTypeSafeReminderPopUp = 203,
   ERROR_CODE_TYPEErrorCodeTypeVerifyBindNumber = 204,
+  ERROR_CODE_TYPEErrorCodeTypeNotMatchBindNumber = 205,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidUser = 9001,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameNoMoney = 9002,
   ERROR_CODE_TYPEErrorCodeTypeMiniGameInvalidCmd = 9003,
