@@ -27,10 +27,18 @@ message KickUserOfflineResponse{
 	required int32 iErrorCode = 1;
 }
 
+message PopBindRemindRequest {
+	required int64 uuid=1;
+}
+message PopBindRemindResponse {
+	required int32 iErrorCode = 1;
+}
+
 service PushPackageService {
 	rpc pushPackage(PushPackageRequest) returns(PushPackageResponse);
 	// 系统封号时，踢玩家下线
 	rpc kickUserOffline(KickUserOfflineRequest) returns (KickUserOfflineResponse);
+	rpc PopBindRemind(PopBindRemindRequest) returns (PopBindRemindResponse);
 }
 
 option java_generic_services = true;
