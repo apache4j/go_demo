@@ -2144,6 +2144,18 @@ message CSSystemUserMsgRsp{
     optional int64 lMsgID=2;
 };
 
+//push弹框消息类型
+message SCPopBindRemindMsg {
+    required int64 uuid=1;
+    optional string sContent=2;
+    optional int64 lCreatetime=3;                                        //创建时间
+}
+
+message CSBindRemindMsgRsp {
+    required int32 uuid = 1;
+    optional string sContent=2;
+}
+
 ///////////////////////////////////////////////////////////////////////////
 //获取主页信息
 ////////////////////////////////////////////////////////////////////////////
