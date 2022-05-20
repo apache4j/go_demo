@@ -462,6 +462,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdCsgetBindUserInfoVerifyCode:
     case TEXAS_CMDCmdCsbindUserPhoneNumberOrEmail:
     case TEXAS_CMDCmdCschangeBindUserPhoneNumberOrEmail:
+    case TEXAS_CMDCmdCsbindRemindMsgRsp:
     case TEXAS_CMDCmdCsenterGameRoomH5:
     case TEXAS_CMDCmdCsshowCardsH5:
     case TEXAS_CMDCmdCsgetGameRoomInfoByRoomIdh5:
@@ -949,6 +950,7 @@ BOOL TEXAS_CMDIsValidValue(TEXAS_CMD value) {
     case TEXAS_CMDCmdScgetBindUserInfoVerifyCodeRsp:
     case TEXAS_CMDCmdScbindUserPhoneNumberOrEmailRsp:
     case TEXAS_CMDCmdScchangeBindUserPhoneNumberOrEmailRsp:
+    case TEXAS_CMDCmdScbindRemindMsg:
     case TEXAS_CMDCmdCsminiGameStart:
     case TEXAS_CMDCmdCsminiGameChange:
     case TEXAS_CMDCmdCsminiGameDouble:
