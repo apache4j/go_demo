@@ -19298,12 +19298,12 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @private
   BOOL hasUuid_:1;
   BOOL hasSContent_:1;
-  SInt32 uuid;
+  SInt64 uuid;
   NSString* sContent;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasSContent;
-@property (readonly) SInt32 uuid;
+@property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sContent;
 
 + (CSBindRemindMsgRsp*) defaultInstance;
@@ -19342,8 +19342,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (CSBindRemindMsgRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
 
 - (BOOL) hasUuid;
-- (SInt32) uuid;
-- (CSBindRemindMsgRspBuilder*) setUuid:(SInt32) value;
+- (SInt64) uuid;
+- (CSBindRemindMsgRspBuilder*) setUuid:(SInt64) value;
 - (CSBindRemindMsgRspBuilder*) clearUuid;
 
 - (BOOL) hasSContent;

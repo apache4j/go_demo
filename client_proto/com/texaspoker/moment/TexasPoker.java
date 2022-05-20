@@ -234866,14 +234866,26 @@ public final class TexasPoker {
 
     /**
      * <code>optional string sContent = 2;</code>
+     *
+     * <pre>
+     * 1.pop_remind 安全弹框
+     * </pre>
      */
     boolean hasSContent();
     /**
      * <code>optional string sContent = 2;</code>
+     *
+     * <pre>
+     * 1.pop_remind 安全弹框
+     * </pre>
      */
     java.lang.String getSContent();
     /**
      * <code>optional string sContent = 2;</code>
+     *
+     * <pre>
+     * 1.pop_remind 安全弹框
+     * </pre>
      */
     com.google.protobuf.ByteString
         getSContentBytes();
@@ -235026,12 +235038,20 @@ public final class TexasPoker {
     private java.lang.Object sContent_;
     /**
      * <code>optional string sContent = 2;</code>
+     *
+     * <pre>
+     * 1.pop_remind 安全弹框
+     * </pre>
      */
     public boolean hasSContent() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
      * <code>optional string sContent = 2;</code>
+     *
+     * <pre>
+     * 1.pop_remind 安全弹框
+     * </pre>
      */
     public java.lang.String getSContent() {
       java.lang.Object ref = sContent_;
@@ -235049,6 +235069,10 @@ public final class TexasPoker {
     }
     /**
      * <code>optional string sContent = 2;</code>
+     *
+     * <pre>
+     * 1.pop_remind 安全弹框
+     * </pre>
      */
     public com.google.protobuf.ByteString
         getSContentBytes() {
@@ -235399,12 +235423,20 @@ public final class TexasPoker {
       private java.lang.Object sContent_ = "";
       /**
        * <code>optional string sContent = 2;</code>
+       *
+       * <pre>
+       * 1.pop_remind 安全弹框
+       * </pre>
        */
       public boolean hasSContent() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
        * <code>optional string sContent = 2;</code>
+       *
+       * <pre>
+       * 1.pop_remind 安全弹框
+       * </pre>
        */
       public java.lang.String getSContent() {
         java.lang.Object ref = sContent_;
@@ -235422,6 +235454,10 @@ public final class TexasPoker {
       }
       /**
        * <code>optional string sContent = 2;</code>
+       *
+       * <pre>
+       * 1.pop_remind 安全弹框
+       * </pre>
        */
       public com.google.protobuf.ByteString
           getSContentBytes() {
@@ -235438,6 +235474,10 @@ public final class TexasPoker {
       }
       /**
        * <code>optional string sContent = 2;</code>
+       *
+       * <pre>
+       * 1.pop_remind 安全弹框
+       * </pre>
        */
       public Builder setSContent(
           java.lang.String value) {
@@ -235451,6 +235491,10 @@ public final class TexasPoker {
       }
       /**
        * <code>optional string sContent = 2;</code>
+       *
+       * <pre>
+       * 1.pop_remind 安全弹框
+       * </pre>
        */
       public Builder clearSContent() {
         bitField0_ = (bitField0_ & ~0x00000002);
@@ -235460,6 +235504,10 @@ public final class TexasPoker {
       }
       /**
        * <code>optional string sContent = 2;</code>
+       *
+       * <pre>
+       * 1.pop_remind 安全弹框
+       * </pre>
        */
       public Builder setSContentBytes(
           com.google.protobuf.ByteString value) {
@@ -235536,13 +235584,13 @@ public final class TexasPoker {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int32 uuid = 1;</code>
+     * <code>required int64 uuid = 1;</code>
      */
     boolean hasUuid();
     /**
-     * <code>required int32 uuid = 1;</code>
+     * <code>required int64 uuid = 1;</code>
      */
-    int getUuid();
+    long getUuid();
 
     /**
      * <code>optional string sContent = 2;</code>
@@ -235612,7 +235660,7 @@ public final class TexasPoker {
             }
             case 8: {
               bitField0_ |= 0x00000001;
-              uuid_ = input.readInt32();
+              uuid_ = input.readInt64();
               break;
             }
             case 18: {
@@ -235662,17 +235710,17 @@ public final class TexasPoker {
 
     private int bitField0_;
     public static final int UUID_FIELD_NUMBER = 1;
-    private int uuid_;
+    private long uuid_;
     /**
-     * <code>required int32 uuid = 1;</code>
+     * <code>required int64 uuid = 1;</code>
      */
     public boolean hasUuid() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int32 uuid = 1;</code>
+     * <code>required int64 uuid = 1;</code>
      */
-    public int getUuid() {
+    public long getUuid() {
       return uuid_;
     }
 
@@ -235719,7 +235767,7 @@ public final class TexasPoker {
     }
 
     private void initFields() {
-      uuid_ = 0;
+      uuid_ = 0L;
       sContent_ = "";
     }
     private byte memoizedIsInitialized = -1;
@@ -235740,7 +235788,7 @@ public final class TexasPoker {
                         throws java.io.IOException {
       getSerializedSize();
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
-        output.writeInt32(1, uuid_);
+        output.writeInt64(1, uuid_);
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeBytes(2, getSContentBytes());
@@ -235756,7 +235804,7 @@ public final class TexasPoker {
       size = 0;
       if (((bitField0_ & 0x00000001) == 0x00000001)) {
         size += com.google.protobuf.CodedOutputStream
-          .computeInt32Size(1, uuid_);
+          .computeInt64Size(1, uuid_);
       }
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
@@ -235879,7 +235927,7 @@ public final class TexasPoker {
 
       public Builder clear() {
         super.clear();
-        uuid_ = 0;
+        uuid_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000001);
         sContent_ = "";
         bitField0_ = (bitField0_ & ~0x00000002);
@@ -235974,34 +236022,34 @@ public final class TexasPoker {
       }
       private int bitField0_;
 
-      private int uuid_ ;
+      private long uuid_ ;
       /**
-       * <code>required int32 uuid = 1;</code>
+       * <code>required int64 uuid = 1;</code>
        */
       public boolean hasUuid() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int32 uuid = 1;</code>
+       * <code>required int64 uuid = 1;</code>
        */
-      public int getUuid() {
+      public long getUuid() {
         return uuid_;
       }
       /**
-       * <code>required int32 uuid = 1;</code>
+       * <code>required int64 uuid = 1;</code>
        */
-      public Builder setUuid(int value) {
+      public Builder setUuid(long value) {
         bitField0_ |= 0x00000001;
         uuid_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>required int32 uuid = 1;</code>
+       * <code>required int64 uuid = 1;</code>
        */
       public Builder clearUuid() {
         bitField0_ = (bitField0_ & ~0x00000001);
-        uuid_ = 0;
+        uuid_ = 0L;
         onChanged();
         return this;
       }
@@ -335564,7 +335612,7 @@ public final class TexasPoker {
       "\002(\003\022\016\n\006lMsgID\030\002 \001(\003\"I\n\022SCPopBindRemindMs",
       "g\022\014\n\004uuid\030\001 \002(\003\022\020\n\010sContent\030\002 \001(\t\022\023\n\013lCr" +
       "eatetime\030\003 \001(\003\"4\n\022CSBindRemindMsgRsp\022\014\n\004" +
-      "uuid\030\001 \002(\005\022\020\n\010sContent\030\002 \001(\t\"\"\n\022CSGetFro" +
+      "uuid\030\001 \002(\003\022\020\n\010sContent\030\002 \001(\t\"\"\n\022CSGetFro" +
       "ntPageInfo\022\014\n\004uuid\030\001 \002(\003\"\262\001\n\025SCGetFrontP" +
       "ageInfoRsp\022-\n\010eErrCode\030\001 \002(\0162\033.texaspoke" +
       "r.ERROR_CODE_TYPE\0228\n\022stChatRoomBaseInfo\030" +

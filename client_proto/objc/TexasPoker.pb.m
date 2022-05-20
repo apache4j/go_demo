@@ -87317,7 +87317,7 @@ static SCPopBindRemindMsg* defaultSCPopBindRemindMsgInstance = nil;
 @end
 
 @interface CSBindRemindMsgRsp ()
-@property SInt32 uuid;
+@property SInt64 uuid;
 @property (strong) NSString* sContent;
 @end
 
@@ -87339,7 +87339,7 @@ static SCPopBindRemindMsg* defaultSCPopBindRemindMsgInstance = nil;
 @synthesize sContent;
 - (id) init {
   if ((self = [super init])) {
-    self.uuid = 0;
+    self.uuid = 0L;
     self.sContent = @"";
   }
   return self;
@@ -87364,7 +87364,7 @@ static CSBindRemindMsgRsp* defaultCSBindRemindMsgRspInstance = nil;
 }
 - (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
   if (self.hasUuid) {
-    [output writeInt32:1 value:self.uuid];
+    [output writeInt64:1 value:self.uuid];
   }
   if (self.hasSContent) {
     [output writeString:2 value:self.sContent];
@@ -87379,7 +87379,7 @@ static CSBindRemindMsgRsp* defaultCSBindRemindMsgRspInstance = nil;
 
   size_ = 0;
   if (self.hasUuid) {
-    size_ += computeInt32Size(1, self.uuid);
+    size_ += computeInt64Size(1, self.uuid);
   }
   if (self.hasSContent) {
     size_ += computeStringSize(2, self.sContent);
@@ -87420,7 +87420,7 @@ static CSBindRemindMsgRsp* defaultCSBindRemindMsgRspInstance = nil;
 }
 - (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
   if (self.hasUuid) {
-    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithInteger:self.uuid]];
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
   }
   if (self.hasSContent) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sContent", self.sContent];
@@ -87445,7 +87445,7 @@ static CSBindRemindMsgRsp* defaultCSBindRemindMsgRspInstance = nil;
 - (NSUInteger) hash {
   __block NSUInteger hashCode = 7;
   if (self.hasUuid) {
-    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.uuid] hash];
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
   }
   if (self.hasSContent) {
     hashCode = hashCode * 31 + [self.sContent hash];
@@ -87521,7 +87521,7 @@ static CSBindRemindMsgRsp* defaultCSBindRemindMsgRspInstance = nil;
         break;
       }
       case 8: {
-        [self setUuid:[input readInt32]];
+        [self setUuid:[input readInt64]];
         break;
       }
       case 18: {
@@ -87534,17 +87534,17 @@ static CSBindRemindMsgRsp* defaultCSBindRemindMsgRspInstance = nil;
 - (BOOL) hasUuid {
   return result.hasUuid;
 }
-- (SInt32) uuid {
+- (SInt64) uuid {
   return result.uuid;
 }
-- (CSBindRemindMsgRspBuilder*) setUuid:(SInt32) value {
+- (CSBindRemindMsgRspBuilder*) setUuid:(SInt64) value {
   result.hasUuid = YES;
   result.uuid = value;
   return self;
 }
 - (CSBindRemindMsgRspBuilder*) clearUuid {
   result.hasUuid = NO;
-  result.uuid = 0;
+  result.uuid = 0L;
   return self;
 }
 - (BOOL) hasSContent {
