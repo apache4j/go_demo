@@ -46,6 +46,8 @@
 @class CSAddCreditLeagueCoinRequestBuilder;
 @class CSAddLeagueMaxMember;
 @class CSAddLeagueMaxMemberBuilder;
+@class CSBindRemindMsgRsp;
+@class CSBindRemindMsgRspBuilder;
 @class CSBindUserPhoneNumberOrEmail;
 @class CSBindUserPhoneNumberOrEmailBuilder;
 @class CSBuyBuyInV2;
@@ -938,6 +940,8 @@
 @class SCOfferRewardsRspBuilder;
 @class SCPauseGameRsp;
 @class SCPauseGameRspBuilder;
+@class SCPopBindRemindMsg;
+@class SCPopBindRemindMsgBuilder;
 @class SCPresentItemRsp;
 @class SCPresentItemRspBuilder;
 @class SCPushClubMessageRsp;

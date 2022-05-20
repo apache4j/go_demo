@@ -35,6 +35,8 @@
 @class BuyinControlMsgBuilder;
 @class CSAddChatRoomUser;
 @class CSAddChatRoomUserBuilder;
+@class CSBindRemindMsgRsp;
+@class CSBindRemindMsgRspBuilder;
 @class CSBindUserPhoneNumberOrEmail;
 @class CSBindUserPhoneNumberOrEmailBuilder;
 @class CSBuyBuyInV2;
@@ -723,6 +725,8 @@
 @class SCOfferRewardsRspBuilder;
 @class SCPauseGameRsp;
 @class SCPauseGameRspBuilder;
+@class SCPopBindRemindMsg;
+@class SCPopBindRemindMsgBuilder;
 @class SCPresentItemRsp;
 @class SCPresentItemRspBuilder;
 @class SCPushClubMessageRsp;
@@ -19221,6 +19225,131 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) lMsgId;
 - (CSSystemUserMsgRspBuilder*) setLMsgId:(SInt64) value;
 - (CSSystemUserMsgRspBuilder*) clearLMsgId;
+@end
+
+@interface SCPopBindRemindMsg : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasLCreatetime_:1;
+  BOOL hasSContent_:1;
+  SInt64 uuid;
+  SInt64 lCreatetime;
+  NSString* sContent;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasSContent;
+- (BOOL) hasLCreatetime;
+@property (readonly) SInt64 uuid;
+@property (readonly, strong) NSString* sContent;
+@property (readonly) SInt64 lCreatetime;
+
++ (SCPopBindRemindMsg*) defaultInstance;
+- (SCPopBindRemindMsg*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (SCPopBindRemindMsgBuilder*) builder;
++ (SCPopBindRemindMsgBuilder*) builder;
++ (SCPopBindRemindMsgBuilder*) builderWithPrototype:(SCPopBindRemindMsg*) prototype;
+- (SCPopBindRemindMsgBuilder*) toBuilder;
+
++ (SCPopBindRemindMsg*) parseFromData:(NSData*) data;
++ (SCPopBindRemindMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCPopBindRemindMsg*) parseFromInputStream:(NSInputStream*) input;
++ (SCPopBindRemindMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (SCPopBindRemindMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (SCPopBindRemindMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface SCPopBindRemindMsgBuilder : PBGeneratedMessageBuilder {
+@private
+  SCPopBindRemindMsg* result;
+}
+
+- (SCPopBindRemindMsg*) defaultInstance;
+
+- (SCPopBindRemindMsgBuilder*) clear;
+- (SCPopBindRemindMsgBuilder*) clone;
+
+- (SCPopBindRemindMsg*) build;
+- (SCPopBindRemindMsg*) buildPartial;
+
+- (SCPopBindRemindMsgBuilder*) mergeFrom:(SCPopBindRemindMsg*) other;
+- (SCPopBindRemindMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (SCPopBindRemindMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt64) uuid;
+- (SCPopBindRemindMsgBuilder*) setUuid:(SInt64) value;
+- (SCPopBindRemindMsgBuilder*) clearUuid;
+
+- (BOOL) hasSContent;
+- (NSString*) sContent;
+- (SCPopBindRemindMsgBuilder*) setSContent:(NSString*) value;
+- (SCPopBindRemindMsgBuilder*) clearSContent;
+
+- (BOOL) hasLCreatetime;
+- (SInt64) lCreatetime;
+- (SCPopBindRemindMsgBuilder*) setLCreatetime:(SInt64) value;
+- (SCPopBindRemindMsgBuilder*) clearLCreatetime;
+@end
+
+@interface CSBindRemindMsgRsp : PBGeneratedMessage {
+@private
+  BOOL hasUuid_:1;
+  BOOL hasSContent_:1;
+  SInt32 uuid;
+  NSString* sContent;
+}
+- (BOOL) hasUuid;
+- (BOOL) hasSContent;
+@property (readonly) SInt32 uuid;
+@property (readonly, strong) NSString* sContent;
+
++ (CSBindRemindMsgRsp*) defaultInstance;
+- (CSBindRemindMsgRsp*) defaultInstance;
+
+- (BOOL) isInitialized;
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output;
+- (CSBindRemindMsgRspBuilder*) builder;
++ (CSBindRemindMsgRspBuilder*) builder;
++ (CSBindRemindMsgRspBuilder*) builderWithPrototype:(CSBindRemindMsgRsp*) prototype;
+- (CSBindRemindMsgRspBuilder*) toBuilder;
+
++ (CSBindRemindMsgRsp*) parseFromData:(NSData*) data;
++ (CSBindRemindMsgRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSBindRemindMsgRsp*) parseFromInputStream:(NSInputStream*) input;
++ (CSBindRemindMsgRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
++ (CSBindRemindMsgRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input;
++ (CSBindRemindMsgRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+@end
+
+@interface CSBindRemindMsgRspBuilder : PBGeneratedMessageBuilder {
+@private
+  CSBindRemindMsgRsp* result;
+}
+
+- (CSBindRemindMsgRsp*) defaultInstance;
+
+- (CSBindRemindMsgRspBuilder*) clear;
+- (CSBindRemindMsgRspBuilder*) clone;
+
+- (CSBindRemindMsgRsp*) build;
+- (CSBindRemindMsgRsp*) buildPartial;
+
+- (CSBindRemindMsgRspBuilder*) mergeFrom:(CSBindRemindMsgRsp*) other;
+- (CSBindRemindMsgRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input;
+- (CSBindRemindMsgRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry;
+
+- (BOOL) hasUuid;
+- (SInt32) uuid;
+- (CSBindRemindMsgRspBuilder*) setUuid:(SInt32) value;
+- (CSBindRemindMsgRspBuilder*) clearUuid;
+
+- (BOOL) hasSContent;
+- (NSString*) sContent;
+- (CSBindRemindMsgRspBuilder*) setSContent:(NSString*) value;
+- (CSBindRemindMsgRspBuilder*) clearSContent;
 @end
 
 @interface CSGetFrontPageInfo : PBGeneratedMessage {

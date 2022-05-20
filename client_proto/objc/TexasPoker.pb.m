@@ -87021,6 +87021,550 @@ static CSSystemUserMsgRsp* defaultCSSystemUserMsgRspInstance = nil;
 }
 @end
 
+@interface SCPopBindRemindMsg ()
+@property SInt64 uuid;
+@property (strong) NSString* sContent;
+@property SInt64 lCreatetime;
+@end
+
+@implementation SCPopBindRemindMsg
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasSContent {
+  return !!hasSContent_;
+}
+- (void) setHasSContent:(BOOL) value_ {
+  hasSContent_ = !!value_;
+}
+@synthesize sContent;
+- (BOOL) hasLCreatetime {
+  return !!hasLCreatetime_;
+}
+- (void) setHasLCreatetime:(BOOL) value_ {
+  hasLCreatetime_ = !!value_;
+}
+@synthesize lCreatetime;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0L;
+    self.sContent = @"";
+    self.lCreatetime = 0L;
+  }
+  return self;
+}
+static SCPopBindRemindMsg* defaultSCPopBindRemindMsgInstance = nil;
++ (void) initialize {
+  if (self == [SCPopBindRemindMsg class]) {
+    defaultSCPopBindRemindMsgInstance = [[SCPopBindRemindMsg alloc] init];
+  }
+}
++ (SCPopBindRemindMsg*) defaultInstance {
+  return defaultSCPopBindRemindMsgInstance;
+}
+- (SCPopBindRemindMsg*) defaultInstance {
+  return defaultSCPopBindRemindMsgInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt64:1 value:self.uuid];
+  }
+  if (self.hasSContent) {
+    [output writeString:2 value:self.sContent];
+  }
+  if (self.hasLCreatetime) {
+    [output writeInt64:3 value:self.lCreatetime];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt64Size(1, self.uuid);
+  }
+  if (self.hasSContent) {
+    size_ += computeStringSize(2, self.sContent);
+  }
+  if (self.hasLCreatetime) {
+    size_ += computeInt64Size(3, self.lCreatetime);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (SCPopBindRemindMsg*) parseFromData:(NSData*) data {
+  return (SCPopBindRemindMsg*)[[[SCPopBindRemindMsg builder] mergeFromData:data] build];
+}
++ (SCPopBindRemindMsg*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCPopBindRemindMsg*)[[[SCPopBindRemindMsg builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (SCPopBindRemindMsg*) parseFromInputStream:(NSInputStream*) input {
+  return (SCPopBindRemindMsg*)[[[SCPopBindRemindMsg builder] mergeFromInputStream:input] build];
+}
++ (SCPopBindRemindMsg*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCPopBindRemindMsg*)[[[SCPopBindRemindMsg builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCPopBindRemindMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (SCPopBindRemindMsg*)[[[SCPopBindRemindMsg builder] mergeFromCodedInputStream:input] build];
+}
++ (SCPopBindRemindMsg*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (SCPopBindRemindMsg*)[[[SCPopBindRemindMsg builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (SCPopBindRemindMsgBuilder*) builder {
+  return [[SCPopBindRemindMsgBuilder alloc] init];
+}
++ (SCPopBindRemindMsgBuilder*) builderWithPrototype:(SCPopBindRemindMsg*) prototype {
+  return [[SCPopBindRemindMsg builder] mergeFrom:prototype];
+}
+- (SCPopBindRemindMsgBuilder*) builder {
+  return [SCPopBindRemindMsg builder];
+}
+- (SCPopBindRemindMsgBuilder*) toBuilder {
+  return [SCPopBindRemindMsg builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithLongLong:self.uuid]];
+  }
+  if (self.hasSContent) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sContent", self.sContent];
+  }
+  if (self.hasLCreatetime) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"lCreatetime", [NSNumber numberWithLongLong:self.lCreatetime]];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[SCPopBindRemindMsg class]]) {
+    return NO;
+  }
+  SCPopBindRemindMsg *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasSContent == otherMessage.hasSContent &&
+      (!self.hasSContent || [self.sContent isEqual:otherMessage.sContent]) &&
+      self.hasLCreatetime == otherMessage.hasLCreatetime &&
+      (!self.hasLCreatetime || self.lCreatetime == otherMessage.lCreatetime) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.uuid] hash];
+  }
+  if (self.hasSContent) {
+    hashCode = hashCode * 31 + [self.sContent hash];
+  }
+  if (self.hasLCreatetime) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreatetime] hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface SCPopBindRemindMsgBuilder()
+@property (strong) SCPopBindRemindMsg* result;
+@end
+
+@implementation SCPopBindRemindMsgBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[SCPopBindRemindMsg alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (SCPopBindRemindMsgBuilder*) clear {
+  self.result = [[SCPopBindRemindMsg alloc] init];
+  return self;
+}
+- (SCPopBindRemindMsgBuilder*) clone {
+  return [SCPopBindRemindMsg builderWithPrototype:result];
+}
+- (SCPopBindRemindMsg*) defaultInstance {
+  return [SCPopBindRemindMsg defaultInstance];
+}
+- (SCPopBindRemindMsg*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (SCPopBindRemindMsg*) buildPartial {
+  SCPopBindRemindMsg* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (SCPopBindRemindMsgBuilder*) mergeFrom:(SCPopBindRemindMsg*) other {
+  if (other == [SCPopBindRemindMsg defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasSContent) {
+    [self setSContent:other.sContent];
+  }
+  if (other.hasLCreatetime) {
+    [self setLCreatetime:other.lCreatetime];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (SCPopBindRemindMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (SCPopBindRemindMsgBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt64]];
+        break;
+      }
+      case 18: {
+        [self setSContent:[input readString]];
+        break;
+      }
+      case 24: {
+        [self setLCreatetime:[input readInt64]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt64) uuid {
+  return result.uuid;
+}
+- (SCPopBindRemindMsgBuilder*) setUuid:(SInt64) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (SCPopBindRemindMsgBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0L;
+  return self;
+}
+- (BOOL) hasSContent {
+  return result.hasSContent;
+}
+- (NSString*) sContent {
+  return result.sContent;
+}
+- (SCPopBindRemindMsgBuilder*) setSContent:(NSString*) value {
+  result.hasSContent = YES;
+  result.sContent = value;
+  return self;
+}
+- (SCPopBindRemindMsgBuilder*) clearSContent {
+  result.hasSContent = NO;
+  result.sContent = @"";
+  return self;
+}
+- (BOOL) hasLCreatetime {
+  return result.hasLCreatetime;
+}
+- (SInt64) lCreatetime {
+  return result.lCreatetime;
+}
+- (SCPopBindRemindMsgBuilder*) setLCreatetime:(SInt64) value {
+  result.hasLCreatetime = YES;
+  result.lCreatetime = value;
+  return self;
+}
+- (SCPopBindRemindMsgBuilder*) clearLCreatetime {
+  result.hasLCreatetime = NO;
+  result.lCreatetime = 0L;
+  return self;
+}
+@end
+
+@interface CSBindRemindMsgRsp ()
+@property SInt32 uuid;
+@property (strong) NSString* sContent;
+@end
+
+@implementation CSBindRemindMsgRsp
+
+- (BOOL) hasUuid {
+  return !!hasUuid_;
+}
+- (void) setHasUuid:(BOOL) value_ {
+  hasUuid_ = !!value_;
+}
+@synthesize uuid;
+- (BOOL) hasSContent {
+  return !!hasSContent_;
+}
+- (void) setHasSContent:(BOOL) value_ {
+  hasSContent_ = !!value_;
+}
+@synthesize sContent;
+- (id) init {
+  if ((self = [super init])) {
+    self.uuid = 0;
+    self.sContent = @"";
+  }
+  return self;
+}
+static CSBindRemindMsgRsp* defaultCSBindRemindMsgRspInstance = nil;
++ (void) initialize {
+  if (self == [CSBindRemindMsgRsp class]) {
+    defaultCSBindRemindMsgRspInstance = [[CSBindRemindMsgRsp alloc] init];
+  }
+}
++ (CSBindRemindMsgRsp*) defaultInstance {
+  return defaultCSBindRemindMsgRspInstance;
+}
+- (CSBindRemindMsgRsp*) defaultInstance {
+  return defaultCSBindRemindMsgRspInstance;
+}
+- (BOOL) isInitialized {
+  if (!self.hasUuid) {
+    return NO;
+  }
+  return YES;
+}
+- (void) writeToCodedOutputStream:(PBCodedOutputStream*) output {
+  if (self.hasUuid) {
+    [output writeInt32:1 value:self.uuid];
+  }
+  if (self.hasSContent) {
+    [output writeString:2 value:self.sContent];
+  }
+  [self.unknownFields writeToCodedOutputStream:output];
+}
+- (SInt32) serializedSize {
+  __block SInt32 size_ = memoizedSerializedSize;
+  if (size_ != -1) {
+    return size_;
+  }
+
+  size_ = 0;
+  if (self.hasUuid) {
+    size_ += computeInt32Size(1, self.uuid);
+  }
+  if (self.hasSContent) {
+    size_ += computeStringSize(2, self.sContent);
+  }
+  size_ += self.unknownFields.serializedSize;
+  memoizedSerializedSize = size_;
+  return size_;
+}
++ (CSBindRemindMsgRsp*) parseFromData:(NSData*) data {
+  return (CSBindRemindMsgRsp*)[[[CSBindRemindMsgRsp builder] mergeFromData:data] build];
+}
++ (CSBindRemindMsgRsp*) parseFromData:(NSData*) data extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSBindRemindMsgRsp*)[[[CSBindRemindMsgRsp builder] mergeFromData:data extensionRegistry:extensionRegistry] build];
+}
++ (CSBindRemindMsgRsp*) parseFromInputStream:(NSInputStream*) input {
+  return (CSBindRemindMsgRsp*)[[[CSBindRemindMsgRsp builder] mergeFromInputStream:input] build];
+}
++ (CSBindRemindMsgRsp*) parseFromInputStream:(NSInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSBindRemindMsgRsp*)[[[CSBindRemindMsgRsp builder] mergeFromInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSBindRemindMsgRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input {
+  return (CSBindRemindMsgRsp*)[[[CSBindRemindMsgRsp builder] mergeFromCodedInputStream:input] build];
+}
++ (CSBindRemindMsgRsp*) parseFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  return (CSBindRemindMsgRsp*)[[[CSBindRemindMsgRsp builder] mergeFromCodedInputStream:input extensionRegistry:extensionRegistry] build];
+}
++ (CSBindRemindMsgRspBuilder*) builder {
+  return [[CSBindRemindMsgRspBuilder alloc] init];
+}
++ (CSBindRemindMsgRspBuilder*) builderWithPrototype:(CSBindRemindMsgRsp*) prototype {
+  return [[CSBindRemindMsgRsp builder] mergeFrom:prototype];
+}
+- (CSBindRemindMsgRspBuilder*) builder {
+  return [CSBindRemindMsgRsp builder];
+}
+- (CSBindRemindMsgRspBuilder*) toBuilder {
+  return [CSBindRemindMsgRsp builderWithPrototype:self];
+}
+- (void) writeDescriptionTo:(NSMutableString*) output withIndent:(NSString*) indent {
+  if (self.hasUuid) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"uuid", [NSNumber numberWithInteger:self.uuid]];
+  }
+  if (self.hasSContent) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sContent", self.sContent];
+  }
+  [self.unknownFields writeDescriptionTo:output withIndent:indent];
+}
+- (BOOL) isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (![other isKindOfClass:[CSBindRemindMsgRsp class]]) {
+    return NO;
+  }
+  CSBindRemindMsgRsp *otherMessage = other;
+  return
+      self.hasUuid == otherMessage.hasUuid &&
+      (!self.hasUuid || self.uuid == otherMessage.uuid) &&
+      self.hasSContent == otherMessage.hasSContent &&
+      (!self.hasSContent || [self.sContent isEqual:otherMessage.sContent]) &&
+      (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
+}
+- (NSUInteger) hash {
+  __block NSUInteger hashCode = 7;
+  if (self.hasUuid) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.uuid] hash];
+  }
+  if (self.hasSContent) {
+    hashCode = hashCode * 31 + [self.sContent hash];
+  }
+  hashCode = hashCode * 31 + [self.unknownFields hash];
+  return hashCode;
+}
+@end
+
+@interface CSBindRemindMsgRspBuilder()
+@property (strong) CSBindRemindMsgRsp* result;
+@end
+
+@implementation CSBindRemindMsgRspBuilder
+@synthesize result;
+- (id) init {
+  if ((self = [super init])) {
+    self.result = [[CSBindRemindMsgRsp alloc] init];
+  }
+  return self;
+}
+- (PBGeneratedMessage*) internalGetResult {
+  return result;
+}
+- (CSBindRemindMsgRspBuilder*) clear {
+  self.result = [[CSBindRemindMsgRsp alloc] init];
+  return self;
+}
+- (CSBindRemindMsgRspBuilder*) clone {
+  return [CSBindRemindMsgRsp builderWithPrototype:result];
+}
+- (CSBindRemindMsgRsp*) defaultInstance {
+  return [CSBindRemindMsgRsp defaultInstance];
+}
+- (CSBindRemindMsgRsp*) build {
+  [self checkInitialized];
+  return [self buildPartial];
+}
+- (CSBindRemindMsgRsp*) buildPartial {
+  CSBindRemindMsgRsp* returnMe = result;
+  self.result = nil;
+  return returnMe;
+}
+- (CSBindRemindMsgRspBuilder*) mergeFrom:(CSBindRemindMsgRsp*) other {
+  if (other == [CSBindRemindMsgRsp defaultInstance]) {
+    return self;
+  }
+  if (other.hasUuid) {
+    [self setUuid:other.uuid];
+  }
+  if (other.hasSContent) {
+    [self setSContent:other.sContent];
+  }
+  [self mergeUnknownFields:other.unknownFields];
+  return self;
+}
+- (CSBindRemindMsgRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input {
+  return [self mergeFromCodedInputStream:input extensionRegistry:[PBExtensionRegistry emptyRegistry]];
+}
+- (CSBindRemindMsgRspBuilder*) mergeFromCodedInputStream:(PBCodedInputStream*) input extensionRegistry:(PBExtensionRegistry*) extensionRegistry {
+  PBUnknownFieldSetBuilder* unknownFields = [PBUnknownFieldSet builderWithUnknownFields:self.unknownFields];
+  while (YES) {
+    SInt32 tag = [input readTag];
+    switch (tag) {
+      case 0:
+        [self setUnknownFields:[unknownFields build]];
+        return self;
+      default: {
+        if (![self parseUnknownField:input unknownFields:unknownFields extensionRegistry:extensionRegistry tag:tag]) {
+          [self setUnknownFields:[unknownFields build]];
+          return self;
+        }
+        break;
+      }
+      case 8: {
+        [self setUuid:[input readInt32]];
+        break;
+      }
+      case 18: {
+        [self setSContent:[input readString]];
+        break;
+      }
+    }
+  }
+}
+- (BOOL) hasUuid {
+  return result.hasUuid;
+}
+- (SInt32) uuid {
+  return result.uuid;
+}
+- (CSBindRemindMsgRspBuilder*) setUuid:(SInt32) value {
+  result.hasUuid = YES;
+  result.uuid = value;
+  return self;
+}
+- (CSBindRemindMsgRspBuilder*) clearUuid {
+  result.hasUuid = NO;
+  result.uuid = 0;
+  return self;
+}
+- (BOOL) hasSContent {
+  return result.hasSContent;
+}
+- (NSString*) sContent {
+  return result.sContent;
+}
+- (CSBindRemindMsgRspBuilder*) setSContent:(NSString*) value {
+  result.hasSContent = YES;
+  result.sContent = value;
+  return self;
+}
+- (CSBindRemindMsgRspBuilder*) clearSContent {
+  result.hasSContent = NO;
+  result.sContent = @"";
+  return self;
+}
+@end
+
 @interface CSGetFrontPageInfo ()
 @property SInt64 uuid;
 @end

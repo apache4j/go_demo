@@ -32,6 +32,8 @@
 @class CSAddChatRoomUserBuilder;
 @class CSAutoPlaceCards;
 @class CSAutoPlaceCardsBuilder;
+@class CSBindRemindMsgRsp;
+@class CSBindRemindMsgRspBuilder;
 @class CSBindUserPhoneNumberOrEmail;
 @class CSBindUserPhoneNumberOrEmailBuilder;
 @class CSBuyBuyInV2;
@@ -842,6 +844,8 @@
 @class SCPauseOfcGameRspBuilder;
 @class SCPlaceCardsRsp;
 @class SCPlaceCardsRspBuilder;
+@class SCPopBindRemindMsg;
+@class SCPopBindRemindMsgBuilder;
 @class SCPresentItemRsp;
 @class SCPresentItemRspBuilder;
 @class SCPushClubMessageRsp;
