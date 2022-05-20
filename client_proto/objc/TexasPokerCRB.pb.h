@@ -30,6 +30,8 @@
 @class BuyinControlMsgBuilder;
 @class CSAddChatRoomUser;
 @class CSAddChatRoomUserBuilder;
+@class CSBindRemindMsgRsp;
+@class CSBindRemindMsgRspBuilder;
 @class CSBindUserPhoneNumberOrEmail;
 @class CSBindUserPhoneNumberOrEmailBuilder;
 @class CSBuyBuyInV2;
@@ -804,6 +806,8 @@
 @class SCPauseCrbGameRspBuilder;
 @class SCPauseGameRsp;
 @class SCPauseGameRspBuilder;
+@class SCPopBindRemindMsg;
+@class SCPopBindRemindMsgBuilder;
 @class SCPresentItemRsp;
 @class SCPresentItemRspBuilder;
 @class SCPushClubMessageRsp;
