@@ -192,6 +192,7 @@ message ConfirmBankPlayerStacksResponse{
     required int32 iErrorCode = 1;                    //内部唯一标识，未注册填0
     required int64 lRemainStacks = 2;                 // 玩家当前剩余筹码
     required int64 clubid = 3;                        // 玩家所属俱乐部ID
+    optional int64 totalBuyin = 4;                     //玩家总买入
 }
 
 service CowBoyBillService {
