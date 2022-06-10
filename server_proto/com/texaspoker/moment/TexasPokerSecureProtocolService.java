@@ -2269,6 +2269,32 @@ public final class TexasPokerSecureProtocolService {
      * </pre>
      */
     com.google.protobuf.ByteString getVData();
+
+    /**
+     * <code>optional string sExtra = 3;</code>
+     *
+     * <pre>
+     *其他信息
+     * </pre>
+     */
+    boolean hasSExtra();
+    /**
+     * <code>optional string sExtra = 3;</code>
+     *
+     * <pre>
+     *其他信息
+     * </pre>
+     */
+    java.lang.String getSExtra();
+    /**
+     * <code>optional string sExtra = 3;</code>
+     *
+     * <pre>
+     *其他信息
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getSExtraBytes();
   }
   /**
    * Protobuf type {@code texaspoker.CipherBytesMessage}
@@ -2334,6 +2360,12 @@ public final class TexasPokerSecureProtocolService {
             case 18: {
               bitField0_ |= 0x00000002;
               vData_ = input.readBytes();
+              break;
+            }
+            case 26: {
+              com.google.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000004;
+              sExtra_ = bs;
               break;
             }
           }
@@ -2422,9 +2454,64 @@ public final class TexasPokerSecureProtocolService {
       return vData_;
     }
 
+    public static final int SEXTRA_FIELD_NUMBER = 3;
+    private java.lang.Object sExtra_;
+    /**
+     * <code>optional string sExtra = 3;</code>
+     *
+     * <pre>
+     *其他信息
+     * </pre>
+     */
+    public boolean hasSExtra() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional string sExtra = 3;</code>
+     *
+     * <pre>
+     *其他信息
+     * </pre>
+     */
+    public java.lang.String getSExtra() {
+      java.lang.Object ref = sExtra_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          sExtra_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string sExtra = 3;</code>
+     *
+     * <pre>
+     *其他信息
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getSExtraBytes() {
+      java.lang.Object ref = sExtra_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sExtra_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       luuid_ = 0L;
       vData_ = com.google.protobuf.ByteString.EMPTY;
+      sExtra_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2453,6 +2540,9 @@ public final class TexasPokerSecureProtocolService {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeBytes(2, vData_);
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(3, getSExtraBytes());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -2469,6 +2559,10 @@ public final class TexasPokerSecureProtocolService {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(2, vData_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, getSExtraBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -2595,6 +2689,8 @@ public final class TexasPokerSecureProtocolService {
         bitField0_ = (bitField0_ & ~0x00000001);
         vData_ = com.google.protobuf.ByteString.EMPTY;
         bitField0_ = (bitField0_ & ~0x00000002);
+        sExtra_ = "";
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -2631,6 +2727,10 @@ public final class TexasPokerSecureProtocolService {
           to_bitField0_ |= 0x00000002;
         }
         result.vData_ = vData_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.sExtra_ = sExtra_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -2652,6 +2752,11 @@ public final class TexasPokerSecureProtocolService {
         }
         if (other.hasVData()) {
           setVData(other.getVData());
+        }
+        if (other.hasSExtra()) {
+          bitField0_ |= 0x00000004;
+          sExtra_ = other.sExtra_;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -2783,6 +2888,106 @@ public final class TexasPokerSecureProtocolService {
       public Builder clearVData() {
         bitField0_ = (bitField0_ & ~0x00000002);
         vData_ = getDefaultInstance().getVData();
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sExtra_ = "";
+      /**
+       * <code>optional string sExtra = 3;</code>
+       *
+       * <pre>
+       *其他信息
+       * </pre>
+       */
+      public boolean hasSExtra() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional string sExtra = 3;</code>
+       *
+       * <pre>
+       *其他信息
+       * </pre>
+       */
+      public java.lang.String getSExtra() {
+        java.lang.Object ref = sExtra_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            sExtra_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string sExtra = 3;</code>
+       *
+       * <pre>
+       *其他信息
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getSExtraBytes() {
+        java.lang.Object ref = sExtra_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sExtra_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string sExtra = 3;</code>
+       *
+       * <pre>
+       *其他信息
+       * </pre>
+       */
+      public Builder setSExtra(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        sExtra_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sExtra = 3;</code>
+       *
+       * <pre>
+       *其他信息
+       * </pre>
+       */
+      public Builder clearSExtra() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        sExtra_ = getDefaultInstance().getSExtra();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string sExtra = 3;</code>
+       *
+       * <pre>
+       *其他信息
+       * </pre>
+       */
+      public Builder setSExtraBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        sExtra_ = value;
         onChanged();
         return this;
       }
@@ -15767,63 +15972,63 @@ public final class TexasPokerSecureProtocolService {
       "taMessage\022\r\n\005luuid\030\001 \002(\003\022\r\n\005vData\030\002 \002(\014\022" +
       "\017\n\007lRoomid\030\003 \001(\003\022\017\n\007iHandid\030\004 \001(\005\"1\n\021Pla" +
       "inBytesMessage\022\r\n\005luuid\030\001 \002(\003\022\r\n\005vData\030\002" +
-      " \002(\014\"2\n\022CipherBytesMessage\022\r\n\005luuid\030\001 \002(" +
-      "\003\022\r\n\005vData\030\002 \002(\014\"D\n\022EncryptDataRequest\022." +
-      "\n\010planData\030\001 \002(\0132\034.texaspoker.PlainDataM",
-      "essage\"Z\n\023EncryptDataResponse\022\020\n\010iErrCod" +
-      "e\030\001 \002(\005\0221\n\ncipherData\030\002 \002(\0132\035.texaspoker" +
-      ".CipherDataMessage\"K\n\026EncryptDataListReq" +
-      "uest\0221\n\013vPlainDatas\030\001 \003(\0132\034.texaspoker.P" +
-      "lainDataMessage\"_\n\027EncryptDataListRespon" +
-      "se\022\020\n\010iErrCode\030\001 \002(\005\0222\n\013vPlainDatas\030\002 \003(" +
-      "\0132\035.texaspoker.CipherDataMessage\"G\n\022Decr" +
-      "yptDataRequest\0221\n\ncipherData\030\001 \002(\0132\035.tex" +
-      "aspoker.CipherDataMessage\"Y\n\023DecryptData" +
-      "Response\022\020\n\010iErrCode\030\001 \002(\005\0220\n\nplainDatas",
-      "\030\002 \002(\0132\034.texaspoker.PlainDataMessage\"L\n\026" +
-      "DecryptDataListRequest\0222\n\013vCipherData\030\001 " +
-      "\003(\0132\035.texaspoker.CipherDataMessage\"^\n\027De" +
-      "cryptDataListResponse\022\020\n\010iErrCode\030\001 \002(\005\022" +
-      "1\n\013vPlainDatas\030\002 \003(\0132\034.texaspoker.PlainD" +
-      "ataMessage\"K\n\027EncryptDataBytesRequest\0220\n" +
-      "\tplanBytes\030\001 \002(\0132\035.texaspoker.PlainBytes" +
-      "Message\"d\n\030EncryptDataBytesResponse\022\020\n\010i" +
-      "ErrCode\030\001 \002(\005\0226\n\016encryptedBytes\030\002 \002(\0132\036." +
-      "texaspoker.CipherBytesMessage\"Q\n\027Decrypt",
-      "DataBytesRequest\0226\n\016encryptedBytes\030\001 \002(\013" +
-      "2\036.texaspoker.CipherBytesMessage\"^\n\030Decr" +
-      "yptDataBytesResponse\022\020\n\010iErrCode\030\001 \002(\005\0220" +
-      "\n\tplanBytes\030\002 \002(\0132\035.texaspoker.PlainByte" +
-      "sMessage\"L\n\027EncryptBytesListRequest\0221\n\nv" +
-      "PlanBytes\030\001 \003(\0132\035.texaspoker.PlainBytesM" +
-      "essage\"e\n\030EncryptBytesListResponse\022\020\n\010iE" +
-      "rrCode\030\001 \002(\005\0227\n\017vEncryptedBytes\030\002 \003(\0132\036." +
-      "texaspoker.CipherBytesMessage\"R\n\027Decrypt" +
-      "BytesListRequest\0227\n\017vEncryptedBytes\030\001 \003(",
-      "\0132\036.texaspoker.CipherBytesMessage\"_\n\030Dec" +
-      "ryptBytesListResponse\022\020\n\010iErrCode\030\001 \002(\005\022" +
-      "1\n\nvPlanBytes\030\002 \003(\0132\035.texaspoker.PlainBy" +
-      "tesMessage2\353\005\n\025SecureProtocolService\022N\n\013" +
-      "encryptData\022\036.texaspoker.EncryptDataRequ" +
-      "est\032\037.texaspoker.EncryptDataResponse\022Z\n\017" +
-      "encryptDataList\022\".texaspoker.EncryptData" +
-      "ListRequest\032#.texaspoker.EncryptDataList" +
-      "Response\022N\n\013decryptData\022\036.texaspoker.Dec" +
-      "ryptDataRequest\032\037.texaspoker.DecryptData",
-      "Response\022Z\n\017decryptDataList\022\".texaspoker" +
-      ".DecryptDataListRequest\032#.texaspoker.Dec" +
-      "ryptDataListResponse\022]\n\020encryptDataBytes" +
-      "\022#.texaspoker.EncryptDataBytesRequest\032$." +
-      "texaspoker.EncryptDataBytesResponse\022]\n\020d" +
-      "ecryptDataBytes\022#.texaspoker.DecryptData" +
-      "BytesRequest\032$.texaspoker.DecryptDataByt" +
-      "esResponse\022]\n\020encryptBytesList\022#.texaspo" +
-      "ker.EncryptBytesListRequest\032$.texaspoker" +
-      ".EncryptBytesListResponse\022]\n\020decryptByte",
-      "sList\022#.texaspoker.DecryptBytesListReque" +
-      "st\032$.texaspoker.DecryptBytesListResponse" +
-      "B;\n\025com.texaspoker.momentB\037TexasPokerSec" +
-      "ureProtocolService\210\001\001"
+      " \002(\014\"B\n\022CipherBytesMessage\022\r\n\005luuid\030\001 \002(" +
+      "\003\022\r\n\005vData\030\002 \002(\014\022\016\n\006sExtra\030\003 \001(\t\"D\n\022Encr" +
+      "yptDataRequest\022.\n\010planData\030\001 \002(\0132\034.texas",
+      "poker.PlainDataMessage\"Z\n\023EncryptDataRes" +
+      "ponse\022\020\n\010iErrCode\030\001 \002(\005\0221\n\ncipherData\030\002 " +
+      "\002(\0132\035.texaspoker.CipherDataMessage\"K\n\026En" +
+      "cryptDataListRequest\0221\n\013vPlainDatas\030\001 \003(" +
+      "\0132\034.texaspoker.PlainDataMessage\"_\n\027Encry" +
+      "ptDataListResponse\022\020\n\010iErrCode\030\001 \002(\005\0222\n\013" +
+      "vPlainDatas\030\002 \003(\0132\035.texaspoker.CipherDat" +
+      "aMessage\"G\n\022DecryptDataRequest\0221\n\ncipher" +
+      "Data\030\001 \002(\0132\035.texaspoker.CipherDataMessag" +
+      "e\"Y\n\023DecryptDataResponse\022\020\n\010iErrCode\030\001 \002",
+      "(\005\0220\n\nplainDatas\030\002 \002(\0132\034.texaspoker.Plai" +
+      "nDataMessage\"L\n\026DecryptDataListRequest\0222" +
+      "\n\013vCipherData\030\001 \003(\0132\035.texaspoker.CipherD" +
+      "ataMessage\"^\n\027DecryptDataListResponse\022\020\n" +
+      "\010iErrCode\030\001 \002(\005\0221\n\013vPlainDatas\030\002 \003(\0132\034.t" +
+      "exaspoker.PlainDataMessage\"K\n\027EncryptDat" +
+      "aBytesRequest\0220\n\tplanBytes\030\001 \002(\0132\035.texas" +
+      "poker.PlainBytesMessage\"d\n\030EncryptDataBy" +
+      "tesResponse\022\020\n\010iErrCode\030\001 \002(\005\0226\n\016encrypt" +
+      "edBytes\030\002 \002(\0132\036.texaspoker.CipherBytesMe",
+      "ssage\"Q\n\027DecryptDataBytesRequest\0226\n\016encr" +
+      "yptedBytes\030\001 \002(\0132\036.texaspoker.CipherByte" +
+      "sMessage\"^\n\030DecryptDataBytesResponse\022\020\n\010" +
+      "iErrCode\030\001 \002(\005\0220\n\tplanBytes\030\002 \002(\0132\035.texa" +
+      "spoker.PlainBytesMessage\"L\n\027EncryptBytes" +
+      "ListRequest\0221\n\nvPlanBytes\030\001 \003(\0132\035.texasp" +
+      "oker.PlainBytesMessage\"e\n\030EncryptBytesLi" +
+      "stResponse\022\020\n\010iErrCode\030\001 \002(\005\0227\n\017vEncrypt" +
+      "edBytes\030\002 \003(\0132\036.texaspoker.CipherBytesMe" +
+      "ssage\"R\n\027DecryptBytesListRequest\0227\n\017vEnc",
+      "ryptedBytes\030\001 \003(\0132\036.texaspoker.CipherByt" +
+      "esMessage\"_\n\030DecryptBytesListResponse\022\020\n" +
+      "\010iErrCode\030\001 \002(\005\0221\n\nvPlanBytes\030\002 \003(\0132\035.te" +
+      "xaspoker.PlainBytesMessage2\353\005\n\025SecurePro" +
+      "tocolService\022N\n\013encryptData\022\036.texaspoker" +
+      ".EncryptDataRequest\032\037.texaspoker.Encrypt" +
+      "DataResponse\022Z\n\017encryptDataList\022\".texasp" +
+      "oker.EncryptDataListRequest\032#.texaspoker" +
+      ".EncryptDataListResponse\022N\n\013decryptData\022" +
+      "\036.texaspoker.DecryptDataRequest\032\037.texasp",
+      "oker.DecryptDataResponse\022Z\n\017decryptDataL" +
+      "ist\022\".texaspoker.DecryptDataListRequest\032" +
+      "#.texaspoker.DecryptDataListResponse\022]\n\020" +
+      "encryptDataBytes\022#.texaspoker.EncryptDat" +
+      "aBytesRequest\032$.texaspoker.EncryptDataBy" +
+      "tesResponse\022]\n\020decryptDataBytes\022#.texasp" +
+      "oker.DecryptDataBytesRequest\032$.texaspoke" +
+      "r.DecryptDataBytesResponse\022]\n\020encryptByt" +
+      "esList\022#.texaspoker.EncryptBytesListRequ" +
+      "est\032$.texaspoker.EncryptBytesListRespons",
+      "e\022]\n\020decryptBytesList\022#.texaspoker.Decry" +
+      "ptBytesListRequest\032$.texaspoker.DecryptB" +
+      "ytesListResponseB;\n\025com.texaspoker.momen" +
+      "tB\037TexasPokerSecureProtocolService\210\001\001"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -15860,7 +16065,7 @@ public final class TexasPokerSecureProtocolService {
     internal_static_texaspoker_CipherBytesMessage_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_texaspoker_CipherBytesMessage_descriptor,
-        new java.lang.String[] { "Luuid", "VData", });
+        new java.lang.String[] { "Luuid", "VData", "SExtra", });
     internal_static_texaspoker_EncryptDataRequest_descriptor =
       getDescriptor().getMessageTypes().get(4);
     internal_static_texaspoker_EncryptDataRequest_fieldAccessorTable = new
