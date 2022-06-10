@@ -31,6 +31,7 @@ message PlainBytesMessage {
 message CipherBytesMessage {
     required int64 luuid = 1;                                       //用户uuid
     required bytes vData = 2;                                       //密文数据
+    optional string sExtra =3;                                      //其他信息
 }
 
 
