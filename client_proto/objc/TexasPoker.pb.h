@@ -3380,21 +3380,25 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasBRegister_:1;
   BOOL hasILanguageType_:1;
   BOOL hasIVerifyCodeType_:1;
+  BOOL hasVersion_:1;
   BOOL hasSVeryifyCode_:1;
   BOOL hasStrIosToken_:1;
   BOOL hasStrSsotoken_:1;
   BOOL hasSExtra_:1;
   BOOL hasStUserBaseInfo_:1;
+  BOOL hasSExtraInfo_:1;
   BOOL hasEDeviceType_:1;
   BOOL hasELanguageType_:1;
   SInt32 bRegister;
   SInt32 iLanguageType;
   SInt32 iVerifyCodeType;
+  SInt32 version;
   NSString* sVeryifyCode;
   NSString* strIosToken;
   NSString* strSsotoken;
   NSString* sExtra;
   UserBaseInfoNet* stUserBaseInfo;
+  NSData* sExtraInfo;
   DEVICE_TYPE eDeviceType;
   LANGUAGE_TYPE eLanguageType;
 }
@@ -3408,6 +3412,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasSExtra;
 - (BOOL) hasILanguageType;
 - (BOOL) hasIVerifyCodeType;
+- (BOOL) hasVersion;
+- (BOOL) hasSExtraInfo;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfo;
 @property (readonly, strong) NSString* sVeryifyCode;
 @property (readonly, strong) NSString* strIosToken;
@@ -3418,6 +3424,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) NSString* sExtra;
 @property (readonly) SInt32 iLanguageType;
 @property (readonly) SInt32 iVerifyCodeType;
+@property (readonly) SInt32 version;
+@property (readonly, strong) NSData* sExtraInfo;
 
 + (CSUploadVerifyCode*) defaultInstance;
 - (CSUploadVerifyCode*) defaultInstance;
@@ -3505,6 +3513,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) iVerifyCodeType;
 - (CSUploadVerifyCodeBuilder*) setIVerifyCodeType:(SInt32) value;
 - (CSUploadVerifyCodeBuilder*) clearIVerifyCodeType;
+
+- (BOOL) hasVersion;
+- (SInt32) version;
+- (CSUploadVerifyCodeBuilder*) setVersion:(SInt32) value;
+- (CSUploadVerifyCodeBuilder*) clearVersion;
+
+- (BOOL) hasSExtraInfo;
+- (NSData*) sExtraInfo;
+- (CSUploadVerifyCodeBuilder*) setSExtraInfo:(NSData*) value;
+- (CSUploadVerifyCodeBuilder*) clearSExtraInfo;
 @end
 
 @interface SCUploadVerifyCodeRsp : PBGeneratedMessage {
@@ -3609,20 +3627,24 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @private
   BOOL hasBRegister_:1;
   BOOL hasILanguageType_:1;
+  BOOL hasVersion_:1;
   BOOL hasSVeryifyCode_:1;
   BOOL hasStrIosToken_:1;
   BOOL hasStrSsotoken_:1;
   BOOL hasSExtra_:1;
   BOOL hasStUserBaseInfo_:1;
+  BOOL hasSExtraInfo_:1;
   BOOL hasEDeviceType_:1;
   BOOL hasELanguageType_:1;
   SInt32 bRegister;
   SInt32 iLanguageType;
+  SInt32 version;
   NSString* sVeryifyCode;
   NSString* strIosToken;
   NSString* strSsotoken;
   NSString* sExtra;
   UserBaseInfoNet* stUserBaseInfo;
+  NSData* sExtraInfo;
   DEVICE_TYPE eDeviceType;
   LANGUAGE_TYPE eLanguageType;
 }
@@ -3635,6 +3657,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasBRegister;
 - (BOOL) hasSExtra;
 - (BOOL) hasILanguageType;
+- (BOOL) hasVersion;
+- (BOOL) hasSExtraInfo;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfo;
 @property (readonly, strong) NSString* sVeryifyCode;
 @property (readonly, strong) NSString* strIosToken;
@@ -3644,6 +3668,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 bRegister;
 @property (readonly, strong) NSString* sExtra;
 @property (readonly) SInt32 iLanguageType;
+@property (readonly) SInt32 version;
+@property (readonly, strong) NSData* sExtraInfo;
 
 + (CSUploadVerifyCodeEmail*) defaultInstance;
 - (CSUploadVerifyCodeEmail*) defaultInstance;
@@ -3726,6 +3752,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt32) iLanguageType;
 - (CSUploadVerifyCodeEmailBuilder*) setILanguageType:(SInt32) value;
 - (CSUploadVerifyCodeEmailBuilder*) clearILanguageType;
+
+- (BOOL) hasVersion;
+- (SInt32) version;
+- (CSUploadVerifyCodeEmailBuilder*) setVersion:(SInt32) value;
+- (CSUploadVerifyCodeEmailBuilder*) clearVersion;
+
+- (BOOL) hasSExtraInfo;
+- (NSData*) sExtraInfo;
+- (CSUploadVerifyCodeEmailBuilder*) setSExtraInfo:(NSData*) value;
+- (CSUploadVerifyCodeEmailBuilder*) clearSExtraInfo;
 @end
 
 @interface SCUploadVerifyCodeEmailRsp : PBGeneratedMessage {
@@ -4277,6 +4313,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @private
   BOOL hasILanguageType_:1;
   BOOL hasIAppType_:1;
+  BOOL hasVersion_:1;
   BOOL hasStrId_:1;
   BOOL hasStrPwd_:1;
   BOOL hasStrIosToken_:1;
@@ -4294,10 +4331,12 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasSSign_:1;
   BOOL hasSBindTelOrEmail_:1;
   BOOL hasSBindVerifyCode_:1;
+  BOOL hasSExtraInfo_:1;
   BOOL hasEDeviceType_:1;
   BOOL hasELanguageType_:1;
   SInt32 iLanguageType;
   SInt32 iAppType;
+  SInt32 version;
   NSString* strId;
   NSString* strPwd;
   NSString* strIosToken;
@@ -4315,6 +4354,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   NSString* sSign;
   NSString* sBindTelOrEmail;
   NSString* sBindVerifyCode;
+  NSData* sExtraInfo;
   DEVICE_TYPE eDeviceType;
   LANGUAGE_TYPE eLanguageType;
 }
@@ -4339,6 +4379,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasSSign;
 - (BOOL) hasSBindTelOrEmail;
 - (BOOL) hasSBindVerifyCode;
+- (BOOL) hasVersion;
+- (BOOL) hasSExtraInfo;
 @property (readonly, strong) NSString* strId;
 @property (readonly, strong) NSString* strPwd;
 @property (readonly, strong) NSString* strIosToken;
@@ -4360,6 +4402,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) NSString* sSign;
 @property (readonly, strong) NSString* sBindTelOrEmail;
 @property (readonly, strong) NSString* sBindVerifyCode;
+@property (readonly) SInt32 version;
+@property (readonly, strong) NSData* sExtraInfo;
 
 + (CSLogin*) defaultInstance;
 - (CSLogin*) defaultInstance;
@@ -4500,6 +4544,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) sBindVerifyCode;
 - (CSLoginBuilder*) setSBindVerifyCode:(NSString*) value;
 - (CSLoginBuilder*) clearSBindVerifyCode;
+
+- (BOOL) hasVersion;
+- (SInt32) version;
+- (CSLoginBuilder*) setVersion:(SInt32) value;
+- (CSLoginBuilder*) clearVersion;
+
+- (BOOL) hasSExtraInfo;
+- (NSData*) sExtraInfo;
+- (CSLoginBuilder*) setSExtraInfo:(NSData*) value;
+- (CSLoginBuilder*) clearSExtraInfo;
 @end
 
 @interface SCLoginRsp : PBGeneratedMessage {
@@ -5151,6 +5205,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasUuid_:1;
   BOOL hasILanguageType_:1;
   BOOL hasIAppType_:1;
+  BOOL hasVersion_:1;
   BOOL hasStrIosToken_:1;
   BOOL hasStrSsotoken_:1;
   BOOL hasStrSysVersion_:1;
@@ -5161,11 +5216,13 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasStrPhoneLanguage_:1;
   BOOL hasSExtraNew_:1;
   BOOL hasSSign_:1;
+  BOOL hasSExtraInfo_:1;
   BOOL hasEDeviceType_:1;
   BOOL hasELanguageType_:1;
   SInt64 uuid;
   SInt32 iLanguageType;
   SInt32 iAppType;
+  SInt32 version;
   NSString* strIosToken;
   NSString* strSsotoken;
   NSString* strSysVersion;
@@ -5176,6 +5233,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   NSString* strPhoneLanguage;
   NSString* sExtraNew;
   NSString* sSign;
+  NSData* sExtraInfo;
   DEVICE_TYPE eDeviceType;
   LANGUAGE_TYPE eLanguageType;
 }
@@ -5194,6 +5252,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasStrPhoneLanguage;
 - (BOOL) hasSExtraNew;
 - (BOOL) hasSSign;
+- (BOOL) hasVersion;
+- (BOOL) hasSExtraInfo;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* strIosToken;
 @property (readonly, strong) NSString* strSsotoken;
@@ -5209,6 +5269,8 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly, strong) NSString* strPhoneLanguage;
 @property (readonly, strong) NSString* sExtraNew;
 @property (readonly, strong) NSString* sSign;
+@property (readonly) SInt32 version;
+@property (readonly, strong) NSData* sExtraInfo;
 
 + (CSReconnect*) defaultInstance;
 - (CSReconnect*) defaultInstance;
@@ -5319,6 +5381,16 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSString*) sSign;
 - (CSReconnectBuilder*) setSSign:(NSString*) value;
 - (CSReconnectBuilder*) clearSSign;
+
+- (BOOL) hasVersion;
+- (SInt32) version;
+- (CSReconnectBuilder*) setVersion:(SInt32) value;
+- (CSReconnectBuilder*) clearVersion;
+
+- (BOOL) hasSExtraInfo;
+- (NSData*) sExtraInfo;
+- (CSReconnectBuilder*) setSExtraInfo:(NSData*) value;
+- (CSReconnectBuilder*) clearSExtraInfo;
 @end
 
 @interface SCReconnectRsp : PBGeneratedMessage {
@@ -19232,16 +19304,20 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasUuid_:1;
   BOOL hasLCreatetime_:1;
   BOOL hasSContent_:1;
+  BOOL hasHint_:1;
   SInt64 uuid;
   SInt64 lCreatetime;
   NSString* sContent;
+  NSData* hint;
 }
 - (BOOL) hasUuid;
 - (BOOL) hasSContent;
 - (BOOL) hasLCreatetime;
+- (BOOL) hasHint;
 @property (readonly) SInt64 uuid;
 @property (readonly, strong) NSString* sContent;
 @property (readonly) SInt64 lCreatetime;
+@property (readonly, strong) NSData* hint;
 
 + (SCPopBindRemindMsg*) defaultInstance;
 - (SCPopBindRemindMsg*) defaultInstance;
@@ -19292,6 +19368,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (SInt64) lCreatetime;
 - (SCPopBindRemindMsgBuilder*) setLCreatetime:(SInt64) value;
 - (SCPopBindRemindMsgBuilder*) clearLCreatetime;
+
+- (BOOL) hasHint;
+- (NSData*) hint;
+- (SCPopBindRemindMsgBuilder*) setHint:(NSData*) value;
+- (SCPopBindRemindMsgBuilder*) clearHint;
 @end
 
 @interface CSBindRemindMsgRsp : PBGeneratedMessage {

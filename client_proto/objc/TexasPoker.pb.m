@@ -10648,6 +10648,8 @@ static SCUploadPhoneNumberRsp* defaultSCUploadPhoneNumberRspInstance = nil;
 @property (strong) NSString* sExtra;
 @property SInt32 iLanguageType;
 @property SInt32 iVerifyCodeType;
+@property SInt32 version;
+@property (strong) NSData* sExtraInfo;
 @end
 
 @implementation CSUploadVerifyCode
@@ -10722,6 +10724,20 @@ static SCUploadPhoneNumberRsp* defaultSCUploadPhoneNumberRspInstance = nil;
   hasIVerifyCodeType_ = !!value_;
 }
 @synthesize iVerifyCodeType;
+- (BOOL) hasVersion {
+  return !!hasVersion_;
+}
+- (void) setHasVersion:(BOOL) value_ {
+  hasVersion_ = !!value_;
+}
+@synthesize version;
+- (BOOL) hasSExtraInfo {
+  return !!hasSExtraInfo_;
+}
+- (void) setHasSExtraInfo:(BOOL) value_ {
+  hasSExtraInfo_ = !!value_;
+}
+@synthesize sExtraInfo;
 - (id) init {
   if ((self = [super init])) {
     self.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
@@ -10734,6 +10750,8 @@ static SCUploadPhoneNumberRsp* defaultSCUploadPhoneNumberRspInstance = nil;
     self.sExtra = @"";
     self.iLanguageType = 0;
     self.iVerifyCodeType = 0;
+    self.version = 0;
+    self.sExtraInfo = [NSData data];
   }
   return self;
 }
@@ -10792,6 +10810,12 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
   if (self.hasIVerifyCodeType) {
     [output writeInt32:10 value:self.iVerifyCodeType];
   }
+  if (self.hasVersion) {
+    [output writeInt32:11 value:self.version];
+  }
+  if (self.hasSExtraInfo) {
+    [output writeData:12 value:self.sExtraInfo];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -10830,6 +10854,12 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
   }
   if (self.hasIVerifyCodeType) {
     size_ += computeInt32Size(10, self.iVerifyCodeType);
+  }
+  if (self.hasVersion) {
+    size_ += computeInt32Size(11, self.version);
+  }
+  if (self.hasSExtraInfo) {
+    size_ += computeDataSize(12, self.sExtraInfo);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -10899,6 +10929,12 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
   if (self.hasIVerifyCodeType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iVerifyCodeType", [NSNumber numberWithInteger:self.iVerifyCodeType]];
   }
+  if (self.hasVersion) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"version", [NSNumber numberWithInteger:self.version]];
+  }
+  if (self.hasSExtraInfo) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sExtraInfo", self.sExtraInfo];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -10930,6 +10966,10 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
       (!self.hasILanguageType || self.iLanguageType == otherMessage.iLanguageType) &&
       self.hasIVerifyCodeType == otherMessage.hasIVerifyCodeType &&
       (!self.hasIVerifyCodeType || self.iVerifyCodeType == otherMessage.iVerifyCodeType) &&
+      self.hasVersion == otherMessage.hasVersion &&
+      (!self.hasVersion || self.version == otherMessage.version) &&
+      self.hasSExtraInfo == otherMessage.hasSExtraInfo &&
+      (!self.hasSExtraInfo || [self.sExtraInfo isEqual:otherMessage.sExtraInfo]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -10963,6 +11003,12 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
   }
   if (self.hasIVerifyCodeType) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iVerifyCodeType] hash];
+  }
+  if (self.hasVersion) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.version] hash];
+  }
+  if (self.hasSExtraInfo) {
+    hashCode = hashCode * 31 + [self.sExtraInfo hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -11036,6 +11082,12 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
   }
   if (other.hasIVerifyCodeType) {
     [self setIVerifyCodeType:other.iVerifyCodeType];
+  }
+  if (other.hasVersion) {
+    [self setVersion:other.version];
+  }
+  if (other.hasSExtraInfo) {
+    [self setSExtraInfo:other.sExtraInfo];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -11111,6 +11163,14 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
       }
       case 80: {
         [self setIVerifyCodeType:[input readInt32]];
+        break;
+      }
+      case 88: {
+        [self setVersion:[input readInt32]];
+        break;
+      }
+      case 98: {
+        [self setSExtraInfo:[input readData]];
         break;
       }
     }
@@ -11288,6 +11348,38 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
 - (CSUploadVerifyCodeBuilder*) clearIVerifyCodeType {
   result.hasIVerifyCodeType = NO;
   result.iVerifyCodeType = 0;
+  return self;
+}
+- (BOOL) hasVersion {
+  return result.hasVersion;
+}
+- (SInt32) version {
+  return result.version;
+}
+- (CSUploadVerifyCodeBuilder*) setVersion:(SInt32) value {
+  result.hasVersion = YES;
+  result.version = value;
+  return self;
+}
+- (CSUploadVerifyCodeBuilder*) clearVersion {
+  result.hasVersion = NO;
+  result.version = 0;
+  return self;
+}
+- (BOOL) hasSExtraInfo {
+  return result.hasSExtraInfo;
+}
+- (NSData*) sExtraInfo {
+  return result.sExtraInfo;
+}
+- (CSUploadVerifyCodeBuilder*) setSExtraInfo:(NSData*) value {
+  result.hasSExtraInfo = YES;
+  result.sExtraInfo = value;
+  return self;
+}
+- (CSUploadVerifyCodeBuilder*) clearSExtraInfo {
+  result.hasSExtraInfo = NO;
+  result.sExtraInfo = [NSData data];
   return self;
 }
 @end
@@ -11794,6 +11886,8 @@ static SCUploadVerifyCodeRsp* defaultSCUploadVerifyCodeRspInstance = nil;
 @property SInt32 bRegister;
 @property (strong) NSString* sExtra;
 @property SInt32 iLanguageType;
+@property SInt32 version;
+@property (strong) NSData* sExtraInfo;
 @end
 
 @implementation CSUploadVerifyCodeEmail
@@ -11861,6 +11955,20 @@ static SCUploadVerifyCodeRsp* defaultSCUploadVerifyCodeRspInstance = nil;
   hasILanguageType_ = !!value_;
 }
 @synthesize iLanguageType;
+- (BOOL) hasVersion {
+  return !!hasVersion_;
+}
+- (void) setHasVersion:(BOOL) value_ {
+  hasVersion_ = !!value_;
+}
+@synthesize version;
+- (BOOL) hasSExtraInfo {
+  return !!hasSExtraInfo_;
+}
+- (void) setHasSExtraInfo:(BOOL) value_ {
+  hasSExtraInfo_ = !!value_;
+}
+@synthesize sExtraInfo;
 - (id) init {
   if ((self = [super init])) {
     self.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
@@ -11872,6 +11980,8 @@ static SCUploadVerifyCodeRsp* defaultSCUploadVerifyCodeRspInstance = nil;
     self.bRegister = 0;
     self.sExtra = @"";
     self.iLanguageType = 0;
+    self.version = 0;
+    self.sExtraInfo = [NSData data];
   }
   return self;
 }
@@ -11927,6 +12037,12 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
   if (self.hasILanguageType) {
     [output writeInt32:9 value:self.iLanguageType];
   }
+  if (self.hasVersion) {
+    [output writeInt32:10 value:self.version];
+  }
+  if (self.hasSExtraInfo) {
+    [output writeData:11 value:self.sExtraInfo];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -11962,6 +12078,12 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
   }
   if (self.hasILanguageType) {
     size_ += computeInt32Size(9, self.iLanguageType);
+  }
+  if (self.hasVersion) {
+    size_ += computeInt32Size(10, self.version);
+  }
+  if (self.hasSExtraInfo) {
+    size_ += computeDataSize(11, self.sExtraInfo);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -12028,6 +12150,12 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
   if (self.hasILanguageType) {
     [output appendFormat:@"%@%@: %@\n", indent, @"iLanguageType", [NSNumber numberWithInteger:self.iLanguageType]];
   }
+  if (self.hasVersion) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"version", [NSNumber numberWithInteger:self.version]];
+  }
+  if (self.hasSExtraInfo) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sExtraInfo", self.sExtraInfo];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -12057,6 +12185,10 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
       (!self.hasSExtra || [self.sExtra isEqual:otherMessage.sExtra]) &&
       self.hasILanguageType == otherMessage.hasILanguageType &&
       (!self.hasILanguageType || self.iLanguageType == otherMessage.iLanguageType) &&
+      self.hasVersion == otherMessage.hasVersion &&
+      (!self.hasVersion || self.version == otherMessage.version) &&
+      self.hasSExtraInfo == otherMessage.hasSExtraInfo &&
+      (!self.hasSExtraInfo || [self.sExtraInfo isEqual:otherMessage.sExtraInfo]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -12087,6 +12219,12 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
   }
   if (self.hasILanguageType) {
     hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iLanguageType] hash];
+  }
+  if (self.hasVersion) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.version] hash];
+  }
+  if (self.hasSExtraInfo) {
+    hashCode = hashCode * 31 + [self.sExtraInfo hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -12158,6 +12296,12 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
   if (other.hasILanguageType) {
     [self setILanguageType:other.iLanguageType];
   }
+  if (other.hasVersion) {
+    [self setVersion:other.version];
+  }
+  if (other.hasSExtraInfo) {
+    [self setSExtraInfo:other.sExtraInfo];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -12228,6 +12372,14 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
       }
       case 72: {
         [self setILanguageType:[input readInt32]];
+        break;
+      }
+      case 80: {
+        [self setVersion:[input readInt32]];
+        break;
+      }
+      case 90: {
+        [self setSExtraInfo:[input readData]];
         break;
       }
     }
@@ -12389,6 +12541,38 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
 - (CSUploadVerifyCodeEmailBuilder*) clearILanguageType {
   result.hasILanguageType = NO;
   result.iLanguageType = 0;
+  return self;
+}
+- (BOOL) hasVersion {
+  return result.hasVersion;
+}
+- (SInt32) version {
+  return result.version;
+}
+- (CSUploadVerifyCodeEmailBuilder*) setVersion:(SInt32) value {
+  result.hasVersion = YES;
+  result.version = value;
+  return self;
+}
+- (CSUploadVerifyCodeEmailBuilder*) clearVersion {
+  result.hasVersion = NO;
+  result.version = 0;
+  return self;
+}
+- (BOOL) hasSExtraInfo {
+  return result.hasSExtraInfo;
+}
+- (NSData*) sExtraInfo {
+  return result.sExtraInfo;
+}
+- (CSUploadVerifyCodeEmailBuilder*) setSExtraInfo:(NSData*) value {
+  result.hasSExtraInfo = YES;
+  result.sExtraInfo = value;
+  return self;
+}
+- (CSUploadVerifyCodeEmailBuilder*) clearSExtraInfo {
+  result.hasSExtraInfo = NO;
+  result.sExtraInfo = [NSData data];
   return self;
 }
 @end
@@ -14937,6 +15121,8 @@ static SCRegetVerifyCodeByEmailRsp* defaultSCRegetVerifyCodeByEmailRspInstance =
 @property (strong) NSString* sSign;
 @property (strong) NSString* sBindTelOrEmail;
 @property (strong) NSString* sBindVerifyCode;
+@property SInt32 version;
+@property (strong) NSData* sExtraInfo;
 @end
 
 @implementation CSLogin
@@ -15088,6 +15274,20 @@ static SCRegetVerifyCodeByEmailRsp* defaultSCRegetVerifyCodeByEmailRspInstance =
   hasSBindVerifyCode_ = !!value_;
 }
 @synthesize sBindVerifyCode;
+- (BOOL) hasVersion {
+  return !!hasVersion_;
+}
+- (void) setHasVersion:(BOOL) value_ {
+  hasVersion_ = !!value_;
+}
+@synthesize version;
+- (BOOL) hasSExtraInfo {
+  return !!hasSExtraInfo_;
+}
+- (void) setHasSExtraInfo:(BOOL) value_ {
+  hasSExtraInfo_ = !!value_;
+}
+@synthesize sExtraInfo;
 - (id) init {
   if ((self = [super init])) {
     self.strId = @"";
@@ -15111,6 +15311,8 @@ static SCRegetVerifyCodeByEmailRsp* defaultSCRegetVerifyCodeByEmailRspInstance =
     self.sSign = @"";
     self.sBindTelOrEmail = @"";
     self.sBindVerifyCode = @"";
+    self.version = 0;
+    self.sExtraInfo = [NSData data];
   }
   return self;
 }
@@ -15202,6 +15404,12 @@ static CSLogin* defaultCSLoginInstance = nil;
   if (self.hasSBindVerifyCode) {
     [output writeString:21 value:self.sBindVerifyCode];
   }
+  if (self.hasVersion) {
+    [output writeInt32:22 value:self.version];
+  }
+  if (self.hasSExtraInfo) {
+    [output writeData:23 value:self.sExtraInfo];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -15273,6 +15481,12 @@ static CSLogin* defaultCSLoginInstance = nil;
   }
   if (self.hasSBindVerifyCode) {
     size_ += computeStringSize(21, self.sBindVerifyCode);
+  }
+  if (self.hasVersion) {
+    size_ += computeInt32Size(22, self.version);
+  }
+  if (self.hasSExtraInfo) {
+    size_ += computeDataSize(23, self.sExtraInfo);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -15372,6 +15586,12 @@ static CSLogin* defaultCSLoginInstance = nil;
   if (self.hasSBindVerifyCode) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sBindVerifyCode", self.sBindVerifyCode];
   }
+  if (self.hasVersion) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"version", [NSNumber numberWithInteger:self.version]];
+  }
+  if (self.hasSExtraInfo) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sExtraInfo", self.sExtraInfo];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -15425,6 +15645,10 @@ static CSLogin* defaultCSLoginInstance = nil;
       (!self.hasSBindTelOrEmail || [self.sBindTelOrEmail isEqual:otherMessage.sBindTelOrEmail]) &&
       self.hasSBindVerifyCode == otherMessage.hasSBindVerifyCode &&
       (!self.hasSBindVerifyCode || [self.sBindVerifyCode isEqual:otherMessage.sBindVerifyCode]) &&
+      self.hasVersion == otherMessage.hasVersion &&
+      (!self.hasVersion || self.version == otherMessage.version) &&
+      self.hasSExtraInfo == otherMessage.hasSExtraInfo &&
+      (!self.hasSExtraInfo || [self.sExtraInfo isEqual:otherMessage.sExtraInfo]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -15491,6 +15715,12 @@ static CSLogin* defaultCSLoginInstance = nil;
   }
   if (self.hasSBindVerifyCode) {
     hashCode = hashCode * 31 + [self.sBindVerifyCode hash];
+  }
+  if (self.hasVersion) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.version] hash];
+  }
+  if (self.hasSExtraInfo) {
+    hashCode = hashCode * 31 + [self.sExtraInfo hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -15597,6 +15827,12 @@ static CSLogin* defaultCSLoginInstance = nil;
   }
   if (other.hasSBindVerifyCode) {
     [self setSBindVerifyCode:other.sBindVerifyCode];
+  }
+  if (other.hasVersion) {
+    [self setVersion:other.version];
+  }
+  if (other.hasSExtraInfo) {
+    [self setSExtraInfo:other.sExtraInfo];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -15711,6 +15947,14 @@ static CSLogin* defaultCSLoginInstance = nil;
       }
       case 170: {
         [self setSBindVerifyCode:[input readString]];
+        break;
+      }
+      case 176: {
+        [self setVersion:[input readInt32]];
+        break;
+      }
+      case 186: {
+        [self setSExtraInfo:[input readData]];
         break;
       }
     }
@@ -16050,6 +16294,38 @@ static CSLogin* defaultCSLoginInstance = nil;
 - (CSLoginBuilder*) clearSBindVerifyCode {
   result.hasSBindVerifyCode = NO;
   result.sBindVerifyCode = @"";
+  return self;
+}
+- (BOOL) hasVersion {
+  return result.hasVersion;
+}
+- (SInt32) version {
+  return result.version;
+}
+- (CSLoginBuilder*) setVersion:(SInt32) value {
+  result.hasVersion = YES;
+  result.version = value;
+  return self;
+}
+- (CSLoginBuilder*) clearVersion {
+  result.hasVersion = NO;
+  result.version = 0;
+  return self;
+}
+- (BOOL) hasSExtraInfo {
+  return result.hasSExtraInfo;
+}
+- (NSData*) sExtraInfo {
+  return result.sExtraInfo;
+}
+- (CSLoginBuilder*) setSExtraInfo:(NSData*) value {
+  result.hasSExtraInfo = YES;
+  result.sExtraInfo = value;
+  return self;
+}
+- (CSLoginBuilder*) clearSExtraInfo {
+  result.hasSExtraInfo = NO;
+  result.sExtraInfo = [NSData data];
   return self;
 }
 @end
@@ -19274,6 +19550,8 @@ static SCQuickLoginRsp* defaultSCQuickLoginRspInstance = nil;
 @property (strong) NSString* strPhoneLanguage;
 @property (strong) NSString* sExtraNew;
 @property (strong) NSString* sSign;
+@property SInt32 version;
+@property (strong) NSData* sExtraInfo;
 @end
 
 @implementation CSReconnect
@@ -19383,6 +19661,20 @@ static SCQuickLoginRsp* defaultSCQuickLoginRspInstance = nil;
   hasSSign_ = !!value_;
 }
 @synthesize sSign;
+- (BOOL) hasVersion {
+  return !!hasVersion_;
+}
+- (void) setHasVersion:(BOOL) value_ {
+  hasVersion_ = !!value_;
+}
+@synthesize version;
+- (BOOL) hasSExtraInfo {
+  return !!hasSExtraInfo_;
+}
+- (void) setHasSExtraInfo:(BOOL) value_ {
+  hasSExtraInfo_ = !!value_;
+}
+@synthesize sExtraInfo;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
@@ -19400,6 +19692,8 @@ static SCQuickLoginRsp* defaultSCQuickLoginRspInstance = nil;
     self.strPhoneLanguage = @"";
     self.sExtraNew = @"";
     self.sSign = @"";
+    self.version = 0;
+    self.sExtraInfo = [NSData data];
   }
   return self;
 }
@@ -19467,6 +19761,12 @@ static CSReconnect* defaultCSReconnectInstance = nil;
   if (self.hasSSign) {
     [output writeString:15 value:self.sSign];
   }
+  if (self.hasVersion) {
+    [output writeInt32:16 value:self.version];
+  }
+  if (self.hasSExtraInfo) {
+    [output writeData:17 value:self.sExtraInfo];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -19520,6 +19820,12 @@ static CSReconnect* defaultCSReconnectInstance = nil;
   }
   if (self.hasSSign) {
     size_ += computeStringSize(15, self.sSign);
+  }
+  if (self.hasVersion) {
+    size_ += computeInt32Size(16, self.version);
+  }
+  if (self.hasSExtraInfo) {
+    size_ += computeDataSize(17, self.sExtraInfo);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -19601,6 +19907,12 @@ static CSReconnect* defaultCSReconnectInstance = nil;
   if (self.hasSSign) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sSign", self.sSign];
   }
+  if (self.hasVersion) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"version", [NSNumber numberWithInteger:self.version]];
+  }
+  if (self.hasSExtraInfo) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"sExtraInfo", self.sExtraInfo];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -19642,6 +19954,10 @@ static CSReconnect* defaultCSReconnectInstance = nil;
       (!self.hasSExtraNew || [self.sExtraNew isEqual:otherMessage.sExtraNew]) &&
       self.hasSSign == otherMessage.hasSSign &&
       (!self.hasSSign || [self.sSign isEqual:otherMessage.sSign]) &&
+      self.hasVersion == otherMessage.hasVersion &&
+      (!self.hasVersion || self.version == otherMessage.version) &&
+      self.hasSExtraInfo == otherMessage.hasSExtraInfo &&
+      (!self.hasSExtraInfo || [self.sExtraInfo isEqual:otherMessage.sExtraInfo]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -19690,6 +20006,12 @@ static CSReconnect* defaultCSReconnectInstance = nil;
   }
   if (self.hasSSign) {
     hashCode = hashCode * 31 + [self.sSign hash];
+  }
+  if (self.hasVersion) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.version] hash];
+  }
+  if (self.hasSExtraInfo) {
+    hashCode = hashCode * 31 + [self.sExtraInfo hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -19778,6 +20100,12 @@ static CSReconnect* defaultCSReconnectInstance = nil;
   }
   if (other.hasSSign) {
     [self setSSign:other.sSign];
+  }
+  if (other.hasVersion) {
+    [self setVersion:other.version];
+  }
+  if (other.hasSExtraInfo) {
+    [self setSExtraInfo:other.sExtraInfo];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -19868,6 +20196,14 @@ static CSReconnect* defaultCSReconnectInstance = nil;
       }
       case 122: {
         [self setSSign:[input readString]];
+        break;
+      }
+      case 128: {
+        [self setVersion:[input readInt32]];
+        break;
+      }
+      case 138: {
+        [self setSExtraInfo:[input readData]];
         break;
       }
     }
@@ -20111,6 +20447,38 @@ static CSReconnect* defaultCSReconnectInstance = nil;
 - (CSReconnectBuilder*) clearSSign {
   result.hasSSign = NO;
   result.sSign = @"";
+  return self;
+}
+- (BOOL) hasVersion {
+  return result.hasVersion;
+}
+- (SInt32) version {
+  return result.version;
+}
+- (CSReconnectBuilder*) setVersion:(SInt32) value {
+  result.hasVersion = YES;
+  result.version = value;
+  return self;
+}
+- (CSReconnectBuilder*) clearVersion {
+  result.hasVersion = NO;
+  result.version = 0;
+  return self;
+}
+- (BOOL) hasSExtraInfo {
+  return result.hasSExtraInfo;
+}
+- (NSData*) sExtraInfo {
+  return result.sExtraInfo;
+}
+- (CSReconnectBuilder*) setSExtraInfo:(NSData*) value {
+  result.hasSExtraInfo = YES;
+  result.sExtraInfo = value;
+  return self;
+}
+- (CSReconnectBuilder*) clearSExtraInfo {
+  result.hasSExtraInfo = NO;
+  result.sExtraInfo = [NSData data];
   return self;
 }
 @end
@@ -87025,6 +87393,7 @@ static CSSystemUserMsgRsp* defaultCSSystemUserMsgRspInstance = nil;
 @property SInt64 uuid;
 @property (strong) NSString* sContent;
 @property SInt64 lCreatetime;
+@property (strong) NSData* hint;
 @end
 
 @implementation SCPopBindRemindMsg
@@ -87050,11 +87419,19 @@ static CSSystemUserMsgRsp* defaultCSSystemUserMsgRspInstance = nil;
   hasLCreatetime_ = !!value_;
 }
 @synthesize lCreatetime;
+- (BOOL) hasHint {
+  return !!hasHint_;
+}
+- (void) setHasHint:(BOOL) value_ {
+  hasHint_ = !!value_;
+}
+@synthesize hint;
 - (id) init {
   if ((self = [super init])) {
     self.uuid = 0L;
     self.sContent = @"";
     self.lCreatetime = 0L;
+    self.hint = [NSData data];
   }
   return self;
 }
@@ -87086,6 +87463,9 @@ static SCPopBindRemindMsg* defaultSCPopBindRemindMsgInstance = nil;
   if (self.hasLCreatetime) {
     [output writeInt64:3 value:self.lCreatetime];
   }
+  if (self.hasHint) {
+    [output writeData:4 value:self.hint];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -87103,6 +87483,9 @@ static SCPopBindRemindMsg* defaultSCPopBindRemindMsgInstance = nil;
   }
   if (self.hasLCreatetime) {
     size_ += computeInt64Size(3, self.lCreatetime);
+  }
+  if (self.hasHint) {
+    size_ += computeDataSize(4, self.hint);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -87148,6 +87531,9 @@ static SCPopBindRemindMsg* defaultSCPopBindRemindMsgInstance = nil;
   if (self.hasLCreatetime) {
     [output appendFormat:@"%@%@: %@\n", indent, @"lCreatetime", [NSNumber numberWithLongLong:self.lCreatetime]];
   }
+  if (self.hasHint) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"hint", self.hint];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -87165,6 +87551,8 @@ static SCPopBindRemindMsg* defaultSCPopBindRemindMsgInstance = nil;
       (!self.hasSContent || [self.sContent isEqual:otherMessage.sContent]) &&
       self.hasLCreatetime == otherMessage.hasLCreatetime &&
       (!self.hasLCreatetime || self.lCreatetime == otherMessage.lCreatetime) &&
+      self.hasHint == otherMessage.hasHint &&
+      (!self.hasHint || [self.hint isEqual:otherMessage.hint]) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -87177,6 +87565,9 @@ static SCPopBindRemindMsg* defaultSCPopBindRemindMsgInstance = nil;
   }
   if (self.hasLCreatetime) {
     hashCode = hashCode * 31 + [[NSNumber numberWithLongLong:self.lCreatetime] hash];
+  }
+  if (self.hasHint) {
+    hashCode = hashCode * 31 + [self.hint hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -87230,6 +87621,9 @@ static SCPopBindRemindMsg* defaultSCPopBindRemindMsgInstance = nil;
   if (other.hasLCreatetime) {
     [self setLCreatetime:other.lCreatetime];
   }
+  if (other.hasHint) {
+    [self setHint:other.hint];
+  }
   [self mergeUnknownFields:other.unknownFields];
   return self;
 }
@@ -87261,6 +87655,10 @@ static SCPopBindRemindMsg* defaultSCPopBindRemindMsgInstance = nil;
       }
       case 24: {
         [self setLCreatetime:[input readInt64]];
+        break;
+      }
+      case 34: {
+        [self setHint:[input readData]];
         break;
       }
     }
@@ -87312,6 +87710,22 @@ static SCPopBindRemindMsg* defaultSCPopBindRemindMsgInstance = nil;
 - (SCPopBindRemindMsgBuilder*) clearLCreatetime {
   result.hasLCreatetime = NO;
   result.lCreatetime = 0L;
+  return self;
+}
+- (BOOL) hasHint {
+  return result.hasHint;
+}
+- (NSData*) hint {
+  return result.hint;
+}
+- (SCPopBindRemindMsgBuilder*) setHint:(NSData*) value {
+  result.hasHint = YES;
+  result.hint = value;
+  return self;
+}
+- (SCPopBindRemindMsgBuilder*) clearHint {
+  result.hasHint = NO;
+  result.hint = [NSData data];
   return self;
 }
 @end
