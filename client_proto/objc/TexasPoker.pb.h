@@ -3381,6 +3381,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasILanguageType_:1;
   BOOL hasIVerifyCodeType_:1;
   BOOL hasVersion_:1;
+  BOOL hasIAppType_:1;
   BOOL hasSVeryifyCode_:1;
   BOOL hasStrIosToken_:1;
   BOOL hasStrSsotoken_:1;
@@ -3393,6 +3394,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt32 iLanguageType;
   SInt32 iVerifyCodeType;
   SInt32 version;
+  SInt32 iAppType;
   NSString* sVeryifyCode;
   NSString* strIosToken;
   NSString* strSsotoken;
@@ -3414,6 +3416,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasIVerifyCodeType;
 - (BOOL) hasVersion;
 - (BOOL) hasSExtraInfo;
+- (BOOL) hasIAppType;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfo;
 @property (readonly, strong) NSString* sVeryifyCode;
 @property (readonly, strong) NSString* strIosToken;
@@ -3426,6 +3429,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 iVerifyCodeType;
 @property (readonly) SInt32 version;
 @property (readonly, strong) NSData* sExtraInfo;
+@property (readonly) SInt32 iAppType;
 
 + (CSUploadVerifyCode*) defaultInstance;
 - (CSUploadVerifyCode*) defaultInstance;
@@ -3523,6 +3527,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSData*) sExtraInfo;
 - (CSUploadVerifyCodeBuilder*) setSExtraInfo:(NSData*) value;
 - (CSUploadVerifyCodeBuilder*) clearSExtraInfo;
+
+- (BOOL) hasIAppType;
+- (SInt32) iAppType;
+- (CSUploadVerifyCodeBuilder*) setIAppType:(SInt32) value;
+- (CSUploadVerifyCodeBuilder*) clearIAppType;
 @end
 
 @interface SCUploadVerifyCodeRsp : PBGeneratedMessage {
@@ -3628,6 +3637,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   BOOL hasBRegister_:1;
   BOOL hasILanguageType_:1;
   BOOL hasVersion_:1;
+  BOOL hasIAppType_:1;
   BOOL hasSVeryifyCode_:1;
   BOOL hasStrIosToken_:1;
   BOOL hasStrSsotoken_:1;
@@ -3639,6 +3649,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
   SInt32 bRegister;
   SInt32 iLanguageType;
   SInt32 version;
+  SInt32 iAppType;
   NSString* sVeryifyCode;
   NSString* strIosToken;
   NSString* strSsotoken;
@@ -3659,6 +3670,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (BOOL) hasILanguageType;
 - (BOOL) hasVersion;
 - (BOOL) hasSExtraInfo;
+- (BOOL) hasIAppType;
 @property (readonly, strong) UserBaseInfoNet* stUserBaseInfo;
 @property (readonly, strong) NSString* sVeryifyCode;
 @property (readonly, strong) NSString* strIosToken;
@@ -3670,6 +3682,7 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 @property (readonly) SInt32 iLanguageType;
 @property (readonly) SInt32 version;
 @property (readonly, strong) NSData* sExtraInfo;
+@property (readonly) SInt32 iAppType;
 
 + (CSUploadVerifyCodeEmail*) defaultInstance;
 - (CSUploadVerifyCodeEmail*) defaultInstance;
@@ -3762,6 +3775,11 @@ BOOL INSURANCE_STATUSIsValidValue(INSURANCE_STATUS value);
 - (NSData*) sExtraInfo;
 - (CSUploadVerifyCodeEmailBuilder*) setSExtraInfo:(NSData*) value;
 - (CSUploadVerifyCodeEmailBuilder*) clearSExtraInfo;
+
+- (BOOL) hasIAppType;
+- (SInt32) iAppType;
+- (CSUploadVerifyCodeEmailBuilder*) setIAppType:(SInt32) value;
+- (CSUploadVerifyCodeEmailBuilder*) clearIAppType;
 @end
 
 @interface SCUploadVerifyCodeEmailRsp : PBGeneratedMessage {

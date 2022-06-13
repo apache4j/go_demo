@@ -10650,6 +10650,7 @@ static SCUploadPhoneNumberRsp* defaultSCUploadPhoneNumberRspInstance = nil;
 @property SInt32 iVerifyCodeType;
 @property SInt32 version;
 @property (strong) NSData* sExtraInfo;
+@property SInt32 iAppType;
 @end
 
 @implementation CSUploadVerifyCode
@@ -10738,6 +10739,13 @@ static SCUploadPhoneNumberRsp* defaultSCUploadPhoneNumberRspInstance = nil;
   hasSExtraInfo_ = !!value_;
 }
 @synthesize sExtraInfo;
+- (BOOL) hasIAppType {
+  return !!hasIAppType_;
+}
+- (void) setHasIAppType:(BOOL) value_ {
+  hasIAppType_ = !!value_;
+}
+@synthesize iAppType;
 - (id) init {
   if ((self = [super init])) {
     self.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
@@ -10752,6 +10760,7 @@ static SCUploadPhoneNumberRsp* defaultSCUploadPhoneNumberRspInstance = nil;
     self.iVerifyCodeType = 0;
     self.version = 0;
     self.sExtraInfo = [NSData data];
+    self.iAppType = 0;
   }
   return self;
 }
@@ -10816,6 +10825,9 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
   if (self.hasSExtraInfo) {
     [output writeData:12 value:self.sExtraInfo];
   }
+  if (self.hasIAppType) {
+    [output writeInt32:13 value:self.iAppType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -10860,6 +10872,9 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
   }
   if (self.hasSExtraInfo) {
     size_ += computeDataSize(12, self.sExtraInfo);
+  }
+  if (self.hasIAppType) {
+    size_ += computeInt32Size(13, self.iAppType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -10935,6 +10950,9 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
   if (self.hasSExtraInfo) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sExtraInfo", self.sExtraInfo];
   }
+  if (self.hasIAppType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iAppType", [NSNumber numberWithInteger:self.iAppType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -10970,6 +10988,8 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
       (!self.hasVersion || self.version == otherMessage.version) &&
       self.hasSExtraInfo == otherMessage.hasSExtraInfo &&
       (!self.hasSExtraInfo || [self.sExtraInfo isEqual:otherMessage.sExtraInfo]) &&
+      self.hasIAppType == otherMessage.hasIAppType &&
+      (!self.hasIAppType || self.iAppType == otherMessage.iAppType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -11009,6 +11029,9 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
   }
   if (self.hasSExtraInfo) {
     hashCode = hashCode * 31 + [self.sExtraInfo hash];
+  }
+  if (self.hasIAppType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iAppType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -11088,6 +11111,9 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
   }
   if (other.hasSExtraInfo) {
     [self setSExtraInfo:other.sExtraInfo];
+  }
+  if (other.hasIAppType) {
+    [self setIAppType:other.iAppType];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -11171,6 +11197,10 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
       }
       case 98: {
         [self setSExtraInfo:[input readData]];
+        break;
+      }
+      case 104: {
+        [self setIAppType:[input readInt32]];
         break;
       }
     }
@@ -11380,6 +11410,22 @@ static CSUploadVerifyCode* defaultCSUploadVerifyCodeInstance = nil;
 - (CSUploadVerifyCodeBuilder*) clearSExtraInfo {
   result.hasSExtraInfo = NO;
   result.sExtraInfo = [NSData data];
+  return self;
+}
+- (BOOL) hasIAppType {
+  return result.hasIAppType;
+}
+- (SInt32) iAppType {
+  return result.iAppType;
+}
+- (CSUploadVerifyCodeBuilder*) setIAppType:(SInt32) value {
+  result.hasIAppType = YES;
+  result.iAppType = value;
+  return self;
+}
+- (CSUploadVerifyCodeBuilder*) clearIAppType {
+  result.hasIAppType = NO;
+  result.iAppType = 0;
   return self;
 }
 @end
@@ -11888,6 +11934,7 @@ static SCUploadVerifyCodeRsp* defaultSCUploadVerifyCodeRspInstance = nil;
 @property SInt32 iLanguageType;
 @property SInt32 version;
 @property (strong) NSData* sExtraInfo;
+@property SInt32 iAppType;
 @end
 
 @implementation CSUploadVerifyCodeEmail
@@ -11969,6 +12016,13 @@ static SCUploadVerifyCodeRsp* defaultSCUploadVerifyCodeRspInstance = nil;
   hasSExtraInfo_ = !!value_;
 }
 @synthesize sExtraInfo;
+- (BOOL) hasIAppType {
+  return !!hasIAppType_;
+}
+- (void) setHasIAppType:(BOOL) value_ {
+  hasIAppType_ = !!value_;
+}
+@synthesize iAppType;
 - (id) init {
   if ((self = [super init])) {
     self.stUserBaseInfo = [UserBaseInfoNet defaultInstance];
@@ -11982,6 +12036,7 @@ static SCUploadVerifyCodeRsp* defaultSCUploadVerifyCodeRspInstance = nil;
     self.iLanguageType = 0;
     self.version = 0;
     self.sExtraInfo = [NSData data];
+    self.iAppType = 0;
   }
   return self;
 }
@@ -12043,6 +12098,9 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
   if (self.hasSExtraInfo) {
     [output writeData:11 value:self.sExtraInfo];
   }
+  if (self.hasIAppType) {
+    [output writeInt32:12 value:self.iAppType];
+  }
   [self.unknownFields writeToCodedOutputStream:output];
 }
 - (SInt32) serializedSize {
@@ -12084,6 +12142,9 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
   }
   if (self.hasSExtraInfo) {
     size_ += computeDataSize(11, self.sExtraInfo);
+  }
+  if (self.hasIAppType) {
+    size_ += computeInt32Size(12, self.iAppType);
   }
   size_ += self.unknownFields.serializedSize;
   memoizedSerializedSize = size_;
@@ -12156,6 +12217,9 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
   if (self.hasSExtraInfo) {
     [output appendFormat:@"%@%@: %@\n", indent, @"sExtraInfo", self.sExtraInfo];
   }
+  if (self.hasIAppType) {
+    [output appendFormat:@"%@%@: %@\n", indent, @"iAppType", [NSNumber numberWithInteger:self.iAppType]];
+  }
   [self.unknownFields writeDescriptionTo:output withIndent:indent];
 }
 - (BOOL) isEqual:(id)other {
@@ -12189,6 +12253,8 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
       (!self.hasVersion || self.version == otherMessage.version) &&
       self.hasSExtraInfo == otherMessage.hasSExtraInfo &&
       (!self.hasSExtraInfo || [self.sExtraInfo isEqual:otherMessage.sExtraInfo]) &&
+      self.hasIAppType == otherMessage.hasIAppType &&
+      (!self.hasIAppType || self.iAppType == otherMessage.iAppType) &&
       (self.unknownFields == otherMessage.unknownFields || (self.unknownFields != nil && [self.unknownFields isEqual:otherMessage.unknownFields]));
 }
 - (NSUInteger) hash {
@@ -12225,6 +12291,9 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
   }
   if (self.hasSExtraInfo) {
     hashCode = hashCode * 31 + [self.sExtraInfo hash];
+  }
+  if (self.hasIAppType) {
+    hashCode = hashCode * 31 + [[NSNumber numberWithInteger:self.iAppType] hash];
   }
   hashCode = hashCode * 31 + [self.unknownFields hash];
   return hashCode;
@@ -12301,6 +12370,9 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
   }
   if (other.hasSExtraInfo) {
     [self setSExtraInfo:other.sExtraInfo];
+  }
+  if (other.hasIAppType) {
+    [self setIAppType:other.iAppType];
   }
   [self mergeUnknownFields:other.unknownFields];
   return self;
@@ -12380,6 +12452,10 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
       }
       case 90: {
         [self setSExtraInfo:[input readData]];
+        break;
+      }
+      case 96: {
+        [self setIAppType:[input readInt32]];
         break;
       }
     }
@@ -12573,6 +12649,22 @@ static CSUploadVerifyCodeEmail* defaultCSUploadVerifyCodeEmailInstance = nil;
 - (CSUploadVerifyCodeEmailBuilder*) clearSExtraInfo {
   result.hasSExtraInfo = NO;
   result.sExtraInfo = [NSData data];
+  return self;
+}
+- (BOOL) hasIAppType {
+  return result.hasIAppType;
+}
+- (SInt32) iAppType {
+  return result.iAppType;
+}
+- (CSUploadVerifyCodeEmailBuilder*) setIAppType:(SInt32) value {
+  result.hasIAppType = YES;
+  result.iAppType = value;
+  return self;
+}
+- (CSUploadVerifyCodeEmailBuilder*) clearIAppType {
+  result.hasIAppType = NO;
+  result.iAppType = 0;
   return self;
 }
 @end
