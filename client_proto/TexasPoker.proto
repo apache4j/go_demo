@@ -472,6 +472,7 @@ message CSUploadVerifyCode{
     optional int32 iVerifyCodeType = 10;                   //0(默认)手机 1邮箱(邮箱写入 UserBaseInfoNet里)
     optional int32 version=11;                             //协议的版本号
     optional bytes sExtraInfo=12;                          //
+    optional int32 iAppType = 13;                           //
 };
 
 message SCUploadVerifyCodeRsp{
@@ -496,6 +497,7 @@ message CSUploadVerifyCodeEmail{
     optional int32 iLanguageType = 9;                      //用户使用的语言包
     optional int32 version=10;                             //协议的版本号
     optional bytes sExtraInfo=11;                          //
+    optional int32 iAppType = 12;
 };
 
 message SCUploadVerifyCodeEmailRsp{
