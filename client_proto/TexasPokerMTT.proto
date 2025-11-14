@@ -1,42 +1,42 @@
+syntax = "proto3";
 // See README.txt for information and build instructions.
 
 import "client_proto/TexasPokerCommon.proto";
 import "client_proto/TexasPoker.proto";
 
-package texaspoker;
+package client_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/client_proto;client_proto";
 
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerMTT";
 
 //MTT每个盲注结构
 message MTTBlindLevelInfo{
-    required int32 iLevel=1;                                                                        //MTT盲注级别
-    required int64 lSmallBlind=2;                                                                   //该盲注级别对应的小盲
-    required int64 lBigBlind=3;                                                                     //该盲注级别对应的大盲
-    required int64 lAnte=4;                                                                         //该盲注级别对应的ante
-    required int32 iDuration=5;                                                                     //涨盲时间，按秒算
+    optional int32 iLevel=1;                                                                        //MTT盲注级别
+    optional int64 lSmallBlind=2;                                                                   //该盲注级别对应的小盲
+    optional int64 lBigBlind=3;                                                                     //该盲注级别对应的大盲
+    optional int64 lAnte=4;                                                                         //该盲注级别对应的ante
+    optional int32 iDuration=5;                                                                     //涨盲时间，按秒算
 };
 
 //MTT整体盲注结构体
 message MTTBlindInfo{
-    required int64 lMTTGameRoomID = 1;                                                              //MTT整体的Room ID
+    optional int64 lMTTGameRoomID = 1;                                                              //MTT整体的Room ID
     repeated MTTBlindLevelInfo vMTTBlindLevelInfovs = 2;                                            //每个盲注级别的具体信息
 };
 
 //MTT奖金分层结构
 message MTTBonusLevelInfo{
-    required string sLevel=1;                                                                       //名次区间
-    required string sBonus=2;                                                                       //奖励情况
+    optional string sLevel=1;                                                                       //名次区间
+    optional string sBonus=2;                                                                       //奖励情况
 }
 
 
 //MTT每位玩家情况
 message MTTUserInfo{
-    required int64 uuid=1;                                                                          //uuid牌局
-    required int32 iRank=2;                                                                         //总奖池
-    required string sNickname=3;                                                                    //昵称
-    required int64 lRemainStacks=4;                                                                 //剩余的记分牌
-    required int32 bPlaying=5;                                                                      //是否正在比赛，1代表正在打牌，0代表淘汰
+    optional int64 uuid=1;                                                                          //uuid牌局
+    optional int32 iRank=2;                                                                         //总奖池
+    optional string sNickname=3;                                                                    //昵称
+    optional int64 lRemainStacks=4;                                                                 //剩余的记分牌
+    optional int32 bPlaying=5;                                                                      //是否正在比赛，1代表正在打牌，0代表淘汰
     optional int32 iTableIndex=6;                                                                   //用户所在桌子编号
     optional int64 lClubId=7;                                                                       //俱乐部ID
     optional string sClubName=8;                                                                    //俱乐部名称
@@ -45,7 +45,7 @@ message MTTUserInfo{
 
 //MTT玩家整体情况
 message MTTUserInfos{
-    required int64 lMTTGameRoomID = 1;                                                              //MTT整体的Room ID
+    optional int64 lMTTGameRoomID = 1;                                                              //MTT整体的Room ID
     repeated MTTUserInfo vMTTUserInfos=2;                                                           //玩家情况列表
     optional MTTUserInfo stMTTUserInfo=3;                                                           //玩家自己的信息
     optional int32 iMTTTotalUsers=4;                                                                //MTT总共玩家的数量，报名人数
@@ -56,40 +56,40 @@ message MTTUserInfos{
 
 //MTT每桌情况
 message MTTTableInfo{
-    required int32 iTableIndex=1;                                                                   //牌桌索引
-    required int32 iUserNums=2;                                                                     //人数
-    required int64 lMinStacks=3;                                                                    //本桌最小筹码数
-    required int64 lMaxStacks=4;                                                                    //本桌最大筹码数
+    optional int32 iTableIndex=1;                                                                   //牌桌索引
+    optional int32 iUserNums=2;                                                                     //人数
+    optional int64 lMinStacks=3;                                                                    //本桌最小筹码数
+    optional int64 lMaxStacks=4;                                                                    //本桌最大筹码数
 }
 
 //MTT牌桌整体情况
 message MTTTableInfos{
-    required int64 lMTTGameRoomID = 1;                                                              //MTT整体的Room ID
+    optional int64 lMTTGameRoomID = 1;                                                              //MTT整体的Room ID
     repeated MTTTableInfo vMTTTableInfovs=2;                                                        //牌桌情况列表
-    required int32 iTableIndex=3;                                                                   //用户所在牌桌index
-    required int32 bInGame=4;                                                                       //是否正在牌桌
+    optional int32 iTableIndex=3;                                                                   //用户所在牌桌index
+    optional int32 bInGame=4;                                                                       //是否正在牌桌
 }
 
 //MTT实时赛况结构
 message MTTGameRoomRealtimeInfo{
-    required MTTGameRoomBaseInfo stMTTGameRoomBaseInfo=1;                                           //MTT游戏基本信息
-    required int64 lOriginalStacks = 2;                                                             //初始筹码数
-    required int32 iPrepareInterval= 3;                                                             //入座时间,时间间隔，按秒算
-    required int64 lAverageStacks = 4;                                                              //目前记分牌平均值
-    required int64 lNextBlindTime = 5;                                                              //下一个涨盲时间，时间点
-    required MTTBlindLevelInfo stCurrentMTTBlindLevelInfo = 6;                                      //当前盲注结构
-    required MTTBlindLevelInfo stNextMTTBlindLevelInfo = 7;                                         //下一个盲注结构
-    required int32 iTotalReentryNums = 9;                                                           //所有玩家的reentry次数
+    optional MTTGameRoomBaseInfo stMTTGameRoomBaseInfo=1;                                           //MTT游戏基本信息
+    optional int64 lOriginalStacks = 2;                                                             //初始筹码数
+    optional int32 iPrepareInterval= 3;                                                             //入座时间,时间间隔，按秒算
+    optional int64 lAverageStacks = 4;                                                              //目前记分牌平均值
+    optional int64 lNextBlindTime = 5;                                                              //下一个涨盲时间，时间点
+    optional MTTBlindLevelInfo stCurrentMTTBlindLevelInfo = 6;                                      //当前盲注结构
+    optional MTTBlindLevelInfo stNextMTTBlindLevelInfo = 7;                                         //下一个盲注结构
+    optional int32 iTotalReentryNums = 9;                                                           //所有玩家的reentry次数
     optional string sMTTDesc = 10;                                                                  //说明字段
 };
 
 
 //MTT奖金结构
 message MTTBonusInfo{
-    required int64 lMTTGameRoomID = 1;                                                              //MTT整体的Room ID
-    required string sTotalBounds=2;                                                                 //总奖池
-    required int32 iBounsLimit=3;                                                                   //钱圈数
-    required int32 iRemainPlayersNum=4;                                                             //目前比赛还剩的选手数，通过这个计算 下一个奖励
+    optional int64 lMTTGameRoomID = 1;                                                              //MTT整体的Room ID
+    optional string sTotalBounds=2;                                                                 //总奖池
+    optional int32 iBounsLimit=3;                                                                   //钱圈数
+    optional int32 iRemainPlayersNum=4;                                                             //目前比赛还剩的选手数，通过这个计算 下一个奖励
     repeated MTTBonusLevelInfo vMTTBonusLevelInfos=5;                                               //每个奖励级别的情况
     optional MTTBonusLevelInfo stNextMTTBonusLevelInfo=6;                                           //下一个奖励级别的情况
 }
@@ -102,7 +102,7 @@ message CSGetMTTGameRoomBaseInfos
 
 message SCGetMTTGameRoomBaseInfosRsp
 {
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     repeated MTTGameRoomBaseInfo vMTTGameRoomBaseInfos = 2;                                        //用户的MTT信息
 };
 
@@ -116,7 +116,7 @@ message CSGetMTTGameRoomBaseInfoByRoomID
 
 message SCGetMTTGameRoomBaseInfoByRoomIDRsp
 {
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional MTTGameRoomBaseInfo stMTTGameRoomBaseInfo = 2;                                         //用户的MTT信息
     optional int64 lGamneRoomID=3;                                                                  //添加房间id
 };
@@ -124,14 +124,14 @@ message SCGetMTTGameRoomBaseInfoByRoomIDRsp
 //通过ID获取MTT实时赛况信息
 message CSGetMTTGameRoomRealtimeInfoByRoomID
 {
-    required int64 lMTTGameRoomID=1;                                                                //MTT RoomID
+    optional int64 lMTTGameRoomID=1;                                                                //MTT RoomID
     optional int64 uuid=2;                                                                          //获取的用户的uuid
     optional int64 lGamneRoomID=3;                                                                  //添加房间id
 };
 
 message SCGetMTTGameRoomRealtimeInfoByRoomIDRsp
 {
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional MTTGameRoomRealtimeInfo stMTTGameRoomRealtimeInfo = 2;                                               //用户的MTT信息
     optional int64 lGamneRoomID=3;                                                                  //添加房间id
 };
@@ -139,14 +139,14 @@ message SCGetMTTGameRoomRealtimeInfoByRoomIDRsp
 //通过ID获取MTT奖励信息
 message CSGetMTTBonusInfoByRoomID
 {
-    required int64 lMTTGameRoomID=1;                                                                //MTT RoomID
+    optional int64 lMTTGameRoomID=1;                                                                //MTT RoomID
     optional int64 uuid=2;                                                                          //获取的用户的uuid
     optional int64 lGamneRoomID=3;                                                                  //添加房间id
 };
 
 message SCGetMTTBonusInfoByRoomIDRsp
 {
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional MTTBonusInfo stMTTBonusInfo = 2;                                                       //MTT的奖励信息
     optional MTT_GAME_STATUS eMTTGameStatus = 3;                                                    //MTT牌局状态
     optional int64 lGamneRoomID=4;                                                                  //添加房间id
@@ -156,14 +156,14 @@ message SCGetMTTBonusInfoByRoomIDRsp
 //通过ID获取MTT牌桌信息
 message CSGetMTTTableInfosByRoomID
 {
-    required int64 lMTTGameRoomID=1;                                                                //MTT RoomID
+    optional int64 lMTTGameRoomID=1;                                                                //MTT RoomID
     optional int64 uuid=2;                                                                          //获取的用户的uuid
     optional int64 lGamneRoomID=3;                                                                  //添加房间id
 };
 
 message SCGetMTTTableInfosByRoomIDRsp
 {
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional MTTTableInfos stMTTTableInfos = 2;                                                     //MTT的牌桌信息
     optional MTT_GAME_STATUS eMTTGameStatus = 3;                                                    //MTT牌局状态
     optional int64 lGamneRoomID = 4;                                                                //添加房间id
@@ -172,7 +172,7 @@ message SCGetMTTTableInfosByRoomIDRsp
 //通过ID获取MTT玩家信息（最多1000人）
 message CSGetMTTUserInfosByRoomID
 {
-    required int64 lMTTGameRoomID=1;                                                                //MTT RoomID
+    optional int64 lMTTGameRoomID=1;                                                                //MTT RoomID
     optional int64 uuid=2;                                                                          //获取的用户的uuid
     optional int32 iOffset=3;                                                                       //获取用户的偏移量，从第几个用户开始获取
     optional int32 iNum=4;                                                                          //获取的用户数量，如果本参数为0，则返回所有的变量
@@ -181,7 +181,7 @@ message CSGetMTTUserInfosByRoomID
 
 message SCGetMTTUserInfosByRoomIDRsp
 {
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional MTTUserInfos stMTTUserInfos = 2;                                                       //MTT的玩家信息
     optional int32 iOffset=3;                                                                       //获取用户的偏移量，从第几个用户开始获取,直接赋值客户端带上来的数据
     optional MTT_GAME_STATUS eMTTGameStatus = 4;                                                    //MTT牌局状态
@@ -192,7 +192,7 @@ message SCGetMTTUserInfosByRoomIDRsp
 //通过ID获取MTT盲注信息
 message CSGetMTTBlindInfoByRoomID
 {
-    required int64 lMTTGameRoomID=1;                                                                //MTT RoomID
+    optional int64 lMTTGameRoomID=1;                                                                //MTT RoomID
     optional int64 uuid=2;                                                                          //获取的用户的uuid
     optional int64 lGamneRoomID=4;                                                                  //添加房间id
     optional int32 iFromChannel=5;                                                                  //调用渠道
@@ -200,7 +200,7 @@ message CSGetMTTBlindInfoByRoomID
 
 message SCGetMTTBlindInfoByRoomIDRsp
 {
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional MTTBlindInfo stMTTBlindInfo = 2;                                                       //MTT的盲注信息
     optional MTT_GAME_STATUS eMTTGameStatus = 3;                                                    //MTT牌局状态
     optional int32 iCurrentBlindLevel = 4;                                                          //当前的盲注级别
@@ -211,14 +211,14 @@ message SCGetMTTBlindInfoByRoomIDRsp
 
 //报名参加MTT牌局
 message CSSignUpMTTGameRoom{
-    required int64 uuid=1;                                                                          //用户的uuid
-    required int64 lMTTGameRoomID=2;                                                                //MTT牌局的id
+    optional int64 uuid=1;                                                                          //用户的uuid
+    optional int64 lMTTGameRoomID=2;                                                                //MTT牌局的id
     optional int64 lGamneRoomID=3;                                                                  //添加房间id
     optional int64 lClubId=4;                                                                       //以哪个俱乐部报名 0为官方比赛 不统计俱乐部
 };
 
 message SCSignUpMTTGameRoomRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
     optional MTTGameRoomBaseInfo stMTTGameRoomBaseInfo = 2;                                         //MTT牌局的基本信息
     optional GameRoomInfo stGameRoomInfo=3;                                                         //牌局信息
     optional int64 lPopularity = 4;                                                                 //用户的剩下的德扑币值
@@ -228,13 +228,13 @@ message SCSignUpMTTGameRoomRsp{
 
 //Reentry参加MTT牌局
 message CSReentryMTTGameRoom{
-    required int64 uuid=1;                                                                          //用户的uuid
-    required int64 lMTTGameRoomID=2;                                                                //MTT牌局的id
+    optional int64 uuid=1;                                                                          //用户的uuid
+    optional int64 lMTTGameRoomID=2;                                                                //MTT牌局的id
     optional int64 lGamneRoomID=3;                                                                  //添加房间id
 };
 
 message SCReentryMTTGameRoomRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
     optional MTTGameRoomBaseInfo stMTTGameRoomBaseInfo = 2;                                         //MTT牌局的基本信息
     optional GameRoomInfo stGameRoomInfo=3;                                                         //牌局信息
     optional int64 lPopularity = 4;                                                                 //用户的剩下的德扑币值
@@ -243,35 +243,35 @@ message SCReentryMTTGameRoomRsp{
 
 //离开牌局,相当于托管
 message CSLeaveMTTGameRoom{
-    required int64 uuid=1;
-    required int64 lGameRoomID=2;
+    optional int64 uuid=1;
+    optional int64 lGameRoomID=2;
 };
 
 message SCLeaveMTTGameRoomRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
     optional int64 lGamneRoomID=2;                                                                  //添加房间id
 };
 
 //返回牌局，相当于取消托管
 message CSReturnMTTGameRoom{
-    required int64 uuid=1;
-    required int64 lGameRoomID=2;
+    optional int64 uuid=1;
+    optional int64 lGameRoomID=2;
 };
 
 message SCReturnMTTGameRoomRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
     optional int64 lGameRoomID=2;                                                                   //返回房间id，用于判断哪个房间的设置命令
 };
 
 //取消报名MTT牌局
 message CSCancelMTTGameRoom{
-    required int64 uuid=1;                                                                          //用户的uuid
-    required int64 lMTTGameRoomID=2;                                                                //MTT牌局的id
+    optional int64 uuid=1;                                                                          //用户的uuid
+    optional int64 lMTTGameRoomID=2;                                                                //MTT牌局的id
     optional int64 lGamneRoomID=3;                                                                  //添加房间id
 };
 
 message SCCancelMTTGameRoomRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
     optional MTTGameRoomBaseInfo stMTTGameRoomBaseInfo = 2;                                         //MTT牌局的信息
     optional int64 lPopularity = 3;                                                                 //用户的剩下的德扑币值
     optional int64 lGamneRoomID=4;                                                                  //添加房间id
@@ -279,14 +279,14 @@ message SCCancelMTTGameRoomRsp{
 
 //进入MTT牌局
 message CSEnterMTTGameRoom{
-    required int64 uuid=1;                                                                          //用户的uuid
-    required int64 lMTTGameRoomID=2;                                                                //MTT牌局的id
+    optional int64 uuid=1;                                                                          //用户的uuid
+    optional int64 lMTTGameRoomID=2;                                                                //MTT牌局的id
     optional int64 lGamneRoomID=3;                                                                  //添加房间id
     optional int32 iFromChannel=4;                                                                  //调用渠道
 };
 
 message SCEnterMTTGameRoomRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
     optional GameRoomInfo stGameRoomInfo = 2;                                                       //用户进入牌局，直接返回相关牌局信息
     optional int64 lMTTGameRoomID=3;                                                                //MTTroomid
     optional int64 lGamneRoomID=4;                                                                  //添加房间id
@@ -296,14 +296,14 @@ message SCEnterMTTGameRoomRsp{
 
 //通过roomid旁观MTT牌局
 message CSWatchMTTGameRoomByRoomID{
-    required int64 uuid=1;                                                                          //用户的uuid
-    required int64 lMTTGameRoomID=2;                                                                //牌局的id
-    required int32 iTableIndex=3;                                                                   //桌子编号
+    optional int64 uuid=1;                                                                          //用户的uuid
+    optional int64 lMTTGameRoomID=2;                                                                //牌局的id
+    optional int32 iTableIndex=3;                                                                   //桌子编号
     optional int64 lGamneRoomID=4;                                                                  //添加房间id
 };
 
 message SCWatchMTTGameRoomByRoomIDRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
     optional GameRoomInfo stGameRoomInfo=2;                                                         //牌局信息
     optional int64 lMTTGameRoomID=3;                                                                //MTTroomid
     optional int64 lGamneRoomID=4;                                                                  //添加房间id
@@ -312,14 +312,14 @@ message SCWatchMTTGameRoomByRoomIDRsp {
 
 //通过uuid旁观MTT牌局
 message CSWatchMTTGameRoomByUuid{
-    required int64 uuid=1;                                                                          //用户的uuid
-    required int64 lMTTGameRoomID=2;                                                                //MTT的房间ID
-    required int64 lWatchUuid=3;                                                                    //被旁观的人的uuid
+    optional int64 uuid=1;                                                                          //用户的uuid
+    optional int64 lMTTGameRoomID=2;                                                                //MTT的房间ID
+    optional int64 lWatchUuid=3;                                                                    //被旁观的人的uuid
     optional int64 lGamneRoomID=4;                                                                  //添加房间id
 };
 
 message SCWatchMTTGameRoomByUuidRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
     optional GameRoomInfo stGameRoomInfo=2;                                                         //牌局信息
     optional int64 lMTTGameRoomID=3;                                                                //MTTroomid
     optional int64 lGamneRoomID=4;                                                                  //添加房间id
@@ -328,36 +328,36 @@ message SCWatchMTTGameRoomByUuidRsp {
 
 //取消重新报名
 message CSGCancelReentry{
-    required int64 uuid=1;                                                                          //用户的uuid
-    required int64 lMTTGameRoomID=2;                                                                //MTT的房间ID
+    optional int64 uuid=1;                                                                          //用户的uuid
+    optional int64 lMTTGameRoomID=2;                                                                //MTT的房间ID
 };
 
 message SCGCancelReentryRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
     optional int64 lMTTGameRoomID=2;                                                                //MTT的房间ID
 };
 
 //是否自动重新报名
 message CSAutoReentry{
-    required int64 uuid=1;                                                                          //用户的uuid
-    required int64 lMTTGameRoomID=2;                                                                //MTT的房间ID
-    required int32 bAutoReentry=3;                                                                  //是否自动重新报名
+    optional int64 uuid=1;                                                                          //用户的uuid
+    optional int64 lMTTGameRoomID=2;                                                                //MTT的房间ID
+    optional int32 bAutoReentry=3;                                                                  //是否自动重新报名
 };
 
 message SCAutoReentryRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
     optional int64 lMTTGameRoomID=2;                                                                //MTT的房间ID
     optional int32 bAutoReentry=3;                                                                  //是否自动重新报名
 };
 
 //获取用户的MTT设置信息
 message CSGetMTTSetting{
-    required int64 uuid=1;                                                                          //用户的uuid
-    required int64 lMTTGameRoomID=2;                                                                //MTT的房间ID
+    optional int64 uuid=1;                                                                          //用户的uuid
+    optional int64 lMTTGameRoomID=2;                                                                //MTT的房间ID
 };
 
 message SCGetMTTSettingRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
     optional int64 lMTTGameRoomID=2;                                                                //MTT的房间ID
     optional int32 bAutoReentry=3;                                                                  //是否自动重新报名
 };
@@ -366,32 +366,34 @@ message SCGetMTTSettingRsp {
 //MTT相关push
 ///////////////////////////////////////////////////////////////////////////////
 //[牌局系统消息类型]
-enum MTT_GAME_ROOM_MESSAGE_TYPE{
-    MTT_GAME_ROOM_MESSAGE_MTT_START = 1;                                                            //MTT比赛开始
-    MTT_GAME_ROOM_MESSAGE_MTT_BREAK = 2;                                                            //马上进入休息的系统通知
-    MTT_GAME_ROOM_MESSAGE_MTT_SAMETIME = 3;                                                         //同时发牌通知
-    MTT_GAME_ROOM_MESSAGE_MTT_MOVETABLE = 4;                                                        //换桌通知
-    MTT_GAME_ROOM_MESSAGE_MTT_READYTOPLAY = 5;                                                      //准备开始通知
-    MTT_GAME_ROOM_MESSAGE_MTT_BLINDUP = 6;                                                          //盲注上升
-    MTT_GAME_ROOM_MESSAGE_MTT_CANCEL = 7;                                                           //MTT比赛取消
-    MTT_GAME_ROOM_MESSAGE_MTT_RANK = 8;                                                             //用户排名确认
-    MTT_GAME_ROOM_MESSAGE_MTT_AUTO_REENTRY_FAILED = 9;                                              //自动重进失败
-    MTT_GAME_ROOM_MESSAGE_MTT_NEED_REENTRY=10;                                                      //用户输光筹码，需要Reentry的push通知
-    MTT_GAME_ROOM_MESSAGE_MTT_OVER = 11;                                                            //MTT结束push
+enum MTT_GAME_ROOM_MESSAGE_TYPE {
+  MTT_GAME_ROOM_MESSAGE_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
+    MTT_GAME_ROOM_MESSAGE_TYPE_MTT_GAME_ROOM_MESSAGE_MTT_START = 1;                                                            //MTT比赛开始
+    MTT_GAME_ROOM_MESSAGE_TYPE_MTT_GAME_ROOM_MESSAGE_MTT_BREAK = 2;                                                            //马上进入休息的系统通知
+    MTT_GAME_ROOM_MESSAGE_TYPE_MTT_GAME_ROOM_MESSAGE_MTT_SAMETIME = 3;                                                         //同时发牌通知
+    MTT_GAME_ROOM_MESSAGE_TYPE_MTT_GAME_ROOM_MESSAGE_MTT_MOVETABLE = 4;                                                        //换桌通知
+    MTT_GAME_ROOM_MESSAGE_TYPE_MTT_GAME_ROOM_MESSAGE_MTT_READYTOPLAY = 5;                                                      //准备开始通知
+    MTT_GAME_ROOM_MESSAGE_TYPE_MTT_GAME_ROOM_MESSAGE_MTT_BLINDUP = 6;                                                          //盲注上升
+    MTT_GAME_ROOM_MESSAGE_TYPE_MTT_GAME_ROOM_MESSAGE_MTT_CANCEL = 7;                                                           //MTT比赛取消
+    MTT_GAME_ROOM_MESSAGE_TYPE_MTT_GAME_ROOM_MESSAGE_MTT_RANK = 8;                                                             //用户排名确认
+    MTT_GAME_ROOM_MESSAGE_TYPE_MTT_GAME_ROOM_MESSAGE_MTT_AUTO_REENTRY_FAILED = 9;                                              //自动重进失败
+    MTT_GAME_ROOM_MESSAGE_TYPE_MTT_GAME_ROOM_MESSAGE_MTT_NEED_REENTRY=10;                                                      //用户输光筹码，需要Reentry的push通知
+    MTT_GAME_ROOM_MESSAGE_TYPE_MTT_GAME_ROOM_MESSAGE_MTT_OVER = 11;                                                            //MTT结束push
 };
 
 //盲注上升结构体
 message BlindRaiseInfo{
-    required int64 lGameRoomID = 64;
+    optional int64 lGameRoomID = 64;
 }
 
 //牌局系统消息结构体
 message MTTGameRoomPushMsg{
-    required int64 lMsgID=1;                                                                        //消息ID
-    required MTT_GAME_ROOM_MESSAGE_TYPE eMTTGameMessageType = 2;                                    //push类型
+    optional int64 lMsgID=1;                                                                        //消息ID
+    optional MTT_GAME_ROOM_MESSAGE_TYPE eMTTGameMessageType = 2;                                    //push类型
     optional int64 lFromUuid=3;                                                                     //产生push的用户，多为系统
-    required string sMsg=4;                                                                         //系统消息的内容
-    required int64 lCreateTime=5;                                                                   //创建的时间，从1970年开始的毫秒
+    optional string sMsg=4;                                                                         //系统消息的内容
+    optional int64 lCreateTime=5;                                                                   //创建的时间，从1970年开始的毫秒
     optional int64 lMTTGameRoomID = 6;                                                              //MTT的ID
     optional string sMTTTitle = 7;                                                                  //MTT的title
     optional GameRoomInfo stGameRoomInfo=8;                                                         //目前只在切换桌子的时候填写，只有在MTT_GAME_ROOM_MESSAGE_MTT_MOVETABLE的时候，这个字段才有效
@@ -407,20 +409,20 @@ message SCSystemMTTGameRoomMsg{
 
 //下发game相关消息的回包，用于判断客户端是否已经收到消息
 message CSSystemMTTGameRoomMsgRsp{
-    required int64 uuid=1;
+    optional int64 uuid=1;
     repeated int64 vMsgIds=2;
 };
 
 //获取房间编号
 message CSGetMTTTableIndex{
-    required int64 uuid=1;                                                                          //用户的uuid
-    required int64 lMTTGameRoomID=2;                                                                //MTT牌局的id
+    optional int64 uuid=1;                                                                          //用户的uuid
+    optional int64 lMTTGameRoomID=2;                                                                //MTT牌局的id
     optional int64 lGamneRoomID=3;                                                                  //添加房间id
 };
 
 message SCGetMTTTableIndexRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
-    required int64 lMTTGameRoomID=2;                                                                //MTT牌局的id
+    optional ERROR_CODE_TYPE eErrCode = 1;                                                          //命令是否成功 0 成功 1 不成功
+    optional int64 lMTTGameRoomID=2;                                                                //MTT牌局的id
     optional int64 lGamneRoomID=3;                                                                  //房间id
     optional int32 iTableIndex = 4;                                                                 //房间的编号
 };
@@ -428,12 +430,12 @@ message SCGetMTTTableIndexRsp{
 //通过UUID获取玩家可参与MTT数量
 message CSGetMTTGameNums
 {
-    required int64 uuid=1;                                                                          //获取的用户的uuid
+    optional int64 uuid=1;                                                                          //获取的用户的uuid
 };
 
 message SCGetMTTGameNumsRsp
 {
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int32 iGameNums = 2;                                                                 //可见MTT比赛数量
 };
 
@@ -448,12 +450,12 @@ message UserClubCreditCoinAndTicket
 
 //玩家点击报名时获取玩家所在俱乐部联盟币详情和门票数量详情（点击时调用）
 message CSPrepareSignUpMatchGameRoom{
-    required int64 uuid = 1;                                                                    //用户的uuid
-    required int64 lMTTGameRoomID = 2;                                                             //牌局ID
+    optional int64 uuid = 1;                                                                    //用户的uuid
+    optional int64 lMTTGameRoomID = 2;                                                             //牌局ID
 };
 
 message SCPrepareSignUpMatchGameRoomRsp {
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lMTTGameRoomID = 2;                                                             //牌局ID
     repeated UserClubCreditCoinAndTicket vUserClubCreditCoinAndTicket = 3;                      //玩家所在俱乐部的联盟币数量和该牌局可用的门票数量
     optional int64 lRegistrationFee=4;                                                             //MTT报名费

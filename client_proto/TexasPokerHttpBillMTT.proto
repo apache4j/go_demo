@@ -1,20 +1,20 @@
+syntax = "proto3";
 import "client_proto/TexasPokerCommon.proto";
 import "client_proto/TexasPokerHttpUser.proto";
 import "client_proto/TexasPokerHttpBill.proto";
 
-package texaspoker;
+package client_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/client_proto;client_proto";
 
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerHttpBillMTT";
 
 /////////////////////////////////////////////////////////////////////////////
 //账单相关
 //////////////////////////////////////////////////////////////////////////////
 //每个人的输赢信息,uuid 1000 背保险盈亏的专用账号
 message  MTTUserBillInfoNet{
-    required int64 uuid=1;                                  //用户的基本信息
-    required string sNickName=2;                            //用户的昵称
-    required string sIcon=3;                                //用户的头像，牌局结束的时候前三名才赋值
+    optional int64 uuid=1;                                  //用户的基本信息
+    optional string sNickName=2;                            //用户的昵称
+    optional string sIcon=3;                                //用户的头像，牌局结束的时候前三名才赋值
     optional int64 iMTTRank=4;                              //用户的MTT排名
     optional string sMTTObjectBonus=5;                      //用户的MTT奖励
     optional int32 iGender = 6;                             //性别 0是女，1是男，好记，你们懂的
@@ -25,16 +25,16 @@ message  MTTUserBillInfoNet{
 
 //MTT基本结构体
 message MTTBaseBillInfoNet{
-    required int64 lBillID=1;                                   //账单ID
+    optional int64 lBillID=1;                                   //账单ID
     optional int32 bOwnerDeleted=2;                             //账单主人是否已经删除了账单
     optional string sMTTGameName=3;                             //MTT比赛的的名称
     optional int64 lCreateTime=4;                               //MTT比赛的创建的时间
     optional string sTotalBounds=5;                             //MTT比赛的总奖池
-    required int32 iTotalPlayerNums=6;                          //参赛人数
-    required int32 iBounsLimit=7;                               //钱圈数
-    required int64 lMTTSignupFee=8;                             //MTT报名费
-    required int64 lFee=9;                                      //手续费，注意不是百分比
-    required MTT_TYPE eMTTType= 10;                             //MTT比赛类型
+    optional int32 iTotalPlayerNums=6;                          //参赛人数
+    optional int32 iBounsLimit=7;                               //钱圈数
+    optional int64 lMTTSignupFee=8;                             //MTT报名费
+    optional int64 lFee=9;                                      //手续费，注意不是百分比
+    optional MTT_TYPE eMTTType= 10;                             //MTT比赛类型
     optional int32 bRebuy=11;                                   //是否可以rebuy
     optional string sBillUrl=12;                                //牌局战绩url
     optional MTTUserBillInfoNet stSelfMTTUserBillInfo=13;       //自己的战绩情况
@@ -50,7 +50,7 @@ message MTTBaseBillInfoNet{
 
 //MTT战绩结构体
 message MTTBillInfoNet{
-    required int64 lBillID=1;                                                  //账单ID
+    optional int64 lBillID=1;                                                  //账单ID
     optional MTTUserBillInfoNet stSelfMTTUserBillInfo=2;                       //自己的战绩情况
     repeated MTTUserBillInfoNet vMTTUserBillInfos=3;                           //牌局中获取用户的情况
     optional GameUserStatisticsInfoNet stGameUserStatisticsInfoNet = 4;        // 玩家的本场MTT战绩数据统计，维度等同于SNG、普通局等
@@ -59,13 +59,13 @@ message MTTBillInfoNet{
 
 //分享MTT账单信息
 message ShareMTTBillInfoNet{
-    required MTTBaseBillInfoNet stMTTBaseBillInfoNet=1;                         //分享的账单信息
+    optional MTTBaseBillInfoNet stMTTBaseBillInfoNet=1;                         //分享的账单信息
     optional int64 lShareUuid=2;                                                //分享人的uuid
 };
 
 //获取实时账单信息
 message CSGetMTTBillInfoByRoomID{
-    required int64 uuid=1;                                      //要获取账单的用户
+    optional int64 uuid=1;                                      //要获取账单的用户
     optional int64 lRoomID=2;                                   //要获取的房间的账单
     optional int32 iOffset = 3;                                 //获取的偏移量
     optional int32 iNum = 4;                                    //获取数量，当给0是，为默认值，是20个
@@ -73,33 +73,33 @@ message CSGetMTTBillInfoByRoomID{
 };
 
 message SCGetMTTBillInfoByRoomIDRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional MTTBillInfoNet stMTTBillInfoNet=2;                    //获取的MTT实时战绩情况
     optional int32 iOffset = 3;                                    //获取的偏移量
 };
 
 //删除账单
 message CSRemoveMTTBill{
-    required int64 lBillID=1;                               //要删除的账单的ID
-    required int64 uuid=2;                                  //要删除的账单的用户的uuid
+    optional int64 lBillID=1;                               //要删除的账单的ID
+    optional int64 uuid=2;                                  //要删除的账单的用户的uuid
 };
 
 message SCRemoveMTTBillRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lBillID=2;                               //要删除的账单的ID
 };
 
 //获取MTT账单列表
 message CSGetMTTBillInfos{
-    required int64 uuid=1;                                      //要获取账单的用户
+    optional int64 uuid=1;                                      //要获取账单的用户
     optional int64 lNewestTime=2;                               //客户端账单中最新的那个，0代表获取最新的iNum条，如果有数值，则获取这个时间以后的iNum条
     optional int32 iNum = 3;                                    //获取数量
-    required string sTimeZoneId = 4;                            //客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换，用于确定1/7/30日战绩统计的准确日期划分
+    optional string sTimeZoneId = 4;                            //客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换，用于确定1/7/30日战绩统计的准确日期划分
     optional int32  iMatchType = 5;                             //是否是SNG
 };
 
 message SCGetMTTBillInfosRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     repeated MTTBaseBillInfoNet vMTTBaseBillInfoNets = 2;
     optional int32 iUnReadNum = 3;                              // 获取账单数量
     optional int64 lNewestTime = 4;                             // 客户端账单中最新的那个，0代表获取最新的iNum条，如果有数值，则获取这个时间以后的iNum条

@@ -1,12 +1,14 @@
+syntax = "proto3";
 import "client_proto/TexasPokerCommon.proto";
 
-package texaspoker;
+package client_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/client_proto;client_proto";
 
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerFlopLotto";
 
 // 翻牌圈构成牌型
 enum FLOP_PATTERN_TYPE {
+  FLOP_PATTERN_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     FLOP_PATTERN_TYPE_RED_SUIT = 1; // 全红
     FLOP_PATTERN_TYPE_BLACK_SUIT = 2; // 全黑
     FLOP_PATTERN_TYPE_AXX = 3; // 有A，即三张至少有一张是A
@@ -22,6 +24,8 @@ enum FLOP_PATTERN_TYPE {
 
 // 游戏状态
 enum FLOP_LOTTO_GAME_STATE {
+  FLOP_LOTTO_GAME_STATE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     FLOP_LOTTO_GAME_STATE_PENDING = 1; // 等待新一轮下注
     FLOP_LOTTO_GAME_STATE_START = 2; // 开始本轮下注
     FLOP_LOTTO_GAME_STATE_BET = 3; // 接受下注中
@@ -30,21 +34,23 @@ enum FLOP_LOTTO_GAME_STATE {
 
 // 下注类型
 enum FLOP_LOTTO_BET_CURRENCY {
+  FLOP_LOTTO_BET_CURRENCY_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     FLOP_LOTTO_BET_CURRENCY_COIN = 1; // 游戏币
     FLOP_LOTTO_BET_CURRENCY_LEAGUE_CREDIT = 2; // 联盟币
 }
 
 // 游戏信息
 message FlopLottoGameInfo {
-    required int64 lRoomId = 1; // 对应房间 ID
-    required int64 lRoundId = 2; // 野保险游戏进行的轮数
-    required FLOP_LOTTO_GAME_STATE eFlopLottoGameState = 3;
+    optional int64 lRoomId = 1; // 对应房间 ID
+    optional int64 lRoundId = 2; // 野保险游戏进行的轮数
+    optional FLOP_LOTTO_GAME_STATE eFlopLottoGameState = 3;
     optional int32 bEnableLeagueCredit = 4; // 是否开启联盟币下注
 }
 
 // 游戏实时信息
 message FlopLottoGameInfoLive {
-    required FlopLottoGameInfo stFlopLottoGameInfo = 1;
+    optional FlopLottoGameInfo stFlopLottoGameInfo = 1;
     repeated FlopLottoBetAction vFlopLottoBetActions = 2; // 按玩家、牌型索引下发本轮全部下注数据
     repeated FLOP_PATTERN_TYPE vLimitedFlopPatternTypes = 3; // 本轮已限红牌型，仅针对联盟币
     repeated FlopLottoBetAction vFlopLottoBetActionSelfs = 4; // 本玩家下注
@@ -61,50 +67,52 @@ message FlopLottoRoundHistory {
 
 // 高额赢取数据
 message FlopLottoHighStakeWin {
-    required string sNickname = 1;
-    required int64 lHandId = 2;
-    required int64 lWin = 3; // 盈利
-    required FLOP_PATTERN_TYPE eFlopPatternType = 4;
-    required FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency = 5;
+    optional string sNickname = 1;
+    optional int64 lHandId = 2;
+    optional int64 lWin = 3; // 盈利
+    optional FLOP_PATTERN_TYPE eFlopPatternType = 4;
+    optional FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency = 5;
 
 }
 
 // 玩家下注信息
 message FlopLottoBetAction {
-    required int64 lBetUnit = 1; // 下注单位，如 5，25，100
+    optional int64 lBetUnit = 1; // 下注单位，如 5，25，100
     optional int64 lBetCount = 2; // 玩家在当前单位的下注数量，不赋值默认 1
-    required FLOP_PATTERN_TYPE eFlopPatternType = 3;
-    required FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency = 4;
+    optional FLOP_PATTERN_TYPE eFlopPatternType = 3;
+    optional FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency = 4;
 }
 
 // 玩家游戏结果信息
 message FlopLottoUserResult {
-    required int64 lUuid = 1;
+    optional int64 lUuid = 1;
     repeated FlopLottoPatternWin vFlopLottoPatternWins = 2; // 该玩家每种牌型盈利
 }
 
 // 牌型赢取数据
 message FlopLottoPatternWin {
-    required int64 lPatternWin = 1; // 盈利
-    required FLOP_PATTERN_TYPE eHitFlopPatternType = 2; // 命中牌型
-    required FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency = 3;
+    optional int64 lPatternWin = 1; // 盈利
+    optional FLOP_PATTERN_TYPE eHitFlopPatternType = 2; // 命中牌型
+    optional FLOP_LOTTO_BET_CURRENCY eFlopLottoBetCurrency = 3;
 }
 
 // 玩家每手游戏币盈利
 message FlopLottoUserHandCoinResult{
-    required int64 lHandId = 1; // 手数
-    required int64 lCoinBalance = 2; // 游戏币盈利
+    optional int64 lHandId = 1; // 手数
+    optional int64 lCoinBalance = 2; // 游戏币盈利
 }
 
 // 玩家每手联盟币盈利
 message FlopLottoUserHandCreditResult{
-    required int64 lHandId = 1; // 手数
-    required int64 lCreditBalance = 2; // 联盟币盈利
+    optional int64 lHandId = 1; // 手数
+    optional int64 lCreditBalance = 2; // 联盟币盈利
 }
 
 
-enum FLOP_LOTTO_BARRAGE_TYPE{
-    BARRAGE_TYPE_HIGH_AMOUNT = 1;       //高额赢取
+enum FLOP_LOTTO_BARRAGE_TYPE {
+  FLOP_LOTTO_BARRAGE_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
+    FLOP_LOTTO_BARRAGE_TYPE_BARRAGE_TYPE_HIGH_AMOUNT = 1;       //高额赢取
 }
 
 message FlopLottoBarrageMsg{
@@ -114,8 +122,8 @@ message FlopLottoBarrageMsg{
 
 // 牌型未命中次数统计
 message PatternMissingTotal{
-    required FLOP_PATTERN_TYPE eFlopPatternType = 1; // 牌型
-    required int32 iPatternMissingTimes = 2; // 未命中次数
+    optional FLOP_PATTERN_TYPE eFlopPatternType = 1; // 牌型
+    optional int32 iPatternMissingTimes = 2; // 未命中次数
 }
 
 ///////////////////////////////////////////////////////////////////////////
@@ -124,61 +132,61 @@ message PatternMissingTotal{
 
 // 下注动作
 message CSBetFlopLotto {
-    required int64 lUuid = 1;
-    required int64 lRoomId = 2;
-    required int64 lRoundId = 3;
-    required FlopLottoBetAction stFlopLottoBetAction = 4;
+    optional int64 lUuid = 1;
+    optional int64 lRoomId = 2;
+    optional int64 lRoundId = 3;
+    optional FlopLottoBetAction stFlopLottoBetAction = 4;
     optional int64 lBuyinClubId = 5; //玩家下注俱乐部 授信局使用
 }
 
 message SCBetFlopLottoRsp {
-    required int64 lCoinBalance = 1; // 游戏币最新余额
-    required int64 lCreditBalance = 2; // 联盟币最新余额
-    required ERROR_CODE_TYPE eErrCode = 3;
+    optional int64 lCoinBalance = 1; // 游戏币最新余额
+    optional int64 lCreditBalance = 2; // 联盟币最新余额
+    optional ERROR_CODE_TYPE eErrCode = 3;
     optional int64 lBuyinClubId = 4; //玩家下注俱乐部 授信局使用
-    required int64 lRoomId = 5;
+    optional int64 lRoomId = 5;
 }
 
 // 拉取游戏信息
 message CSGetFlopLottoGameInfo {
-    required int64 lUuid = 1;
-    required int64 lRoomId = 2;
+    optional int64 lUuid = 1;
+    optional int64 lRoomId = 2;
 }
 
 message SCGetFlopLottoGameInfoRsp {
     optional FlopLottoGameInfo stFlopLottoGameInfo = 1;
-    required ERROR_CODE_TYPE eErrCode = 2;
-    required int64 lRoomId = 3;
+    optional ERROR_CODE_TYPE eErrCode = 2;
+    optional int64 lRoomId = 3;
     optional int64 LBuyinClubId = 4; // 玩家买入俱乐部
 }
 
 // 拉取游戏实时信息
 message CSGetFlopLottoGameInfoLive {
-    required int64 lUuid = 1;
-    required int64 lRoomId = 2;
+    optional int64 lUuid = 1;
+    optional int64 lRoomId = 2;
 }
 
 message SCGetFlopLottoGameInfoLiveRsp {
     optional FlopLottoGameInfoLive stFlopLottoGameInfoLive = 1;
     optional FlopLottoRoundHistory stLastFlopLottoRoundHistory = 2; // 上一轮游戏历史
-    required ERROR_CODE_TYPE eErrCode = 3;
+    optional ERROR_CODE_TYPE eErrCode = 3;
     optional int64 LBuyinClubId = 4; // 玩家买入俱乐部
-    required int64 lRoomId = 5;
+    optional int64 lRoomId = 5;
     optional int64 lCoinBalance = 6; // 游戏币余额
     optional int64 lCreditBalance = 7; // 联盟币余额
 }
 
 // 拉取历史数据，不分页
 message CSGetFlopLottoHistoryGames {
-    required int64 lUuid = 1;
-    required int64 lRoomId = 2;
+    optional int64 lUuid = 1;
+    optional int64 lRoomId = 2;
 }
 
 message SCGetFlopLottoHistoryGamesRsp {
     repeated FlopLottoRoundHistory vFlopLottoRoundHistories = 1;
     repeated int32 iPatternMissingTimes = 2; // 牌型未出现次数，索引为 FLOP_PATTERN_TYPE.ordinal()老客户端使用
-    required ERROR_CODE_TYPE eErrCode = 3;
-    required int64 lRoomId = 4;
+    optional ERROR_CODE_TYPE eErrCode = 3;
+    optional int64 lRoomId = 4;
     repeated FlopLottoUserHandCoinResult vFlopLottoUserHandCoinResult = 5; //当前玩家每手游戏币盈利
     repeated FlopLottoUserHandCreditResult vFlopLottoUserHandCreditResult = 6; //当前玩家每手联盟币盈利
     repeated PatternMissingTotal vPatternMissingTotal = 7; // 牌型未出现次数统计
@@ -186,18 +194,18 @@ message SCGetFlopLottoHistoryGamesRsp {
 
 // 下发高额赢取数据
 message SCPushFlopLottoHighStakeWin {
-    required int64 lRoomId = 1;
+    optional int64 lRoomId = 1;
     repeated FlopLottoHighStakeWin vFlopLottoHighStakeWins = 2;
 }
 
 message CSPushFlopLottoHighStakeWinRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
 }
 
 // 下发游戏状态
 message SCPushFlopLottoGameState {
-    required int64 lRoomId = 1;
-    required FlopLottoGameInfo stFlopLottoGameInfo = 2;
+    optional int64 lRoomId = 1;
+    optional FlopLottoGameInfo stFlopLottoGameInfo = 2;
     repeated FlopLottoUserResult vFlopLottoUserResults = 3; //所有玩家结算后结果
     repeated FLOP_PATTERN_TYPE vWinFlopPatternType = 4; //获胜区域
     repeated FlopLottoUserResult vFlopLottoUserResultsBet = 5; //所有玩家下注结果
@@ -209,57 +217,57 @@ message SCPushFlopLottoGameState {
 }
 
 message CSPushFlopLottoGameStateRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
 }
 
 // 下注动作下发，适于在桌且开启弹窗时
 message SCPushFlopLottoLiveInfo {
-    required int64 lRoomId = 1;
+    optional int64 lRoomId = 1;
     repeated FlopLottoBetAction vFlopLottoBetInfos = 2; // 默认单条
-    required int64 lUuid = 3;
+    optional int64 lUuid = 3;
     optional int64 lRound = 4;                      //当前轮次
     optional UserBaseInfoNet stUserInfo = 5;        //用户基本信息
     repeated FLOP_PATTERN_TYPE vLimitedFlopPatternTypes = 6; // 本轮已限红牌型，仅针对联盟币
 }
 
 message CSPushFlopLottoLiveInfoRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
 }
 
 // 精简信息下发，适于在桌且关闭弹窗时
 message SCPushFlopLottoLiveInfoLite {
-    required int64 lRoomId = 1;
-    required int32 lJoinedCount = 2; // 参与玩家数
-    required int64 lCoinBalance = 3; // 游戏币总下注
-    required int64 lCreditBalance = 4; // 联盟币总下注
+    optional int64 lRoomId = 1;
+    optional int32 lJoinedCount = 2; // 参与玩家数
+    optional int64 lCoinBalance = 3; // 游戏币总下注
+    optional int64 lCreditBalance = 4; // 联盟币总下注
 }
 
 message CSPushFlopLottoLiveInfoLiteRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
 }
 
 // 开启弹窗后，前端应定时发送心跳包
 message CSHelloFlopLotto {
-    required int64 lUuid = 1;
-    required int64 lRoomId = 2;
+    optional int64 lUuid = 1;
+    optional int64 lRoomId = 2;
 }
 
 message SCHelloFlopLottoRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
-    required int64 lRoomId = 2;
+    optional ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lRoomId = 2;
 }
 
 // 设置玩家买入俱乐部
 message CSSetUserLBuyinClubId {
-    required int64 lUuid = 1;
-    required int64 lRoomId = 2;
-    required int64 LBuyinClubId = 3; // 玩家买入俱乐部
+    optional int64 lUuid = 1;
+    optional int64 lRoomId = 2;
+    optional int64 LBuyinClubId = 3; // 玩家买入俱乐部
 }
 
 message SCSetUserLBuyinClubIdRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
-    required int64 lRoomId = 2;
-    required int64 LBuyinClubId = 3; // 玩家买入俱乐部
+    optional ERROR_CODE_TYPE eErrCode = 1;
+    optional int64 lRoomId = 2;
+    optional int64 LBuyinClubId = 3; // 玩家买入俱乐部
 }
 
 

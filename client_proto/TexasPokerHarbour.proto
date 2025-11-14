@@ -1,19 +1,19 @@
+syntax = "proto3";
 import "client_proto/TexasPokerCommon.proto";
 
-package texaspoker;
+package client_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/client_proto;client_proto";
 
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerHarbour";
 
 // 客户端向外港服务器上报IP信息，均为HTTP协议
 message CSReportLocationInfo {
-    required int64 uuid = 1;                // 玩家ID
-    required int64 lLat = 2;                // 纬度乘以10^6的结果，若无需上报请赋值181*10^6，即181000000，若临时上报请赋值-181*10^6，即-181000000
-    required int64 lLon = 3;                // 经度乘以10^6的结果，若无需上报或临时上报，均请赋值181*10^6，即181000000
+    optional int64 uuid = 1;                // 玩家ID
+    optional int64 lLat = 2;                // 纬度乘以10^6的结果，若无需上报请赋值181*10^6，即181000000，若临时上报请赋值-181*10^6，即-181000000
+    optional int64 lLon = 3;                // 经度乘以10^6的结果，若无需上报或临时上报，均请赋值181*10^6，即181000000
 }
 
 // 客户端向外港服务器上报IP信息回包
 message SCReportLocationInfoRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;  // 错误码
-    required int64 uuid = 2;                // 玩家ID
+    optional ERROR_CODE_TYPE eErrCode = 1;  // 错误码
+    optional int64 uuid = 2;                // 玩家ID
 }

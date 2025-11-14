@@ -1,15 +1,14 @@
+syntax = "proto3";
 // See README.txt for information and build instructions.
 import "client_proto/TexasPokerCmd.proto";
 
-package texaspoker;
+package client_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/client_proto;client_proto";
 
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerCommon";
 
 
 // [ID类型]
-enum ID_TYPE
-{
+enum ID_TYPE {  ID_TYPE_IGNORE = 0;  // auto-insert: proto3 first value must be 0
     ID_TYPE_SINAWEIBO = 1;      //新浪微博账户
     ID_TYPE_QQWEIBO = 2;        //QQ账户
     ID_TYPE_RENREN = 3;         //人人账户
@@ -19,22 +18,22 @@ enum ID_TYPE
 };
 
 //[用户的vip种类]
-enum VIP_TYPE{
-    BLUE_CARD = 1;
-    GOLD_CARD = 2;
-    PLATINUM_CARD = 3;
-    BLACK_CARD = 4;
+enum VIP_TYPE {
+  VIP_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
+    VIP_TYPE_BLUE_CARD = 1;
+    VIP_TYPE_GOLD_CARD = 2;
+    VIP_TYPE_PLATINUM_CARD = 3;
+    VIP_TYPE_BLACK_CARD = 4;
 };
 
-enum DEVICE_TYPE
-{
-    DEVICE_TYPE_All = 0;                //所有平台
+enum DEVICE_TYPE {     // auto: first enum value must be 0
+  DEVICE_TYPE_IGNORE = 0;
     DEVICE_TYPE_IOS = 1;                //IOS平台
     DEVICE_TYPE_ANDROID = 2;            //ANDROID平台
 };
 
-enum LANGUAGE_TYPE
-{
+enum LANGUAGE_TYPE {  LANGUAGE_TYPE_IGNORE = 0;  // auto-insert: proto3 first value must be 0
     LANGUAGE_TYPE_SIMPLIFIED_CHINESE = 1;               //简体中文
     LANGUAGE_TYPE_ENGLISH= 2;                           //英文
     LANGUAGE_TYPE_TRADITIONAL_CHINESE= 3;               //繁体中文
@@ -43,8 +42,8 @@ enum LANGUAGE_TYPE
 
 // [广告条结构]
 message BannerInfo{
-    required string sImageUrl = 1;                      //图片地址
-    required string sTargetUrl = 2;                     //目标网页
+    optional string sImageUrl = 1;                      //图片地址
+    optional string sTargetUrl = 2;                     //目标网页
     optional int64 lBannerID = 3;                       //Banner的ID
     optional string sTitle = 4;              	           //广告位标题
     optional string sSummary = 5;              	   //广告位简介
@@ -55,10 +54,10 @@ message BannerInfo{
 // [玩家基本信息]
 message UserBaseInfoNet
 {
-    required int64 uuid = 1;                    //内部唯一标识，未注册填0
-    required ID_TYPE eType = 2;                 //ID类型，详见ID_TYPE
-    required string strID = 3;                 	//ID值
-    required string strCover = 4;               //邮箱(实际用作头像)
+    optional int64 uuid = 1;                    //内部唯一标识，未注册填0
+    optional ID_TYPE eType = 2;                 //ID类型，详见ID_TYPE
+    optional string strID = 3;                 	//ID值
+    optional string strCover = 4;               //邮箱(实际用作头像)
     optional string strNick = 5;              	//昵称或者备注
     optional string strPhoneNumber = 6;         //手机号信息
     optional VIP_TYPE eVipType = 7;             //获取VIP信息
@@ -101,7 +100,7 @@ message UserBaseInfoNet
 // [玩家基本信息]
 message UserTokenInfoNet
 {
-    required int64 uuid = 1;                    //内部唯一标识，未注册填0
+    optional int64 uuid = 1;                    //内部唯一标识，未注册填0
     optional string strAPNToken = 2;
     optional string strSSOToken = 3;
     optional string strAndroidXingeAPNToken = 4;                                                //信鸽Token
@@ -111,8 +110,8 @@ message UserTokenInfoNet
 
 //道具结构体
 message GameItemInfo{
-    required int32 iItemID=1;                       //道具ID
-    required string sItemName=2;					//道具名称
+    optional int32 iItemID=1;                       //道具ID
+    optional string sItemName=2;					//道具名称
     optional string sItemIcon=3;					//道具图标
     optional int32 iItemType=4;                     //道具类型
     optional int32 iItemNum=5;                      //道具数量
@@ -121,14 +120,14 @@ message GameItemInfo{
 
 //牌谱基本信息
 message PokerProcessInfo{
-    required int64 lPokerProcessID=1;                       //牌谱ID
-    required string strPokerProcessUrl=2;                   //收藏的牌谱，是一个xml文件，会直接存到后台文件系统里面
-    required UserBaseInfoNet stSaveUserBaseInfo=3;          //第一个收藏牌谱的人的uuid
-    required string strRoomName = 4;                        //牌局名称
-    required int64 lBigBlind=5;                             //牌局大盲数量
-    required int64 lSmallBlind=6;                           //牌局小盲数量,
-    required int64 lWinStacks=7;                            //收藏的人输赢的筹码数量
-    required UserBaseInfoNet stShareUser=8;                 //分享这个牌谱的人
+    optional int64 lPokerProcessID=1;                       //牌谱ID
+    optional string strPokerProcessUrl=2;                   //收藏的牌谱，是一个xml文件，会直接存到后台文件系统里面
+    optional UserBaseInfoNet stSaveUserBaseInfo=3;          //第一个收藏牌谱的人的uuid
+    optional string strRoomName = 4;                        //牌局名称
+    optional int64 lBigBlind=5;                             //牌局大盲数量
+    optional int64 lSmallBlind=6;                           //牌局小盲数量,
+    optional int64 lWinStacks=7;                            //收藏的人输赢的筹码数量
+    optional UserBaseInfoNet stShareUser=8;                 //分享这个牌谱的人
     repeated int32 vHandCards=9;                            //记录者的手牌
     optional int64 lSaveTime=10;                            //牌谱被保存的时间
     optional int32 iAnte = 11;                              //前注
@@ -136,14 +135,14 @@ message PokerProcessInfo{
 
 //牌谱信息
 message PokerHistoryInfo{
-    required int64 lSaveUuid=1;                             //牌局主人ID
-    required int64 lRoomID=2;                               //牌局ID
-    required int64 lHandID=3;                               //手ID
-    required string sPokerHistoryName=4;                    //牌局名称
-    required int64 lTime=5;                                 //牌谱发生时间
-    required int64 lSmallBlind=6;                           //小盲
-    required int64 lBigBlind=7;                             //大盲
-    required int32 bInGame=8;                               //是否参与了牌谱这局
+    optional int64 lSaveUuid=1;                             //牌局主人ID
+    optional int64 lRoomID=2;                               //牌局ID
+    optional int64 lHandID=3;                               //手ID
+    optional string sPokerHistoryName=4;                    //牌局名称
+    optional int64 lTime=5;                                 //牌谱发生时间
+    optional int64 lSmallBlind=6;                           //小盲
+    optional int64 lBigBlind=7;                             //大盲
+    optional int32 bInGame=8;                               //是否参与了牌谱这局
     optional int64 lGetPopularity=9;                        //获取用户这手牌的输赢
     optional string sPokerHistoryUrl=10;                    //牌谱内部查看链接
     optional string sPokerHistoryRoomName=11;               //牌谱名称
@@ -165,17 +164,17 @@ message PokerHistoryInfo{
 
 //收藏牌谱的信息
 message FavoritePokerHistoryInfo{
-    required int64 lFavoriteUuid=1;                         //收藏牌谱的用户
-    required string sFavoriteName=2;                        //这个用户给这次收藏命的名
-    required PokerHistoryInfo stPokerHistoryInfo=3;         //收藏的牌谱
+    optional int64 lFavoriteUuid=1;                         //收藏牌谱的用户
+    optional string sFavoriteName=2;                        //这个用户给这次收藏命的名
+    optional PokerHistoryInfo stPokerHistoryInfo=3;         //收藏的牌谱
     optional int64 lFavoriteSaveTime=4;                         //收藏牌谱的用户
 };
 
 //精彩牌谱信息
 message BravoPokerHistoryInfo{
-    required int64 lRoomID=1;                               //牌局ID
-    required int64 lHandID=2;                               //手ID
-    required int32 iType=3;                                 //精彩类型 1:逆转 2：最大pot 3:第一滴血 4：最大牌型
+    optional int64 lRoomID=1;                               //牌局ID
+    optional int64 lHandID=2;                               //手ID
+    optional int32 iType=3;                                 //精彩类型 1:逆转 2：最大pot 3:第一滴血 4：最大牌型
 	optional int64 lWinUuid=4;                              //牌局赢家ID
 	optional string sNickName=5;                            //牌局赢家昵称
 	optional string sSmallIcon=6;	                        //牌局赢家头像
@@ -184,26 +183,26 @@ message BravoPokerHistoryInfo{
 	optional string sPokerHistoryUrl=9;                     //牌谱内部查看链接
 	optional string sPokerHistoryShareUrl=10;	            //牌谱分享链接
 	repeated int32 vHandCards=11;                           //记录者的手牌
-	required string sPokerHistoryName=12;                   //牌局名称
+	optional string sPokerHistoryName=12;                   //牌局名称
 	optional string sPokerDesc = 13;                        //牌局高亮描述
-	required int64 lSaveUuid=14;                            //牌局主人ID
+	optional int64 lSaveUuid=14;                            //牌局主人ID
 	optional string sPokerAnonymousShareUrl=15;	            //匿名牌谱分享链接
 	optional string sPokerHistoryAnonymousName=16;          //匿名情况下牌局名称
 };
 
 //分享牌谱信息
 message SharePokerHistoryInfo{
-    required int64 lShareUuid=1;                                            //分享牌谱的用户
-    required FavoritePokerHistoryInfo stFavoritePokerHistoryInfo=2;         //牌谱信息
+    optional int64 lShareUuid=1;                                            //分享牌谱的用户
+    optional FavoritePokerHistoryInfo stFavoritePokerHistoryInfo=2;         //牌谱信息
     optional int64 lRewardUnit = 3;                                         //由分享者填写的每笔打赏数量，单位为德扑币
     optional string sComments = 4;                                          //由分享者填写的牌谱点评内容
 };
 
 //战报部分每个人的信息
 message PokerResultUserInfo{
-    required int64 uuid=1;                                  //uuid
-    required int64 lWinStacks=2;                            //每个用户最后赢取的筹码
-    required int32 bFlod=3;                                 //是否弃牌
+    optional int64 uuid=1;                                  //uuid
+    optional int64 lWinStacks=2;                            //每个用户最后赢取的筹码
+    optional int32 bFlod=3;                                 //是否弃牌
     repeated int32 vGivenHands=4;                           //手牌
     repeated int32 bShowCard=5;                             //是否需要亮牌
     optional int64 lBuyInsuranceStacks=6;                   //买入保险的数量
@@ -212,8 +211,8 @@ message PokerResultUserInfo{
 
 //战报的所有信息
 message PokerHandResult{
-    required int64 lRoomID=1;                               //牌局ID
-    required int64 lHandID=2;                               //手ID
+    optional int64 lRoomID=1;                               //牌局ID
+    optional int64 lHandID=2;                               //手ID
     repeated int32 vCommunityCards = 3;                     //公共牌
     repeated PokerResultUserInfo vPokerResultUserInfovs = 4;//每个参与牌局的人的信息
 };
@@ -221,15 +220,15 @@ message PokerHandResult{
 
 //牌谱存储信息
 message PokerHandSaveInfo{
-    required PokerHistoryInfo baseInfo=1;					//hand的基本信息
-    required PokerHandResult handResult=2;					//hand的结局信息
+    optional PokerHistoryInfo baseInfo=1;					//hand的基本信息
+    optional PokerHandResult handResult=2;					//hand的结局信息
     repeated string logs=3;									//hand的原始log信息
 	repeated PokerHandAliasInfo aliases=4;								//hand的每个用户起的别名
 };
 //牌谱别名信息
 message PokerHandAliasInfo{
-    required int64 lUuid=1;									//hand别名对应的用户
-	required string alias=2;								//hand别名
+    optional int64 lUuid=1;									//hand别名对应的用户
+	optional string alias=2;								//hand别名
 }
 //牌谱用户昵称对应表
 message NickNameLocation{
@@ -261,8 +260,8 @@ message ShowPlayer{
 
 //mtt比赛个人参与的牌局信息
 message MttPokerHandInfo{
-    required int64 lRoomID=1;                               //牌局ID
-    required int64 lHandID=2;                               //手ID
+    optional int64 lRoomID=1;                               //牌局ID
+    optional int64 lHandID=2;                               //手ID
 };
 
 //preflop,flop,turn,river 牌局阶段结构体
@@ -304,8 +303,8 @@ message Showdown{
 
 
 //[错误code]
-enum ERROR_CODE_TYPE{
-    ERROR_CODE_TYPE_SUCCESS = 0;                            //协议正常
+enum ERROR_CODE_TYPE {
+  ERROR_CODE_TYPE_IGNORE = 0;
     ERROR_CODE_TYPE_NO_USER = 1;                            //用户不存在
     ERROR_CODE_TYPE_NO_CHATROOM = 2;                        //聊天室不存在
     ERROR_CODE_TYPE_REGISTER_USER_EXIST = 3;                //注册用户已经存在
@@ -542,14 +541,14 @@ enum ERROR_CODE_TYPE{
 // [通用的消息包]
 message Package
 {
-    required int64  uuid = 1;           // 用户的内部id(新注册时分配，唯一)
-    required bytes head=2;              // Header结构序列化后（加密）
+    optional int64  uuid = 1;           // 用户的内部id(新注册时分配，唯一)
+    optional bytes head=2;              // Header结构序列化后（加密）
     optional int64 lMisSystemTime=3;                //对表的标准时间
-    required bytes body=4;              // 命令struct序列化后（加密）
+    optional bytes body=4;              // 命令struct序列化后（加密）
     optional int64 lCurrentSystemTime=5;                //对表的标准时间
-    required int64   iSeqNo = 6;        // 序列号，发起方生成(递增，有resp包时接收方回传，本socket上单向唯一)
-    required TEXAS_CMD   eCmd=7;        // 命令字
-    required int32  cEncodeType=8;      // 加密类型[0:不加密，1:固定key加密（开通前的激活流程,固定key为iSeqNo），2:密码加密（其他流程，激活后下发加密key）]
+    optional int64   iSeqNo = 6;        // 序列号，发起方生成(递增，有resp包时接收方回传，本socket上单向唯一)
+    optional TEXAS_CMD   eCmd=7;        // 命令字
+    optional int32  cEncodeType=8;      // 加密类型[0:不加密，1:固定key加密（开通前的激活流程,固定key为iSeqNo），2:密码加密（其他流程，激活后下发加密key）]
     optional int32 version=9;           //协议的版本号
     optional int32 iDeviceType=10;      //设备类型0-IOS，1-Android
     optional int32 iAppType=11;         //app类型0-PM，1-PG
@@ -557,28 +556,28 @@ message Package
 
 message CmdResult
 {
-    required int32 iCmdId = 1;               //命令ID, 无命令id可填0
-    required ERROR_CODE_TYPE eErrCode = 2;               // 处理结果，为0表示成功，非0失败(主要为接入层错误，比如加解密失败，序列化失败)
-    required string strErrDesc = 3;         // 失败原因，在errorCode非0时有意义, UTF-8编码
+    optional int32 iCmdId = 1;               //命令ID, 无命令id可填0
+    optional ERROR_CODE_TYPE eErrCode = 2;               // 处理结果，为0表示成功，非0失败(主要为接入层错误，比如加解密失败，序列化失败)
+    optional string strErrDesc = 3;         // 失败原因，在errorCode非0时有意义, UTF-8编码
     optional int32 iSubErrCode = 4;           // 二级错误码, 通常用来透传第三方服务的错误码(比如验证码)
 }
 
 // [公用包头]
 message Header
 {
-    required int32 shVer = 1;     // 协议版本
-    required int64 lCurrTime = 2;      // 当前时间，由发起方填写。
-    required UserBaseInfoNet stUserInfo = 3;     // 用户身份
+    optional int32 shVer = 1;     // 协议版本
+    optional int64 lCurrTime = 2;      // 当前时间，由发起方填写。
+    optional UserBaseInfoNet stUserInfo = 3;     // 用户身份
     optional CmdResult stResult = 4;  // 应答包中的结果
     optional string sAccessToken=5;           //接入token
 }
 
 //俱乐部基本信息
 message ClubBaseInfo{
-    required int64 lClubID=1;                                           //俱乐部的ID
-    required UserBaseInfoNet stCreateUserBaseInfo=2;                    //创建者
-    required string sClubName=3;                                        //俱乐部名称
-    required string sClubLocation=4;                                    //俱乐部地址
+    optional int64 lClubID=1;                                           //俱乐部的ID
+    optional UserBaseInfoNet stCreateUserBaseInfo=2;                    //创建者
+    optional string sClubName=3;                                        //俱乐部名称
+    optional string sClubLocation=4;                                    //俱乐部地址
     repeated string sSmallAlbums=5;                                     //俱乐部相册小图
     repeated string sBigAlbums=6;                                       //俱乐部相册大图
     optional int64 lFund=7;                                             //俱乐部基金
@@ -618,85 +617,95 @@ message ClubBaseInfo{
 }
 
 // [开局的房间的类型]
-enum CREATE_ROOM_TYPE
-{
-    CAHT_ROOM = 1; //聊天室开局
-    CLUB_ROOM = 2; //俱乐部开局
-    QUICK_GAME_ROOM = 3;//快速房间开局
+enum CREATE_ROOM_TYPE {  CREATE_ROOM_TYPE_IGNORE = 0;  // auto-insert: proto3 first value must be 0
+    CREATE_ROOM_TYPE_CAHT_ROOM = 1; //聊天室开局
+    CREATE_ROOM_TYPE_CLUB_ROOM = 2; //俱乐部开局
+    CREATE_ROOM_TYPE_QUICK_GAME_ROOM = 3;//快速房间开局
 };
 
 // [牌局类型]
-enum GAME_ROOM_TYPE{
-    GAME_ROOM_NORMAL = 1;                         //普通局
-    GAME_ROOM_SNG = 2;                            //SNG局
-    GAME_ROOM_NORMAL_INSURANCE = 3;               //保险局
-    GAME_ROOM_SIX = 4;                            //6+牌局
-    GAME_ROOM_OMAHA = 5;                          //奥马哈牌局
-    GAME_ROOM_OMAHA_INSURANCE = 6;                //奥马哈保险
-    GAME_ROOM_MIXED = 7;                          //混合所有牌局类型，用于某些不应区分具体牌局类型的情况 
-    GAME_ROOM_MTT = 8;                            //MTT牌局
-    GAME_ROOM_OFC = 9;                            //大菠萝(OFC)牌局
-    GAME_ROOM_SHORT_DECK = 10;                    //短牌
-    GAME_ROOM_SHORT_DECK_INSURANCE = 11;          //短牌保险
-    GAME_ROOM_CRB = 12;                           //加勒比海
-    GAME_ROOM_COW_BOY = 13;                       //德州牛仔
-    GAME_ROOM_BULL = 14;                          //牛牛(BULL)牌局
-    GAME_ROOM_NORMAL_INSURANCE_NEW = 15;
-    GAME_ROOM_OMAHA_INSURANCE_NEW = 16;
-    GAME_ROOM_SNG_NEW = 17;                       //主要后端用，新版SNG，新版SNG对应房间信息结构体同MTT
+enum GAME_ROOM_TYPE {
+  GAME_ROOM_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
+    GAME_ROOM_TYPE_GAME_ROOM_NORMAL = 1;                         //普通局
+    GAME_ROOM_TYPE_GAME_ROOM_SNG = 2;                            //SNG局
+    GAME_ROOM_TYPE_GAME_ROOM_NORMAL_INSURANCE = 3;               //保险局
+    GAME_ROOM_TYPE_GAME_ROOM_SIX = 4;                            //6+牌局
+    GAME_ROOM_TYPE_GAME_ROOM_OMAHA = 5;                          //奥马哈牌局
+    GAME_ROOM_TYPE_GAME_ROOM_OMAHA_INSURANCE = 6;                //奥马哈保险
+    GAME_ROOM_TYPE_GAME_ROOM_MIXED = 7;                          //混合所有牌局类型，用于某些不应区分具体牌局类型的情况 
+    GAME_ROOM_TYPE_GAME_ROOM_MTT = 8;                            //MTT牌局
+    GAME_ROOM_TYPE_GAME_ROOM_OFC = 9;                            //大菠萝(OFC)牌局
+    GAME_ROOM_TYPE_GAME_ROOM_SHORT_DECK = 10;                    //短牌
+    GAME_ROOM_TYPE_GAME_ROOM_SHORT_DECK_INSURANCE = 11;          //短牌保险
+    GAME_ROOM_TYPE_GAME_ROOM_CRB = 12;                           //加勒比海
+    GAME_ROOM_TYPE_GAME_ROOM_COW_BOY = 13;                       //德州牛仔
+    GAME_ROOM_TYPE_GAME_ROOM_BULL = 14;                          //牛牛(BULL)牌局
+    GAME_ROOM_TYPE_GAME_ROOM_NORMAL_INSURANCE_NEW = 15;
+    GAME_ROOM_TYPE_GAME_ROOM_OMAHA_INSURANCE_NEW = 16;
+    GAME_ROOM_TYPE_GAME_ROOM_SNG_NEW = 17;                       //主要后端用，新版SNG，新版SNG对应房间信息结构体同MTT
 };
 
 // [牌局类型]
-enum SNG_ROOM_TYPE
-{
-    QUICK_SNG = 1;          //快速赛
-    NORMAL_SNG = 2;         //标准赛
-    LONG_SNG = 3;           //长时赛
-    DEEP_SNG = 4;           //深筹赛
+enum SNG_ROOM_TYPE {  SNG_ROOM_TYPE_IGNORE = 0;  // auto-insert: proto3 first value must be 0
+    SNG_ROOM_TYPE_QUICK_SNG = 1;          //快速赛
+    SNG_ROOM_TYPE_NORMAL_SNG = 2;         //标准赛
+    SNG_ROOM_TYPE_LONG_SNG = 3;           //长时赛
+    SNG_ROOM_TYPE_DEEP_SNG = 4;           //深筹赛
 };
 
 // [MTT奖品类型]
-enum MTT_GAME_TYPE{
-    MTT_GAME_COIN = 1;                                                                             //钻石赛
-    MTT_GAME_OBJECTS = 2;                                                                          //实物赛
-    MTT_GAME_POPULARITY = 3;                                                                       //德扑币赛
+enum MTT_GAME_TYPE {
+  MTT_GAME_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
+    MTT_GAME_TYPE_MTT_GAME_COIN = 1;                                                                             //钻石赛
+    MTT_GAME_TYPE_MTT_GAME_OBJECTS = 2;                                                                          //实物赛
+    MTT_GAME_TYPE_MTT_GAME_POPULARITY = 3;                                                                       //德扑币赛
 };
 
 // [MTT奖池类型]
-enum MTT_GAME_BONUS_TYPE{
-    MTT_GAME_BONUS_STATIC = 1;                                                                      //固定奖池
-    MTT_GAME_BONUS_DYNAMICS = 2;                                                                    //动态奖池
+enum MTT_GAME_BONUS_TYPE {
+  MTT_GAME_BONUS_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
+    MTT_GAME_BONUS_TYPE_MTT_GAME_BONUS_STATIC = 1;                                                                      //固定奖池
+    MTT_GAME_BONUS_TYPE_MTT_GAME_BONUS_DYNAMICS = 2;                                                                    //动态奖池
 };
 
 // [MTT报名费用类型]
-enum MTT_SIGNUP_FEE_TYPE{
-    MTT_SIGNUP_FEE_POPULARITY = 1;                                                                  //德扑币报名费，可以用德扑币报名，但是会优先扣除门票
-    MTT_SIGNUP_FEE_TICKET = 2;                                                                      //门票报名费，只能用门票报名
+enum MTT_SIGNUP_FEE_TYPE {
+  MTT_SIGNUP_FEE_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
+    MTT_SIGNUP_FEE_TYPE_MTT_SIGNUP_FEE_POPULARITY = 1;                                                                  //德扑币报名费，可以用德扑币报名，但是会优先扣除门票
+    MTT_SIGNUP_FEE_TYPE_MTT_SIGNUP_FEE_TICKET = 2;                                                                      //门票报名费，只能用门票报名
 };
 
 // [MTT比赛属性]
-enum MTT_TYPE{
+enum MTT_TYPE {
+  MTT_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     MTT_TYPE_NORMAL = 1;                                                                            //普通赛
     MTT_TYPE_TURBO = 2;                                                                             //快速赛
     MTT_TYPE_HYPERTURBO = 3;                                                                        //超级快速赛
 };
 
 //[MTT玩家对于游戏的状态]
-enum MTT_GAME_STATUS{
-    MTT_GAME_NOT_START = 1;                                                                        //没有开始
-    MTT_GAME_START = 2;                                                                            //已经开始
-    MTT_GAME_FINISH = 3;                                                                           //已经结束
+enum MTT_GAME_STATUS {
+  MTT_GAME_STATUS_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
+    MTT_GAME_STATUS_MTT_GAME_NOT_START = 1;                                                                        //没有开始
+    MTT_GAME_STATUS_MTT_GAME_START = 2;                                                                            //已经开始
+    MTT_GAME_STATUS_MTT_GAME_FINISH = 3;                                                                           //已经结束
 };
 
 //MTT基本结构
 message MTTGameRoomBaseInfo{
-    required int64 lMTTGameRoomID = 1;                                                             //MTT整体的Room ID
-    required string sMTTTitle = 2;                                                                 //MTT相关的标题
+    optional int64 lMTTGameRoomID = 1;                                                             //MTT整体的Room ID
+    optional string sMTTTitle = 2;                                                                 //MTT相关的标题
     optional string eMTTBGImgUrl = 3;                                                              //MTT比赛背景图片
-    required int64 lCreateTime=4;                                                                  //MTT创建时间
-    required int64 lStartTime=5;                                                                   //MTT开始时间
-    required int64 lRegistrationFee=6;                                                             //MTT报名费
-    required int64 lServiceFee=7;                                                                  //手续费，注意不是百分比
+    optional int64 lCreateTime=4;                                                                  //MTT创建时间
+    optional int64 lStartTime=5;                                                                   //MTT开始时间
+    optional int64 lRegistrationFee=6;                                                             //MTT报名费
+    optional int64 lServiceFee=7;                                                                  //手续费，注意不是百分比
     optional int32 bReentry=8;                                                                     //是否可以reentry
     optional int32 bSatellite=9;                                                                   //是否是卫星赛
     optional int32 iCurrentSigupNums=10;                                                           //目前已经报名的玩家数量，没开赛显示这个
@@ -705,16 +714,16 @@ message MTTGameRoomBaseInfo{
     optional int32 iMaxSigupNums=13;                                                               //最大可以报名人数，-1代表不限制报名人数
     optional int32 bInGame=14;                                                                     //玩家是否已经报名参加MTT
     optional MTT_GAME_STATUS eMTTGameStatus=15;                                                    //MTT游戏的状态
-    required int32 iDelayLevel = 16;                                                               //延时报名等级
+    optional int32 iDelayLevel = 16;                                                               //延时报名等级
     optional int32 iCurrentBlindLevel=17;                                                          //MTT当前的盲注级别,用于和延时报名等级一起判断报名按钮状态
-    required MTT_GAME_TYPE eMTTGameType= 18;                                                       //MTT比赛奖品
-    required MTT_SIGNUP_FEE_TYPE eSignUpFeeType= 19;                                               //MTT报名费类型
-    required MTT_TYPE eMTTType= 20;                                                                //MTT比赛类型
-    required int32 iReentryableNum = 21;                                                           //可重新reentry的次数
-    required int32 iReentryMinLevel = 22;                                                          //reentry最小等级
-    required int32 iReentryMaxLevel = 23;                                                          //reentry最大等级
-    required int32 iCurrentReentryNum = 24;                                                        //目前reentry的次数
-    required int64 lDelayTime = 25;                                                                //延迟报名结束时间点
+    optional MTT_GAME_TYPE eMTTGameType= 18;                                                       //MTT比赛奖品
+    optional MTT_SIGNUP_FEE_TYPE eSignUpFeeType= 19;                                               //MTT报名费类型
+    optional MTT_TYPE eMTTType= 20;                                                                //MTT比赛类型
+    optional int32 iReentryableNum = 21;                                                           //可重新reentry的次数
+    optional int32 iReentryMinLevel = 22;                                                          //reentry最小等级
+    optional int32 iReentryMaxLevel = 23;                                                          //reentry最大等级
+    optional int32 iCurrentReentryNum = 24;                                                        //目前reentry的次数
+    optional int64 lDelayTime = 25;                                                                //延迟报名结束时间点
     optional int32 iEliminated = 26;                                                               //被淘汰出局
     optional int32 bSyncShuffle = 27;                                                              //目前是否为同步发牌阶段
     optional int64 lClubID = 28;                                                                   //创建所属俱乐部ID
@@ -733,11 +742,11 @@ message MTTGameRoomBaseInfo{
 
 // 大菠萝(OFC)房间基本属性
 message OfcGameRoomBaseInfo {
-    required int64 lOfcGameRoomId = 1;                          // 房间 ID
-    required int64 lCreateTime = 2;                             // 创建房间时间时间戳，毫秒
-    required int64 lStartTime = 3;                              // 开始游戏时间时间戳，毫秒
+    optional int64 lOfcGameRoomId = 1;                          // 房间 ID
+    optional int64 lCreateTime = 2;                             // 创建房间时间时间戳，毫秒
+    optional int64 lStartTime = 3;                              // 开始游戏时间时间戳，毫秒
 //  以下字段为创建时需赋值>
-    required string sRoomName = 4;                              // 房间名称
+    optional string sRoomName = 4;                              // 房间名称
     optional int64 lChatRoomId = 5;                             // 房间来源的群组 ID
     optional OFC_PROGRESSIVE_MODE eOfcProgressiveMode = 6;      // 游戏模式
     optional int64 lPoint = 7;                                  // 分值，分值x倍数x100=固定带入量
@@ -781,11 +790,11 @@ message OfcGameRoomBaseInfo {
 
 // BULL房间基本属性
 message BullGameRoomBaseInfo {
-    required int64 lBullGameRoomId = 1;                         // 房间 ID
-    required int64 lCreateTime = 2;                             // 创建房间时间时间戳，毫秒
-    required int64 lStartTime = 3;                              // 开始游戏时间时间戳，毫秒
+    optional int64 lBullGameRoomId = 1;                         // 房间 ID
+    optional int64 lCreateTime = 2;                             // 创建房间时间时间戳，毫秒
+    optional int64 lStartTime = 3;                              // 开始游戏时间时间戳，毫秒
     //  以下字段为创建时需赋值>
-    required string sRoomName = 4;                              // 房间名称
+    optional string sRoomName = 4;                              // 房间名称
     optional int64 lChatRoomId = 5;                             // 房间来源的群组 ID
     optional int64 lPoint = 6;                                  // 底分,最小下注额
     optional int64 lBuyInMultiple = 7;                          // 最小携带,n倍的底分
@@ -825,12 +834,16 @@ message BullGameRoomBaseInfo {
 
 // BULL房间游戏模式
 enum BULL_PROGRESSIVE_MODE {
+  BULL_PROGRESSIVE_MODE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     BULL_PROGRESSIVE_MODE_OPENDEALER = 1;          // 明牌抢庄
     BULL_PROGRESSIVE_MODE_GENGRALCOMPARE = 2;      // 通比玩法
 }
 
 // 大菠萝房间游戏模式
 enum OFC_PROGRESSIVE_MODE {
+  OFC_PROGRESSIVE_MODE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     OFC_PROGRESSIVE_MODE_NONE = 1;          // 普通模式大菠萝
     OFC_PROGRESSIVE_MODE_SINGLE = 2;        // 血战模式大菠萝
     OFC_PROGRESSIVE_MODE_MULTIPLE = 3;      // 血进血出模式大菠萝
@@ -838,19 +851,21 @@ enum OFC_PROGRESSIVE_MODE {
 
 // 大菠萝(OFC)游戏发牌顺序
 enum OFC_DEAL_CARDS_TYPE {
+  OFC_DEAL_CARDS_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     OFC_DEAL_CARDS_TYPE_IN_SYNC = 1;                        // 同时发牌，即玩家在每轮开始时同时得到发牌
     OFC_DEAL_CARDS_TYPE_BY_TURN = 2;                        // 顺序发牌，即玩家依次在轮到摆牌前得到发牌
 }
 
 //门票基本结构体
 message TicketInfo{
-    required string sTicketID = 1;                                                                   //门票ID，唯一表示一张门票，具体生成方法再讨论
-    required string sTicketTypeName = 2;                                                             //门票类型名称
-    required int32 iTicketTypeID = 3;                                                                //门票类型标号
-    required string sTicketName = 4;                                                                 //门票名字
-    required string sTicketLogo = 5;                                                                 //门票LOGO
-    required int64 lCreateTime = 6;                                                                  //门票创建时间
-    required int64 lExpirationTime = 7;                                                              //门票有效期
+    optional string sTicketID = 1;                                                                   //门票ID，唯一表示一张门票，具体生成方法再讨论
+    optional string sTicketTypeName = 2;                                                             //门票类型名称
+    optional int32 iTicketTypeID = 3;                                                                //门票类型标号
+    optional string sTicketName = 4;                                                                 //门票名字
+    optional string sTicketLogo = 5;                                                                 //门票LOGO
+    optional int64 lCreateTime = 6;                                                                  //门票创建时间
+    optional int64 lExpirationTime = 7;                                                              //门票有效期
     optional string sRedeemCode = 8;                                                                 //门票的提取码
     optional int32 iCirculationNums = 9;                                                             //门票的可流通次数
     optional int32 iCirculationUsedNums = 10;                                                        //门票已流通次数
@@ -869,8 +884,7 @@ message TicketInfo{
 //CLUB MESSAGE PUSH相关功能
 ///////////////////////////////////////////////////////////////////////////
 // [俱乐部消息推送模版位置]
-enum CLUB_MESSAGE_PUSH_ACT_TYPE
-{
+enum CLUB_MESSAGE_PUSH_ACT_TYPE {  CLUB_MESSAGE_PUSH_ACT_TYPE_IGNORE = 0;  // auto-insert: proto3 first value must be 0
     CLUB_MESSAGE_PUSH_ACT_TYPE_ADD = 1;                             //新增模板
     CLUB_MESSAGE_PUSH_ACT_TYPE_DELETE = 2;                          //删除模板
     CLUB_MESSAGE_PUSH_ACT_TYPE_UPDATE = 3;                          //更新模版,该版本不用
@@ -878,32 +892,32 @@ enum CLUB_MESSAGE_PUSH_ACT_TYPE
 
 // 俱乐部消息推送结构体
 message ClubMessagePushInfo{
-    required int32 iTemplateID = 1;                                             // 俱乐部消息推送模版ID,该ID默认从100开始，新增时置0，发送时默认模板置1，空位提醒模板置2
-    required int64 uuid = 2;                                                    // 消息推送者
-    required int64 lClubID = 3;                                                 // 所属俱乐部ID
-    required string sContent = 4;                                               // 消息内容
+    optional int32 iTemplateID = 1;                                             // 俱乐部消息推送模版ID,该ID默认从100开始，新增时置0，发送时默认模板置1，空位提醒模板置2
+    optional int64 uuid = 2;                                                    // 消息推送者
+    optional int64 lClubID = 3;                                                 // 所属俱乐部ID
+    optional string sContent = 4;                                               // 消息内容
     optional string sTile = 5;                                                  // 模板标题
 };
 //H5小游戏结构体
 message MiniGameInfo{
-    required int32 iGameCode = 1;                      //游戏代号
-    required string sGameUrl = 2;                      //游戏链接
-    required string sImgUrl = 3;                       //游戏封面
-    required int32 iSortNum = 4;                       //游戏顺序号
+    optional int32 iGameCode = 1;                      //游戏代号
+    optional string sGameUrl = 2;                      //游戏链接
+    optional string sImgUrl = 3;                       //游戏封面
+    optional int32 iSortNum = 4;                       //游戏顺序号
     optional int32 iCrossScreen = 5;                   //是否横屏1是横屏0是竖屏
 };
 
 //加勒比房间
 message CrbGameRoomBaseInfo {
-    required int64 lCrbGameRoomId = 1;                          // 房间ID
-    required string sRoomName = 2;                              // 房间名称
-    required int64 lMinBet = 3 ;                                // 玩家最小下注值
-    required int64 lMaxBet = 4 ;                                // 玩家最大下注值 
-    required int64 lBaseBuyin = 5 ;                             // 玩家带入记分牌 1倍
-    required int32 iMinBuyInMultiple = 6;                       // 玩家最小带入倍数
-    required int32 iMaxBuyInMultiple = 7;                       // 玩家最大带入倍数
-    required int64 lMinDealerMinBuyin = 8 ;                     // 庄家最小带入
-    required int64 lMaxDealerMinBuyin = 9 ;                     // 庄家最大带入
+    optional int64 lCrbGameRoomId = 1;                          // 房间ID
+    optional string sRoomName = 2;                              // 房间名称
+    optional int64 lMinBet = 3 ;                                // 玩家最小下注值
+    optional int64 lMaxBet = 4 ;                                // 玩家最大下注值 
+    optional int64 lBaseBuyin = 5 ;                             // 玩家带入记分牌 1倍
+    optional int32 iMinBuyInMultiple = 6;                       // 玩家最小带入倍数
+    optional int32 iMaxBuyInMultiple = 7;                       // 玩家最大带入倍数
+    optional int64 lMinDealerMinBuyin = 8 ;                     // 庄家最小带入
+    optional int64 lMaxDealerMinBuyin = 9 ;                     // 庄家最大带入
     optional int32 bClosedGame = 10;                            // 房间是否已结束
     optional int64 lChatRoomId = 11 ;                           // 房间来源的群组 ID
     optional int32 bLeagueSynced = 12 ;                         // 是否同步到联盟
@@ -942,7 +956,7 @@ message CrbGameRoomBaseInfo {
 
 // 牛仔的房间基本信息，该结构体内的信息创建后基本不会改变或只会改一次
 message CowBoyGameRoomBaseInfo{
-    required int64 lGameRoomId = 1;                                     // 房间ID
+    optional int64 lGameRoomId = 1;                                     // 房间ID
     optional string sGameRoomName = 2;                                  // 房间名称
     optional UserBaseInfoNet stCreaterBaseInfoNet = 3;                  // 创建人信息
     optional int64 lCreateTime = 4;                                     // 牌局创建时间
@@ -979,7 +993,9 @@ message CowBoyGameRoomBaseInfo{
 }
 
 // 德州牛仔房间状态
-enum ROOM_STATE{
+enum ROOM_STATE {
+  ROOM_STATE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     ROOM_STATE_WAIT = 1;                                                 // 房间创建完毕后游戏尚未开始
     ROOM_STATE_START = 2;                                                // 房间已经开始，可能是房主主动开始，也可能是自动开始
     ROOM_STATE_OVER = 3;                                                 // 房间已经结束
@@ -994,13 +1010,15 @@ message CowBoyOddsAndLimitInfos{
 
 // 具体某个下注区域的下注信息
 message CowBoyOddsAndLimitInfo{
-    required BET_POSITION eBetPosition = 1;                             // 下注区域
-    required int32 iOdd = 2;                                            // 赔率 * 100， pb没float
-    required int32 iBetUpperLimit = 3;                                  // 该区域下注上限
+    optional BET_POSITION eBetPosition = 1;                             // 下注区域
+    optional int32 iOdd = 2;                                            // 赔率 * 100， pb没float
+    optional int32 iBetUpperLimit = 3;                                  // 该区域下注上限
 }
 
 // 下注的位置
-enum BET_POSITION{
+enum BET_POSITION {
+  BET_POSITION_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     // 胜负
     BET_POSITION_WIN_STAT_BOY_WIN = 1;                                   // 牛仔胜利
     BET_POSITION_WIN_STAT_DEUCE = 2;                                     // 平局
@@ -1022,7 +1040,7 @@ enum BET_POSITION{
 
 //德州牛仔最小限红阶梯
 message CowBoyLimitRedSetting{
-    required int64 lLimitRed= 1;                                         //最小限红
+    optional int64 lLimitRed= 1;                                         //最小限红
     optional int64 lLeagueFee = 2;                                       //联盟局收取钻石数
     optional int64 lPlayerMinBuyin = 3;                                  //玩家最低带入
     optional int64 lBankerMinBuyin = 4;                                  //庄家家最低带入
@@ -1037,6 +1055,8 @@ message CowBoyGameRoomSetting {
 
 // 每道牌的牌型
 enum POKER_PATTERN_TYPE {
+  POKER_PATTERN_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     POKER_PATTERN_TYPE_HIGH_CARD=1;
     POKER_PATTERN_TYPE_ONE_PAIR=2;
     POKER_PATTERN_TYPE_TWO_PAIR=3;
@@ -1051,10 +1071,10 @@ enum POKER_PATTERN_TYPE {
 
 //彩池信息
 message  PoolInfo{
-   required int64 uuid =1 ;  //彩池所属联盟id
-   required int32 iPotType = 2;
-   required int64 lPotNum = 3; //彩池数量
-   required int64 lPotAnte = 4; //彩池投注额度
+   optional int64 uuid =1 ;  //彩池所属联盟id
+   optional int32 iPotType = 2;
+   optional int64 lPotNum = 3; //彩池数量
+   optional int64 lPotAnte = 4; //彩池投注额度
    repeated PoolWinner stPoolWinner = 5; //中奖人信息
 }
 
@@ -1076,7 +1096,7 @@ message PoolWinner{
 
 //加勒比收费阶梯
 message CrbFeeSetting{
-    required int64 lMinBet = 1;                                 //最小下注
+    optional int64 lMinBet = 1;                                 //最小下注
     optional int64 lLeagueFee = 2;                              //联盟局收取钻石数，默认是最小下注的50倍
     optional int32 iPlayerBuyinRate = 3;                        //玩家买入收取的记录费的倍数（乘以100），默认10%，传10.
     optional int32 iDealerBuyinRate = 4;                        //庄家买入收取的记录费的倍数（乘以100），默认10%，传10.
@@ -1118,6 +1138,8 @@ message GameRoomFilterSetting {
 }
 //玩法类型
 enum GAME_ROOM_FILTER_TYPE {
+  GAME_ROOM_FILTER_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     GAME_ROOM_FILTER_TYPE_TEXAS = 1;            //德州
     GAME_ROOM_FILTER_TYPE_COW_BOY = 2;          //牛仔
     GAME_ROOM_FILTER_TYPE_SHORT_CARD = 3;       //短牌
@@ -1149,8 +1171,8 @@ message UnRecommendGameRoom {
 }
 //Cms批量转增信息
 message GivingTicketInfos{
-    required int64 lFromUuid=1;                     //赠送人的uuid
-    required int64 lToUuid=2;                       //被增送人的uuid
+    optional int64 lFromUuid=1;                     //赠送人的uuid
+    optional int64 lToUuid=2;                       //被增送人的uuid
     optional int32 iNum=3;                          //赠送的数量
 }
 

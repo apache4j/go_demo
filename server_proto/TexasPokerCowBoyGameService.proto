@@ -1,3 +1,4 @@
+syntax = "proto3";
 // See README.txt for information and build instructions.
 // For all Integer represented booleans, zero mean false, any no-zero means true
 // Message here was used and only used by backend
@@ -5,473 +6,103 @@
 import "client_proto/TexasPokerCowBoy.proto";
 import "client_proto/TexasPokerCommon.proto";
 
-package texaspoker;
-
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerCowBoyGameService";
+package server_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/server_proto;server_proto";
 
 // 创建快速局
 message CreateCowBoyQuickGameRoomRequest{
-    required int64 uuid = 1;                                        // 创建者uuid
-    required string sGameRoomName = 2;                              // 房间名
+    optional int64 uuid = 1;                                        // 创建者uuid
+    optional string sGameRoomName = 2;                              // 房间名
 }
 
 message CreateCowBoyQuickGameRoomResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    optional CowBoyQuickGameRoomInfo stCowBoyQuickGameRoomInfo = 2; // 快速局房间信息
+    optional client_proto.ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional client_proto.CowBoyQuickGameRoomInfo stCowBoyQuickGameRoomInfo = 2; // 快速局房间信息
 }
 
 // 创建牌局
 message CreateCowBoyGameRoomRequest{
-    required int64 uuid=1;                                          // 聊天室的创建者
-    optional CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo=3;     // 牌局的详细信息
+    optional int64 uuid=1;                                          // 聊天室的创建者
+    optional client_proto.CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo=3;     // 牌局的详细信息
 };
 
 message CreateCowBoyGameRoomResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    optional CowBoyGameRoomBaseInfo stGameRoomBaseInfo=2;           // 牌局的详细信息
+    optional client_proto.ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional client_proto.CowBoyGameRoomBaseInfo stGameRoomBaseInfo=2;           // 牌局的详细信息
 };
 
 // 开始牌局
 message StartCowBoyGameRoomRequest{
-    required int64 uuid = 1;                                        // 房主uuid
-    required int64 lGameRoomId = 2;                                 // 房间ID
+    optional int64 uuid = 1;                                        // 房主uuid
+    optional int64 lGameRoomId = 2;                                 // 房间ID
 }
 
 message StartCowBoyGameRoomResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional client_proto.ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     optional int64 uuid = 2;                                        // 房主uuid
     optional int64 lGameRoomId = 3;                                 // 房间ID
-    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
+    optional client_proto.CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
 // 进入房间
 message EnterCowBoyGameRoomRequest{
-    required int64 uuid = 1;                                        // 进入的玩家的uuid
-    required int64 lGameRoomId = 2;                                 // 进入的房间Id
+    optional int64 uuid = 1;                                        // 进入的玩家的uuid
+    optional int64 lGameRoomId = 2;                                 // 进入的房间Id
 }
 
 message EnterCowBoyGameRoomResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional client_proto.ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     optional int64 uuid = 2;                                        // 进入的玩家的uuid
     optional int64 lGameRoomId = 3;                                 // 进入的房间Id
-    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
+    optional client_proto.CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
 // 加入游戏 已经进入房间后，需要买入并加入游戏后才可以下注
 message JoinCowBoyGameRequest{
-    required int64 uuid = 1;                                        // 申请加入的玩家的uuid
-    required int64 lGameRoomId = 2;                                 // 申请加入的房间Id
+    optional int64 uuid = 1;                                        // 申请加入的玩家的uuid
+    optional int64 lGameRoomId = 2;                                 // 申请加入的房间Id
 }
 
 message JoinCowBoyGameResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional client_proto.ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     optional int64 uuid = 2;                                        // 申请加入的玩家的uuid
     optional int64 lGameRoomId = 3;                                 // 申请加入的房间Id
-    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
+    optional client_proto.CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
 // 购买筹码 购买筹码后且已加入才可以下注
 message BuyChipsRequest{
-    required int64 uuid = 1;                                        // 申请筹码的玩家的uuid
-    required int64 lGameRoomId = 2;                                 // 申请筹码的房间Id
-    required int64 lChips = 3;                                      // 申请的筹码量
+    optional int64 uuid = 1;                                        // 申请筹码的玩家的uuid
+    optional int64 lGameRoomId = 2;                                 // 申请筹码的房间Id
+    optional int64 lChips = 3;                                      // 申请的筹码量
     optional int64 lClubid = 4;                                     // 买入俱乐部ID
 }   
 
 message BuyChipsResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional client_proto.ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     optional int64 uuid = 2;                                        // 申请加入的玩家的uuid
     optional int64 lGameRoomId = 3;                                 // 申请加入的房间Id
-    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
+    optional client_proto.CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
 // 玩家下注
 message PlayerBetRequest{
-    required int64 uuid = 1;                                        // 下注的玩家的uuid
-    required int64 lGameRoomId = 2;                                 // 所在的房间Id
-    optional CowBoyBetInfos stCowBoyBetInfos = 3;                   // 下注信息 
+    optional int64 uuid = 1;                                        // 下注的玩家的uuid
+    optional int64 lGameRoomId = 2;                                 // 所在的房间Id
+    optional client_proto.CowBoyBetInfos stCowBoyBetInfos = 3;                   // 下注信息
     optional int32 bIsBetFromBettingStart = 4;                      // 此次下注是否从开始下注开始计算。1:是  0:不是
     optional int64 lBetDiffTime = 5;                                // 下注时间差，毫秒
     optional int32 iHandId = 6;                                     // 手数
 }
 
-message PlayerBetResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+message CowBoyGameServiceBetResponse{
+    optional client_proto.ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     optional int64 uuid = 2;                                        // 申请加入的玩家的uuid
     optional int64 lGameRoomId = 3;                                 // 申请加入的房间Id
-    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
-}
-
-// 购买上庄用的储备金
-message BuyBankChipRequest{
-    required int64 uuid = 1;                                        // 下注的玩家的uuid
-    required int64 lGameRoomId = 2;                                 // 所在的房间Id
-    required int64 lChips = 3;                                      // 购入的储备金 
-}
-
-message BuyBankChipResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    optional int64 uuid = 2;                                        // 申请加入的玩家的uuid
-    optional int64 lGameRoomId = 3;                                 // 申请加入的房间Id
-    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
-}
-
-// 申请上庄,进入上庄队列
-message CallBankRequest{
-    required int64 uuid = 1;                                        // 申请排队的玩家的uuid
-    required int64 lGameRoomId = 2;                                 // 所在的房间Id
-    required CowBoyQueuedBankInfo stCowBoyQueuedBankInfo = 3;       // 申请的具体结构体
-}
-
-message CallBankResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    optional int64 uuid = 2;                                        // 申请加入的玩家的uuid
-    optional int64 lGameRoomId = 3;                                 // 申请加入的房间Id
-    optional CowBoyGameRoomBankInfos stCowBoyGameRoomBankInfos = 4; // 庄家信息
-    optional CowBoyUserGameInfoNet stSelfCowBoyUserGameInfoNet = 5; // 玩家本人的信息
-}
-
-// 取消上庄排队
-message CancelCallBankRequest{
-    required int64 uuid = 1;                                        // 申请取消排队上庄的玩家uuid
-    required int64 lGameRoomId = 2;                                 // 所在房间ID
-}
-
-message CancelCallBankResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    optional CowBoyGameRoomBankInfos stCowBoyGameRoomBankInfos = 2; // 庄家信息
-    optional CowBoyUserGameInfoNet stSelfCowBoyUserGameInfoNet = 3; // 玩家本人的信息
-}
-
-// 查询房间中庄家的信息
-message GetBankInfosByRoomIdRequest{
-    required int64 uuid = 1;                                        // 执行操作的玩家uuid
-    required int64 lGameRoomId = 2;                                 // 所在房间ID
-}
-
-message GetBankInfosByRoomIdResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    optional CowBoyGameRoomBankInfos stCowBoyGameRoomBankInfos = 2; // 庄家信息
-    optional CowBoyUserGameInfoNet stSelfCowBoyUserGameInfoNet = 3; // 玩家本人的信息
-}
-
-// 用户主动站起
-message InitiativeStandUpReuqest{
-    required int64 uuid = 1;                                        // 主动站起的玩家的uuid
-    required int64 lGameRoomId = 2;                                 // 所在的房间Id
-}
-
-message InitiativeStandUpResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    optional int64 uuid = 2;                                        // 主动站起的玩家的uuid
-    optional int64 lGameRoomId = 3;                                 // 主动站起的房间Id
-    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
-}
-
-// 退出房间
-message QuitGameRoomRequest{
-    required int64 uuid = 1;                                        // 主动站起的玩家的uuid
-    required int64 lGameRoomId = 2;                                 // 所在的房间Id
-}
-
-message QuitGameRoomResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    optional int64 uuid = 2;                                        // 主动站起的玩家的uuid
-    optional int64 lGameRoomId = 3;                                 // 主动站起的房间Id
-}
-
-// 拉取房间基本信息（BaseInfo）
-message GetCowBoyGameRoomBaseInfosRequest{
-    repeated int64 vGameRoomIds = 1;                                // 要查询的房间ID 集合
-    optional int64 uuid = 2;                                        // 玩家的uuid
-}
-
-message GetCowBoyGameRoomBaseInfosResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    repeated int64 vGameRoomIds = 2;                                // 查询的房间ID
-    repeated CowBoyGameRoomBaseInfo vCowBoyGameRoomBaseInfos = 3;   // 对应的房间基本信息
-} 
-
-// 拉取房间信息
-message GetCowBoyGameRoomInfosRequest{
-    repeated int64 vGameRoomIds = 1;                                // 要查询的房间ID 集合
-    optional int64 uuid = 2;                                        // 玩家的uuid
-    optional int32 type = 3;										// 获取全部的玩家信息还是精简后的。0:精简，1:全部
-}
-
-message GetCowBoyGameRoomInfosResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    repeated int64 vGameRoomIds = 2;                                // 查询的房间ID
-    repeated CowBoyGameRoomInfo vCowBoyGameRoomInfos = 3;           // 对应的房间信息
-}
-
-// 拉取某个房间的全部历史手的胜负情况
-message GetAllCowBoyGameRoomHandHistoryRequest{
-    required int64 lGameRoomId = 1;                                 // 要查询的房间ID
-}
-
-message GetAllCowBoyGameRoomHandHistoryResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lGameRoomId = 2;                                 // 要查询的房间ID
-    repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 3;        // 每手胜负
-}
-
-// 心跳包
-message HelloGameRequest{
-    required int64 uuid = 1;                                        // 玩家uuid
-    required int64 lGameRoomId = 2;                                 // 房间ID
-}
-
-message HelloGameResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-}
-
-// 拉取旁观列表
-message GetStandByInfosRequest{
-    required int64 lGameRoomId = 1;                                 // 房间ID
-    required int64 uuid = 2;                                        // 申请操作的玩家UUID
-}
-
-message GetStandByInfosResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    repeated CowBoyUserGameInfoNet vCowBoyUserGameInfoNet = 2;      // 旁观玩家信息
-}
-
-// 解散房间
-message DisbandGameRoomRequest{
-    required int64 lGameRoomId = 1;                                 // 要解散的房间ID
-    required int64 uuid = 2;                                        // 操作人
-}
-
-message DisbandGameRoomResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lGameRoomId = 2;                                 // 要解散的房间ID
-    required int64 uuid = 3;                                        // 操作人
-}
-
-// 结束全部房间
-message CancelAllGameRoomRequest{
-    optional int64 now = 1;                                         //
-}
-
-message CancelAllGameRoomResponse{
-
-}
-
-// 拉取某个房间的最后N手历史胜负情况
-message GetLastNCowBoyGameRoomHandHistoryRequest{
-    required int64 lGameRoomId = 1;                                 // 要查询的房间ID
-    optional int32 iLength = 2;                                     // 查询最近多少手
-}
-
-message GetLastNCowBoyGameRoomHandHistoryResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lGameRoomId = 2;                                 // 要查询的房间ID
-    repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 3;        // 每手胜负
-}
-
-// 路图
-message GetCowBoyRoadMapRequest{
-    required int64 lGameRoomId = 1;                                 // 要查询的房间ID
-    optional int32 iLength = 2;                                     // 查询最近多少手
-}
-//路图结果，原始数据
-message GetCowBoyRoadMapResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lGameRoomId = 2;                                 // 要查询的房间ID
-    repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 3;        // 每手胜负,用于展示大路和连珠图
-    optional CowBoyBetPositionStatistics stCowBoyBetPositionStatistics = 4;//命中区域统计
-    optional CowBoyCensus stCowBoyCensus = 5;                       // 统计模块需要的数据
-    repeated CowBoyRoldMapSmallRoldList vCowBoyRoldMapSmallRoldList = 6;    // 小路结果
-    repeated CowBoyRoldMapBigRoldList vCowBoyRoldMapBigRoldList = 7;        // 大路结果
-    repeated CowBoyPredictedResult vCowBoyPredictedResult = 9;              // 预测结果
+    optional client_proto.CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;           // 最新的牛仔房间信息
 }
 
 
-// 依据牌局ID查询牌局赔付总额
-message GetTotalReturnsByRoomIdsRequest{
-    repeated int64 vGameRoomIds = 1;                                // 房间ID
-}
-
-message GetTotalReturnsByRoomIdsResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    repeated int64 vGameRoomIds = 2;                                // 房间ID
-    repeated int64 vTotalReturns = 3;                               // 赔付总值
-}
-
-// 依据牌局ID删除牌局
-message RemoveCowBoyGameRoomInfosRequest{
-    required int64 uuid = 1;                                        // 申请操作的玩家uuid
-    required int64 lGameRoomId = 2;                                 // 要移除的牌局ID
-}
-
-message RemoveCowBoyGameRoomInfosResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-}
-
-// 设置俱乐部级别限红
-message SetCMSClubLimitRedRequest{
-    required int64 lClubId = 1;                                     // 设置的俱乐部ID
-    required int64 lLimitRed = 2;                                   // 限定的下注值
-}
-message SetCMSClubLimitRedResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lClubId = 2;                                     // 设置的俱乐部ID
-}
-
-// 查询俱乐部级别限红
-message GetCMSClubLimitRedRequest{
-    required int64 lClubId = 1;                                     // 设置的俱乐部ID
-}
-message GetCMSClubLimitRedResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lClubId = 2;                                     // 设置的俱乐部ID
-    required int64 lLimitRed = 3;                                   // 限定的下注值
-}
-
-// 设置俱乐部玩家限红
-message SetCMSClubUserLimitRedRequest{
-    required int64 lClubId = 1;                                     // 设置的俱乐部ID
-    required int64 uuid = 2;                                        // 设置的玩家uuid
-    required int64 lLimitRed = 3;                                   // 限定的下注值
-    required int64 operator = 4;                                    // 操作人
-}
-message SetCMSClubUserLimitRedResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lClubId = 2;                                     // 设置的俱乐部ID
-    required int64 uuid = 3;                                        // 设置的玩家uuid
-}
-
-// 查询俱乐部玩家限红
-message GetCMSClubUserLimitRedRequest{
-    required int64 lClubId = 1;                                     // 设置的俱乐部ID
-    required int64 uuid = 2;                                        // 设置的玩家uuid
-}
-message GetCMSClubUserLimitRedResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lClubId = 2;                                     // 设置的俱乐部ID
-    required int64 uuid = 3;                                        // 设置的玩家uuid
-    optional int64 lLimitRed = 4;                                   // 限定的下注值
-    optional int64 operator = 5;                                    // 操作人
-}
-
-// 删除俱乐部的特定限红
-message RemoveCMSClubLimitRedRequest{
-    required int64 lClubId = 1;                                     // 俱乐部ID
-    optional int64 operator = 2;                                    // 操作人
-}
-message RemoveCMSClubLimitRedResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lClubId = 2;                                     // 俱乐部ID
-}
-
-// 删除俱乐部的特定限红
-message RemoveCMSClubUserLimitRedRequest{
-    required int64 lClubId = 1;                                     // 俱乐部ID
-    optional int64 uuid = 2;                                        // 删除的玩家
-    optional int64 operator = 3;                                    // 操作人
-}
-message RemoveCMSClubUserLimitRedResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lClubId = 2;                                     // 俱乐部ID
-}
-
-// 获取上局回顾信息
-message GetCowBoyUpperBoardReviewRequest{
-    required int64 uuid = 1;                                           //用户的uuid
-    required int64 lGameRoomID = 2;                                    //牌局id
-    required int64 lHandID = 3;                                        //手数id
-}
-message GetCowBoyUpperBoardReviewResponse{
-    required ERROR_CODE_TYPE eErrCode=1;
-    optional int64 lGameRoomID = 2;                                    //牌局id
-    repeated int32 vTableCards = 3;                                    //牌桌上的牌， -1 代表没有
-    repeated int32 vCowBoyCards = 4;                                   //牛仔的手牌， -1 代表没有
-    repeated int32 vCowCards = 5;                                      //牛的手牌 ， -1 代表没有
-    repeated BET_POSITION vWinBetPosition = 6;                         //当手命中区域
-    repeated CowBoyResultInfo vCowBoyResultInfo = 7;                   //玩家结算详细信息
-    optional int64 lTotalBet = 8;                                      //总下注额
-    optional int64 lTotalWin = 9;                                      //总赢取    
-    repeated AllCowBoyUpperBoardReview vAllCowBoyUpperBoardReview = 10;//包含当前手及前10手的数据
-}
-
-message SetCowBoyGameRecommendRequest{
-    required int64 roomid = 1;                                                                  //房间id
-    optional int32 iRecommend=2;                                                                //0关闭 1开启
-}
-
-message SetCowBoyGameRecommendResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;              
-}
-
-//买入限制
-//设置俱乐部级别限红(买入)
-message SetCMSClubLimitBuyingRequest{
-    required int64 lClubId = 1;                                     // 设置的俱乐部ID
-    required int64 lLimitBuying = 2;                                   // 限定的买入值
-}
-message SetCMSClubLimitBuyingResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lClubId = 2;                                     // 设置的俱乐部ID
-}
-
-// 查询俱乐部级别限红(买入)
-message GetCMSClubLimitBuyingRequest{
-    required int64 lClubId = 1;                                     // 设置的俱乐部ID
-}
-message GetCMSClubLimitBuyingResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lClubId = 2;                                     // 设置的俱乐部ID
-    required int64 lLimitBuying = 3;                                   // 限定的买入值
-}
-
-// 设置俱乐部玩家买入限红
-message SetCMSClubUserLimitBuyingRequest{
-    required int64 lClubId = 1;                                     // 设置的俱乐部ID
-    required int64 uuid = 2;                                        // 设置的玩家uuid
-    required int64 lLimitBuying = 3;                                   // 限定的买入值
-    required int64 operator = 4;                                    // 操作人
-}
-message SetCMSClubUserLimitBuyingResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lClubId = 2;                                     // 设置的俱乐部ID
-    required int64 uuid = 3;                                        // 设置的玩家uuid
-}
-
-// 查询俱乐部玩家买入限红
-message GetCMSClubUserLimitBuyingRequest{
-    required int64 lClubId = 1;                                     // 设置的俱乐部ID
-    required int64 uuid = 2;                                        // 设置的玩家uuid
-}
-message GetCMSClubUserLimitBuyingResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lClubId = 2;                                     // 设置的俱乐部ID
-    required int64 uuid = 3;                                        // 设置的玩家uuid
-    optional int64 lLimitBuying = 4;                                   // 限定的下注值
-    optional int64 operator = 5;                                    // 操作人
-}
-
-// 删除俱乐部的特定买入限红
-message RemoveCMSClubLimitBuyingRequest{
-    required int64 lClubId = 1;                                     // 俱乐部ID
-    optional int64 operator = 2;                                    // 操作人
-}
-message RemoveCMSClubLimitBuyingResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lClubId = 2;                                     // 俱乐部ID
-}
-
-// 删除俱乐部玩家的特定买入限红
-message RemoveCMSClubUserLimitBuyingRequest{
-    required int64 lClubId = 1;                                     // 俱乐部ID
-    optional int64 uuid = 2;                                        // 删除的玩家
-    optional int64 operator = 3;                                    // 操作人
-}
-message RemoveCMSClubUserLimitBuyingResponse{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lClubId = 2;                                     // 俱乐部ID
-}
 
 service CowBoyGameService {
     // 创建房间
@@ -485,75 +116,6 @@ service CowBoyGameService {
     // 购买筹码
     rpc buyChips(BuyChipsRequest) returns (BuyChipsResponse); 
     // 玩家下注
-    rpc bet(PlayerBetRequest) returns (PlayerBetResponse); 
-    // 购买庄家储备金
-    rpc buyBankChip(BuyBankChipRequest) returns (BuyBankChipResponse);
-    // 排队抢庄
-    rpc callBank(CallBankRequest) returns (CallBankResponse);
-    // 取消排队抢庄
-    rpc cancelCallBank(CancelCallBankRequest) returns (CancelCallBankResponse);
-    // 查询房间内庄家信息
-    rpc getBankInfosByRoomId(GetBankInfosByRoomIdRequest) returns (GetBankInfosByRoomIdResponse);
-    // 主动站起
-    rpc initiativeStandUp(InitiativeStandUpReuqest) returns (InitiativeStandUpResponse);
-    // 退出房间
-    rpc quitGameRoom(QuitGameRoomRequest) returns (QuitGameRoomResponse);
-    // 拉取房间基本信息
-    rpc getCowBoyGameRoomBaseInfos(GetCowBoyGameRoomBaseInfosRequest) returns (GetCowBoyGameRoomBaseInfosResponse);
-    // 拉取房间信息
-    rpc getCowBoyGameRoomInfos(GetCowBoyGameRoomInfosRequest) returns (GetCowBoyGameRoomInfosResponse);
-    // 拉取某个房间的全部历史手的胜负情况
-    rpc getAllCowBoyGameRoomHandHistory(GetAllCowBoyGameRoomHandHistoryRequest) returns (GetAllCowBoyGameRoomHandHistoryResponse);
-    // 游戏心跳包
-    rpc helloGame(HelloGameRequest) returns (HelloGameResponse);
-    // 拉取旁观列表
-    rpc getStandByInfos(GetStandByInfosRequest) returns (GetStandByInfosResponse);
-    // 解散房间
-    rpc disbandGameRoom(DisbandGameRoomRequest) returns (DisbandGameRoomResponse);
-    // 结束全部房间
-    rpc cancelAllGameRoom(CancelAllGameRoomRequest) returns (CancelAllGameRoomResponse);
-    // 拉取最后N手牛仔牌局
-    rpc getLastNCowBoyGameRoomHandHistory(GetLastNCowBoyGameRoomHandHistoryRequest) returns (GetLastNCowBoyGameRoomHandHistoryResponse); 
-    // 获取路图
-    rpc getCowBoyRoadMap(GetCowBoyRoadMapRequest) returns (GetCowBoyRoadMapResponse);
-    // 依据牌局ID查询牌局赔付总额
-    rpc getTotalReturnsByRoomIds(GetTotalReturnsByRoomIdsRequest) returns (GetTotalReturnsByRoomIdsResponse);
-    // 获取上局回顾信息
-    rpc getCowBoyUpperBoardReview(GetCowBoyUpperBoardReviewRequest) returns (GetCowBoyUpperBoardReviewResponse);
-
-
-    // CMS设置俱乐部特定限红
-    rpc setCMSClubLimitRed(SetCMSClubLimitRedRequest) returns (SetCMSClubLimitRedResponse);
-    // CMS设置俱乐部特定限红
-    rpc getCMSClubLimitRed(GetCMSClubLimitRedRequest) returns (GetCMSClubLimitRedResponse);
-    // CMS设置俱乐部玩家特定限红
-    rpc setCMSClubUserLimitRed(SetCMSClubUserLimitRedRequest) returns (SetCMSClubUserLimitRedResponse);
-    // CMS设置俱乐部玩家特定限红
-    rpc getCMSClubUserLimitRed(GetCMSClubUserLimitRedRequest) returns (GetCMSClubUserLimitRedResponse);
-    // CMS移除俱乐部的特定限红
-    rpc removeCMSClubLimitRed(RemoveCMSClubLimitRedRequest) returns (RemoveCMSClubLimitRedResponse);
-    // CMS移除俱乐部某个用户的特定限红
-    rpc removeCMSClubUserLimitRed(RemoveCMSClubUserLimitRedRequest) returns (RemoveCMSClubUserLimitRedResponse);
-    //推荐位
-    rpc setCowBoyGameRecommend(SetCowBoyGameRecommendRequest) returns(SetCowBoyGameRecommendResponse);
-
-    // 暂时没啥用
-    rpc removeCowBoyGameRoomInfosDebug(RemoveCowBoyGameRoomInfosRequest) returns (RemoveCowBoyGameRoomInfosResponse);
-    rpc getCowBoyGameRoomInfosDebug(GetCowBoyGameRoomInfosRequest) returns (GetCowBoyGameRoomInfosResponse);
-
-    //买入限红
-    //特定俱乐部买入限红
-    rpc setCMSClubLimitBuying(SetCMSClubLimitBuyingRequest) returns (SetCMSClubLimitBuyingResponse);
-    // CMS获取俱乐部特定买入限红
-    rpc getCMSClubLimitBuying(GetCMSClubLimitBuyingRequest) returns (GetCMSClubLimitBuyingResponse);
-    // CMS设置俱乐部玩家特定买入限红
-    rpc setCMSClubUserLimitBuying(SetCMSClubUserLimitBuyingRequest) returns (SetCMSClubUserLimitBuyingResponse);
-    // CMS获取俱乐部玩家特定买入限红
-    rpc getCMSClubUserLimitBuying(GetCMSClubUserLimitBuyingRequest) returns (GetCMSClubUserLimitBuyingResponse);
-    // CMS移除俱乐部的特定买入限红
-    rpc removeCMSClubLimitBuying(RemoveCMSClubLimitBuyingRequest) returns (RemoveCMSClubLimitBuyingResponse);
-    // CMS移除俱乐部某个用户的特定买入限红
-    rpc removeCMSClubUserLimitBuying(RemoveCMSClubUserLimitBuyingRequest) returns (RemoveCMSClubUserLimitBuyingResponse);
+    rpc bet(PlayerBetRequest) returns (CowBoyGameServiceBetResponse);
 };
 
-option java_generic_services = true;

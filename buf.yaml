@@ -1,0 +1,28 @@
+# For details on buf.yaml configuration, visit https://buf.build/docs/configuration/v2/buf-yaml
+version: v1
+
+lint:
+  use:
+    - STANDARD
+  except:
+    # ✅ 基础包结构灵活
+    - PACKAGE_VERSION_SUFFIX        # 不强制包名带 v1
+    - PACKAGE_LOWER_SNAKE_CASE      # 包名 client_proto 可保留驼峰或小写
+
+    # ✅ 文件命名允许驼峰
+    - FILE_LOWER_SNAKE_CASE
+
+    # ✅ 枚举类型/值命名规则关闭（保留现有 Cmd_ / *_IGNORE 风格）
+    - ENUM_PASCAL_CASE              # 不强制 enum 类型名 PascalCase
+    - ENUM_VALUE_PREFIX             # 不要求值名以 TEXAS_CMD_ 前缀
+    - ENUM_VALUE_UPPER_SNAKE_CASE   # 不要求值名全大写下划线
+    - ENUM_ZERO_VALUE_SUFFIX        # 不强制首项以 _UNSPECIFIED 结尾
+
+    # ✅ 字段命名规则关闭（保留 eGameState、lRoomId、stUserInfo）
+    - FIELD_LOWER_SNAKE_CASE
+    - RPC_PASCAL_CASE
+    - RPC_REQUEST_STANDARD_NAME
+
+breaking:
+  use:
+    - FILE

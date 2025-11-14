@@ -1,34 +1,34 @@
+syntax = "proto3";
 import "client_proto/TexasPokerCommon.proto";
 import "client_proto/TexasPokerHttpUser.proto";
 
-package texaspoker;
+package client_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/client_proto;client_proto";
 
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerHttpBill";
 
 /////////////////////////////////////////////////////////////////////////////
 //账单相关
 //////////////////////////////////////////////////////////////////////////////
 // 所有类型牌局通用的个人本局战绩统计，适用于新版战绩统计
 message GameUserStatisticsInfoNet{
-    required int64 lHandsCount = 1;                         // 本局总手数
-    required int64 lDealtHands = 2;                         // 本局入池次数，用于结合总手数计算界面中“入池率”
-    required int64 lWonPots = 3;                            // 本局收Pot次数，用于结合入池次数计算界面中“收Pot率”
-    required int64 lAllinsCount = 4;                        // 本局All-in次数
-    required int64 lWonAllins = 5;                          // 本局All-in获胜次数，用于结合All-in次数计算界面中“All-in胜率”
-    required int64 lSurvivedFlops = 6;                      // 本局进入翻牌圈次数，用于计算翻牌率
-    required int64 lFlopWins = 7;                           // 翻牌圈获胜次数，用于计算翻牌胜率
-    required int64 lSurvivedTurns = 8;                      // 本局进入转牌圈次数，用于计算转牌率
-    required int64 lTurnWins = 9;                           // 转牌圈获胜次数，用于计算转牌胜率
-    required int64 lSurvivedRivers = 10;                    // 本局进入河牌圈次数，用于计算河牌率
-    required int64 lRiverWins = 11;                         // 河牌圈获胜次数，用于计算河牌胜率
-    required int64 lSurvivedShowdowns = 12;                 // 本局进入摊牌圈次数，用于计算摊牌率
-    required int64 lShowdownWins = 13;                      // 摊牌圈获胜次数，用于计算摊牌胜率
+    optional int64 lHandsCount = 1;                         // 本局总手数
+    optional int64 lDealtHands = 2;                         // 本局入池次数，用于结合总手数计算界面中“入池率”
+    optional int64 lWonPots = 3;                            // 本局收Pot次数，用于结合入池次数计算界面中“收Pot率”
+    optional int64 lAllinsCount = 4;                        // 本局All-in次数
+    optional int64 lWonAllins = 5;                          // 本局All-in获胜次数，用于结合All-in次数计算界面中“All-in胜率”
+    optional int64 lSurvivedFlops = 6;                      // 本局进入翻牌圈次数，用于计算翻牌率
+    optional int64 lFlopWins = 7;                           // 翻牌圈获胜次数，用于计算翻牌胜率
+    optional int64 lSurvivedTurns = 8;                      // 本局进入转牌圈次数，用于计算转牌率
+    optional int64 lTurnWins = 9;                           // 转牌圈获胜次数，用于计算转牌胜率
+    optional int64 lSurvivedRivers = 10;                    // 本局进入河牌圈次数，用于计算河牌率
+    optional int64 lRiverWins = 11;                         // 河牌圈获胜次数，用于计算河牌胜率
+    optional int64 lSurvivedShowdowns = 12;                 // 本局进入摊牌圈次数，用于计算摊牌率
+    optional int64 lShowdownWins = 13;                      // 摊牌圈获胜次数，用于计算摊牌胜率
 };
 
 //每个人的输赢信息,uuid 1000 背保险盈亏的专用账号
 message UserBillInfoNet{
-    required int64 uuid=1;                                  //用户的基本信息
+    optional int64 uuid=1;                                  //用户的基本信息
     optional int64 lTotalBuyStacks=2;                       //用户一共买入了多少筹码
     optional int64 lRemainBuyStacks=3;                      //用户最后还剩下多少筹码(包括保险的盈亏)(包括玩家卸下的筹码)
     optional int64 iSngRank=4;                              //sng排名
@@ -44,7 +44,7 @@ message UserBillInfoNet{
 
 //账单结构
 message NormalBillInfoNet{
-    required int64 lBillID=1;                               //账单ID
+    optional int64 lBillID=1;                               //账单ID
     optional int32 bOwnerDeleted=2;                         //账单主人是否已经删除了账单
     optional string sPlayName=3;                            //账单记录的牌局的名称
     optional UserBaseInfoNet stCreateUserBaseInfo=4;        //牌局创建者
@@ -70,7 +70,7 @@ message NormalBillInfoNet{
 };
 
 message SNGBillInfoNet{
-    required int64 lBillID=1;                               //账单ID
+    optional int64 lBillID=1;                               //账单ID
     optional int32 bOwnerDeleted=2;                         //账单主人是否已经删除了账单
     optional string sPlayName=3;                            //账单记录的牌局的名称
     optional UserBaseInfoNet stCreateUserBaseInfo=4;        //牌局创建者
@@ -94,12 +94,12 @@ message SNGBillInfoNet{
 
 //分享账单信息
 message ShareBillInfoNet{
-    required BillInfoNet stBillInfo=1;                        //分享的账单信息
+    optional BillInfoNet stBillInfo=1;                        //分享的账单信息
     optional int64 lShareUuid=2;                              //分享人的uuid
 };
 
 message BillInfoNet{
-    required GAME_ROOM_TYPE eGameRoomType=1;                //牌局类型
+    optional GAME_ROOM_TYPE eGameRoomType=1;                //牌局类型
     optional NormalBillInfoNet stNormalBillInfoNet=2;       //普通牌局账单
     optional SNGBillInfoNet stSNGBillInfoNet=3;             //SNG牌局账单
     optional int32 bClubManager=4;                          //俱乐部局（包括联盟局），获取账单的用户是否为管理员
@@ -112,12 +112,12 @@ message BillInfoNet{
 
 //获取试试账单信息
 message CSGetBillInfoByRoomID{
-    required int64 uuid=1;                                   //要获取账单的用户
+    optional int64 uuid=1;                                   //要获取账单的用户
     optional int64 lRoomID=2;                                //要获取的房间的账单
 };
 
 message SCGetBillInfoByRoomIDRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional BillInfoNet stBillInfoNet=2;                     //用户的baseinfo信息
     repeated UserBaseInfoNet vPlays=3;                        //玩家列表
     repeated UserBaseInfoNet vStandBysOnline=4;               //旁观在线观列表
@@ -127,33 +127,33 @@ message SCGetBillInfoByRoomIDRsp{
 
 //删除账单
 message CSRemoveBill{
-    required int64 lBillID=1;                               //要删除的账单的ID
-    required int64 uuid=2;                                  //要删除的账单的用户的uuid
+    optional int64 lBillID=1;                               //要删除的账单的ID
+    optional int64 uuid=2;                                  //要删除的账单的用户的uuid
 };
 
 message SCRemoveBillRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lBillID=2;                               //要删除的账单的ID
 };
 
 // 获取账单列表协议V3
 message CSGetBillInfosV3 {
-    required int64 uuid = 1;                                // 要获取账单的用户
+    optional int64 uuid = 1;                                // 要获取账单的用户
     optional int64 lNewestTime = 2;                         // 客户端账单中最新的那个，0代表获取最新的iNum条，如果有数值，则获取这个时间以后的iNum条
     optional int32 iNum = 3;                                // 获取数量
     optional int64 lClubID = 4;                             // 俱乐部ID，如果ID为0，则说明要获取的不是俱乐部数据，而是所有的账单数据
-    required GAME_ROOM_TYPE eGameRoomType = 5;              // 牌局类型，仅当下划时提供该类型对应的生涯数据数组，生涯数据会一次性包含1/7/30日的部分
-    required string sTimeZoneId = 6;                        // 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换，用于确定1/7/30日战绩统计的准确日期划分
+    optional GAME_ROOM_TYPE eGameRoomType = 5;              // 牌局类型，仅当下划时提供该类型对应的生涯数据数组，生涯数据会一次性包含1/7/30日的部分
+    optional string sTimeZoneId = 6;                        // 客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换，用于确定1/7/30日战绩统计的准确日期划分
 };
 
 // 获取账单列表协议V3回包
 message SCGetBillInfosV3Rsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     repeated BillInfoNet stBillInfoNet = 2;
     optional int32 iUnReadNum = 3;                          // 获取账单数量
     optional int64 lNewestTime = 4;                         // 客户端账单中最新的那个，0代表获取最新的iNum条，如果有数值，则获取这个时间以后的iNum条
     optional int64 lClubID = 5;                             // 俱乐部ID，如果ID为0，则说明要获取的不是俱乐部数据，而是所有的账单数据
-    required GAME_ROOM_TYPE eGameRoomType = 6;              // 牌局类型，仅当下划时提供该类型对应的生涯数据数组，生涯数据会一次性包含1/7/30日的部分
+    optional GAME_ROOM_TYPE eGameRoomType = 6;              // 牌局类型，仅当下划时提供该类型对应的生涯数据数组，生涯数据会一次性包含1/7/30日的部分
     repeated UserStatisticsInfoNetNormals stUserStatisticsInfoNetNormals = 7;               // 个人普通牌局相应类型生涯数据数组，一次性包含1/7/30日的部分，请以UNIT_OF_DAYS_TYPE区分
     optional UserStatisticsInfoNetTournaments stUserStatisticsInfoNetTournaments = 8;       // 个人锦标赛相应类型生涯数据由于已取消1/7/30日维度，不再以数组形式提供
     repeated UserStatisticsInfoNetOfc stUserStatisticsInfoNetOfc = 9;                       // 个人大菠萝牌局相应类型生涯数据数组，一次性包含1/7/30日的部分，请以UNIT_OF_DAYS_TYPE区分
@@ -161,14 +161,14 @@ message SCGetBillInfosV3Rsp {
 
 // 获取具体一个账单协议V3
 message CSGetBillInfoByBillIDV3 {
-    required int64 uuid = 1;                                // 要获取账单的用户
-    required int64 lBillID=2;                               //账单ID
+    optional int64 uuid = 1;                                // 要获取账单的用户
+    optional int64 lBillID=2;                               //账单ID
     optional int32 iShareFlag = 3;                          //是否分享
 };
 
 // 获取具体一个账单协议V3回包
 message SCGetBillInfoByBillIDV3Rsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional BillInfoNet stBillInfoNet = 2;
     optional int32 iShareFlag = 3;                          //是否分享
 };

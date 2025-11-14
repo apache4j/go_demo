@@ -1,3 +1,4 @@
+syntax = "proto3";
 // See README.txt for information and build instructions.
 
 import "client_proto/TexasPokerCommon.proto";
@@ -5,36 +6,39 @@ import "client_proto/TexasPoker.proto";
 import "client_proto/TexasPokerHttpBill.proto";
 import "client_proto/TexasPokerHttpLeague.proto";
 
-package texaspoker;
+package client_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/client_proto;client_proto";
 
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerHttpClub";
 
 
 //[俱乐部相关操作]
-enum CLUB_ACT{
-    CLUB_ACCEPT_INVITE = 1;	// 接受进入俱乐部
-    CLUB_DENY_INVITE = 2;	// 拒绝进入俱乐部
-    CLUB_REMOVE_INVITE = 3; 	// 添加好友邀请
+enum CLUB_ACT {
+  CLUB_ACT_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
+    CLUB_ACT_CLUB_ACCEPT_INVITE = 1;	// 接受进入俱乐部
+    CLUB_ACT_CLUB_DENY_INVITE = 2;	// 拒绝进入俱乐部
+    CLUB_ACT_CLUB_REMOVE_INVITE = 3; 	// 添加好友邀请
 };
 
 
 //[俱乐部会员类型类型]
-enum CLUB_USER_LEVEL{
-    CLUB_USER_CREATOR = 1;                        //俱乐部的创始人
-    CLUB_USER_GAME_MANAGER= 2;                    //俱乐部牌局管理员
-    CLUB_USER_AFFAIRS_MANAGER = 3;                //俱乐部事务管理员
-    CLUB_USER_IUNIOR = 4;                         //俱乐部一般会员
+enum CLUB_USER_LEVEL {
+  CLUB_USER_LEVEL_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
+    CLUB_USER_LEVEL_CLUB_USER_CREATOR = 1;                        //俱乐部的创始人
+    CLUB_USER_LEVEL_CLUB_USER_GAME_MANAGER= 2;                    //俱乐部牌局管理员
+    CLUB_USER_LEVEL_CLUB_USER_AFFAIRS_MANAGER = 3;                //俱乐部事务管理员
+    CLUB_USER_LEVEL_CLUB_USER_IUNIOR = 4;                         //俱乐部一般会员
 };
 
 //俱乐部用户信息
 message ClubUserInfo{
-    required int64 uuid = 1;                                            //内部唯一标识，未注册填0
-    required string strNick = 2;                                        //昵称或者备注
-    required string sShowID = 3;                                        //展示的用户id
-    required int64 lLoginTime = 4;                                      //logintime
-    required string strSmallCover = 5;                                  //用户缩略头像
-    required CLUB_USER_LEVEL eClubUserLevel=6;                          //用户的俱乐部会员等级
+    optional int64 uuid = 1;                                            //内部唯一标识，未注册填0
+    optional string strNick = 2;                                        //昵称或者备注
+    optional string sShowID = 3;                                        //展示的用户id
+    optional int64 lLoginTime = 4;                                      //logintime
+    optional string strSmallCover = 5;                                  //用户缩略头像
+    optional CLUB_USER_LEVEL eClubUserLevel=6;                          //用户的俱乐部会员等级
     optional int32 iGender = 7;                                         //性别 0是女，1是男，好记，你们懂的
     optional int64 lCreditBalance = 8;                                  //联盟币余额，带小数
     optional int64 lCreditInGame = 9;                                   //游戏中联盟币数量，带小数
@@ -69,59 +73,59 @@ message ClubUserCrditInfo{
 
 //俱乐部信息新版
 message ClubInfo{
-    required ClubBaseInfo stClubBaseInfo = 1;                             //俱乐部的ID
+    optional ClubBaseInfo stClubBaseInfo = 1;                             //俱乐部的ID
     repeated ClubUserInfo vClubUserInfo = 2;                              //俱乐部成员信息（返回群主＋管理员＋部分一般人员总数不超过10个）
 }
 
 //拉取俱乐部成员信息
 message CSGetClubMember{
-    required int64 uuid=1;                                      //请求者uuid
-    required int64 lClubID=2;                                   //俱乐部ID
+    optional int64 uuid=1;                                      //请求者uuid
+    optional int64 lClubID=2;                                   //俱乐部ID
 }
 
 message SCGetClubMemberRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                      //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                      //命令是否成功 0 成功 1 不成功
     repeated ClubUserInfo vClubUserInfo = 2;                    //返回俱乐部成员信息
     optional int64 lClubID=3;                                   //俱乐部ID
 }
 
 //创建俱乐部
 message CSCreateClub{
-    required int64 uuid=1;                                      //创建者uuid
-    required string sClubName=2;                                //俱乐部名称
-    required string sClubLocation=3;                            //俱乐部地址
+    optional int64 uuid=1;                                      //创建者uuid
+    optional string sClubName=2;                                //俱乐部名称
+    optional string sClubLocation=3;                            //俱乐部地址
 }
 
 message SCCreateClubRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                      //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                      //命令是否成功 0 成功 1 不成功
     optional ClubInfo stClubInfo = 2;                           //返回俱乐部信息
 }
 
 //加入俱乐部
 message CSEnterClub{
-    required int64 uuid=1;                                      //创建者uuid
-    required int64 lClubID=2;                                   //俱乐部的ID
-    required string sHint=3;                                    //加入俱乐部的留言
+    optional int64 uuid=1;                                      //创建者uuid
+    optional int64 lClubID=2;                                   //俱乐部的ID
+    optional string sHint=3;                                    //加入俱乐部的留言
     optional int32  iEnterType=4;                               //0默认方式，1是通过分享链接加入
 }
 
 message SCEnterClubRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                      //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                      //命令是否成功 0 成功 1 不成功
     optional ClubInfo stClubInfo=2;                             //俱乐部的ID
     optional CLUB_USER_LEVEL eClubUserLevel=3;                  //加入俱乐部的状态
 }
 
 //[加入好友邀请]
 message CSClubAction{
-    required int64 uuid = 1;  			// 做出动作的uuid
-    required int64 lClubID=2;           // 做出动作的俱乐部
-    required int64 lActionedID=3;       // 被动做的用户
-    required CLUB_ACT eClubAct = 4; 	// 俱乐部动作
+    optional int64 uuid = 1;  			// 做出动作的uuid
+    optional int64 lClubID=2;           // 做出动作的俱乐部
+    optional int64 lActionedID=3;       // 被动做的用户
+    optional CLUB_ACT eClubAct = 4; 	// 俱乐部动作
     optional string sHint = 5;          // 备注，再邀请好友的时候有用
 };
 
 message SCClubActionRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;						//0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;						//0成功，1失败
     optional ClubInfo stClubInfo=2;                             //Club目前的状态
     optional CLUB_ACT eClubAct = 3;                             // 俱乐部动作
     optional int64 lActionedID=4;                               // 被动做的用户
@@ -129,65 +133,67 @@ message SCClubActionRsp {
 
 
 //[俱乐部搜索类型]
-enum CLUB_SEARCH_TYPE{
-    CLUB_ID_SEARCH = 1;              //通过昵称进行搜索
-    CLUB_OTHER_SEARCH = 2;           //通过uuid进行搜索
+enum CLUB_SEARCH_TYPE {
+  CLUB_SEARCH_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
+    CLUB_SEARCH_TYPE_CLUB_ID_SEARCH = 1;              //通过昵称进行搜索
+    CLUB_SEARCH_TYPE_CLUB_OTHER_SEARCH = 2;           //通过uuid进行搜索
 };
 
 //搜索俱乐部
 message CSSearchClub{
-    required int64 uuid=1;
-    required string sKeyWord=2;
-    required int32 iOffset=3;                                     //获取的偏移量
-    required int32 iNum=4;                                        //获取的数量
+    optional int64 uuid=1;
+    optional string sKeyWord=2;
+    optional int32 iOffset=3;                                     //获取的偏移量
+    optional int32 iNum=4;                                        //获取的数量
     optional CLUB_SEARCH_TYPE eClubSearchType =5;                 //获取的数量
 };
 
 message SCSearchClubRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;			            //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;			            //0成功，1失败
     repeated ClubBaseInfo vClubBaseInfos=2;                              //搜索结果
 };
 
 //通过地点获取俱乐部
 message CSGetClubsByLocation{
-    required int64 uuid=1;
-    required string sClubLocation=2;
-    required int32 iOffset=3;                                     //获取的偏移量
-    required int32 iNum=4;                                        //获取的数量
+    optional int64 uuid=1;
+    optional string sClubLocation=2;
+    optional int32 iOffset=3;                                     //获取的偏移量
+    optional int32 iNum=4;                                        //获取的数量
 };
 
 message SCGetClubsByLocationRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;						//0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;						//0成功，1失败
     repeated ClubBaseInfo vClubBaseInfos=2;                             //搜索结果
 };
 
 //获取热点俱乐部
 message CSGetHotClubs{
-    required int64 uuid=1;
+    optional int64 uuid=1;
 };
 
 message SCGetHotClubsRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;						//0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;						//0成功，1失败
     repeated ClubBaseInfo vClubBaseInfos=2;                             //搜索结果
 };
 
 //设置俱乐部信息
 message CSSetClubInfo{
-    required int64 uuid=1;
-    required int64 lClubID=2;
+    optional int64 uuid=1;
+    optional int64 lClubID=2;
     optional string sClubName=3;                                        //俱乐部名称
     optional string sDesc=4;                                            //俱乐部描述
 };
 
 message SCSetClubInfoRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                                  //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;                                  //0成功，1失败
     optional ClubBaseInfo stClubBaseInfos=2;                                //设置后的俱乐部信息
 };
 
 //设置俱乐部的设置信息
 message CSSetClubSetting{
-    required int64 uuid=1;
-    required int64 lClubID=2;
+    optional int64 uuid=1;
+    optional int64 lClubID=2;
     optional int32 bClubMsgMute=3;                                     //俱乐部信息
     optional int32 bClubMsgVibrate=4;                                  //俱乐部震动
     optional int32 bVerify=5;                                          //加入俱乐部是否需要验证
@@ -195,20 +201,20 @@ message CSSetClubSetting{
 }
 
 message SCSetClubSettingRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                              //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;                              //0成功，1失败
     optional ClubBaseInfo stClubBaseInfos=2;                            //设置后的俱乐部信息
 }
 
 //设置俱乐部会员级别,删除俱乐部管理员也用这个
 message CSSetClubUserLevel{
-    required int64 uuid=1;
-    required int64 lClubID=2;
-    required int64 lClubUserUuid=3;                                 //所设置的UUID
-    required CLUB_USER_LEVEL eClubUserLevel=4;                      //用户的俱乐部会员等级
+    optional int64 uuid=1;
+    optional int64 lClubID=2;
+    optional int64 lClubUserUuid=3;                                 //所设置的UUID
+    optional CLUB_USER_LEVEL eClubUserLevel=4;                      //用户的俱乐部会员等级
 };
 
 message SCSetClubUserLevelRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          
+    optional ERROR_CODE_TYPE eErrCode = 1;                          
     optional int64 lClubID=2;
     optional int64 lClubUserUuid=3;                                 //所设置的UUID
     optional CLUB_USER_LEVEL eClubUserLevel=4;                      //用户的俱乐部会员等级
@@ -216,13 +222,13 @@ message SCSetClubUserLevelRsp{
 
 //上传俱乐部头像
 message CSUploadClubICon{
-    required int64 uuid=1;
-    required int64 lClubID=2;
+    optional int64 uuid=1;
+    optional int64 lClubID=2;
     optional bytes vIconDatas=3;                                    //俱乐部的头像
 }
 
 message SCUploadClubIConRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
     optional int64 lClubID=2;
     optional string sSmallClubIcon=3;                               //俱乐部的大url
     optional string sBigClubIcon=4;                                 //俱乐部的小url
@@ -230,14 +236,14 @@ message SCUploadClubIConRsp{
 
 //上传俱乐部相册照片
 message CSUploadClubCover{
-    required int64 uuid=1;
-    required int64 lClubID=2;
+    optional int64 uuid=1;
+    optional int64 lClubID=2;
     optional bytes vIconDatas=3;                                    //俱乐部的相册
     optional int32 iPos = 4;                                        //插入照片在相册中的位置
 }
 
 message SCUploadClubCoverRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
     optional int64 lClubID=2;
     repeated string sSmallAlbums=3;                                     //俱乐部相册小图
     repeated string sBigAlbums=4;                                      //俱乐部相册大图
@@ -245,13 +251,13 @@ message SCUploadClubCoverRsp{
 
 //删除用户相册照片
 message CSDeleteClubCover{
-    required int64 uuid=1;
-    required int64 lClubID=2;
+    optional int64 uuid=1;
+    optional int64 lClubID=2;
     optional int32 iPos = 3;                                        //插入照片在相册中的位置
 }
 
 message SCDeleteClubCoverRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
     optional int64 lClubID=2;
     repeated string sSmallAlbums=3;                                     //俱乐部相册小图
     repeated string sBigAlbums=4;                                      //俱乐部相册大图
@@ -259,64 +265,62 @@ message SCDeleteClubCoverRsp{
 
 //获取我的俱乐部
 message CSGetMyClubs{
-    required int64 uuid=1;
+    optional int64 uuid=1;
 }
 
 message SCGetMyClubsRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
     repeated ClubBaseInfo vMyClubBaseInfos = 2;                             //返回我的俱乐部信息
     repeated ClubBaseInfo vAttendedClubBaseInfos = 3;                       //返回我参加的俱乐部信息
 }
 
 message ClubManagerBaseInfo{
-    required ClubBaseInfo stClubBaseInfo=1;
+    optional ClubBaseInfo stClubBaseInfo=1;
     optional CLUB_USER_LEVEL eClubUserLevel=2;                      //用户的俱乐部会员等级
     optional int64 lCreditBalance = 3;                              //玩家在本俱乐部联盟币余额，带小数
 }
 
 //获取我的俱乐部
 message CSGetMyClubsV2{
-    required int64 uuid=1;
+    optional int64 uuid=1;
 }
 
 message SCGetMyClubsV2Rsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                                          //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;                                          //0成功，1失败
     repeated ClubManagerBaseInfo vMyClubBaseInfos = 2;                              //返回我的俱乐部信息
     repeated ClubManagerBaseInfo vAttendedClubBaseInfos = 3;                        //返回我参加的俱乐部信息
 }
 
 //退出俱乐部的协议
 message CSQuitClub{
-    required int64 uuid=1;                                          //要退出俱乐部的用户
-    required int64 lClubID=2;                                       //要退出的俱乐部ID
+    optional int64 uuid=1;                                          //要退出俱乐部的用户
+    optional int64 lClubID=2;                                       //要退出的俱乐部ID
 }
 
 message SCQuitClubRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
     optional int64 lClubID=2;                                       //要退出的俱乐部ID
 }
 
 // [货币结算单位]
-enum FUND_BILL_TO_TYPE
-{
+enum FUND_BILL_TO_TYPE {  FUND_BILL_TO_TYPE_IGNORE = 0;  // auto-insert: proto3 first value must be 0
     FUND_BILL_TO_TYPE_USER = 1;  //对用户做动做
     FUND_BILL_TO_TYPE_CLUB = 2;  //对俱乐部做动作
 };
 
 // [货币结算单位]
-enum FUND_BILL_TYPE
-{
-    FUND_BILL_IN = 1;   //基金账单收入
-    FUND_BILL_OUT = 2;  //基金账单支出
-    FUND_BILL_MEMBER_IN = 3;   //基金成员充值
+enum FUND_BILL_TYPE {  FUND_BILL_TYPE_IGNORE = 0;  // auto-insert: proto3 first value must be 0
+    FUND_BILL_TYPE_FUND_BILL_IN = 1;   //基金账单收入
+    FUND_BILL_TYPE_FUND_BILL_OUT = 2;  //基金账单支出
+    FUND_BILL_TYPE_FUND_BILL_MEMBER_IN = 3;   //基金成员充值
 };
 
 //基金账单结构体
 message FundBillInfo{
-    required int64 lCreateTime = 1;                                 //基金账单时间
-    required FUND_BILL_TYPE eFundBillType = 2;                      //基金账单类型
-    required int64 lFund = 3;                                       //基金账单发生变化的数额
-    required FUND_BILL_TO_TYPE eFundBillToType = 4;                 //发生变化的对象
+    optional int64 lCreateTime = 1;                                 //基金账单时间
+    optional FUND_BILL_TYPE eFundBillType = 2;                      //基金账单类型
+    optional int64 lFund = 3;                                       //基金账单发生变化的数额
+    optional FUND_BILL_TO_TYPE eFundBillToType = 4;                 //发生变化的对象
     repeated UserBaseInfoNet stUserBaseInfoNet = 5;                 //如果基金账单是支出，则对人支出
     optional ClubInfo stClubInfo = 6;                               //俱乐部基本信息
     optional BillInfoNet stBillInfoNet = 7;                         //基金相关的账单
@@ -324,85 +328,85 @@ message FundBillInfo{
 }
 
 message CSGetFundBillInfos{
-    required int64 uuid=1;                                          //发送请求的用户
-    required int64 lClubID=2;                                       //请求的俱乐部的ID
+    optional int64 uuid=1;                                          //发送请求的用户
+    optional int64 lClubID=2;                                       //请求的俱乐部的ID
 }
 
 message SCGetFundBillInfosRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
     optional int64 lClubID = 2;
     repeated FundBillInfo vFundBillInfos = 3;                       //返回俱乐部基金账单信息
 }
 
 //获取俱乐部基本信息
 message CSGetClubBaseInfoByClubID{
-    required int64 uuid=1;
-    required int64 lClubID=2;                                       //俱乐部的ID
+    optional int64 uuid=1;
+    optional int64 lClubID=2;                                       //俱乐部的ID
 }
 
 message SCGetClubBaseInfoByClubIDRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
     optional ClubBaseInfo stClubBaseInfos = 2;
     optional CLUB_USER_LEVEL eClubUserLevel=3;                      //用户的俱乐部会员等级
 }
 
 //获取用户的俱乐部信息
 message CSGetClubInfoByUuid{
-    required int64 uuid=1;
-    required int64 lGetUuid=2;                                   //赢取的银币
+    optional int64 uuid=1;
+    optional int64 lGetUuid=2;                                   //赢取的银币
 }
 
 message SCGetClubInfoByUuidRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
-    required int64 uuid=2;
+    optional ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+    optional int64 uuid=2;
     repeated ClubBaseInfo vClubBaseInfos = 3;
 }
 
 //分配俱乐部的基金
 message CSSetClubFund{
-    required int64 uuid=1;
-    required int64 lClubID=2;
-    required int64 lClubUserUuid=3;
-    required int64 lFund=4;
+    optional int64 uuid=1;
+    optional int64 lClubID=2;
+    optional int64 lClubUserUuid=3;
+    optional int64 lFund=4;
 };
 
 message SCSetClubFundRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
     optional ClubInfo stClubInfo=2;                                 //club信息
     optional int64 lClubUserUuid=3;
 };
 
 //获取用户的俱乐部信息
 message CSGetClubUsersByClubID{
-    required int64 uuid=1;
-    required int64 lClubID=2;                                       //俱乐部的ID
+    optional int64 uuid=1;
+    optional int64 lClubID=2;                                       //俱乐部的ID
 }
 
 message SCGetClubUsersByClubIDRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
     optional ClubBaseInfo stClubBaseInfos = 2;
     repeated ClubUserInfo vClubUserInfos = 3;                             //俱乐部成员信息
 }
 
 //获取俱乐部信息
 message CSGetClubByClubID{
-    required int64 uuid=1;
-    required int64 lClubID=2;
+    optional int64 uuid=1;
+    optional int64 lClubID=2;
 };
 
 message SCGetClubByClubIDRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;                          //0成功，1失败
     optional ClubInfo stClubInfo = 2;                               //返回俱乐部信息
 };
 
 //获取用户的俱乐部信息
 message CSGetClubGamesByClubID{
-    required int64 uuid=1;
-    required int64 lClubID=2;                                       //俱乐部的ID
+    optional int64 uuid=1;
+    optional int64 lClubID=2;                                       //俱乐部的ID
 }
 
 message SCGetClubGamesByClubIDRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                                  //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;                                  //0成功，1失败
     optional ClubBaseInfo stClubBaseInfos = 2;
     repeated GameRoomBaseInfo vGameRoomBaseInfos=3;                         //聊天室对应的牌局信息
     repeated SNGGameRoomBaseInfo vSNGGameRoomBaseInfos=4;                   //聊天室对应的牌局信息
@@ -415,27 +419,29 @@ message SCGetClubGamesByClubIDRsp{
 
 //拉取推荐俱乐部
 message CSGetRecommendClubs{
-    required int64 uuid=1;
-    required int32 iOffset=2;                                               //获取的偏移量
-    required int32 iNum=3;                                                  //获取的数量
+    optional int64 uuid=1;
+    optional int32 iOffset=2;                                               //获取的偏移量
+    optional int32 iNum=3;                                                  //获取的数量
 };
 
 message SCGetRecommendClubsRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                                  //0成功，1失败
+    optional ERROR_CODE_TYPE eErrCode = 1;                                  //0成功，1失败
     repeated ClubBaseInfo vHotClubBaseInfos=2;                              //热门俱乐部
 };
 
 //[手牌牌型]
-enum CLUB_SELLING_ITEM_TYPE{
-    CLUB_SELLING_ITEM_COIN = 1;                             //钻石商品
-    CLUB_SELLING_ITEM_POPULARITY = 2;                       //德扑币商品
+enum CLUB_SELLING_ITEM_TYPE {
+  CLUB_SELLING_ITEM_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
+    CLUB_SELLING_ITEM_TYPE_CLUB_SELLING_ITEM_COIN = 1;                             //钻石商品
+    CLUB_SELLING_ITEM_TYPE_CLUB_SELLING_ITEM_POPULARITY = 2;                       //德扑币商品
 };
 
 //俱乐部上限商品
 message MaxMemberSellingItem{
-    required int32 iClubSellingItemID=1;                     //俱乐部商品ID，1XX是俱乐部上限相关,2XX是俱乐部充值现骨干
-    required string sClubSellingItemName=2;                  //俱乐部商品名称
-    required string sClubSellingItemDetail=3;                //俱乐部商品详情
+    optional int32 iClubSellingItemID=1;                     //俱乐部商品ID，1XX是俱乐部上限相关,2XX是俱乐部充值现骨干
+    optional string sClubSellingItemName=2;                  //俱乐部商品名称
+    optional string sClubSellingItemDetail=3;                //俱乐部商品详情
     optional int64 lCoin=4;                                  //购买商品需要的钻石
     optional int32 iPerAddMember=5;                          //每个道具提高的上限人数
     optional int32 iMaxAddMember=6;                          //最大的上限人数
@@ -443,20 +449,20 @@ message MaxMemberSellingItem{
 
 //俱乐部基金充值商品
 message AddClubFundSellingItem{
-    required int32 iClubSellingItemID=1;                     //俱乐部商品ID，1XX是俱乐部上限相关,2XX是俱乐部充值现骨干
-    required string sClubSellingItemName=2;                  //俱乐部商品名称
-    required string sClubSellingItemDetail=3;                //俱乐部商品详情
+    optional int32 iClubSellingItemID=1;                     //俱乐部商品ID，1XX是俱乐部上限相关,2XX是俱乐部充值现骨干
+    optional string sClubSellingItemName=2;                  //俱乐部商品名称
+    optional string sClubSellingItemDetail=3;                //俱乐部商品详情
     optional int64 lCoin=4;                                  //购买商品需要的钻石
     optional int64 lAddFund=5;                               //每次增加的基金值
 };
 
 //增加俱乐部上限协议
 message CSGetClubSellingItems{
-    required int64 uuid=1;                                   //要增加的用户的uuid，只有该俱乐部的创建者能增加
+    optional int64 uuid=1;                                   //要增加的用户的uuid，只有该俱乐部的创建者能增加
 };
 
 message SCGetClubSellingItemsRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional MaxMemberSellingItem stMaxMemberSellingItem=2;                 //俱乐部上限商品
     optional AddClubFundSellingItem stAddClubFundSellingItem=3;             //俱乐部基金充值商品
 };
@@ -464,13 +470,13 @@ message SCGetClubSellingItemsRsp{
 
 //增加俱乐部上限协议
 message CSAddClubMaxMember{
-    required int64 uuid=1;                                   //要增加的用户的uuid，只有该俱乐部的创建者能增加
-    required int64 lClubID=2;                                //要增加的俱乐部的上限
-    required int32 iNum = 3;                                 //购买数量
+    optional int64 uuid=1;                                   //要增加的用户的uuid，只有该俱乐部的创建者能增加
+    optional int64 lClubID=2;                                //要增加的俱乐部的上限
+    optional int32 iNum = 3;                                 //购买数量
 };
 
 message SCAddClubMaxMemberRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lClubID = 2;                              //要增加的俱乐部的上限
     optional int32 iMaxMembers = 3;                          //购买后的最大的人数上限
     optional int64 lCoin = 4;                                //购买后用户的金币
@@ -478,14 +484,14 @@ message SCAddClubMaxMemberRsp{
 
 //俱乐部基金充值
 message CSAddClubFund{
-    required int64 uuid=1;                                   //要增加的用户的uuid，只有该俱乐部的创建者能增加
-    required int64 lClubID=2;                                //要增加的俱乐部的上限
-    required int32 iItemID=3;                                //购买的商品ID，为扩展，目前都是1
-    required int32 iItemNum=4;                               //购买的数量
+    optional int64 uuid=1;                                   //要增加的用户的uuid，只有该俱乐部的创建者能增加
+    optional int64 lClubID=2;                                //要增加的俱乐部的上限
+    optional int32 iItemID=3;                                //购买的商品ID，为扩展，目前都是1
+    optional int32 iItemNum=4;                               //购买的数量
 };
 
 message SCAddClubFundRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lClubID=2;                               //要增加的俱乐部的上限
     optional int32 iItemID=3;                               //购买的商品ID，为扩展，目前都是1
     optional int64 lFund=4;                                 //购买后的基金值
@@ -494,13 +500,13 @@ message SCAddClubFundRsp{
 
 //钻石设置俱乐部名称
 message CSSetClubName{
-    required int64 uuid = 1;
-    required int64 lClubID = 2;
-    required string sClubName = 3;                   //俱乐部名字
+    optional int64 uuid = 1;
+    optional int64 lClubID = 2;
+    optional string sClubName = 3;                   //俱乐部名字
 };
 
 message SCSetClubNameRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional string sClubName =2;                    //修改后俱乐部昵称
     optional int64 lCoin=3;                          //修改俱乐部名称后用户的钻石数量
     optional int64 lClubID=4; 
@@ -508,38 +514,38 @@ message SCSetClubNameRsp{
 
 //设置俱乐部介绍
 message CSSetClubDesc{
-    required int64 uuid = 1;
-    required int64 lClubID = 2;              
-    required string sClubDesc = 3;                   //俱乐部介绍            
+    optional int64 uuid = 1;
+    optional int64 lClubID = 2;              
+    optional string sClubDesc = 3;                   //俱乐部介绍            
 };
 
 message SCSetClubDescRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional string sClubDesc =2;                    //修改后俱乐部介绍
     optional int64 lClubID=3; 
 };
 
 //设置俱乐部地址
 message CSSetClubLocation{
-    required int64 uuid = 1;
-    required int64 lClubID = 2;              
-    required string sClubLocation=3;                 //俱乐部地址      
+    optional int64 uuid = 1;
+    optional int64 lClubID = 2;              
+    optional string sClubLocation=3;                 //俱乐部地址      
 };
 
 message SCSetClubLocationRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional string sClubLocation =2;               //修改后俱乐部地址
     optional int64 lClubID=3; 
 };
 
 //检测钻石设置俱乐部名字
 message CSCheckClubNameStatus{
-    required int64 uuid = 1;
-    required int64 lClubID = 2; 
+    optional int64 uuid = 1;
+    optional int64 lClubID = 2; 
 };
 
 message SCCheckClubNameStatusRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional int32 bModifyed = 2;                    //是否被修改过
     optional int64 lSpendCoin = 3;                   //消耗的钻石数量
     optional int64 lClubID=4; 
@@ -547,13 +553,13 @@ message SCCheckClubNameStatusRsp{
 
 //设置俱乐部的是否公开
 message CSSetClubIsOpen{
-    required int64 uuid=1;
-    required int64 lClubID=2;
-    required int32 bClubIsOpen=3;                    //俱乐部是否公开,0公开，1不公开
+    optional int64 uuid=1;
+    optional int64 lClubID=2;
+    optional int32 bClubIsOpen=3;                    //俱乐部是否公开,0公开，1不公开
 }
 
 message SCSetClubIsOpenRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                              
+    optional ERROR_CODE_TYPE eErrCode = 1;                              
     optional int32 bClubIsOpen=2;
     optional int64 lClubID=3;                                     
 }
@@ -565,30 +571,30 @@ message SCSetClubIsOpenRsp{
 
 //俱乐部购买等级花费列表
 message CSGetClubLevelCostList{
-    required int64 uuid = 1;                           
+    optional int64 uuid = 1;                           
 }
 
 message SCGetClubLevelCostListResp{
-    required ERROR_CODE_TYPE eErrCode = 1;             // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;             // 错误码
     repeated LevelCostInfo vLevelCostInfo = 2;         // 等级花费列表
 }
 
 message LevelCostInfo {
-    required int32 ilevel = 1;                         // 等级
-    required int32 iCost = 2;                          // 钻石价格
-    required string sProductId = 3;                    // 跟客户端协约的产品id
+    optional int32 ilevel = 1;                         // 等级
+    optional int32 iCost = 2;                          // 钻石价格
+    optional string sProductId = 3;                    // 跟客户端协约的产品id
 }
 
 // 购买俱乐部等级-苹果
 message CSBuyClubLevelApple {
-    required int64 uuid = 1;                           // 玩家唯一标示
-    required string sProductId = 2;                    // 跟客户端协约的产品id
+    optional int64 uuid = 1;                           // 玩家唯一标示
+    optional string sProductId = 2;                    // 跟客户端协约的产品id
     optional bytes encodingStr = 3;                    // 验证票据信息
-    required int64 lClubId = 4;                        // 俱乐部ID
+    optional int64 lClubId = 4;                        // 俱乐部ID
 }
 
 message SCBuyClubLevelAppleResp {
-    required ERROR_CODE_TYPE eErrCode = 1;             // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;             // 错误码
     optional int32 iClubBuyLevel = 2;                  // 购买后的购买等级
     optional int64 lClubId = 3;                        // 俱乐部ID
     optional int64 lBuyLevelLimitTime = 4;             // 俱乐部购买的等级时间限制
@@ -596,13 +602,13 @@ message SCBuyClubLevelAppleResp {
 
 // 购买俱乐部等级-安卓
 message CSBuyClubLevelAndroid {
-    required int64 uuid = 1;                           // 玩家唯一标示
-    required int32 iClubBuyLevel = 2;                  // 购买等级
-    required int64 lClubId = 3;                        // 俱乐部ID
+    optional int64 uuid = 1;                           // 玩家唯一标示
+    optional int32 iClubBuyLevel = 2;                  // 购买等级
+    optional int64 lClubId = 3;                        // 俱乐部ID
 }
 
 message SCBuyClubLevelAndroidResp {
-    required ERROR_CODE_TYPE eErrCode = 1;             // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;             // 错误码
     optional int32 iClubBuyLevel = 2;                  // 购买后的购买等级
     optional int64 lClubId = 3;                        // 俱乐部ID
     optional int64 lBuyLevelLimitTime = 4;             // 俱乐部购买的等级时间限制
@@ -611,30 +617,32 @@ message SCBuyClubLevelAndroidResp {
 //------------------------------------开始授信------------------------------------
 // 获取玩家联盟币信息
 message CSGetUserLeagueCreditInfo{
-    required int64 uuid = 1;                                 // 玩家ID
-    required int64 lClubID = 2;                              // 当前俱乐部ID
+    optional int64 uuid = 1;                                 // 玩家ID
+    optional int64 lClubID = 2;                              // 当前俱乐部ID
 }
 
 message SCGetUserLeagueCreditInfoRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;                   // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                   // 错误码
     optional ClubUserCrditInfo stClubUserCrditInfo= 2;       // 玩家联盟币信息
 }
 
 // 玩家申请联盟币
 message CSUserApplyLeagueCreditCoin{
-    required int64 uuid = 1;                                 // 玩家ID
-    required int64 lClubID = 2;                              // 当前俱乐部ID
-    required int64 lCreditCoid = 3;                          // 申请数量
+    optional int64 uuid = 1;                                 // 玩家ID
+    optional int64 lClubID = 2;                              // 当前俱乐部ID
+    optional int64 lCreditCoid = 3;                          // 申请数量
     optional int64 lGameRoomID = 4;                          // 当是游戏内申请时，附带房间ID
 }
 
 message SCUserApplyLeagueCreditCoinRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;                   // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                   // 错误码
     optional ClubUserCrditInfo stClubUserCrditInfo= 2;       // 玩家联盟币信息
 }
 
 //申请联盟币类型
-enum APPLY_CREDIT_STATUS{
+enum APPLY_CREDIT_STATUS {
+  APPLY_CREDIT_STATUS_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     APPLY_CREDIT_STATUS_BUYING = 1;                            //联盟币申请状态
     APPLY_CREDIT_STATUS_OK = 2;                                //同意买入
     APPLY_CREDIT_STATUS_DENY = 3;                              //拒绝买入
@@ -642,7 +650,7 @@ enum APPLY_CREDIT_STATUS{
 
 //用户申请联盟币信息结构体
 message ApplayCreditMsg{
-    required int64 lApplicantUuid=1;                             //申请人uuid
+    optional int64 lApplicantUuid=1;                             //申请人uuid
     optional string sApplicantNickname=2;                        //申请人昵称
     optional string sApplicantShowid=3;                          //申请人showid
     optional int32 iApplicantGender=4;                           //申请人的性别
@@ -658,30 +666,30 @@ message ApplayCreditMsg{
     optional string sApplyRemark=14;                             //申请的备注
     optional int64 lCreateTime = 15;                             //本条申请的创建时间
     optional string sApplicantIcon=16;                           //申请人头像
-    required int64 lMsgID=17;                                    //消息ID，唯一主键
+    optional int64 lMsgID=17;                                    //消息ID，唯一主键
     optional int64 lGameRoomID = 18;                             //当是游戏内申请时，附带房间ID
     optional int32 iGameType = 19 ;                              //对应GAME_ROOM_TYPE 
 };
 
 // 拉取联盟币请求记录
 message CSGetAllApplyCreditMsg{
-    required int64 uuid = 1;                                     // 玩家ID 
+    optional int64 uuid = 1;                                     // 玩家ID 
 }
 message SCGetAllApplyCreditMsgRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;                       // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                       // 错误码
     repeated ApplayCreditMsg vApplayCreditMsgs= 2;               // 玩家联盟申请消息
 }
 
 //群主处理联盟币请求
 message CSCreditCoinApplyAction{
-    required int64 uuid=1;                                      //进行审批的用户，即俱乐部群主
-    required int64 lMsgID=2;                                    //消息ID
-    required int64 lActionUuid=3;                               //申请联盟币的用户
-    required APPLY_CREDIT_STATUS eApplyCreditStatus=4;          //处理类型，同意或者拒绝
+    optional int64 uuid=1;                                      //进行审批的用户，即俱乐部群主
+    optional int64 lMsgID=2;                                    //消息ID
+    optional int64 lActionUuid=3;                               //申请联盟币的用户
+    optional APPLY_CREDIT_STATUS eApplyCreditStatus=4;          //处理类型，同意或者拒绝
 };
 
 message SCCreditCoinApplyActionRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lActionUuid=2;                               //申请联盟币的用户
     optional int64 lMsgID = 3;                                  //本条msg的唯一标识
     optional APPLY_CREDIT_STATUS eApplyCreditStatus=4;          //处理类型，同意或者拒绝
@@ -690,14 +698,14 @@ message SCCreditCoinApplyActionRsp{
 
 //俱乐部给成员发联盟币
 message CSSetCreditCoinToClubMember{
-    required int64 uuid=1;                                      //操作人UUID即群主UUID
-    required int64 lClubID=2;                                   //俱乐部ID
-    required int64 lActionUuid=3;                               //被发放人UUID
-    required int64 lCreditCoid=4;                               //发放数量，需要乘以100倍
+    optional int64 uuid=1;                                      //操作人UUID即群主UUID
+    optional int64 lClubID=2;                                   //俱乐部ID
+    optional int64 lActionUuid=3;                               //被发放人UUID
+    optional int64 lCreditCoid=4;                               //发放数量，需要乘以100倍
 };
 
 message SCSetCreditCoinToClubMemberRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lActionUuid=2;                               //被发放联盟币的用户
     optional ClubUserCrditInfo stClubUserCrditInfo= 3;          //被发放玩家联盟币信息
     optional ClubBaseInfo stClubBaseInfo = 4;                   //发放俱乐部的信息
@@ -705,22 +713,21 @@ message SCSetCreditCoinToClubMemberRsp{
 
 //联盟给俱乐部发联盟币
 message CSSetCreditCoinToLeagueMember{
-    required int64 uuid=1;                                      //操作人UUID即群主UUID，也是联盟盟主ID
-    required int64 lLeagueID=2;                                 //俱乐部ID
-    required int64 lActionClubID=3;                             //被发放俱乐部ID
-    required int64 lCreditCoid=4;                               //发放数量，需要乘以100倍
+    optional int64 uuid=1;                                      //操作人UUID即群主UUID，也是联盟盟主ID
+    optional int64 lLeagueID=2;                                 //俱乐部ID
+    optional int64 lActionClubID=3;                             //被发放俱乐部ID
+    optional int64 lCreditCoid=4;                               //发放数量，需要乘以100倍
 };
 
 message SCSetCreditCoinToLeagueMemberRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lActionClubID=2;                             //被发放联盟币的俱乐部ID
     optional ClubBaseInfo stClubBaseInfo = 3;                   //被发放俱乐部的信息
     optional LeagueBaseInfo stLeagueBaseInfo=4;                 //发放联盟的基本信息
 };
 
 //联盟币变化类型枚举
-enum CREDIT_MSG_TYPE
-{
+enum CREDIT_MSG_TYPE {  CREDIT_MSG_TYPE_IGNORE = 0;  // auto-insert: proto3 first value must be 0
     CREDIT_MSG_TYPE_COUNT = 1;                      //牌局结算
     CREDIT_MSG_TYPE_DRAW = 2;                       //牌局抽水 
     CREDIT_MSG_TYPE_LEAGUE_DISPATCH = 3;            //联盟再分配
@@ -802,12 +809,12 @@ message CreditMsgData
 
 //玩家拉取联盟币详情页
 message CSGetUserCreditCoinDetail{
-    required int64 uuid=1;                                      //玩家UUID
-    required int64 lClubID=2;                                   //俱乐部ID
+    optional int64 uuid=1;                                      //玩家UUID
+    optional int64 lClubID=2;                                   //俱乐部ID
 };
 
 message SCGetUserCreditCoinDetailRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     repeated CreditMsgData vCreditMsgDatas=2;                   //联盟币变化记录列表
     optional ClubUserCrditInfo stClubUserCrditInfo=3;           //玩家联盟币信息
     optional ClubBaseInfo stClubBaseInfo=4;                     //玩家所在俱乐部的信息
@@ -816,12 +823,12 @@ message SCGetUserCreditCoinDetailRsp{
 
 //俱乐部拉取联盟币详情页
 message CSGetClubCreditCoinDetail{
-    required int64 uuid=1;                                      //操作人UUID即群主UUID
-    required int64 lClubID=2;                                   //俱乐部ID
+    optional int64 uuid=1;                                      //操作人UUID即群主UUID
+    optional int64 lClubID=2;                                   //俱乐部ID
 };
 
 message SCGetClubCreditCoinDetailRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     repeated CreditMsgData vCreditMsgDatas=2;                   //联盟币变化记录列表
     optional ClubBaseInfo stClubBaseInfo=3;                     //俱乐部的联盟币信息
     optional string sCreditMsgDataUrl=4;                        //url
@@ -829,27 +836,27 @@ message SCGetClubCreditCoinDetailRsp{
 
 //冻结或者解冻玩家，功能限制超级联盟
 message CSUpdateClubUserStatus{
-    required int64 uuid = 1;                                 // 管理员ID，当前操作人
-    required int64 lClubID = 2;                              // 当前俱乐部ID
-    required int64 lClubUserUuid = 3;                        // 被操作成员uuid
+    optional int64 uuid = 1;                                 // 管理员ID，当前操作人
+    optional int64 lClubID = 2;                              // 当前俱乐部ID
+    optional int64 lClubUserUuid = 3;                        // 被操作成员uuid
     optional int32  bFroze =6;                               // 0解冻操作 1冻结操作    
 }
 //冻结或者解冻，功能限制超级联盟
 message SCUpdateClubUserStatusRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;                   // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                   // 错误码
     optional ClubUserCrditInfo stClubUserCrditInfo= 2;       // 玩家联盟币信息,包含玩家是否被冻结的状态
 }
 
 
 message CSAddCreditLeagueCoinRequest {
-    required int64 lUuid=1;                         //操作用户UUID
-    required int64 lLeaguID=2;                      //授信联盟ID
-    required int64 lClubID=3;                       //俱乐部ID
-    required double dBaseNum=4;                     //份数 (每份的数量从CSGetGlobalDefaultSetting里获取)
+    optional int64 lUuid=1;                         //操作用户UUID
+    optional int64 lLeaguID=2;                      //授信联盟ID
+    optional int64 lClubID=3;                       //俱乐部ID
+    optional double dBaseNum=4;                     //份数 (每份的数量从CSGetGlobalDefaultSetting里获取)
 }
 
 message SCAddCreditLeagueCoinResponse {
-    required ERROR_CODE_TYPE eErrCode = 1;                   // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                   // 错误码
     optional int64 lLeagueID=2;                   
     optional int64 lClubID=3;                  
     optional int64 lUuid=4;                  

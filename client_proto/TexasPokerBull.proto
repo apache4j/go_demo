@@ -1,17 +1,17 @@
+syntax = "proto3";
 // See README.txt for information and build instructions.
 
 import "client_proto/TexasPokerCommon.proto";
 import "client_proto/TexasPoker.proto";
 
-package texaspoker;
+package client_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/client_proto;client_proto";
 
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerBull";
 
 // BULL房间游戏状态信息
 message BullGameRoomInfo {
-    required BullGameRoomBaseInfo stBullGameRoomBaseInfo = 1;             // 房间基本属性
-    required BULL_ROOM_GAME_STATE eBullRoomGameState = 2;                 // 游戏状态
+    optional BullGameRoomBaseInfo stBullGameRoomBaseInfo = 1;             // 房间基本属性
+    optional BULL_ROOM_GAME_STATE eBullRoomGameState = 2;                 // 游戏状态
     repeated BullUserGameInfoNet vBullUserGameInfoNet = 3;                // 玩家本手游戏数据，其中本手结果数据，仅在游戏处于结束状态下提供
     optional int32 bStateChange = 4;                                      // 判断这个push是否改变了房间的游戏状态
     optional int64 lGameHandId = 5;                                       // 每手游戏的 ID
@@ -21,6 +21,8 @@ message BullGameRoomInfo {
 
 // BULL游戏基本状态
 enum BULL_ROOM_GAME_STATE {
+  BULL_ROOM_GAME_STATE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     BULL_ROOM_GAME_STATE_GAME_WAIT = 1;                  // 每一手游戏未开始阶段
     BULL_ROOM_GAME_STATE_GAME_START = 2;                 // 每一手游戏初始化阶段
     BULL_ROOM_GAME_STATE_ROUND_DEALER = 3;               // 玩家抢庄阶段，系统发4张牌 玩家抢庄
@@ -33,7 +35,7 @@ enum BULL_ROOM_GAME_STATE {
 // 用户个人状态变化命令
 message SCBullGameRoomStateChange {
     repeated int64 vUuid = 1;                           // 本条 push 涉及的所有玩家 ID 列表
-    required BullGameRoomInfo stBullGameRoomInfo = 2;
+    optional BullGameRoomInfo stBullGameRoomInfo = 2;
 };
 
 message CSBullGameRoomStateChangeRsp {
@@ -49,24 +51,26 @@ message BullScoreInfo {
 
 // BULL每手牌牌型
 enum BULL_PATTERN_TYPE {
-    PATTERN_TYPE_NO_BULL=1;                 // 无牛
-    PATTERN_TYPE_BULL_ONE=2;                // 牛一
-    PATTERN_TYPE_BULL_TWO=3;                // 牛二
-    PATTERN_TYPE_BULL_THREE=4;              // 牛三
-    PATTERN_TYPE_BULL_FOUR=5;               // 牛四
-    PATTERN_TYPE_BULL_FIVE=6;               // 牛五
-    PATTERN_TYPE_BULL_SIX=7;                // 牛六
-    PATTERN_TYPE_BULL_SEVEN=8;              // 牛七
-    PATTERN_TYPE_BULL_EIGHT=9;              // 牛八
-    PATTERN_TYPE_BULL_NINE=10;              // 牛九
-    PATTERN_TYPE_BULL_BULL=11;              // 牛牛
-    PATTERN_TYPE_BULL_STRAIGHT=12;          // 顺子牛
-    PATTERN_TYPE_BULL_FIVE_BIG_POKER=13;    // 五花牛
-    PATTERN_TYPE_BULL_FLUSH=14;             // 同花牛
-    PATTERN_TYPE_BULL_HOUSE=15;             // 葫芦牛
-    PATTERN_TYPE_BULL_FOUR_OF_A_KIND=16;    // 金刚牛
-    PATTERN_TYPE_BULL_FIVE_SMALL_POKER=17;  // 五小牛
-    PATTERN_TYPE_BULL_ROYAL_FLUSH=18;       // 牛魔王（同花顺）
+  BULL_PATTERN_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
+    BULL_PATTERN_TYPE_PATTERN_TYPE_NO_BULL=1;                 // 无牛
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_ONE=2;                // 牛一
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_TWO=3;                // 牛二
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_THREE=4;              // 牛三
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_FOUR=5;               // 牛四
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_FIVE=6;               // 牛五
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_SIX=7;                // 牛六
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_SEVEN=8;              // 牛七
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_EIGHT=9;              // 牛八
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_NINE=10;              // 牛九
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_BULL=11;              // 牛牛
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_STRAIGHT=12;          // 顺子牛
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_FIVE_BIG_POKER=13;    // 五花牛
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_FLUSH=14;             // 同花牛
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_HOUSE=15;             // 葫芦牛
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_FOUR_OF_A_KIND=16;    // 金刚牛
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_FIVE_SMALL_POKER=17;  // 五小牛
+    BULL_PATTERN_TYPE_PATTERN_TYPE_BULL_ROYAL_FLUSH=18;       // 牛魔王（同花顺）
 };
 
 //牌谱基本信息
@@ -88,9 +92,9 @@ message PokerBullHistoryInfo{
 
 //收藏大菠萝牌谱的信息
 message FavoritePokerBullHistoryInfo{
-    required int64 lFavoriteUuid=1;                         //收藏牌谱的用户
-    required string sFavoriteName=2;                        //这个用户给这次收藏命的名
-    required PokerBullHistoryInfo stPokerBullHistoryInfo=3;   //收藏的牌谱
+    optional int64 lFavoriteUuid=1;                         //收藏牌谱的用户
+    optional string sFavoriteName=2;                        //这个用户给这次收藏命的名
+    optional PokerBullHistoryInfo stPokerBullHistoryInfo=3;   //收藏的牌谱
     optional int64 lFavoriteSaveTime=4;                     //收藏牌谱的用户
 };
 
@@ -120,12 +124,12 @@ message PokerBullHandSaveInfo{
 
 // BULL玩家本手游戏数据
 message BullUserGameInfoNet {
-    required UserBaseInfoNet stUserInfo = 1;                // 玩家基本信息
+    optional UserBaseInfoNet stUserInfo = 1;                // 玩家基本信息
     repeated int32 vCards = 2;                              // 牌面数组
     optional BullScoreInfo stBullScoreInfo = 3;             // 得分信息（牌型，得分）
-    required BULL_USER_GAME_STATE eBullUserGameState = 4;   // 玩家游戏状态
-    required int32 bGameRoleDealer = 5;                     // 玩家是否为庄家位
-    required int64 lRoomId = 6;                             // 所在房间 ID，用于断线重连
+    optional BULL_USER_GAME_STATE eBullUserGameState = 4;   // 玩家游戏状态
+    optional int32 bGameRoleDealer = 5;                     // 玩家是否为庄家位
+    optional int64 lRoomId = 6;                             // 所在房间 ID，用于断线重连
     optional int64 lRemainStacks = 7;                       // 玩家剩余记分牌数量，用于断线重连
     optional int32 bBuyin = 8;                              // 玩家是否可带入，用于断线重连
     optional int64 lBettingId = 9;                          // 行动 ID
@@ -155,6 +159,8 @@ message BullUserGameInfoNet {
 
 // BULL玩家游戏状态
 enum BULL_USER_GAME_STATE {
+  BULL_USER_GAME_STATE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     BULL_USER_GAME_STATE_STANDBY = 1;                        // 玩家正在旁观的状态
     BULL_USER_GAME_STATE_WAIT = 2;                           // 入座后且非行动中的等待状态
     BULL_USER_GAME_STATE_REFLECTING = 3;                     // 玩家处于思考中
@@ -163,29 +169,29 @@ enum BULL_USER_GAME_STATE {
 
 // 开启BULL快速房间内游戏
 message CSStartQuickBullGameRoom {
-    required int64 uuid = 1;
-    required int64 lBullGameRoomId = 2;                         // 牌局 ID
+    optional int64 uuid = 1;
+    optional int64 lBullGameRoomId = 2;                         // 牌局 ID
 };
 
 message SCStartQuickBullGameRoomRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional BullQuickGameRoomInfo stBullQuickGameRoomInfo = 2; // 开启游戏的快速房间信息
 };
 
 // 获取个人相关快速房间信息
 message CSGetMyQuickBullGameRoom {
-    required int64 uuid = 1;
+    optional int64 uuid = 1;
 };
 
 message SCGetMyQuickBullGameRoomRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     repeated BullQuickGameRoomInfo vBullQuickGameRoomInfos = 2;
 };
 
 // 创建BULL房间
 message CSCreateBullGameRoom {
-    required int64 uuid = 1;
-    required string sRoomName = 2;                              // 房间名称
+    optional int64 uuid = 1;
+    optional string sRoomName = 2;                              // 房间名称
     optional int64 lChatRoomId = 3;                             // 房间来源的群组 ID
     optional int64 lPoint = 4;                                  // 底分,最小下注额
     optional int64 lBuyInMultiple = 5;                          // 最小携带,n倍的底分
@@ -207,21 +213,21 @@ message CSCreateBullGameRoom {
 
 // 创建BULL房间回包
 message SCCreateBullGameRoomRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional BullGameRoomBaseInfo stBullGameRoomBaseInfo = 2;       // 已创建的Bull房间基本属性
     optional UserBaseInfoNet stUserBaseInfoNet = 3;                 // 最新的创建玩家数据
 };
 
 // 进入BULL房间
 message CSEnterBullGameRoom {
-    required int64 uuid = 1;
+    optional int64 uuid = 1;
     optional int64 lBullGameRoomId = 2;                             // 房间 ID
     optional int64 lClubId = 3;                                     // 前端上传俱乐部 ID，用于下行携带
     optional string sClubName = 4;                                  // 前端上传俱乐部名称，用于下行携带
 };
 
 message SCEnterBullGameRoomRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional BullGameRoomInfo stBullGameRoomInfo = 2;               // 进入的牌局信息
     optional int64 lClubId = 3;                                     // 前端上传俱乐部 ID，用于下行携带
     optional string sClubName = 4;                                  // 前端上传俱乐部名称，用于下行携带
@@ -230,13 +236,13 @@ message SCEnterBullGameRoomRsp {
 
 // 入座BULL房间
 message CSSitDownBullGameRoom {
-    required int64 uuid = 1;
-    required int64 lBullGameRoomId = 2;                             // 房间 ID
-    required int32 iSeat = 3;                                       // 座位号
+    optional int64 uuid = 1;
+    optional int64 lBullGameRoomId = 2;                             // 房间 ID
+    optional int32 iSeat = 3;                                       // 座位号
 };
 
 message SCSitDownBullGameRoomRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional BullGameRoomInfo stBullGameRoomInfo = 2;               // 离开的牌局信息
     optional int64 lCreditCoin = 3;                                 // 联盟币/游戏币余额
     optional int64 lClubID = 4;                                     // 俱乐部ID
@@ -245,14 +251,14 @@ message SCSitDownBullGameRoomRsp {
 
 // 带入BULL房间
 message CSBullBuyBuyIn {
-    required int64 uuid = 1;
-    required int64 lGameRoomId = 2;
+    optional int64 uuid = 1;
+    optional int64 lGameRoomId = 2;
     optional int64 lPoints = 3;
     optional int64 lClubId = 4;                                     // 带入玩家所在俱乐部
 };
 
 message SCBullBuyBuyInRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional BullGameRoomInfo stBullGameRoomInfo = 2;               // 带入的牌局信息
     optional UserBaseInfoNet stUserBaseInfoNet = 3;                 // 更新玩家数据
     optional int32 bWaitingBuyinConfirmation = 4;
@@ -264,36 +270,36 @@ message SCBullBuyBuyInRsp {
 
 // 设置BULL房间带入控制
 message CSSetBullBuyinControlState {
-    required int64 uuid = 1;                                        // 房主玩家 ID
-    required int64 lGameRoomId = 2;                                 // 房间 ID
+    optional int64 uuid = 1;                                        // 房主玩家 ID
+    optional int64 lGameRoomId = 2;                                 // 房间 ID
     optional int32 bBuyinControl = 3;                               // 是否开启带入控制
 };
 
 message SCSetBullBuyinControlStateRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional BullGameRoomBaseInfo stBullGameRoomBaseInfo = 2;       // 房间详细信息
     optional int64 lGameRoomId = 3;                                 // 房间 ID
 };
 
 // 暂停BULL房间游戏
 message CSPauseBullGame {
-    required int64 uuid = 1;                                        // 房主玩家 ID
-    required int64 lGameRoomId = 2;                                 // 房间 ID
-    required int32 bPauseGame = 3;                                  // 是否暂停游戏
+    optional int64 uuid = 1;                                        // 房主玩家 ID
+    optional int64 lGameRoomId = 2;                                 // 房间 ID
+    optional int32 bPauseGame = 3;                                  // 是否暂停游戏
 };
 
 message SCPauseBullGameRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional BullGameRoomBaseInfo stBullGameRoomBaseInfo = 2;       // BULL房间基本属性
     optional int64 lGameRoomId = 3;                                 // 房间 ID
 };
 
 // BULL游戏动作
 message CSBullGameAction {
-    required int64 uuid = 1;
-    required BULL_GAME_ACT_TYPE eGameActType = 2;                   // 玩家动作类型（抢庄,下注,摆牌）
+    optional int64 uuid = 1;
+    optional BULL_GAME_ACT_TYPE eGameActType = 2;                   // 玩家动作类型（抢庄,下注,摆牌）
     repeated int32 vCards = 3;                                      // 玩家个人牌面信息
-    required int64 lRoomId = 4;
+    optional int64 lRoomId = 4;
     optional int64 lBettingId = 5;
     optional int32 lMultiple = 6;                                   // 抢庄倍数或下注筹码量
     optional int32 bPushBet = 7;                                    // 是否为推注,默认0不是
@@ -301,27 +307,29 @@ message CSBullGameAction {
 };
 
 message SCBullGameActionRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional int64 lRoomId = 2;
     optional int64 lBettingId = 3;
 };
 
 // 玩家换牌
 message CSBullChangeCard {
-    required int64 uuid = 1;
-    required int64 lRoomId = 2;
+    optional int64 uuid = 1;
+    optional int64 lRoomId = 2;
     optional int64 lBettingId = 3;
 };
 
 message SCBullChangeCardRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional int64 lRoomId = 2;
     optional int64 lBettingId = 3;
     optional int32 iCard = 4;                    // 系统下发的牌
 };
 
 // 玩家游戏动作
-enum BULL_GAME_ACT_TYPE{
+enum BULL_GAME_ACT_TYPE {
+  BULL_GAME_ACT_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     BULL_GAME_ACT_TYPE_DEALER = 1;      //抢庄
     BULL_GAME_ACT_TYPE_BET = 2;         //下注
     BULL_GAME_ACT_TYPE_PLACING = 3;     //摆牌
@@ -329,35 +337,35 @@ enum BULL_GAME_ACT_TYPE{
 
 // 获取BULL房间进行状态
 message CSGetBullGameRoomInfoByRoomId {
-    required int64 uuid = 1;
-    required int64 lGameRoomId = 2;
+    optional int64 uuid = 1;
+    optional int64 lGameRoomId = 2;
 };
 
 message SCGetBullGameRoomInfoByRoomIdRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional BullGameRoomInfo stBullGameRoomInfo = 2;
     optional int64 lGameRoomId = 3;
 };
 
 // 获取旁观列表
 message CSGetBullStandByUuids {
-    required int64 lGameRoomId = 1;                                 // 房间 ID
+    optional int64 lGameRoomId = 1;                                 // 房间 ID
 };
 
 message SCGetBullStandByUuidsRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     repeated int64 vStandingByUuids = 2;                            // 正在旁观的人的信息
     repeated int64 vStandByUuids = 3;                               // 所有的buyin信息
 };
 
 //获取试试账单信息
 message CSGetBullStandByList{
-    required int64 uuid=1;                                   //要获取账单的用户
+    optional int64 uuid=1;                                   //要获取账单的用户
     optional int64 lRoomID=2;                                //要获取的房间的账单
 };
 
 message SCGetBullStandByListRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lRoomID=2;                                 //要获取的房间的账单
     repeated UserBaseInfoNet vPlays=3;                        //玩家列表
     repeated UserBaseInfoNet vStandBysOnline=4;               //旁观在线观列表
@@ -366,11 +374,11 @@ message SCGetBullStandByListRsp{
 
 // BULL房间系统消息
 message BullGameRoomPushMsg {
-    required int64 lMsgId = 1;                                      // 消息 ID
-    required GAME_ROOM_MESSAGE_TYPE eGameMessageType = 2;           // push 类型
+    optional int64 lMsgId = 1;                                      // 消息 ID
+    optional GAME_ROOM_MESSAGE_TYPE eGameMessageType = 2;           // push 类型
     optional BullUserGameInfoNet stFromUser = 3;                    // push 涉及的玩家
-    required string sMsg = 4;                                       // 系统消息内容
-    required int64 lCreateTime = 5;                                 // 创建时间的时间戳
+    optional string sMsg = 4;                                       // 系统消息内容
+    optional int64 lCreateTime = 5;                                 // 创建时间的时间戳
     optional BullGameRoomInfo stBullGameRoomInfo = 6;               // 牌局信息
     optional int32 iPos = 7;
     optional int32 iThinkingInterval = 8;                           // 思考时间间隔
@@ -385,53 +393,53 @@ message SCSystemBullGameRoomMsg {
 
 // 推送BULL房间系统消息回包
 message CSSystemBullGameRoomMsgRsp {
-    required int64 uuid = 1;
+    optional int64 uuid = 1;
     repeated int64 vMsgIds = 2;
 };
 
 //离开BULL牌局
 message CSLeaveBullGameRoom{
-    required int64 uuid=1;
-    required int64 lRoomID=2;
+    optional int64 uuid=1;
+    optional int64 lRoomID=2;
 };
 
 message SCLeaveBullGameRoomRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
     optional int64 lRoomID = 2;
 };
 
 //强制站起
 message CSBullForceStandup{
-    required int64 uuid=1;                                                                      //操作的用户的uuid
-    required int64 lGameRoomId=2;                                                               //游戏房间id
-    required int32 lForceStandUpUuid=3;                                                         //被站起的用户的uuid
+    optional int64 uuid=1;                                                                      //操作的用户的uuid
+    optional int64 lGameRoomId=2;                                                               //游戏房间id
+    optional int32 lForceStandUpUuid=3;                                                         //被站起的用户的uuid
 };
 
 message SCBullForceStandupRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lGameRoomId = 2;
     optional int64 lForceStandUpUuid=3;
 };
 
 //解散牌局
 message CSCancelBullGame{
-    required int64 uuid = 1;                                                                    //用户的uuid
-    required int64 lGameRoomID = 2;                                                             //用户要解散的牌局
+    optional int64 uuid = 1;                                                                    //用户的uuid
+    optional int64 lGameRoomID = 2;                                                             //用户要解散的牌局
 };
 
 message SCCancelBullGameRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lGameRoomID = 2;                                                             //用户要解散的牌局
 };
 
 //获取联盟牌局相关的俱乐部
 message CSGetBullGameRoomLeagueClubs{
-    required int64 uuid = 1;                                                                    //用户的uuid
-    required int64 lGameRoomID = 2;                                                             //需要看牌的牌局
+    optional int64 uuid = 1;                                                                    //用户的uuid
+    optional int64 lGameRoomID = 2;                                                             //需要看牌的牌局
 };
 
 message SCGetBullGameRoomLeagueClubsRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lGameRoomID = 2;                                                             //需要看牌的牌局
     repeated ClubBaseInfo vClubBaseInfos = 3;                                                   //和联盟牌局相关的俱乐部基本信息
     repeated UserClubCreditCoin vUserClubCreditCoins = 4;                                       //玩家所在俱乐部的联盟币数量
@@ -441,12 +449,12 @@ message SCGetBullGameRoomLeagueClubsRsp{
 };
 
 message CSSetCurrentBetMultiple{                                //自动下注加倍
-    required int64 lGameRoomId = 1; 
-    required int64 uuid = 2;
+    optional int64 lGameRoomId = 1; 
+    optional int64 uuid = 2;
     optional int32 multiple = 3;                                //当前下注倍数，1倍为1，2倍为2
 }
 
 message SCSetCurrentBetDoubleRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lGameRoomId = 2; 
+    optional ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional int64 lGameRoomId = 2; 
 }

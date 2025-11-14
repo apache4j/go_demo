@@ -1,28 +1,26 @@
+syntax = "proto3";
 // See README.txt for information and build instructions.
 
 import "client_proto/TexasPokerCommon.proto";
 import "client_proto/TexasPokerOFC.proto";
 import "client_proto/TexasPokerCRB.proto";
 
-package texaspoker;
-
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerHttp";
+package client_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/client_proto;client_proto";
 
 
-enum UPDATE_TYPE
-{
-    UPDATE_NO = 0;                                                  //不用更新
-    UPDATE_FORCE = 1;                                               //强制更新
-    UPDATE_NO_FORCE = 2;                                            //选择更新
-    UPDATE_MAINTENANCE = 4;                                         //维护中，请稍后
+
+enum UPDATE_TYPE {
+  UPDATE_TYPE_IGNORE = 0;
+    UPDATE_TYPE_UPDATE_FORCE = 1;                                               //强制更新
+    UPDATE_TYPE_UPDATE_NO_FORCE = 2;                                            //选择更新
+    UPDATE_TYPE_UPDATE_MAINTENANCE = 4;                                         //维护中，请稍后
 };
 
-enum FLASH_PAGE_ACT_TYPE
-{
-    FLASH_PAGE_ACT_NO_TYPE = 0;                                     //没有任何动作
-    FLASH_PAGE_ACT_NATIVE_TYPE = 1;                                 //native跳转
-    FLASH_PAGE_ACT_URL_TYPE = 2;                                    //网页跳转
+enum FLASH_PAGE_ACT_TYPE {
+  FLASH_PAGE_ACT_TYPE_IGNORE = 0;
+    FLASH_PAGE_ACT_TYPE_FLASH_PAGE_ACT_NATIVE_TYPE = 1;                                 //native跳转
+    FLASH_PAGE_ACT_TYPE_FLASH_PAGE_ACT_URL_TYPE = 2;                                    //网页跳转
 };
 
 ///////////////////////////////////////////////////////////////////////////
@@ -30,14 +28,14 @@ enum FLASH_PAGE_ACT_TYPE
 ///////////////////////////////////////////////////////////////////////////
 //检查升级，客户端自己配置，每次程序进入时检查
 message AppUpdateInfo{
-    required UPDATE_TYPE eUpdateType=1;     //更新类型
+    optional UPDATE_TYPE eUpdateType=1;     //更新类型
     optional string strURL=2;               //升级地址
     optional string strDesc=3;              //升级提示语
     optional string strDownloadUrl=4;       //包下载链接
 };
 
 message LuaUpdateInfo{
-    required UPDATE_TYPE eUpdateType=1;     //更新类型
+    optional UPDATE_TYPE eUpdateType=1;     //更新类型
     optional string strConfig=2;            //升级需要的配置文件
     optional string strDesc=3;              //升级提示语
 };
@@ -51,12 +49,12 @@ message AppLastVersionInfo{
 
 
 message CSUpdate{
-    required int64 uuid=1;
-    required int32 iMobleSystem=2;			//0为android，1为ios
-    required int32 iSysVersion=3;			//产品版本号，统一定位3位数，按照十进制区分标识字符串，1表示0.0.1，10表示0.1.0，100标识1.0.0
+    optional int64 uuid=1;
+    optional int32 iMobleSystem=2;			//0为android，1为ios
+    optional int32 iSysVersion=3;			//产品版本号，统一定位3位数，按照十进制区分标识字符串，1表示0.0.1，10表示0.1.0，100标识1.0.0
     optional string strMobileVersion=4;     //手机系统版本
     optional string strMobileScreen=5;      //手机屏幕大小
-    required int32 iAuto=6;                 //0自动更新 1手动更新
+    optional int32 iAuto=6;                 //0自动更新 1手动更新
     optional int32 iLuaVersion=7;           //lua版本号
     optional string sExtra=8;               //附加信息
     optional LANGUAGE_TYPE eLanguageType=9; //语言类型
@@ -66,7 +64,7 @@ message CSUpdate{
 };
 
 message SCUpdateRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional AppUpdateInfo stAppUpdateInfo=2;               //APP升级相关
     optional LuaUpdateInfo stLuaUpdateInfo=3;               //Lua更新相关
     optional string sHint=4;                                //提示信息
@@ -76,27 +74,27 @@ message SCUpdateRsp{
 
 //反馈功能
 message CSFeedback{
-    required int64 uuid=1;
-    required int64 lFeedbackID=2;
-    required int32 iMobleSystem=3;			//0为android，1为ios
-    required int32 iSysVersion=4;			//产品版本号，统一定位3位数，按照十进制区分标识字符串，1表示0.0.1，10表示0.1.0，100标识1.0.0
-    required string sContent=5;
+    optional int64 uuid=1;
+    optional int64 lFeedbackID=2;
+    optional int32 iMobleSystem=3;			//0为android，1为ios
+    optional int32 iSysVersion=4;			//产品版本号，统一定位3位数，按照十进制区分标识字符串，1表示0.0.1，10表示0.1.0，100标识1.0.0
+    optional string sContent=5;
 };
 
 message SCFeedbackRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lFeedbackID=2;
 };
 
 message CSGetBannerInfos{
-    required int64 uuid=1;                                          //用户的uuid
-    required int32 iOffset=2;                                       //获取的偏移量
-    required int32 iNum=3;                                          //获取的数量
+    optional int64 uuid=1;                                          //用户的uuid
+    optional int32 iOffset=2;                                       //获取的偏移量
+    optional int32 iNum=3;                                          //获取的数量
     optional int32 iBannerType=4;                                   //0 老版 1 新版
 };
 
 message SCGetBannerInfosRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                              //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                              //命令是否成功 0 成功 1 不成功
     repeated BannerInfo vBannerInfos=2;                                 //三个广告条
     optional int32 iOffset=6;                                               //偏移量
 };
@@ -107,13 +105,13 @@ message SCGetBannerInfosRsp{
 ///////////////////////////////////////////////////////////////////////////
 //收藏牌局
 message CSSaveFavorite{
-    required int64 uuid=1;                                  //收藏人的uuid
-    required int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
-    required int64 lShareUserUuid=3;                        //分享的用户的uuid
-    required int64 lBigBlind=4;                             //牌局大盲数量
-    required int64 lSmallBlind=5;                           //牌局小盲数量
-    required int64 lWinStacks=6;                            //收藏的人输赢的筹码数量
-    required string strRoomName=7;                          //牌局名称
+    optional int64 uuid=1;                                  //收藏人的uuid
+    optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
+    optional int64 lShareUserUuid=3;                        //分享的用户的uuid
+    optional int64 lBigBlind=4;                             //牌局大盲数量
+    optional int64 lSmallBlind=5;                           //牌局小盲数量
+    optional int64 lWinStacks=6;                            //收藏的人输赢的筹码数量
+    optional string strRoomName=7;                          //牌局名称
     repeated int32 vHandCards=8;                            //记录者的手牌
     optional bytes vVoiceDatas=9;                           //收藏的牌谱，是一个xml文件，会直接存到后台文件系统里面
     optional int32 iAnte = 10;                              //前注
@@ -122,62 +120,62 @@ message CSSaveFavorite{
 };
 
 message SCSaveFavoriteRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional PokerProcessInfo stPokerProcessBaseInfo=2;                       //牌谱基本信息
 };
 
 //收藏牌局
 message CSSaveFavoriteUrl{
-    required int64 uuid=1;                                  //收藏人的uuid
-    required int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
-    required int64 lShareUserUuid=3;                        //分享的用户的uuid
-    required int64 lBigBlind=4;                             //牌局大盲数量
-    required int64 lSmallBlind=5;                           //牌局小盲数量
-    required int64 lWinStacks=6;                            //收藏的人输赢的筹码数量
-    required string strRoomName=7;                          //牌局名称
+    optional int64 uuid=1;                                  //收藏人的uuid
+    optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
+    optional int64 lShareUserUuid=3;                        //分享的用户的uuid
+    optional int64 lBigBlind=4;                             //牌局大盲数量
+    optional int64 lSmallBlind=5;                           //牌局小盲数量
+    optional int64 lWinStacks=6;                            //收藏的人输赢的筹码数量
+    optional string strRoomName=7;                          //牌局名称
     repeated int32 vHandCards=8;                            //记录者的手牌
-    required int64 lPokerProcessID=9;                       //牌谱ID
+    optional int64 lPokerProcessID=9;                       //牌谱ID
     optional int32 iAnte = 10;                              //前注
     optional LANGUAGE_TYPE eLanguageType = 11;              //用户使用的语言包
     optional int32 iLanguageType=12;                        //语言类型
 };
 
 message SCSaveFavoriteUrlRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional PokerProcessInfo stPokerProcessBaseInfo=2;                       //牌谱基本信息
 };
 
 //获取用户收藏的牌局
 message CSGetFavoriteList{
-    required int64 uuid =1;                             //要获取牌谱列表的用户
+    optional int64 uuid =1;                             //要获取牌谱列表的用户
 };
 
 message SCGetFavoriteListRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     repeated PokerProcessInfo vPokerProcessBaseInfo=2;                       //牌谱的信息
 };
 
 //删除收藏协议
 message CSRemoveFavorite{
-    required int64 uuid=1;
-    required int64 pokerprocessid=2;
+    optional int64 uuid=1;
+    optional int64 pokerprocessid=2;
 };
 
 message SCRemoveFavoriteRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 pokerprocessid=2;
 };
 
 //删除收藏协议
 message CSRemoveFavoriteV2{
-    required int64 uuid=1;
-    required int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
-    required int64 lRoomID=3;                               //收藏的牌谱的牌局ID
-    required int64 lHandID=4;                               //收藏牌谱的手ID
+    optional int64 uuid=1;
+    optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
+    optional int64 lRoomID=3;                               //收藏的牌谱的牌局ID
+    optional int64 lHandID=4;                               //收藏牌谱的手ID
 };
 
 message SCRemoveFavoriteV2Rsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
     optional int64 lRoomID=3;                               //收藏的牌谱的牌局ID
     optional int64 lHandID=4;                               //收藏牌谱的手ID
@@ -185,14 +183,14 @@ message SCRemoveFavoriteV2Rsp{
 
 //删除大菠萝收藏协议
 message CSRemoveOfcFavorite{
-    required int64 uuid=1;
-    required int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
-    required int64 lRoomID=3;                               //收藏的牌谱的牌局ID
-    required int64 lHandID=4;                               //收藏牌谱的手ID
+    optional int64 uuid=1;
+    optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
+    optional int64 lRoomID=3;                               //收藏的牌谱的牌局ID
+    optional int64 lHandID=4;                               //收藏牌谱的手ID
 };
 
 message SCRemoveOfcFavoriteRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
     optional int64 lRoomID=3;                               //收藏的牌谱的牌局ID
     optional int64 lHandID=4;                               //收藏牌谱的手ID
@@ -201,15 +199,14 @@ message SCRemoveOfcFavoriteRsp{
 ///////////////////////////////////////////////////////////////////////////
 //牌谱功能V2版本
 ///////////////////////////////////////////////////////////////////////////
-enum SAVE_FAVORITE_TYPE
-{
+enum SAVE_FAVORITE_TYPE {  SAVE_FAVORITE_TYPE_IGNORE = 0;  // auto-insert: proto3 first value must be 0
     SAVE_FAVORITE_TYPE_ID = 1;                                  //通过ID收藏
     SAVE_FAVORITE_TYPE_URL = 2;                                 //通过url收藏
 };
 
 //收藏牌局V2版
 message CSSaveFavoriteV2{
-    required int64 uuid=1;                                  //收藏人的uuid
+    optional int64 uuid=1;                                  //收藏人的uuid
     optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
     optional int64 lRoomID=3;                               //收藏的牌谱的牌局ID
     optional int64 lHandID=4;                               //收藏牌谱的手ID
@@ -221,13 +218,13 @@ message CSSaveFavoriteV2{
 };
 
 message SCSaveFavoriteV2Rsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional FavoritePokerHistoryInfo stFavoritePokerHistoryInfo=2;                       //牌谱基本信息
     optional int64 lGameRoomID=3;                                   //牌局的id
 };
 
 message CSSaveOfcFavorite{
-    required int64 uuid=1;                                  //收藏人的uuid
+    optional int64 uuid=1;                                  //收藏人的uuid
     optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
     optional int64 lRoomID=3;                               //收藏的牌谱的牌局ID
     optional int64 lHandID=4;                               //收藏牌谱的手ID
@@ -239,14 +236,14 @@ message CSSaveOfcFavorite{
 };
 
 message SCSaveOfcFavoriteRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional FavoritePokerOfcHistoryInfo stFavoritePokerOfcHistoryInfo=2;                       //牌谱基本信息
     optional int64 lGameRoomID=3;                                   //牌局的id
 };
 
 //分享牌谱接口
 message CSShareFavorite{
-    required int64 uuid=1;                                  //收藏人的uuid
+    optional int64 uuid=1;                                  //收藏人的uuid
     optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
     optional int64 lRoomID=3;                               //收藏的牌谱的牌局ID
     optional int64 lHandID=4;                               //收藏牌谱的手ID
@@ -258,7 +255,7 @@ message CSShareFavorite{
 };
 
 message SCShareFavoriteRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional FavoritePokerHistoryInfo stFavoritePokerHistoryInfo=2;                       //牌谱基本信息
     optional int64 lGameRoomID=3;                                               //牌局的id
     optional int32 bAnonymous = 4;                          //是否匿名
@@ -266,7 +263,7 @@ message SCShareFavoriteRsp{
 
 //分享大菠萝牌谱接口
 message CSShareOfcFavorite{
-    required int64 uuid=1;                                  //收藏人的uuid
+    optional int64 uuid=1;                                  //收藏人的uuid
     optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
     optional int64 lRoomID=3;                               //收藏的牌谱的牌局ID
     optional int64 lHandID=4;                               //收藏牌谱的手ID
@@ -278,7 +275,7 @@ message CSShareOfcFavorite{
 };
 
 message SCShareOfcFavoriteRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional FavoritePokerOfcHistoryInfo stFavoritePokerOfcHistoryInfo=2;                       //牌谱基本信息
     optional int64 lGameRoomID=3;                                                               //牌局的id
     optional int32 bAnonymous = 4;                                                              //是否匿名
@@ -286,48 +283,48 @@ message SCShareOfcFavoriteRsp{
 
 //收藏的牌谱重命名
 message CSRenameFavorite{
-    required int64 uuid=1;                                  //收藏人的uuid
+    optional int64 uuid=1;                                  //收藏人的uuid
     optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
     optional int64 lRoomID=3;                               //收藏的牌谱的牌局ID
     optional int64 lHandID=4;                               //收藏牌谱的手ID
     optional string sFavoriteUrl=5;                         //收藏牌谱url，也唯一表示一个牌局
     optional SAVE_FAVORITE_TYPE eSaveFavoriteType=6;        //收藏的类型
-    required string sFavoriteName=7;                        //保存牌谱时候的名字
+    optional string sFavoriteName=7;                        //保存牌谱时候的名字
     optional int32 bSaved=8;                                //牌谱是否已经被收藏
 }
 
 message SCRenameFavoriteRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional FavoritePokerHistoryInfo stFavoritePokerHistoryInfo=2;                         //牌谱基本信息
     optional int32 bSaved=3;                                                                //牌谱是否已经被收藏
 }
 
 //收藏的大菠萝牌谱重命名
 message CSRenameOfcFavorite{
-    required int64 uuid=1;                                  //收藏人的uuid
+    optional int64 uuid=1;                                  //收藏人的uuid
     optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
     optional int64 lRoomID=3;                               //收藏的牌谱的牌局ID
     optional int64 lHandID=4;                               //收藏牌谱的手ID
     optional string sFavoriteUrl=5;                         //收藏牌谱url，也唯一表示一个牌局
     optional SAVE_FAVORITE_TYPE eSaveFavoriteType=6;        //收藏的类型
-    required string sFavoriteName=7;                        //保存牌谱时候的名字
+    optional string sFavoriteName=7;                        //保存牌谱时候的名字
     optional int32 bSaved=8;                                //牌谱是否已经被收藏
 }
 
 message SCRenameOfcFavoriteRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional FavoritePokerOfcHistoryInfo stFavoritePokerOfcHistoryInfo=2;                         //牌谱基本信息
     optional int32 bSaved=3;                                                                //牌谱是否已经被收藏
 }
 
 //获取用户收藏的牌局
 message CSGetFavoriteListV2{
-    required int64 uuid = 1;                                //要获取牌谱列表的用户
+    optional int64 uuid = 1;                                //要获取牌谱列表的用户
     optional int64 lGameRoomID = 2;                         //上传的游戏房间ID，不作处理，直接返回
 };
 
 message SCGetFavoriteListV2Rsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     repeated FavoritePokerHistoryInfo stFavoritePokerHistoryInfo=2;                         //牌谱的信息
     repeated FavoritePokerOfcHistoryInfo stFavoritePokerOfcHistoryInfo=3;                   //大菠萝牌谱的信息
     optional int64 lGameRoomID = 4;                                                         //上传的游戏房间ID，不作处理，直接返回
@@ -336,51 +333,51 @@ message SCGetFavoriteListV2Rsp{
 
 //获取上局回顾信息
 message CSGetLastPokerHandResult{
-    required int64 uuid=1;                                                      //获取的用户
-    required int64 lGameRoomID=2;                                               //获取的牌局ID
+    optional int64 uuid=1;                                                      //获取的用户
+    optional int64 lGameRoomID=2;                                               //获取的牌局ID
 };
 
 message SCGetLastPokerHandResultRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional PokerHandResult stPokerHandResult=2;                               //战报信息
     optional int64 lGameRoomID=3;                                               //牌局的id
 };
 
 //获取牌局回顾信息，通过handid
 message CSGetPokerHandResultByHandID{
-    required int64 uuid=1;                                                      //获取的用户
-    required int64 lGameRoomID=2;                                               //获取的牌局ID
-    required int64 lGameHandID=3;                                               //通过手数ID获取回顾
+    optional int64 uuid=1;                                                      //获取的用户
+    optional int64 lGameRoomID=2;                                               //获取的牌局ID
+    optional int64 lGameHandID=3;                                               //通过手数ID获取回顾
 };
 
 message SCGetPokerHandResultByHandIDRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional PokerHandResult stPokerHandResult=2;                               //战报信息
     optional int64 lGameRoomID=3;                                               //牌局的id
 };
 
 //获取大菠萝牌局回顾信息，通过handid
 message CSGetPokerOfcHandResultByHandID{
-    required int64 uuid=1;                                                      //获取的用户
-    required int64 lGameRoomID=2;                                               //获取的牌局ID
-    required int64 lGameHandID=3;                                               //通过手数ID获取回顾
+    optional int64 uuid=1;                                                      //获取的用户
+    optional int64 lGameRoomID=2;                                               //获取的牌局ID
+    optional int64 lGameHandID=3;                                               //通过手数ID获取回顾
 };
 
 message SCGetPokerOfcHandResultByHandIDRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional PokerOfcHandResult stPokerOfcHandResult=2;                               //战报信息
     optional int64 lGameRoomID=3;                                               //牌局的id
 };
 
 //获取上局回顾信息
 message CSGetAllPokerHistory{
-    required int64 uuid=1;                                                      //获取的用户
-    required int64 lGameRoomID=2;                                               //获取的牌局ID
+    optional int64 uuid=1;                                                      //获取的用户
+    optional int64 lGameRoomID=2;                                               //获取的牌局ID
     optional GAME_ROOM_TYPE eGameRoomType=3;                                    //游戏类型
 };
 
 message SCGetAllPokerHistoryRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     repeated PokerHistoryInfo vPokerHistoryInfos=2;                               //战报信息
     repeated BravoPokerHistoryInfo vBravoPokerHistoryInfos=3;                     //精彩牌局列表
 };
@@ -390,40 +387,37 @@ message SCGetAllPokerHistoryRsp{
 //系统消息相关功能
 ///////////////////////////////////////////////////////////////////////////
 // [系统消息入口类型]
-enum SYSTEM_MESSAGE_ENTRY_TYPE
-{
-    SYSTEM_MESSAGE_ENTRY_ANNOUNCEMENT = 1;                          //系统公告
-    SYSTEM_MESSAGE_ENTRY_TOURNAMENT = 2;                            //赛事信息
-    SYSTEM_MESSAGE_ENTRY_PRIZES = 3;                                //获奖通知
+enum SYSTEM_MESSAGE_ENTRY_TYPE {  SYSTEM_MESSAGE_ENTRY_TYPE_IGNORE = 0;  // auto-insert: proto3 first value must be 0
+    SYSTEM_MESSAGE_ENTRY_TYPE_SYSTEM_MESSAGE_ENTRY_ANNOUNCEMENT = 1;                          //系统公告
+    SYSTEM_MESSAGE_ENTRY_TYPE_SYSTEM_MESSAGE_ENTRY_TOURNAMENT = 2;                            //赛事信息
+    SYSTEM_MESSAGE_ENTRY_TYPE_SYSTEM_MESSAGE_ENTRY_PRIZES = 3;                                //获奖通知
 };
 
 // [系统消息类型]
-enum NEW_SYSTEM_MESSAGE_TYPE
-{
-    SYSTEM_MESSAGE_SYSTEM_NOTIFY = 1;                              //系统公告
-    SYSTEM_MESSAGE_TOURNAMENT_INFO = 2;                            //赛事信息
-    SYSTEM_MESSAGE_AWARD_NOTICE = 3;                               //获奖通知
-    SYSTEM_MESSAGE_WELFARE_INFORMATION = 4;                        //福利信息
-    SYSTEM_MESSAGE_MTT_POPULARITY_PRIZE = 5;                //德扑币奖励
-    SYSTEM_MESSAGE_MTT_TICKET_PRIZE = 6;                    //门票奖励
-    SYSTEM_MESSAGE_MTT_OBJECT_PRIZE = 7;                    //实物奖励
-    SYSTEM_MESSAGE_MTT_CANCEL_NO_PLAYER = 8;                //因为人数问题取消的比赛
-    SYSTEM_MESSAGE_MTT_CANCEL_SYSTEM = 9;                   //因为系统原因被取消
+enum NEW_SYSTEM_MESSAGE_TYPE {  NEW_SYSTEM_MESSAGE_TYPE_IGNORE = 0;  // auto-insert: proto3 first value must be 0
+    NEW_SYSTEM_MESSAGE_TYPE_SYSTEM_MESSAGE_SYSTEM_NOTIFY = 1;                              //系统公告
+    NEW_SYSTEM_MESSAGE_TYPE_SYSTEM_MESSAGE_TOURNAMENT_INFO = 2;                            //赛事信息
+    NEW_SYSTEM_MESSAGE_TYPE_SYSTEM_MESSAGE_AWARD_NOTICE = 3;                               //获奖通知
+    NEW_SYSTEM_MESSAGE_TYPE_SYSTEM_MESSAGE_WELFARE_INFORMATION = 4;                        //福利信息
+    NEW_SYSTEM_MESSAGE_TYPE_SYSTEM_MESSAGE_MTT_POPULARITY_PRIZE = 5;                //德扑币奖励
+    NEW_SYSTEM_MESSAGE_TYPE_SYSTEM_MESSAGE_MTT_TICKET_PRIZE = 6;                    //门票奖励
+    NEW_SYSTEM_MESSAGE_TYPE_SYSTEM_MESSAGE_MTT_OBJECT_PRIZE = 7;                    //实物奖励
+    NEW_SYSTEM_MESSAGE_TYPE_SYSTEM_MESSAGE_MTT_CANCEL_NO_PLAYER = 8;                //因为人数问题取消的比赛
+    NEW_SYSTEM_MESSAGE_TYPE_SYSTEM_MESSAGE_MTT_CANCEL_SYSTEM = 9;                   //因为系统原因被取消
 };
 
-enum SYSTEM_MESSAGE_CONTENT_TYPE
-{
-    SYSTEM_MESSAGE_CONTENT_NOTICE = 1;                             //网页
-    SYSTEM_MESSAGE_CONTENT_OBJECT_PRIZE = 2;                       //实物奖
-    SYSTEM_MESSAGE_CONTENT_COIN = 3;                               //钻石奖励
+enum SYSTEM_MESSAGE_CONTENT_TYPE {  SYSTEM_MESSAGE_CONTENT_TYPE_IGNORE = 0;  // auto-insert: proto3 first value must be 0
+    SYSTEM_MESSAGE_CONTENT_TYPE_SYSTEM_MESSAGE_CONTENT_NOTICE = 1;                             //网页
+    SYSTEM_MESSAGE_CONTENT_TYPE_SYSTEM_MESSAGE_CONTENT_OBJECT_PRIZE = 2;                       //实物奖
+    SYSTEM_MESSAGE_CONTENT_TYPE_SYSTEM_MESSAGE_CONTENT_COIN = 3;                               //钻石奖励
 };
 
 message SystemMsgBaseInfo{
-    required int64 lSystemMsgID=1;                                          //系统消息ID
-    required NEW_SYSTEM_MESSAGE_TYPE eSystemMessageType=2;                  //系统消息类型
-    required string sSystemMsgTitle = 3;                                    //系统消息标题
-    required string sSystemMsgSummary = 4;                                  //系统消息简介
-    required SYSTEM_MESSAGE_CONTENT_TYPE eSystemMessageContentType = 5;     //通知跳转类型
+    optional int64 lSystemMsgID=1;                                          //系统消息ID
+    optional NEW_SYSTEM_MESSAGE_TYPE eSystemMessageType=2;                  //系统消息类型
+    optional string sSystemMsgTitle = 3;                                    //系统消息标题
+    optional string sSystemMsgSummary = 4;                                  //系统消息简介
+    optional SYSTEM_MESSAGE_CONTENT_TYPE eSystemMessageContentType = 5;     //通知跳转类型
     optional string sSystemMsgUrl = 6;                                      //通知跳转的地址
     optional string sSystemMsgImgUrl = 7;                                   //通知的图像url，该项需要灵活配置null或者空就不显示
     optional int64 lSystemSendTime = 8;                                     //系统消息发送时间
@@ -431,7 +425,7 @@ message SystemMsgBaseInfo{
 };
 
 message SystemMsgInfo{
-    required SystemMsgBaseInfo stSystemMsgBaseInfo = 1;                     //系统消息ID
+    optional SystemMsgBaseInfo stSystemMsgBaseInfo = 1;                     //系统消息ID
     optional string sSystemMsgDetail = 2;                                   //系统消息详情
     optional string sSystemMsgDetailImgUrl = 3;                             //系统消息详情配图url
     optional int32 bGet = 4;                                                //是否已经领取福利（如果消息类型是福利）
@@ -440,14 +434,14 @@ message SystemMsgInfo{
 
 //获取信息列表
 message CSGetSystemMsgs{
-    required int64 uuid=1;                                                  //获取消息的用户
-    required int32 iNum=2;                                                  //获取的数据数量，0未默认，默认目前是20条
-    required int32 iOffset=3;                                               //0未拉取新数据
+    optional int64 uuid=1;                                                  //获取消息的用户
+    optional int32 iNum=2;                                                  //获取的数据数量，0未默认，默认目前是20条
+    optional int32 iOffset=3;                                               //0未拉取新数据
     optional SYSTEM_MESSAGE_ENTRY_TYPE eSystemMessageEntryType = 4;         //要获取的消息类型
 };
 
 message SCGetSystemMsgsRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     repeated SystemMsgBaseInfo vSystemMsgBaseInfos=2;                       //返回的消息数据，所有类型的消息混在一起，不单独拆分
     optional int64 iNum=3;                                                  //获取的数据数量，0未默认，默认目前是20条
     optional int32 iOffset=4;                                               //0未拉取新数据
@@ -456,23 +450,23 @@ message SCGetSystemMsgsRsp{
 
 //获取信息详情
 message CSGetSystemMsgByID{
-    required int64 uuid=1;                                                  //获取消息的用户
-    required int64 lSystemMsgID=2;                                          //要获取的消息的ID
+    optional int64 uuid=1;                                                  //获取消息的用户
+    optional int64 lSystemMsgID=2;                                          //要获取的消息的ID
 };
 
 message SCGetSystemMsgByIDRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional SystemMsgInfo stSystemMsgInfo=2;                               //要获取的消息的详情
 };
 
 //领取福利
 message CSGetBenefits{
-    required int64 uuid=1;                                                  //获取消息的用户
-    required int64 lSystemMsgID=2;                                          //要获取的消息的ID
+    optional int64 uuid=1;                                                  //获取消息的用户
+    optional int64 lSystemMsgID=2;                                          //要获取的消息的ID
 };
 
 message SCGetBenefitsRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional UserBaseInfoNet stUserBaseInfoN=2;                             //领取福利后用户的信息
     optional int64 lCoin=3;                                                 //领取的钻石的值
     optional int64 lPopularity=4;                                           //领取的德扑币的值
@@ -485,8 +479,8 @@ message SCGetBenefitsRsp{
 ///////////////////////////////////////////////////////////////////////////
 //闪屏页数据结构
 message FlashPageInfo{
-    required int64 lFlashPageID=1;                                          //闪屏url
-    required string sFlashUrl=2;                                            //闪屏url
+    optional int64 lFlashPageID=1;                                          //闪屏url
+    optional string sFlashUrl=2;                                            //闪屏url
     optional int64 iBeginTime=3;                                            //闪屏开始时间
     optional int64 iEndTime=4;                                              //闪屏结束时间
     optional int32 iDuration=5;                                             //展现时间，按毫秒计算
@@ -501,7 +495,7 @@ message FlashPageInfo{
 
 //获取闪屏
 message CSGetFlashPageInfos{
-    required int64 uuid=1;                                                  //用户的uuid
+    optional int64 uuid=1;                                                  //用户的uuid
     optional int32 iScreenWidth=2;                                          //用户的宽度
     optional int32 iScreenHeight=3;                                         //用户的高度
     optional LANGUAGE_TYPE eLanguageType=4;                                 //语言类型
@@ -509,17 +503,17 @@ message CSGetFlashPageInfos{
 };
 
 message SCGetFlashPageInfosRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     repeated FlashPageInfo vFlashPageInfos=2;                               //获取的用户闪屏信息
 };
 
 //节日埋点接口
 message CSGetFestivalMode{
-    required int64 uuid=1;                                                                      //操作的用户的uuid
+    optional int64 uuid=1;                                                                      //操作的用户的uuid
 };
 
 message SCGetFestivalModeRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int32 bFestivalMode=2;                                                             //是否为节日模式，0不是，1是节日模式
 };
 
@@ -529,31 +523,31 @@ message SCGetFestivalModeRsp{
 //获取门票商城接口
 ///////////////////////////////////////////////////////////////////////////
 message TicketShopItem{
-    required int32 iTicketTypeID=1;                                             //门票类型
-    required string sTicketName=2;                                              //门票名称
-    required string sTicketDesc=3;                                              //门票描述
-    required string sTicketIconUrl=4;                                           //门票icon地址
+    optional int32 iTicketTypeID=1;                                             //门票类型
+    optional string sTicketName=2;                                              //门票名称
+    optional string sTicketDesc=3;                                              //门票描述
+    optional string sTicketIconUrl=4;                                           //门票icon地址
     optional int32 iPrice=5;                                                    //购买门票的价格，按照钻石计算
 };
 
 //获取门票商城列表
 message CSGetTicketShop{
-    required int64 uuid=1;                                                      //操作的用户的uuid
+    optional int64 uuid=1;                                                      //操作的用户的uuid
 };
 
 message SCGetTicketShopRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     repeated TicketShopItem vTicketShopItems=2;                                 //返回所有可购买的门票信息
 };
 
 //购买门票协议
 message CSBuyTicket{
-    required int64 uuid=1;                                                      //操作的用户的uuid
-    required int32 iTicketTypeID=2;                                             //要购买的门票类型ID
+    optional int64 uuid=1;                                                      //操作的用户的uuid
+    optional int32 iTicketTypeID=2;                                             //要购买的门票类型ID
 };
 
 message SCBuyTicketRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int32 iTicketTypeID=2;                                             //要购买的门票类型ID
     optional int64 lCoin=3;                                                     //返回购买后剩余的钻石数量
 };
@@ -561,18 +555,18 @@ message SCBuyTicketRsp{
 
 //兑换码兑换门票
 message CSExchangeTicket{
-    required int64 uuid=1;                                                      //操作的用户的uuid
-    required string sRedeemCode=2;                                              //兑换码16位字母数字组合，不区分大小写
+    optional int64 uuid=1;                                                      //操作的用户的uuid
+    optional string sRedeemCode=2;                                              //兑换码16位字母数字组合，不区分大小写
 };
 
 message SCExchangeTicketRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional TicketInfo stTicketInfos=2;                                         //兑换成功后，门票的基本类型
 };
 
 //上报信息协议
 message CSUploadUserAddressInfo{
-    required int64 uuid=1;                                                      //操作的用户的uuid
+    optional int64 uuid=1;                                                      //操作的用户的uuid
     optional string sPhoneNumber=2;                                             //上传的手机号
     optional string sAddress=3;                                                 //用户的地址
     optional string sPostCode=4;                                                //用户的邮编
@@ -582,29 +576,28 @@ message CSUploadUserAddressInfo{
 };
 
 message SCUploadUserAddressInfoRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
 };
 
 ///////////////////////////////////////////////////////////////////////////
 //门票记录
 ///////////////////////////////////////////////////////////////////////////
 // [门票历史类型]
-enum TICKET_HISTORY_TYPE
-{
-    TICKET_HISTORY_SEND=1;                                                      //赠送门票
-    TICKET_HISTORY_RECEIVED=2;                                                  //被赠送门票
-    TICKET_HISTORY_EXCHANGE=3;                                                  //兑换门票
+enum TICKET_HISTORY_TYPE {  TICKET_HISTORY_TYPE_IGNORE = 0;  // auto-insert: proto3 first value must be 0
+    TICKET_HISTORY_TYPE_TICKET_HISTORY_SEND=1;                                                      //赠送门票
+    TICKET_HISTORY_TYPE_TICKET_HISTORY_RECEIVED=2;                                                  //被赠送门票
+    TICKET_HISTORY_TYPE_TICKET_HISTORY_EXCHANGE=3;                                                  //兑换门票
 };
 
 //门票记录结构体
 message TicketHistory{
-    required int64 lMsgID=1;                                                    //消息ID
-    required int64 uuid=2;                                                      //门票操作的相关用户，赠送门票的时候就是收到门票的人的uuid，收到门票的时候就是赠送门票的人的uuid，兑换门票的时候就是自己的uuid
+    optional int64 lMsgID=1;                                                    //消息ID
+    optional int64 uuid=2;                                                      //门票操作的相关用户，赠送门票的时候就是收到门票的人的uuid，收到门票的时候就是赠送门票的人的uuid，兑换门票的时候就是自己的uuid
     optional string sNickName=3;                                                //上面uuid对应的用户昵称
     optional string sShowID=4;                                                  //上面uuid对应的用户显示ID
-    required TICKET_HISTORY_TYPE eTicketHistoryType=5;                          //门票历史类型
-    required string sTicketName=6;                                              //门票名称
-    required int32 iTicketNum=7;                                                //门票数量
+    optional TICKET_HISTORY_TYPE eTicketHistoryType=5;                          //门票历史类型
+    optional string sTicketName=6;                                              //门票名称
+    optional int32 iTicketNum=7;                                                //门票数量
     optional string sRedeemCode=8;                                              //门票兑换码，当类型是TICKET_HISTORY_EXCHANGE有效
     optional int64 lCreateTime = 9;                                             //赠送时间或者被赠送时间，兑换时间
     optional int32 iCreditType=10;                                              //货币类型，0默认德扑币1为联盟币
@@ -612,13 +605,13 @@ message TicketHistory{
 
 //获取门票商城列表
 message CSGetTicketHistory{
-    required int64 uuid=1;                                                      //操作的用户的uuid
-    required int32 iOffset=2;                                                   //偏移量
-    required int32 iNum=3;                                                      //数量
+    optional int64 uuid=1;                                                      //操作的用户的uuid
+    optional int32 iOffset=2;                                                   //偏移量
+    optional int32 iNum=3;                                                      //数量
 };
 
 message SCGetTicketHistoryRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     repeated TicketHistory vTicketHistorys=2;                                  //返回所有的门票相关历史记录
     optional int32 iOffset=3;                                                  //偏移量
     optional int32 iTotalNum = 4;                                              //赠送和兑换记录总条数
@@ -630,28 +623,28 @@ message SCGetTicketHistoryRsp{
 ///////////////////////////////////////////////////////////////////////////
 // 打赏记录结构体
 message OfferRewardsHistory {
-    required int32 iOfferer = 1;                                                // 请求玩家是否为打赏者，1是0否
-    required int64 uuid = 2;                                                    // 对象玩家的uuid，可复用字段，例如请求玩家为打赏者时本字段将填有被打赏玩家uuid，反之亦然
-    required string sNickName = 3;                                              // 对象玩家的昵称，可复用字段，例如请求玩家为打赏者时本字段将填有被打赏玩家昵称，反之亦然
-    required string sShowID = 4;                                                // 对象玩家的显示ID，可复用字段，例如请求玩家为打赏者时本字段将填有被打赏玩家显示ID，反之亦然
-    required int64 lOfferRewardsPopularity = 5;                                 // 打赏的德扑币数量
-    required int64 lTimeStamp = 6;                                              // 打赏时间，以毫秒时间戳提供
-    required string sFavoriteName = 7;                                          // 这个用户给这次收藏命的名，用于显示界面中牌谱名称
-    required int64 lSequenceNumber = 8;                                         // 后台存放每条打赏历史的唯一标识符，此处用于客户端识别每条消息
+    optional int32 iOfferer = 1;                                                // 请求玩家是否为打赏者，1是0否
+    optional int64 uuid = 2;                                                    // 对象玩家的uuid，可复用字段，例如请求玩家为打赏者时本字段将填有被打赏玩家uuid，反之亦然
+    optional string sNickName = 3;                                              // 对象玩家的昵称，可复用字段，例如请求玩家为打赏者时本字段将填有被打赏玩家昵称，反之亦然
+    optional string sShowID = 4;                                                // 对象玩家的显示ID，可复用字段，例如请求玩家为打赏者时本字段将填有被打赏玩家显示ID，反之亦然
+    optional int64 lOfferRewardsPopularity = 5;                                 // 打赏的德扑币数量
+    optional int64 lTimeStamp = 6;                                              // 打赏时间，以毫秒时间戳提供
+    optional string sFavoriteName = 7;                                          // 这个用户给这次收藏命的名，用于显示界面中牌谱名称
+    optional int64 lSequenceNumber = 8;                                         // 后台存放每条打赏历史的唯一标识符，此处用于客户端识别每条消息
 };
 
 // 获取互动记录中的打赏记录列表，返回时将不区分被打赏或主动打赏，数组中以打赏时间排序
 message CSGetOfferRewardsHistory {
-    required int64 uuid = 1;                                                    // 请求玩家的uuid
-    required int32 iOffset = 2;                                                 // 偏移量
-    required int32 iNum = 3;                                                    // 最多提供记录的数量
+    optional int64 uuid = 1;                                                    // 请求玩家的uuid
+    optional int32 iOffset = 2;                                                 // 偏移量
+    optional int32 iNum = 3;                                                    // 最多提供记录的数量
 };
 
 // 互动记录中的打赏记录列表，不区分被打赏或主动打赏，数组中以打赏时间排序
 message SCGetOfferRewardsHistoryRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     repeated OfferRewardsHistory vOfferRewardsHistorys = 2;                     // 返回所有的打赏记录
-    required int32 iOffset = 3;                                                 // 偏移量，来自CSGetOfferRewardsHistory中的iOffset字段
+    optional int32 iOffset = 3;                                                 // 偏移量，来自CSGetOfferRewardsHistory中的iOffset字段
 };
 
 ///////////////////////////////////////////////////////////////////////////
@@ -659,25 +652,25 @@ message SCGetOfferRewardsHistoryRsp {
 ///////////////////////////////////////////////////////////////////////////
 //获取上局回顾信息
 message CSGetLastPokerTextHandResult{
-    required int64 uuid=1;                                                      //获取的用户
-    required int64 lGameRoomID=2;                                               //获取的牌局ID
+    optional int64 uuid=1;                                                      //获取的用户
+    optional int64 lGameRoomID=2;                                               //获取的牌局ID
 };
 
 message SCGetLastPokerTextHandResultRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional PokerHandTextInfo stPokerHandTextInfo=2;                           //战报信息
     optional int64 lGameRoomID=3;                                               //牌局的id
 };
 
 //获取牌局回顾信息，通过handid
 message CSGetPokerTextHandResultByHandID{
-    required int64 uuid=1;                                                      //获取的用户
-    required int64 lGameRoomID=2;                                               //获取的牌局ID
-    required int64 lGameHandID=3;                                               //通过手数ID获取回顾
+    optional int64 uuid=1;                                                      //获取的用户
+    optional int64 lGameRoomID=2;                                               //获取的牌局ID
+    optional int64 lGameHandID=3;                                               //通过手数ID获取回顾
 };
 
 message SCGetPokerTextHandResultByHandIDRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional PokerHandTextInfo stPokerHandTextInfo=2;                           //战报信息
     optional int64 lGameRoomID=3;                                               //牌局的id
 };
@@ -686,52 +679,52 @@ message SCGetPokerTextHandResultByHandIDRsp{
 ///////////////////////////////////////////////////////////////////////////
 //获取用户俱乐部消息推送所有模板，通过UUID
 message CSGetClubMessagePushTemplate{
-    required int64 uuid=1;                                                      //获取的用户
+    optional int64 uuid=1;                                                      //获取的用户
 };
 
 message SCGetClubMessagePushTemplateRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     repeated ClubMessagePushInfo vClubMessagePushInfos = 2;                     // 返回所有的俱乐部消息推送的模板
 };
 
 //设置用户俱乐部消息推送模板
 message CSSetClubMessagePushTemplate{
-    required int64 uuid=1;                                                      //设置的用户
-    required CLUB_MESSAGE_PUSH_ACT_TYPE eClubMessagePushActType = 2;            //设置的动作
-    required ClubMessagePushInfo stClubMessagePushInfo = 3;                     //设置的俱乐部消息推送的模板
+    optional int64 uuid=1;                                                      //设置的用户
+    optional CLUB_MESSAGE_PUSH_ACT_TYPE eClubMessagePushActType = 2;            //设置的动作
+    optional ClubMessagePushInfo stClubMessagePushInfo = 3;                     //设置的俱乐部消息推送的模板
 };
 
 message SCSetClubMessagePushTemplateRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional ClubMessagePushInfo stClubMessagePushInfo = 2;                     // 返回删除或者新增的模板
     optional CLUB_MESSAGE_PUSH_ACT_TYPE eClubMessagePushActType = 3;            //设置的动作
 };
 
 //获取用户所管理的所有俱乐部信息
 message CSGetManageClubBaseInfos{
-    required int64 uuid=1;                                                      //获取的用户
+    optional int64 uuid=1;                                                      //获取的用户
 };
 
 message SCGetManageClubBaseInfosRsp{
-    required ERROR_CODE_TYPE eErrCode=1;                                        // 没有可管理的俱乐部时返回ERROR_CODE_TYPE_CLUB_NO_AUTH_MANAGE
+    optional ERROR_CODE_TYPE eErrCode=1;                                        // 没有可管理的俱乐部时返回ERROR_CODE_TYPE_CLUB_NO_AUTH_MANAGE
     repeated ClubBaseInfo vClubBaseInfos = 2;                                   // 返回所有俱乐部信息
 };
 
 //获取小游戏列表
 message CSGetAllH5MiniGames{
-    required int64 uuid=1;
+    optional int64 uuid=1;
 };
 message SCGetAllH5MiniGamesRsp{
-    required ERROR_CODE_TYPE eErrorCode = 1;
+    optional ERROR_CODE_TYPE eErrorCode = 1;
     repeated MiniGameInfo vMiniGameInfos = 2;          //返回游戏列表
 };
 //获取小游戏token
 message CSGetMiniGameToken{
-    required int64 uuid=1;                             //用户的uuid
-    required int32 iGameCode = 2;                      //游戏代号
+    optional int64 uuid=1;                             //用户的uuid
+    optional int32 iGameCode = 2;                      //游戏代号
 };
 message SCGetMiniGameTokenRsp{
-    required ERROR_CODE_TYPE eErrorCode = 1;
+    optional ERROR_CODE_TYPE eErrorCode = 1;
     optional string sUserAuthenticationToken=2;        //用户的认证证书
     optional int32 iGameCode = 3;                      //游戏代号
 };
@@ -742,14 +735,14 @@ message SCGetMiniGameTokenRsp{
 
 // 获取备注列表
 message CSGetMarkList {
-    required int64 uuid = 1;                            //内部唯一标识，未注册填0
-    required int32 iOffset = 2;                         //偏移量
-    required int32 iNum = 3;                            //数量
+    optional int64 uuid = 1;                            //内部唯一标识，未注册填0
+    optional int32 iOffset = 2;                         //偏移量
+    optional int32 iNum = 3;                            //数量
     optional string keyword = 4;                        //搜索关键字
 }
 
 message SCGetMarkListRsp {
-    required ERROR_CODE_TYPE iErrCode = 1;              //错误码
+    optional ERROR_CODE_TYPE iErrCode = 1;              //错误码
     repeated MarkUserInfo vMarkUserInfo = 2;            //备注玩家信息
     optional int32 iMarkCount = 3;                      //当前查询条件下的备注总数
     optional int32 iOffset = 4;                         //偏移量
@@ -758,7 +751,7 @@ message SCGetMarkListRsp {
 
 // 具体的备注信息
 message MarkUserInfo {
-   required int64 uuid = 1;                             //内部唯一标识，未注册填0
+   optional int64 uuid = 1;                             //内部唯一标识，未注册填0
    optional string strNick = 2;                         //玩家昵称
    optional string sShowid = 3;                         //玩家showid
    optional string sRemarkContent = 4;                  //打法标记
@@ -769,43 +762,43 @@ message MarkUserInfo {
 
 // 删除备注
 message CSDeleteMark {
-   required int64 uuid = 1;                             //uuid
-   required int64 targetUuid = 2;                       //被删的
+   optional int64 uuid = 1;                             //uuid
+   optional int64 targetUuid = 2;                       //被删的
 }
 
 message SCDeleteMarkRsp {
-   required ERROR_CODE_TYPE iErrCode = 1;               //错误码
+   optional ERROR_CODE_TYPE iErrCode = 1;               //错误码
    optional int64 targetUuid = 2;                       //被删的
    optional int32 iMarkTotalCount = 3;                  //当前用户拥有的备注总数
 }
 
 //获取分享页的分享地址
 message CSGetShareUrl{
-    required int64 uuid=1;                             //用户的uuid
-    required int32 iType = 2;                          //type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链 7 获取rd转账链接
-    required string sUrl = 3;                          //原url
+    optional int64 uuid=1;                             //用户的uuid
+    optional int32 iType = 2;                          //type类型，1、17春节运营2、追加独立ID3、获取安卓充值链接4、获取俱乐部分享链接5、获取短链 7 获取rd转账链接
+    optional string sUrl = 3;                          //原url
 };
 
 message SCGetShareUrlRsp{
-    required ERROR_CODE_TYPE eErrorCode = 1;
+    optional ERROR_CODE_TYPE eErrorCode = 1;
     optional string sShareUrl = 2;                     //分享url
 };
 
 //获取加勒比牌局回顾信息，通过handid
 message CSGetPokerCrbHandResultByHandID{
-    required int64 uuid=1;                                                      //获取的用户
-    required int64 lGameRoomID=2;                                               //获取的牌局ID
-    required int64 lGameHandID=3;                                               //通过手数ID获取回顾
+    optional int64 uuid=1;                                                      //获取的用户
+    optional int64 lGameRoomID=2;                                               //获取的牌局ID
+    optional int64 lGameHandID=3;                                               //通过手数ID获取回顾
 };
 
 message SCGetPokerCrbHandResultByHandIDRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional PokerCrbHandResult stPokerCrbHandResult=2;                         //战报信息
     optional int64 lGameRoomID=3;                                               //牌局的id
 };
 //收藏加勒比牌谱
 message CSSaveCrbFavorite{
-    required int64 uuid=1;                                  //收藏人的uuid
+    optional int64 uuid=1;                                  //收藏人的uuid
     optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
     optional int64 lRoomID=3;                               //收藏的牌谱的牌局ID
     optional int64 lHandID=4;                               //收藏牌谱的手ID
@@ -817,31 +810,31 @@ message CSSaveCrbFavorite{
 };
 
 message SCSaveCrbFavoriteRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional FavoritePokerCrbHistoryInfo stFavoritePokerCrbHistoryInfo=2;                       //牌谱基本信息
     optional int64 lGameRoomID=3;                                                               //牌局的id
 };
 
 //收藏的加勒比牌谱重命名
 message CSRenameCrbFavorite{
-    required int64 uuid=1;                                  //收藏人的uuid
+    optional int64 uuid=1;                                  //收藏人的uuid
     optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
     optional int64 lRoomID=3;                               //收藏的牌谱的牌局ID
     optional int64 lHandID=4;                               //收藏牌谱的手ID
     optional string sFavoriteUrl=5;                         //收藏牌谱url，也唯一表示一个牌局
     optional SAVE_FAVORITE_TYPE eSaveFavoriteType=6;        //收藏的类型
-    required string sFavoriteName=7;                        //保存牌谱时候的名字
+    optional string sFavoriteName=7;                        //保存牌谱时候的名字
     optional int32 bSaved=8;                                //牌谱是否已经被收藏
 }
 
 message SCRenameCrbFavoriteRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional FavoritePokerCrbHistoryInfo stFavoritePokerCrbHistoryInfo=2;                   //牌谱基本信息
     optional int32 bSaved=3;                                                                //牌谱是否已经被收藏
 }
 //分享加勒比牌谱接口
 message CSShareCrbFavorite{
-    required int64 uuid=1;                                  //收藏人的uuid
+    optional int64 uuid=1;                                  //收藏人的uuid
     optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
     optional int64 lRoomID=3;                               //收藏的牌谱的牌局ID
     optional int64 lHandID=4;                               //收藏牌谱的手ID
@@ -852,21 +845,21 @@ message CSShareCrbFavorite{
     optional int32 iLanguageType=9;                         //语言类型
 };
 message SCShareCrbFavoriteRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional FavoritePokerCrbHistoryInfo stFavoritePokerCrbHistoryInfo=2;                       //牌谱基本信息
     optional int64 lGameRoomID=3;                                                               //牌局的id
     optional int32 bAnonymous = 4;                                                              //是否匿名
 };
 //删除加勒比收藏协议
 message CSRemoveCrbFavorite{
-    required int64 uuid=1;
-    required int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
-    required int64 lRoomID=3;                               //收藏的牌谱的牌局ID
-    required int64 lHandID=4;                               //收藏牌谱的手ID
+    optional int64 uuid=1;
+    optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
+    optional int64 lRoomID=3;                               //收藏的牌谱的牌局ID
+    optional int64 lHandID=4;                               //收藏牌谱的手ID
 };
 
 message SCRemoveCrbFavoriteRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lSaveUserUuid=2;                         //第一个收藏牌谱的人的uuid
     optional int64 lRoomID=3;                               //收藏的牌谱的牌局ID
     optional int64 lHandID=4;                               //收藏牌谱的手ID
@@ -876,26 +869,26 @@ message SCRemoveCrbFavoriteRsp{
 
 //更新彩金池 仅群主或联盟盟主
 message CSUpdatePoolInfo{
-   required int64 uuid = 1;                                           //用户uuid 验证权限
-   required int64 lClubId = 2;
-   required int32 iPoolType = 3 ;                                     //1 加勒比俱乐部彩金  2 加勒比联盟彩金
+   optional int64 uuid = 1;                                           //用户uuid 验证权限
+   optional int64 lClubId = 2;
+   optional int32 iPoolType = 3 ;                                     //1 加勒比俱乐部彩金  2 加勒比联盟彩金
    optional int64 lUpdatePoolNum = 4;                                 //彩金的数量
    optional int64 lUpdatePoolAnte = 5;                                //彩金押注  
 }
 
 message SCUpdatePoolInfo{
-   required ERROR_CODE_TYPE eErrCode = 1;
+   optional ERROR_CODE_TYPE eErrCode = 1;
    optional PoolInfo stCrbPoolInfo = 2;                               //彩池信息  
 }
 
 //拉取彩金池基本信息  (不包含中奖者等信息)
 message CSGetPoolBaseInfo {
-   required int64 uuid = 1;                                            //用户uuid 验证权限
-   required int64 lClubId = 2;
-   required int32 iPoolType = 3 ;                                      //1 加勒比俱乐部彩金  2 加勒比联盟彩金
+   optional int64 uuid = 1;                                            //用户uuid 验证权限
+   optional int64 lClubId = 2;
+   optional int32 iPoolType = 3 ;                                      //1 加勒比俱乐部彩金  2 加勒比联盟彩金
 }
 message SCGetPoolBaseInfo {
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional PoolInfo stCrbPoolInfo = 2;                              //彩池基本信息
 }
 

@@ -1,22 +1,22 @@
+syntax = "proto3";
 import "client_proto/TexasPokerCommon.proto";
 import "client_proto/TexasPoker.proto";
 
-package texaspoker;
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerHttpMsg";
+package client_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/client_proto;client_proto";
 
 
 
 // 拉取个人聊天内容
 message CSGetSingleChatMsg{
-    required int64 uuid = 1;                             //命令请求者uuid
-    required int64 lMsgUuid = 2;                         //聊天对象uuid
+    optional int64 uuid = 1;                             //命令请求者uuid
+    optional int64 lMsgUuid = 2;                         //聊天对象uuid
     optional int64 lMsgId = 3;                           //客户端聊天信息中最新的那个，0代表获取最新的iNum条，如果有数值，则获取这个消息ID之后的iNum条（）
     optional int32 iNum = 4;                             //获取数量
 }
 
 message SCGetSingleChatMsgRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     repeated PushMsg vPushMsgs = 2;                      //消息集合
     optional int64 lMsgId = 3;                           //返回request中的请求参数
     optional int32 iNum = 4;                             //返回request中的请求参数
@@ -27,12 +27,12 @@ message SCGetSingleChatMsgRsp{
 
 // 清空个人聊天内容
 message CSClearSingleChatMsg{
-    required int64 uuid = 1;                             //命令请求者uuid
-    required int64 lMsgUuid = 2;                         //聊天对象uuid
+    optional int64 uuid = 1;                             //命令请求者uuid
+    optional int64 lMsgUuid = 2;                         //聊天对象uuid
 }
 
 message SCClearSingleChatMsgRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     optional int64 uuid = 2;                             //命令请求者uuid,客户端需要
     optional int64 lMsgUuid = 3;                         //聊天对象uuid，客户端需要
 }

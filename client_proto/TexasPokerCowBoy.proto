@@ -1,16 +1,18 @@
+syntax = "proto3";
 // See README.txt for information and build instructions.
 // Message here was used by backend and frontend
 
 import "client_proto/TexasPokerCommon.proto";
 import "client_proto/TexasPoker.proto";
 
-package texaspoker;
+package client_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/client_proto;client_proto";
 
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerCowBoy";
 
 // 牌型
-enum CARD_TYPE{
+enum CARD_TYPE {
+  CARD_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     CARD_TYPE_HIGH_CARD = 1;                                             // 高牌
     CARD_TYPE_ONE_PAIR = 2;                                              // 一对
     CARD_TYPE_TWO_PAIR = 3;                                              // 两对
@@ -24,7 +26,9 @@ enum CARD_TYPE{
 }
 
 // 手牌牌型
-enum HAND_CARD_TYPE{
+enum HAND_CARD_TYPE {
+  HAND_CARD_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     HAND_CARD_TYPE_FLUSH = 1;                                            // 手牌两张相同花色
     HAND_CARD_TYPE_STRAIGHT = 2;                                         // 连牌
     HAND_CARD_TYPE_PAIR = 3;                                             // 一对
@@ -33,7 +37,9 @@ enum HAND_CARD_TYPE{
 }
 
 // 游戏状态
-enum GAME_STATE{
+enum GAME_STATE {
+  GAME_STATE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
     GAME_STATE_WAIT = 1;                                                 // 游戏等待状态
     GAME_STATE_GAMESTART = 2;                                            // 游戏开始状态，给出DEAL 牌局的座次状态
     GAME_STATE_PREFLOP = 3;                                              // 给出每个人的两张牌，然后等待大盲注后面的人的出牌（后台只会下发每个人的两张牌，没有单独的机构提，牌按照桌面上的牌显示就可以
@@ -55,15 +61,17 @@ enum GAME_STATE{
 };
 
 // 胜负情况
-enum WIN_STATE{
-    DEUCE = 1;                                                          // 平局
-    COW_BOY_WIN = 2;                                                    // 牛仔胜利
-    COW_WIN = 3;                                                        // 牛胜利  
+enum WIN_STATE {
+  WIN_STATE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
+    WIN_STATE_DEUCE = 1;                                                          // 平局
+    WIN_STATE_COW_BOY_WIN = 2;                                                    // 牛仔胜利
+    WIN_STATE_COW_WIN = 3;                                                        // 牛胜利  
 }
 
 // 牛仔快速局房间信息
 message CowBoyQuickGameRoomInfo {
-    required CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 1;       // 牛仔快速局房间基本属性
+    optional CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 1;       // 牛仔快速局房间基本属性
     optional string sCryptCode = 2;                                     // 快速码
     optional QUICK_GAME_ROOM_STATUS eQuickGameRoomStatus = 3;           // 快速局房间状态
 };
@@ -90,7 +98,7 @@ message CowBoyGameRoomInfo{
 
 // 庄家信息
 message CowBoyBankInfo{
-    required int64 bankUuid = 1;                                        // 庄家uuid
+    optional int64 bankUuid = 1;                                        // 庄家uuid
     optional int64 lCurrentBankChips = 2;                               // 当前庄的存款
     optional int32 iBankPercent = 3;                                    // 庄家股份占比
     optional int64 lTotalBankChips = 4;                                 // 上庄时的值
@@ -116,8 +124,8 @@ message CowBoyGameRoomBankInfos{
 // 每手的结果
 message CowBoyHandResultInfo{
     optional int64 lhandId = 1;                                         // 手数ID
-    required WIN_STATE eWinState = 2;                                   // 胜负状态
-    required CARD_TYPE eWinCardType = 3;                                // 胜利者牌型
+    optional WIN_STATE eWinState = 2;                                   // 胜负状态
+    optional CARD_TYPE eWinCardType = 3;                                // 胜利者牌型
     repeated HAND_CARD_TYPE eHandCardType = 4;                          // 手牌类型  
 }
 
@@ -142,8 +150,8 @@ message CowBoyPredictedResult{
 
 // 牛仔(CowBoy)玩家数据
 message CowBoyUserGameInfoNet {
-    required UserBaseInfoNet stUserBaseInfoNet = 1;                     // 玩家基本信息
-    required int64 lRoomId = 2;                                         // 所在房间 ID，用于断线重连
+    optional UserBaseInfoNet stUserBaseInfoNet = 1;                     // 玩家基本信息
+    optional int64 lRoomId = 2;                                         // 所在房间 ID，用于断线重连
     optional int64 lRemainChip = 3;                                     // 玩家剩余筹码，用于断线重连
     optional int32 bBuyin = 4;                                          // 玩家是否可带入，用于断线重连
     optional int64 lBuyinChip = 6;                                      // 玩家带入数量，用于断线重连
@@ -169,8 +177,8 @@ message CowBoyBetInfos{
 
 // 具体一个押注点的下注信息
 message CowBoyBetInfo{
-   required BET_POSITION eBetPosition = 1;                              // 下注位置
-   required int64 lBet = 2;                                             // 下注量
+   optional BET_POSITION eBetPosition = 1;                              // 下注位置
+   optional int64 lBet = 2;                                             // 下注量
    repeated int64 vBets = 3;                                            // 具体的下注数 lBet = sum(vBets), 服务器不使用本字段仅作留存
 }
 
@@ -201,14 +209,14 @@ message CowBoyBetPositionStatistics{
 
 // 具体的单个区域和他的命中次数
 message CowBoyBetPositionStatisticsRecord{
-    required BET_POSITION eBetPosition = 1;                             // 下注位置
+    optional BET_POSITION eBetPosition = 1;                             // 下注位置
     optional int32 iHitCount = 2;                                       // 命中次数
 }
 
 // 创建牛仔俱乐部局
 message CSCreateCowBoyGameRoom {
-    required int64 uuid = 1;                                            // 创建人uuid
-    required string sRoomName = 2;                                      // 房间名称
+    optional int64 uuid = 1;                                            // 创建人uuid
+    optional string sRoomName = 2;                                      // 房间名称
     optional int64 lDuration = 3;                                       // 牌局持续时s
     optional int64 lLeagueID = 4;                                       // 联盟ID 非联盟局为0
     optional int64 lLimitRed = 5;                                       // 最小限红
@@ -219,34 +227,34 @@ message CSCreateCowBoyGameRoom {
 }
 
 message SCCreateCowBoyGameRoomRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
     optional CowBoyGameRoomBaseInfo stCowBoyGameRoomBaseInfo = 2;       // 牛仔房间信息
     optional UserBaseInfoNet stUserBaseInfoNet = 3;                     // 最新的创建玩家数据
 }
 
 // 开始牛仔游戏房间
 message CSStartCowBoyGameRoom{
-    required int64 uuid = 1;                                             // 操作人uuid
-    required int64 lGameRoomId = 2;                                      // 牛仔房间信息 
+    optional int64 uuid = 1;                                             // 操作人uuid
+    optional int64 lGameRoomId = 2;                                      // 牛仔房间信息 
 }
 
 message SCStartCowBoyGameRoomRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
     optional int64 uuid = 2;                                            // 操作人uuid
     optional int64 lGameRoomId = 3;                                     // 房间ID
 }
 
 // 进入牛仔游戏房间
 message CSEnterCowBoyGameRoom{
-   required int64 uuid = 1;                                             // 进入房间的玩家uuid
-   required int64 lGameRoomId = 2;                                      // 进入的房间ID
+   optional int64 uuid = 1;                                             // 进入房间的玩家uuid
+   optional int64 lGameRoomId = 2;                                      // 进入的房间ID
    optional int64 lClubID = 3;                                          // 俱乐部id
    optional string sClubName = 4;                                       // 俱乐部名称
    optional int32  iChannel=5;                                          // 默认0，1首页，2俱乐部内牌局列表，3俱乐部聊天页
 }
 
 message SCEnterCowBoyGameRoomRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
     optional int64 uuid = 2;                                            // 操作人uuid
     optional int64 lGameRoomId = 3;                                     // 房间ID
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;               // 最新的房间信息 
@@ -258,14 +266,14 @@ message SCEnterCowBoyGameRoomRsp{
 
 // 在牛仔房间内带入筹码
 message CSBuyChipInCowBoyGameRoom{
-   required int64 uuid = 1;                                             // 玩家uuid
-   required int64 lGameRoomId = 2;                                      // 房间ID
-   required int64 lChips = 3;                                           // 购买的筹码量
+   optional int64 uuid = 1;                                             // 玩家uuid
+   optional int64 lGameRoomId = 2;                                      // 房间ID
+   optional int64 lChips = 3;                                           // 购买的筹码量
    optional int64 lClubId = 4;                                          // 带入归属俱乐部 
 }
 
 message SCBuyChipInCowBoyGameRoomRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
     optional int64 uuid = 2;                                            // 操作人uuid
     optional int64 lGameRoomId = 3;                                     // 房间ID
     optional int64 lClubId = 4;                                         // 带入归属俱乐部
@@ -276,12 +284,12 @@ message SCBuyChipInCowBoyGameRoomRsp{
 
 // 加入牛仔游戏
 message CSJoinCowBoyGameRoom{
-   required int64 uuid = 1;                                             // 玩家uuid
-   required int64 lGameRoomId = 2;                                      // 房间ID
+   optional int64 uuid = 1;                                             // 玩家uuid
+   optional int64 lGameRoomId = 2;                                      // 房间ID
 }
 
 message SCJoinCowBoyGameRoomRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
     optional int64 uuid = 2;                                            // 操作人uuid
     optional int64 lGameRoomId = 3;                                     // 房间ID
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;               // 最新的房间信息  
@@ -291,7 +299,7 @@ message SCJoinCowBoyGameRoomRsp{
 
 // 房间内押注
 message CSBetInCowBoyGameRoom{
-   required int64 uuid = 1;                                             // 玩家UUID
+   optional int64 uuid = 1;                                             // 玩家UUID
    optional int64 lGameRoomId = 2;                                      // 所在房间
    optional CowBoyBetInfos stCowBoyBetInfos = 3;                        // 下注信息
    optional int32 bIsBetFromBettingStart = 4;                           // 此次下注是否从开始下注开始计算。1:是  0:不是
@@ -300,7 +308,7 @@ message CSBetInCowBoyGameRoom{
 }
 
 message SCBetInCowBoyGameRoom{
-    required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
     optional int64 uuid = 2;                                            // 操作人uuid
     optional int64 lGameRoomId = 3;                                     // 房间ID
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;               // 最新的房间信息  
@@ -308,12 +316,12 @@ message SCBetInCowBoyGameRoom{
 
 // 游戏中站起，站起后不可以下注，其他玩家可以占此坑
 message CSStandUpCowBoyGameRoom{
-    required int64 uuid = 1;                                            // 玩家uuid                        
-    required int64 lGameRoomId = 2;                                     // 房间ID
+    optional int64 uuid = 1;                                            // 玩家uuid                        
+    optional int64 lGameRoomId = 2;                                     // 房间ID
 }
 
 message SCStandUpCowBoyGameRoomRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                              // 错误码
     optional int64 uuid = 2;                                            // 玩家uuid                        
     optional int64 lGameRoomId = 3;                                     // 房间ID
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 4;               // 最新的房间信息  
@@ -321,13 +329,13 @@ message SCStandUpCowBoyGameRoomRsp{
 
 //通过牌局ID获取牌局信息
 message CSGetCowBoyGameRoomInfoByRoomID{
-    required int64 lRoomID=1;                                           //房间的uuid
+    optional int64 lRoomID=1;                                           //房间的uuid
     optional int64 uuid=2;                                              //用户的uuid
     optional int32 type=3;                                              //用来区分此次请求是短线重连还是普通请求数据，客户端需要。服务器对于这两种请求的处理都是一致的。0:短线重连；1:普通
 };
 
 message SCGetCowBoyGameRoomInfoByRoomIDRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                              //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                              //命令是否成功 0 成功 1 不成功
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo=2;                 //房间信息
     optional int64 lGameRoomID=3;                                       //牌局的id
     optional int32 type=4;                                              //用来区分此次请求是短线重连还是普通请求数据，客户端需要。服务器对于这两种请求的处理都是一致的。0:短线重连；1:普通
@@ -336,7 +344,7 @@ message SCGetCowBoyGameRoomInfoByRoomIDRsp{
 // 牛仔游戏的房间状态变化
 message SCCowBoyGameRoomStateChange {
     repeated int64 vUuid = 1;                                           // PUSH 涉及的玩家的 uuid
-    required CowBoyGameRoomInfo stCowBoyGameRoomInfo = 2;               // 游戏房间的状态 
+    optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 2;               // 游戏房间的状态 
 }
 
 message CSCowGameRoomStateChangeRsp {
@@ -351,17 +359,17 @@ message SCSystemCowBoyGameRoomMsg {
 
 // 推送德州牛仔房间系统消息回包
 message CSSystemCowBoyGameRoomMsgRsp {
-    required int64 uuid = 1;
+    optional int64 uuid = 1;
     repeated int64 vMsgIds = 2;
 };
 
 // 德州牛仔房间系统消息
 message CowBoyGameRoomPushMsg{
-    required int64 lMsgId = 1;                                          // 消息 ID
-    required GAME_ROOM_MESSAGE_TYPE eGameMessageType = 2;               // 房间状态
+    optional int64 lMsgId = 1;                                          // 消息 ID
+    optional GAME_ROOM_MESSAGE_TYPE eGameMessageType = 2;               // 房间状态
     optional CowBoyUserGameInfoNet stFromUser = 3;                      // 引发push的用户
     optional string sMsg = 4;                                           // 系统消息内容
-    required int64 lCreateTime = 5;                                     // 创建时间的时间戳
+    optional int64 lCreateTime = 5;                                     // 创建时间的时间戳
     optional CowBoyGameRoomInfo stCowBoyGameRoomInfo = 6;               // 加勒比牌局信息
     optional int32 bIsCreditFrozen = 7;                                 // 授信冻结 0否 1是
     repeated CowBoyUserGameInfoNet vUsers=8;                            // push涉及的用户
@@ -369,48 +377,48 @@ message CowBoyGameRoomPushMsg{
 
 // 拉取某个房间的全部历史手的胜负情况
 message CSGetAllCowBoyGameRoomHandHistory {
-    required int64 uuid=1;    
-    required int64 lGameRoomId = 2;                                 // 要查询的房间ID
+    optional int64 uuid=1;    
+    optional int64 lGameRoomId = 2;                                 // 要查询的房间ID
 }
 
 message SCGetAllCowBoyGameRoomHandHistoryRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lGameRoomId = 2;                                 // 要查询的房间ID
+    optional ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional int64 lGameRoomId = 2;                                 // 要查询的房间ID
     repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 3;        // 每手胜负
 }
 
 //离开房间
 message CSLeaveCowBoyRoom{
-    required int64 uuid=1;
-    required int64 lRoomID=2;
+    optional int64 uuid=1;
+    optional int64 lRoomID=2;
 };
 
 message SCLeaveCowBoyRoomRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
+    optional ERROR_CODE_TYPE eErrCode = 1;                        //命令是否成功 0 成功 1 不成功
     optional int64 lRoomID = 2;
 };
 
 
 //获取旁观列表
 message CSGetCowBoyStandByList{
-    required int64 uuid=1;                                   
+    optional int64 uuid=1;                                   
     optional int64 lRoomID=2;                            //房间id
 };
 
 message SCGetCowBoyStandByListRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lRoomID=2;                           //要获取的房间id
     repeated UserBaseInfoNet vStandBys=3;               //旁观列表
 };
 
 //获取联盟牌局相关的俱乐部
 message CSGetCowBoyGameRoomLeagueClubs{
-    required int64 uuid = 1;                                                                    //用户的uuid
-    required int64 lGameRoomID = 2;                                                             //需要看牌的牌局
+    optional int64 uuid = 1;                                                                    //用户的uuid
+    optional int64 lGameRoomID = 2;                                                             //需要看牌的牌局
 };
 
 message SCGetCowBoyGameRoomLeagueClubsRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lGameRoomID = 2;                                                             //需要看牌的牌局
     repeated ClubBaseInfo vClubBaseInfos = 3;                                                   //和联盟牌局相关的俱乐部基本信息
     repeated UserClubCreditCoin vUserClubCreditCoins = 4;                                       //玩家所在俱乐部的联盟币数量
@@ -418,12 +426,12 @@ message SCGetCowBoyGameRoomLeagueClubsRsp{
 
 // 查询房间中庄家的信息
 message CSGetBankInfosByRoomId{
-    required int64 uuid = 1;                                        // 执行操作的玩家uuid
-    required int64 lGameRoomId = 2;                                 // 所在房间ID
+    optional int64 uuid = 1;                                        // 执行操作的玩家uuid
+    optional int64 lGameRoomId = 2;                                 // 所在房间ID
 }
 
 message SCGetBankInfosByRoomIdRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     optional CowBoyGameRoomBankInfos stCowBoyGameRoomBankInfos = 2; // 庄家信息
     optional CowBoyUserGameInfoNet stSelfCowBoyUserGameInfoNet = 3; // 玩家本人的信息
     optional int64 lGameRoomId = 4;                                 // 房间ID
@@ -431,13 +439,13 @@ message SCGetBankInfosByRoomIdRsp{
 
 // 申请上庄,进入上庄队列
 message CSCallBank{
-    required int64 uuid = 1;                                        // 申请排队的玩家的uuid
-    required int64 lGameRoomId = 2;                                 // 所在的房间Id
-    required CowBoyQueuedBankInfo stCowBoyQueuedBankInfo = 3;       // 申请的具体结构体
+    optional int64 uuid = 1;                                        // 申请排队的玩家的uuid
+    optional int64 lGameRoomId = 2;                                 // 所在的房间Id
+    optional CowBoyQueuedBankInfo stCowBoyQueuedBankInfo = 3;       // 申请的具体结构体
 }
 
 message SCCallBankRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     optional int64 uuid = 2;                                        // 申请加入的玩家的uuid
     optional int64 lGameRoomId = 3;                                 // 申请加入的房间Id
     optional CowBoyGameRoomBankInfos stCowBoyGameRoomBankInfos = 4; // 庄家信息
@@ -446,14 +454,14 @@ message SCCallBankRsp{
 
 // 查询牛仔路图
 message CSGetCowBoyRoadMap{
-    required int64 lGameRoomId = 1;                                 // 牌局ID
+    optional int64 lGameRoomId = 1;                                 // 牌局ID
     optional int64 uuid = 2;                                        // 执行操作的玩家的uuid
     optional int32 iHandCount = 3;                                  // 需要最后N手的手牌信息
 }
 
 message SCGetCowBoyRoadMapRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lGameRoomId = 2;                                 // 牌局ID
+    optional ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional int64 lGameRoomId = 2;                                 // 牌局ID
     optional int64 uuid = 3;                                        // 执行操作的玩家的uuid
     repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 4;        // 每手胜负
     optional CowBoyBetPositionStatistics stCowBoyBetPositionStatistics = 5;//命中区域统计
@@ -465,14 +473,14 @@ message SCGetCowBoyRoadMapRsp{
 
 // 查询最后N手手牌
 message CSGetCowBoyLastNHandResult{
-    required int64 lGameRoomId = 1;                                 // 牌局ID
+    optional int64 lGameRoomId = 1;                                 // 牌局ID
     optional int64 uuid = 2;                                        // 执行操作的玩家的uuid
     optional int32 iHandCount = 3;                                  // 需要最后N手的手牌信息
 }
 
 message SCGetCowBoyLastNHandResultRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
-    required int64 lGameRoomId = 2;                                 // 牌局ID
+    optional ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional int64 lGameRoomId = 2;                                 // 牌局ID
     optional int64 uuid = 3;                                        // 执行操作的玩家的uuid
     repeated CowBoyHandResultInfo vCowBoyHandResultInfo = 4;        // 每手胜负
 }
@@ -483,19 +491,19 @@ message CSGetCowBoyRoomTotalReturnsByRoomIds{
 }
 
 message SCGetCowBoyRoomTotalReturnsByRoomIdsRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     repeated int64 vGameRoomId = 2;                                 // 要查询的房间ID
     repeated int64 vTotalReturns = 3;                               // 对应的赔付额
 }
 
 // 取消上庄排队
 message CSCancelCallBank{
-    required int64 uuid = 1;                                        // 申请取消排队上庄的玩家uuid
-    required int64 lGameRoomId = 2;                                 // 所在房间ID
+    optional int64 uuid = 1;                                        // 申请取消排队上庄的玩家uuid
+    optional int64 lGameRoomId = 2;                                 // 所在房间ID
 }
 
 message SCCancelCallBankRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;                          // 错误码
     optional CowBoyGameRoomBankInfos stCowBoyGameRoomBankInfos = 2; // 庄家信息
     optional CowBoyUserGameInfoNet stSelfCowBoyUserGameInfoNet = 3; // 玩家本人的信息
     optional int64 lGameRoomId = 4;                                 // 房间ID
@@ -503,17 +511,17 @@ message SCCancelCallBankRsp{
 
 //解散牌局
 message CSCancelCowBoyGame{
-    required int64 uuid = 1;                                                                    //用户的uuid
-    required int64 lGameRoomID = 2;                                                             //用户要解散的牌局
+    optional int64 uuid = 1;                                                                    //用户的uuid
+    optional int64 lGameRoomID = 2;                                                             //用户要解散的牌局
 };
 
 message SCCancelCowBoyGameRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lGameRoomID = 2;                                                             //用户要解散的牌局
 };
 
 message CSCowboyHorizontalScreenLog {
-    required int64 uuid = 1;
+    optional int64 uuid = 1;
     optional DEVICE_TYPE eDeviceType = 2;                               //用户设备类型
     optional string strSysVersion = 3;                                  //用户版本号
     optional string strPhoneLanguage = 4;                               //系统语言
@@ -523,7 +531,7 @@ message CSCowboyHorizontalScreenLog {
 }
 
 message SCCowboyHorizontalScreenLogRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;                              
+    optional ERROR_CODE_TYPE eErrCode = 1;                              
 }
 
 //牛仔结算详细信息 下注区域 下注  赢取
@@ -535,9 +543,9 @@ message CowBoyResultInfo{
 
 //获取上局回顾信息
 message CSGetCowBoyUpperBoardReview{
-    required int64 uuid = 1;                                           //用户的uuid
-    required int64 lGameRoomID = 2;                                    //牌局id
-    required int64 lHandID = 3;                                        //手数id
+    optional int64 uuid = 1;                                           //用户的uuid
+    optional int64 lGameRoomID = 2;                                    //牌局id
+    optional int64 lHandID = 3;                                        //手数id
 }
 message AllCowBoyUpperBoardReview{
     optional int64 lGameRoomID = 1;                                    //牌局id
@@ -552,7 +560,7 @@ message AllCowBoyUpperBoardReview{
 }
 
 message SCGetCowBoyUpperBoardReviewRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lGameRoomID = 2;                                    //牌局id
     repeated int32 vTableCards = 3;                                    //牌桌上的牌， -1 代表没有
     repeated int32 vCowBoyCards = 4;                                   //牛仔的手牌， -1 代表没有

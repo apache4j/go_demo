@@ -1,13 +1,13 @@
+syntax = "proto3";
 import "client_proto/TexasPokerCommon.proto";
 
-package texaspoker;
+package client_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/client_proto;client_proto";
 
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerHttpBillCrb";
 
 //加勒比详细账单结构
 message CrbBillInfoNet {
-    required int64 lBillID = 1;                                                             // 账单 ID
+    optional int64 lBillID = 1;                                                             // 账单 ID
     optional int32 bOwnerDeleted = 2;                                                       // 账单是否已被玩家删除
     optional string sRoomName = 3;                                                          // 账单记录的牌局的名称
     optional UserBaseInfoNet stCreateUserBaseInfo = 4;                                      // 牌局创建者信息
@@ -45,7 +45,7 @@ message CrbBillBaseInfoNet{
                         
 //加勒比玩家个人游戏得分数据                        
 message UserCrbBillInfoNet {
-    required int64 uuid = 1;                                                                // 玩家 ID
+    optional int64 uuid = 1;                                                                // 玩家 ID
     optional int64 lTotalBuyStacks = 2;                                                     // 玩家带入记分牌
     optional int64 lRemainBuyStacks = 3;                                                    // 玩家剩余记分牌
     optional int64 lClubId = 4;                                                             // 俱乐部 ID
@@ -58,18 +58,18 @@ message UserCrbBillInfoNet {
 
 // 分享Crb账单信息
 message ShareCrbBillInfoNet{
-    required CrbBillBaseInfoNet stCrbBillBaseInfoNet=1;                                     // 分享的账单信息
+    optional CrbBillBaseInfoNet stCrbBillBaseInfoNet=1;                                     // 分享的账单信息
     optional int64 lShareUuid=2;                                                            // 分享人的uuid
 };
 
 //获取实时账单信息，游戏内调用
 message CSGetCrbBillInfoByRoomID{
-    required int64 uuid=1;                                                                  // 要获取账单的用户
+    optional int64 uuid=1;                                                                  // 要获取账单的用户
     optional int64 lRoomID=2;                                                               // 要获取的房间的账单
 };
 
 message SCGetCrbBillInfoByRoomIDRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional CrbBillBaseInfoNet stCrbBillBaseInfoNet=2;                                     // 用户的baseinfo信息
     repeated UserBaseInfoNet vPlays=3;                                                      // 玩家列表
     repeated UserBaseInfoNet vStandBysOnline=4;                                             // 旁观在线观列表
@@ -79,24 +79,24 @@ message SCGetCrbBillInfoByRoomIDRsp{
 
 //删除账单,暂时不用
 message CSRemoveCrbBill{
-    required int64 lBillID=1;                                                               // 要删除的账单的ID
-    required int64 uuid=2;                                                                  // 要删除的账单的用户的uuid
+    optional int64 lBillID=1;                                                               // 要删除的账单的ID
+    optional int64 uuid=2;                                                                  // 要删除的账单的用户的uuid
 };    
 message SCRemoveCrbBillRsp{ 
-    required ERROR_CODE_TYPE eErrCode=1;    
+    optional ERROR_CODE_TYPE eErrCode=1;    
     optional int64 lBillID=2;                                                               // 要删除的账单的ID
 };
 
 //获取Crb账单列表 战绩列表
 message CSGetCrbBillInfos{
-    required int64 uuid=1;                                                                  // 要获取账单的用户
+    optional int64 uuid=1;                                                                  // 要获取账单的用户
     optional int64 lClubId = 2;                                                             // 俱乐部 ID, 不限制填0
     optional int64 lNewestTime=3;                                                           // 客户端账单中最新的那个，0代表获取最新的iNum条，如果有数值，则获取这个时间以后的iNum条
     optional int32 iNum = 4;                                                                // 获取数量
-    required string sTimeZoneId = 5;                                                        //客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换，用于确定1/7/30日战绩统计的准确日期划分
+    optional string sTimeZoneId = 5;                                                        //客户端所处时区ID的字符串，例如"Asia/Shanghai"，请使用java获取或转换，用于确定1/7/30日战绩统计的准确日期划分
 };
 message SCGetCrbBillInfosRsp{
-    required ERROR_CODE_TYPE eErrCode=1;
+    optional ERROR_CODE_TYPE eErrCode=1;
     optional int64 lClubId = 2;                                                             // 俱乐部 ID, 不限制填0
     optional int32 iNum = 3;                                                                // 获取账单数量
     repeated CrbBillBaseInfoNet vCrbBillBaseInfoNet = 4;                                    // 大菠萝账单数据
@@ -105,12 +105,12 @@ message SCGetCrbBillInfosRsp{
 
 // 获取一个已经结束的具体一个加勒比账单，这个不用，加勒比战绩详情采用web页面来做，客户端访问CrbBillBaseInfoNet中的sBillUrl
 message CSGetCrbBillInfoByBillID {
-    required int64 uuid = 1;                                                                // 要获取账单的用户
-    required int64 lBillID=2;                                                               // 账单ID
+    optional int64 uuid = 1;                                                                // 要获取账单的用户
+    optional int64 lBillID=2;                                                               // 账单ID
     optional int32 iShareFlag = 3;                                                          // 是否分享
 };                              
 message SCGetCrbBillInfoByBillIDRsp {                                
-    required ERROR_CODE_TYPE eErrCode = 1;                              
+    optional ERROR_CODE_TYPE eErrCode = 1;                              
     optional CrbBillBaseInfoNet stCrbBillBaseInfoNet = 2;                               
     optional int32 iShareFlag = 3;                                                          // 是否分享
 };

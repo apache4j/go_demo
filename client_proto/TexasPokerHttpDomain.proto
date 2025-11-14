@@ -1,16 +1,16 @@
+syntax = "proto3";
 // See README.txt for information and build instructions.
 
 import "client_proto/TexasPokerCommon.proto";
 
-package texaspoker;
+package client_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/client_proto;client_proto";
 
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerHttpDomain";
 
 
 // 拉取备用域名列表
 message CSGetPortalDomain {
-    required string strID = 1;
+    optional string strID = 1;
     optional string strSSOToken = 2;
     optional string strSysVersion = 3;
     optional string strPhoneType = 4;
@@ -24,7 +24,7 @@ message CSGetPortalDomain {
 };
 
 message SCGetPortalDomainRsp {
-    required ERROR_CODE_TYPE eErrCode = 1;// 错误码
+    optional ERROR_CODE_TYPE eErrCode = 1;// 错误码
     repeated string firstDomain = 2;// 优先二级域名列表
     repeated string ordinaryDomain = 3;// 普通二级域名列表
     repeated int32 vPorts = 4;//端口号

@@ -1,43 +1,47 @@
+syntax = "proto3";
 import "client_proto/TexasPokerCommon.proto";
-package texaspoker;
+package client_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/client_proto;client_proto";
 
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerRedAndBlack";
 
 
 
 //牌型
 enum REDANDBLACK_PATTERNS_TYPE {
+  REDANDBLACK_PATTERNS_TYPE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
 
-  HIGH_CARD =  1;          //单张
-  PAIR = 2;                //对子
-  STRAIGHT = 3;            //顺子
-  FLUSH = 4;               //同花
-  STRAIGHT_FLUSH = 5;      //同花顺
-  THREE_OF_A_KIND = 6;     //豹子
+
+  REDANDBLACK_PATTERNS_TYPE_HIGH_CARD =  1;          //单张
+  REDANDBLACK_PATTERNS_TYPE_PAIR = 2;                //对子
+  REDANDBLACK_PATTERNS_TYPE_STRAIGHT = 3;            //顺子
+  REDANDBLACK_PATTERNS_TYPE_FLUSH = 4;               //同花
+  REDANDBLACK_PATTERNS_TYPE_STRAIGHT_FLUSH = 5;      //同花顺
+  REDANDBLACK_PATTERNS_TYPE_THREE_OF_A_KIND = 6;     //豹子
 
 }
 
 //比牌输赢结果
-enum REDANDBLACK_CHECK_RESULT{
-	DRAW = 0;                             //平局
-	BLACK_WIN = 1;                        //黑赢
-	RED_WIN = 2;                          //红赢
+enum REDANDBLACK_CHECK_RESULT {
+  REDANDBLACK_CHECK_RESULT_IGNORE = 0;
+	REDANDBLACK_CHECK_RESULT_BLACK_WIN = 1;                        //黑赢
+	REDANDBLACK_CHECK_RESULT_RED_WIN = 2;                          //红赢
 }
 //下注区域定义
-enum REDANDBLACK_ZONE{
-	ZONE_BLACK_WIN = 1;                     //黑赢
-	ZONE_RED_WIN = 2;                       //红赢
-	ZONE_BLACK_IMMEDIATE_WIN = 3;           //黑直赢
-	ZONE_RED_IMMEDIATE_WIN = 4;             //红直赢
-	ZONE_LUCKY_STRIKE_WIN = 5;              //Lucky Strike赢
+enum REDANDBLACK_ZONE {
+  REDANDBLACK_ZONE_IGNORE = 0;  // 自动插入，占位满足 proto3 首项为0
+
+	REDANDBLACK_ZONE_ZONE_BLACK_WIN = 1;                     //黑赢
+	REDANDBLACK_ZONE_ZONE_RED_WIN = 2;                       //红赢
+	REDANDBLACK_ZONE_ZONE_BLACK_IMMEDIATE_WIN = 3;           //黑直赢
+	REDANDBLACK_ZONE_ZONE_RED_IMMEDIATE_WIN = 4;             //红直赢
+	REDANDBLACK_ZONE_ZONE_LUCKY_STRIKE_WIN = 5;              //Lucky Strike赢
 }
 
 //牌桌状态
-enum REDANDBLACK_TABLE_STATUS{
-    INITING  = 0;                       //牌桌初始化状态，服务端用
-	BET_TIME = 1;                       //下注阶段（倒计时阶段）
-	SHOWDOWN = 2;                       //摊牌阶段，下发6张牌及结果
+enum REDANDBLACK_TABLE_STATUS {
+  REDANDBLACK_TABLE_STATUS_IGNORE = 0;
+	REDANDBLACK_TABLE_STATUS_BET_TIME = 1;                       //下注阶段（倒计时阶段）
+	REDANDBLACK_TABLE_STATUS_SHOWDOWN = 2;                       //摊牌阶段，下发6张牌及结果
 }
 //各个下注区域已下筹码数
 message BetZone{

@@ -1,19 +1,19 @@
+syntax = "proto3";
 import "client_proto/TexasPokerCommon.proto";
 
-package texaspoker;
-option java_package = "com.texaspoker.moment";
-option java_outer_classname = "TexasPokerHttpVoice";
+package client_proto;
+option go_package = "github.com/apache4j/go_demo/pb_go/client_proto;client_proto";
 
 
 
 //开启注册声纹
 message CSRegisterVoice{
-    required int64 uuid = 1 ;
+    optional int64 uuid = 1 ;
     optional int32 iLanguageType = 2;               //语言类型
 }
 
 message SCRegisterVoiceRsp{
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     repeated string vWords = 2;
     optional int32  iResetHour = 3;                  //当错误码为ERROR_CODE_TYPE_USER_VOICE_RESET_LIMIT  重置的需要的时间 单位:小时
 }
@@ -21,7 +21,7 @@ message SCRegisterVoiceRsp{
 
 //设置声纹
 message CSSetVoice{
-    required int64 uuid = 1;
+    optional int64 uuid = 1;
     optional bytes voiceData = 2  ;                 //声音数据
     optional string   sWord = 3;                            //验证单词
     optional int32 iLanguageType = 4;               //语言类型
@@ -29,22 +29,22 @@ message CSSetVoice{
 };
 
 message SCSetVoiceRsp{
-    required ERROR_CODE_TYPE iErrCode=1;
+    optional ERROR_CODE_TYPE iErrCode=1;
     optional string words = 2;             // 下一个单词 
 
 };
 
 //取消注册声纹
 message CSCancelRegisterVoice{
-    required int64 uuid = 1 ;
+    optional int64 uuid = 1 ;
 }
 message SCCancelRegisterVoiceRsp{
-     required ERROR_CODE_TYPE eErrCode=1;
+     optional ERROR_CODE_TYPE eErrCode=1;
 }
 
 //验证协议
 message CSUploadVoice{
-	required int64 uuid = 1 ;
+	optional int64 uuid = 1 ;
 	optional string phrase = 2 ;//用户验证的短语文本
 	optional bytes file = 3 ;//语音字节数组
 	optional int64 currentTime = 4;//当前时间戳
@@ -56,17 +56,17 @@ message CSUploadVoice{
 };
 
 message SCUploadVoiceRsp{
-	required ERROR_CODE_TYPE eErrCode = 1;
+	optional ERROR_CODE_TYPE eErrCode = 1;
 	optional int32 iNum = 2;//验证失败提示还可以验证几次
 };
 
 
 //取消验证协议  
 message CSCancelUploadVoice{
-    required int64 uuid = 1 ; 
+    optional int64 uuid = 1 ; 
 }
 message SCCancelUploadVoiceRsp{
-     required ERROR_CODE_TYPE eErrCode=1;
+     optional ERROR_CODE_TYPE eErrCode=1;
 }
 
 
@@ -75,58 +75,58 @@ message SCCancelUploadVoiceRsp{
 //---------------------------------------------
 //获取牌桌声纹验证玩家列表
 message CSGetRoomVoiceprintPlayerList{
-    required int64 roomId = 1 ;
-    required int32 gameType = 2 ;
-    required int64 uuid = 3 ;
+    optional int64 roomId = 1 ;
+    optional int32 gameType = 2 ;
+    optional int64 uuid = 3 ;
 }
 message SCGetRoomVoiceprintPlayerList{
-    required ERROR_CODE_TYPE eErrCode = 1;
+    optional ERROR_CODE_TYPE eErrCode = 1;
     repeated PlayerVoiceprintDetailInfo vDatas = 2;
-    required int64 diamond = 3 ;                                                    //钻石数量
+    optional int64 diamond = 3 ;                                                    //钻石数量
 }
 
 //获取俱乐部声纹验证历史
 message CSGetClubVoiceprintList{
-    required int64 startTime = 1 ;
-    required int64 endTime = 2 ;
-    required int64 roomId = 3 ;
-    required int64 uuid = 4 ;                                                      //登陆者uuid
-    required int64 memberClubId = 5 ;
-    required int64 leagueId = 6 ;
+    optional int64 startTime = 1 ;
+    optional int64 endTime = 2 ;
+    optional int64 roomId = 3 ;
+    optional int64 uuid = 4 ;                                                      //登陆者uuid
+    optional int64 memberClubId = 5 ;
+    optional int64 leagueId = 6 ;
 }
 message SCGetClubVoiceprintList{
-    required ERROR_CODE_TYPE iErrCode = 1;
+    optional ERROR_CODE_TYPE iErrCode = 1;
     repeated VoiceprintInfo vDatas = 2;
 }
 
 //开启声纹验证
 message CSVeriftyVoiceprint{
-    required int64 roomId = 1 ;
+    optional int64 roomId = 1 ;
     repeated int64 vUuid = 2 ;                                                   //需要被验证的用户uuid
-    required int64 gameType = 3 ;
+    optional int64 gameType = 3 ;
 }
 message SCVeriftyVoiceprint{
-    required ERROR_CODE_TYPE iErrCode = 1;
+    optional ERROR_CODE_TYPE iErrCode = 1;
     repeated int64 failUuids = 2 ;
 }
 
 message VoiceprintInfo{
-    required int64 time = 1;                                                            //时间
-    required int64 uuid = 2;                                                            //uuid
-    required int64 roomId = 3;                                                          //房间id
-    required int64 clubId = 4;                                                          //俱乐部id
-    required int32 iResult = 5;                                                         //验证结果
-    required int64 ctime = 6;                                                           //创建时间
+    optional int64 time = 1;                                                            //时间
+    optional int64 uuid = 2;                                                            //uuid
+    optional int64 roomId = 3;                                                          //房间id
+    optional int64 clubId = 4;                                                          //俱乐部id
+    optional int32 iResult = 5;                                                         //验证结果
+    optional int64 ctime = 6;                                                           //创建时间
     repeated int64 uuids = 7;                                                           //同桌同声
 
 }
 
 message PlayerVoiceprintDetailInfo{
-    required int64 uuid = 1;                                                            //uuid
-    required string strNickName = 2;                                                    //玩家名称
-    required int64 roomId = 3;                                                          //房间id
-    required int64 leagueId = 4;                                                        //联盟id
-    required int64 memberClubId = 5 ;                                                   //俱乐部id
-    required int64 record = 6 ;                                                         //战绩
-    required int32 verificationum = 7 ;                                                 //验证次数
+    optional int64 uuid = 1;                                                            //uuid
+    optional string strNickName = 2;                                                    //玩家名称
+    optional int64 roomId = 3;                                                          //房间id
+    optional int64 leagueId = 4;                                                        //联盟id
+    optional int64 memberClubId = 5 ;                                                   //俱乐部id
+    optional int64 record = 6 ;                                                         //战绩
+    optional int32 verificationum = 7 ;                                                 //验证次数
 };
